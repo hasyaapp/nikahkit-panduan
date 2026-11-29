@@ -10,7 +10,7 @@
 // its save dialog, the OS file picker and Chrome's confirm and download bubble.
 // Pattern: base = the state most steps discuss; other states are full-screen `skel` elements (skeleton outside the
 // step's focus, detail inside it), so each step's focus covers whatever state is on screen during that step.
-import { C, PHONE, icon, iconX, rect, text, para, line, circle, shadow, skeleton, tw, wrap, mid, grow, clipped, waCode } from "../lib.mjs";
+import { C, PHONE, icon, iconX, rect, text, para, line, circle, shadow, skeleton, tw, wrap, mid, grow, clipped, waCode, waLogo } from "../lib.mjs";
 import {
   BAGIKAN_TOOL as BAGIKAN, NOTE, nameBox, urlBox, shareTop, shareBox, shareBtns, accessHead, switchBox, pinBtn, pinBox, coupleAll, keamananBox, devicesBox,
   accessOn, ACC_Y, COUPLE_Y, ON_Y, shareAll, shareScrolled
@@ -92,7 +92,7 @@ function pinWindow(made) {
   if (!made) s += nkHint(L + 17, y + 52, "Undangan ini belum punya PIN.") + btn(L + 17, y + 64, "Buat PIN", { variant: "primary" });
   else s += nkHint(L + 17, y + 52, "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja.") +
     rect(L + 17, y + 64, 294, 40, { r: 4, fill: C.mutedBg }) + `<text x="${L + 29}" y="${y + 90}" font-size="16" font-weight="700" fill="${C.strong}" letter-spacing="6" font-family="'Roboto Mono',ui-monospace,Menlo,monospace">482913</text>` +
-    icon("copy", L + 333, y + 84, 18, C.text) + icon("message-circle", L + 373, y + 84, 18, C.text) +
+    icon("copy", L + 333, y + 84, 18, C.text) + waLogo(L + 373, y + 84) +
     btn(L + 17, y + 112, "Lihat PIN", { variant: "primary" }) + btn(L + 17 + bw("Lihat PIN") + 8, y + 112, "Buat PIN baru");
   y += ph + 12;
   s += card(L, y, W2, 120) + nkH3(L + 17, y + 28, "Bisnis yang dihubungkan") + text(L + 17, y + 55, "Rina WO (@rinawo)", { size: 14, fill: C.text }) + btn(L + 17, y + 68, "Hubungkan ulang");
@@ -101,29 +101,30 @@ function pinWindow(made) {
 }
 const PIN_CARD_A = [PL, pinY(false) + 236, PW, 116], BUAT_PIN = btnBox(PL + 17, pinY(false) + 236 + 64, "Buat PIN");
 const PIN_CARD_B = [PL, pinY(true) + 236, PW, 164], PIN_ROW = pinY(true) + 236 + 84; // centre of the PIN output row
-// .pin: output flex 1, then the 36 px icon buttons Salin PIN and Salin pesan untuk pengantin, 4 px apart.
+// .pin: output flex 1, then the 36 px icon buttons Salin PIN and the WhatsApp handover (official glyph), 4 px apart.
 const COPY_PIN = [PL + 315, PIN_ROW - 18, 36, 36], COPY_MSG = [PL + 355, PIN_ROW - 18, 36, 36];
 const MSG_Y = pinY(true) + 236 + 164 + 12 + 132, MSG_BOX = [PL, MSG_Y, PW, 38];
 const PIN_LENS = [PL, PIN_ROW - 26, PW, MSG_Y + 44 - PIN_ROW + 26]; // PIN row down to the copied message
 const copiedBar = (msg) => rect(...MSG_BOX, { r: 4, fill: C.primarySoft }) + text(PL + 12, MSG_Y + 23, msg, { size: 12, fill: C.strong });
 const SHADE = dim(0, 0, 1440, 900);
 
-// WhatsApp-like chat on the phone screen (not captured: no labels beyond the pasted message). "" = the blank line pin.js
-// puts between the parts; a third item = inline code after the text (the PIN in backticks).
+// WhatsApp-like chat on the phone screen (not captured: no labels beyond the sent message). "" = the blank line pin.js
+// puts between the parts; a third item = inline code after the text (the PIN in backticks), a fourth = text after it.
 const WA_LINES = [
-  ["Undangan siap:", 0], [PUBLIC, 1], ["", 0], ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0],
-  ["https://tokomu.myscalev.com/kelola?w=", 1], [`${WID}&link=https%3A%2F%2Ftokomu.`, 1], ["myscalev.com%2Frani-dimas", 1], ["", 0], ["PIN: ", 0, "482913"],
-  ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1]
+  ["Halo Kak Rani & Dimas 🤍 Undangan", 0], ["digitalnya sudah jadi!", 0], ["", 0], ["Undangan siap:", 0], [PUBLIC, 1], ["", 0],
+  ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0], ["https://tokomu.myscalev.com/kelola?w=", 1], [`${WID}&link=https%3A%2F%2Ftokomu.`, 1], ["myscalev.com%2Frani-dimas", 1], ["", 0],
+  ["PIN: ", 0, "482913", "(rahasia, cukup untuk"], ["kalian berdua)", 0], ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1], ["", 0],
+  ["Ada yang mau direvisi? Langsung chat", 0], ["di sini ya 🙏", 0]
 ];
 const WA_BUBBLE = [PHONE.x + 60, PHONE.y + 100, 318, 24 + WA_LINES.length * 20];
-// Rows of the pasted message (row i's baseline at top + 24 + i * 20): the links are rows 0-7, the PIN and video rows 9-13.
+// Rows of the message (row i's baseline at top + 24 + i * 20): greeting and links are rows 0-10, PIN to closing 12-20.
 const waRows = (from, to) => [WA_BUBBLE[0], WA_BUBBLE[1] + 6 + from * 20, WA_BUBBLE[2], (to - from) * 20 + 26];
 function waChat() {
   const { x, y, h } = PHONE, [bx, by, bwid, bh] = WA_BUBBLE;
   return rect(x, y, 390, h, { fill: "#efeae2" }) + rect(x, y, 390, 64, { fill: "#f0f2f5" }) +
     iconX("arrow-left", x + 20, y + 32, 20, "#54656f") + circle(x + 58, y + 32, 18, { fill: "#c8d0d6" }) + rect(x + 86, y + 25, 90, 12, { r: 6, fill: "#d6dbe0" }) +
     rect(bx, by, bwid, bh, { r: 8, fill: C.waSoft }) +
-    WA_LINES.map(([l, link, code], i) => (!l ? "" : code ? waCode(bx + 12, by + 24 + i * 20, l, code, { fill: "#111b21" })
+    WA_LINES.map(([l, link, code, after], i) => (!l ? "" : code ? waCode(bx + 12, by + 24 + i * 20, l, code, { fill: "#111b21", after })
       : text(bx + 12, by + 24 + i * 20, l, { size: 14, fill: link ? "#027eb5" : "#111b21", underline: !!link }))).join("") +
     text(bx + bwid - 12, by + bh - 8, "10.02", { size: 11, fill: "#667781", anchor: "end" }) +
     rect(x, y + h - 64, 390, 64, { fill: "#f0f2f5" }) + rect(x + 12, y + h - 54, 310, 42, { r: 21, fill: C.white }) + circle(x + 354, y + h - 33, 21, { fill: C.wa }) + icon("send", x + 353, y + h - 33, 18, C.white);
@@ -534,20 +535,20 @@ export const scenes = {
   },
 
   "tamu-pin-salin": {
-    title: "Membuat PIN dan menyalin pesan untuk pengantin",
+    title: "Membuat PIN dan mengirim pesan untuk pengantin",
     base: [...editorBase(), shareAll(null), SHADE, pinWindow(false)],
     els: {
       winB: { svg: pinWindow(true), skel: true, enter: "fade" },
-      copiedMsg: { svg: copiedBar("Pesan tersalin."), enter: "fade" },
+      copiedMsg: { svg: copiedBar("WhatsApp dibuka. Pilih chat pengantin, lalu kirim."), enter: "fade" },
       wa: { svg: phoneDesk(waChat()), skel: true, enter: "fade", delay: 0.1 },
       copiedPin: { svg: copiedBar("PIN tersalin."), enter: "fade" }
     },
     steps: [
       { caption: "Jendela NikahKit terbuka. Baca status PIN: Undangan ini belum punya PIN.", focus: PIN_CARD_A, mark: { box: PIN_CARD_A, r: 8 }, lens: { src: [PL, PIN_CARD_A[1] + 8, PW, 108] }, dur: 3.4 },
       { caption: "Klik Buat PIN. PIN 6 angka langsung tampil.", focus: [PIN_CARD_B, MSG_BOX], mark: BUAT_PIN, lens: { src: [PL, PIN_CARD_B[1], PW, 108] }, at: mid(BUAT_PIN), click: true, show: ["winB"], dur: 3.6 },
-      { caption: "Klik ikon Salin pesan untuk pengantin. Muncul Pesan tersalin.", focus: [PIN_CARD_B, MSG_BOX], mark: COPY_MSG, lens: { src: PIN_LENS, zoom: 1.5 }, at: mid(COPY_MSG), click: true, show: ["copiedMsg"], dur: 3.6 },
-      { caption: "Tempel di WhatsApp pengantin: link undangan dan tautan kelola.", focus: grow(WA_BUBBLE, 8), mark: { box: waRows(0, 7), r: 8 }, lens: { src: grow(waRows(0, 7), 6) }, at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], hide: ["copiedMsg"], show: ["wa"], dur: 4.2 },
-      { caption: "Di bawahnya PIN dan video panduan kirim undangan ke tamu.", focus: grow(WA_BUBBLE, 8), mark: { box: waRows(9, 13), r: 8 }, lens: { src: grow(waRows(9, 13), 6) }, dur: 3.6 },
+      { caption: "Klik ikon WhatsApp. WhatsApp terbuka dengan pesan sudah terisi.", focus: [PIN_CARD_B, MSG_BOX], mark: COPY_MSG, lens: { src: PIN_LENS, zoom: 1.5 }, at: mid(COPY_MSG), click: true, show: ["copiedMsg"], dur: 3.6 },
+      { caption: "Pilih chat pengantin, lalu kirim: sapaan, link undangan, dan tautan kelola.", focus: grow(WA_BUBBLE, 8), mark: { box: waRows(0, 10), r: 8 }, lens: { src: grow(waRows(0, 10), 6), zoom: 1.6 }, at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], hide: ["copiedMsg"], show: ["wa"], dur: 4.2 },
+      { caption: "Di bawahnya PIN, video panduan kirim undangan, dan penutup.", focus: grow(WA_BUBBLE, 8), mark: { box: waRows(12, 20), r: 8 }, lens: { src: grow(waRows(12, 20), 6), zoom: 1.6 }, dur: 3.6 },
       { caption: "Kembali ke jendela NikahKit.", focus: [PIN_CARD_B, MSG_BOX], hide: ["wa"], dur: 1.8 },
       { caption: "Hanya perlu PIN saja? Klik ikon Salin PIN. Muncul PIN tersalin.", mark: COPY_PIN, lens: { src: PIN_LENS, zoom: 1.5 }, at: mid(COPY_PIN), click: true, show: ["copiedPin"], dur: 3.6 }
     ]

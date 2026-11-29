@@ -48,7 +48,7 @@ export function accessOn(y, mode, devices) {
   let at = y + 92;
   if (mode !== "link") { s += nkLabel(16, at + 12, "Perangkat per tamu") + nkInput(16, at + 20, 366, String(devices), { select: true }); at += 68; }
   s += nkHint(16, at + 16, "Tamu tetap bisa memotret layar.");
-  at += 20;
+  at += 32; // hint line (4 + 16) then the note's own 12 px (base.css .nk-hint+.nk-note)
   s += rect(16, at, 366, 56, { r: 4, fill: C.warnSoft }) + para(28, at + 23, ["Tautan di atas tanpa token. Buat tautan tamu di", "Dashboard > Kirim."], { size: 12, fill: C.warnStrong, lh: 18 });
   at += 88;
   return s + coupleAll(at);

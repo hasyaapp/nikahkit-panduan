@@ -7,7 +7,7 @@
 // checkin} dan nikahkit/ext/pin.html; ikon WhatsApp dan template pesan dibaca langsung dari sumbernya.
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { C, WORLD, PHONE, rect, text, line, circle, para, group, textWidth, wrap, clamp, icon, iconX, skeleton, clipped, waCode } from "../lib.mjs";
+import { C, WORLD, PHONE, rect, text, line, circle, para, group, textWidth, wrap, clamp, icon, iconX, skeleton, clipped, waCode, waLogo } from "../lib.mjs";
 import { BAGIKAN_TOOL, NO_NOTE, ACC_Y, COUPLE_Y, shareTop, shareBtns, accessHead, forCouple, pinBtn, pinHint, pinBox } from "../ui/bagikan.mjs";
 import { nkBtn, nkBtnBox, nkInput, nkLabel, nkHint, nkH3, nkNote, nkLogo, nkHead, nkAcc, scalevEditor, dim, phoneDesk, onPhone } from "../ui/kit.mjs";
 import { gLogo } from "../ui/gate.mjs";
@@ -517,7 +517,7 @@ function pinDialog(revealed) {
   s += card(pc, ph2) + nkH3(x + 32, pc + 28, "PIN dashboard") + nkHint(x + 32, pc + 50, "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja.");
   const by = pc + (revealed ? 108 : 60);
   if (revealed) s += rect(x + 32, pc + 60, 296, 40, { r: 4, fill: C.mutedBg }) + text(x + 44, pc + 86, "4 8 2 9 1 3", { size: 16, weight: 700, fill: C.strong, mono: true }) +
-    icon("copy", x + 350, pc + 80, 18, C.text) + icon("message-circle", x + 390, pc + 80, 18, C.text);
+    icon("copy", x + 350, pc + 80, 18, C.text) + waLogo(x + 390, pc + 80);
   const lihat = nkBtnBox(x + 32, by, "Lihat PIN", { size: 14 });
   s += nkBtn(x + 32, by, "Lihat PIN", { size: 14 }) + nkBtn(x + 32 + lihat[2] + 8, by, "Buat PIN baru", { size: 14, variant: "quiet" });
   const bc = pc + ph2 + 12;
@@ -554,36 +554,38 @@ const SCENES = {
     ]
   },
 
-  // 1b. Jendela NikahKit (pin.html): Lihat PIN > balon chat > pesan untuk pengantin.
+  // 1b. Jendela NikahKit (pin.html): Lihat PIN > ikon WhatsApp > pesan untuk pengantin di WhatsApp.
   "pasangan-salin-pesan": (() => {
     // "\u00a0" = the blank line pin.js puts between the parts (an empty tspan would not move the next line down). The
-    // PIN line follows as inline code (the PIN in backticks), then the video guide line.
-    const msg = ["Undangan siap: " + SITE, "\u00a0", "Kelola undangan (kirim ke tamu, RSVP, ucapan, check-in): https://tokomu.myscalev.com/kelola?w=365671&link=https%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas", "\u00a0"]
+    // PIN line follows as inline code (the PIN in backticks) with its note, then the video guide and the closing line.
+    const msg = ["Halo Kak Rani & Dimas 🤍 Undangan digitalnya sudah jadi!", "\u00a0", "Undangan siap: " + SITE, "\u00a0",
+      "Kelola undangan (kirim ke tamu, RSVP, ucapan, check-in): https://tokomu.myscalev.com/kelola?w=365671&link=https%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas", "\u00a0"]
       .flatMap((l) => wrap(l, 372, 14));
-    const tail = ["\u00a0", "Video panduan kirim undangan ke tamu: https://www.instagram.com/reel/DgKjwyMBFnO/"].flatMap((l) => wrap(l, 372, 14));
+    const tail = ["\u00a0", "Video panduan kirim undangan ke tamu: https://www.instagram.com/reel/DgKjwyMBFnO/", "\u00a0", "Ada yang mau direvisi? Langsung chat di sini ya 🙏"].flatMap((l) => wrap(l, 372, 14));
     const bx = 976, by = 330, bh = 24 + (msg.length + 1 + tail.length) * 20 + 16, [hx, hy] = DLG_B.handover;
+    const TIP = "Kirim pesan ke pengantin lewat WhatsApp", tipW = textWidth(TIP, 12) + 16;
     // Kartu PIN (sebelum dan sesudah Lihat PIN) selalu di dalam jendela: focus tidak membuka redup gelap di sekitarnya.
     const pinCard = [DLG_B.pinCard[0], DLG_B.pinCard[1], 408, DLG_A.pinCard[1] + DLG_A.pinCard[3] - DLG_B.pinCard[1] + 2];
     return {
-      title: "Menyalin pesan serah terima untuk pengantin",
+      title: "Mengirim pesan serah terima untuk pengantin",
       // Jendela NikahKit di atas editor yang diredupkan; kedua keadaannya bagian layar (skel), jadi ikut focus.
       base: [...EDITOR_BASE, bagikan(), pinBtn(COUPLE_Y), dim(0, 0, WORLD.w, WORLD.h)],
       els: {
         dlgA: { svg: DLG_A.svg, skel: true },
         dlgB: { svg: DLG_B.svg + pinNote("PIN aktif. Berlaku sampai ada PIN baru."), enter: "fade", skel: true },
-        tip: { svg: rect(hx - 150, hy + 24, 192, 24, { r: 4, fill: "#fff", stroke: "#c4c7c5" }) + text(hx - 54, hy + 40, "Salin pesan untuk pengantin", { size: 12, fill: C.crText, anchor: "middle" }), enter: "fade" },
-        copied: { svg: pinNote("Pesan tersalin."), enter: "fade" },
+        tip: { svg: rect(hx + 42 - tipW, hy + 24, tipW, 24, { r: 4, fill: "#fff", stroke: "#c4c7c5" }) + text(hx + 42 - tipW / 2, hy + 40, TIP, { size: 12, fill: C.crText, anchor: "middle" }), enter: "fade" },
+        copied: { svg: pinNote("WhatsApp dibuka. Pilih chat pengantin, lalu kirim."), enter: "fade" },
         bubble: { svg: rect(bx, by + 2, 404, bh, { r: 8, fill: "rgba(0,0,0,.08)" }) + rect(bx, by, 404, bh, { r: 8, fill: T.soft }) +
-          para(bx + 16, by + 30, msg, { size: 14, fill: T.text, lh: 20 }) + waCode(bx + 16, by + 30 + msg.length * 20, "PIN: ", "482913", { fill: T.text }) +
+          para(bx + 16, by + 30, msg, { size: 14, fill: T.text, lh: 20 }) + waCode(bx + 16, by + 30 + msg.length * 20, "PIN: ", "482913", { fill: T.text, after: "(rahasia, cukup untuk kalian berdua)" }) +
           para(bx + 16, by + 30 + (msg.length + 1) * 20, tail, { size: 14, fill: T.text, lh: 20 }), enter: "rise" }
       },
       steps: [
         { caption: "Di jendela NikahKit, bagian PIN dashboard, klik Lihat PIN. PIN 6 angka tampil.", focus: pinCard, mark: DLG_A.lihat,
           lens: { src: [524, DLG_A.lihat[1] - 8, 240, 52], at: [16, 230] }, at: [DLG_A.lihat[0] + DLG_A.lihat[2] / 2, DLG_A.lihat[1] + 18], click: true, show: ["dlgB"], dur: 3.4 },
-        { caption: "Klik ikon balon chat: Salin pesan untuk pengantin. Muncul Pesan tersalin.", focus: [pinCard, [516, DLG_B.noteY - 2, 408, 42]], mark: [hx - 12, hy - 12, 24, 24],
+        { caption: "Klik ikon WhatsApp. WhatsApp terbuka dengan pesan sudah terisi.", focus: [pinCard, [516, DLG_B.noteY - 2, 408, 42]], mark: [hx - 12, hy - 12, 24, 24],
           lens: { src: [524, hy - 28, 412, 100], zoom: 1.5, at: [530, 476] },
           at: DLG_B.handover, click: true, hover: "tip", show: ["copied"], dur: 3.6 },
-        { caption: "Pesan berisi link undangan, link kelola, PIN, dan video panduan. Tempel di WA.", focus: [bx, by, 404, bh + 2], mark: { box: [bx, by, 404, bh], r: 8 },
+        { caption: "Pilih chat pengantin, lalu kirim: sapaan, link, PIN, video, dan penutup.", focus: [bx, by, 404, bh + 2], mark: { box: [bx, by, 404, bh], r: 8 },
           lens: { src: [bx - 8, by - 8, 420, bh + 18], zoom: 1.5 }, show: ["bubble"], dur: 4.4 }
       ]
     };

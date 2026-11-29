@@ -10,7 +10,7 @@
 // extension version numbers: the banner and the ZIP names keep their place, the number is left out. Not measured
 // (generic, grey bars instead of unverified labels): Scalev and Google login/consent windows, Windows Explorer, the
 // Chrome download bubble, folder picker, extension menu and prompt box.
-import { C, PHONE, rect, text, para, line, circle, group, clipped, shadow, icon, iconX, tw, wrap, clamp, textWidth, mid, grow, waCode } from "../lib.mjs";
+import { C, PHONE, rect, text, para, line, circle, group, clipped, shadow, icon, iconX, tw, wrap, clamp, textWidth, mid, grow, waCode, waLogo } from "../lib.mjs";
 import {
   CHROME_TOP, nkBtn, nkBtnBox, nkHead, nkRail, chrome, toggleCr, nkLogo, scalevEditor, scalevApp,
   svMenuAt, svMenuBox, favScalev, favChrome, ED, dim, crDownload, SV_KREATOR, svSimpan, nkToast, phoneDesk, nkInput, nkLabel
@@ -67,7 +67,7 @@ const guideCard = (x, y, w, h, title) => rect(x + 3, y + 5, w, h, { r: 12, fill:
 // ---- NikahKit account dialog (pin.html framed by src/pin-frame.js) ---------------------------------------------------
 // Opened from the gate or the account chip ("openLogin"): no ID, so no "ID" line and no PIN dashboard card. o.pin ("none" |
 // "made"): opened from Bagikan > Kelola PIN dashboard ("openPin" with the ID): ID line and the PIN dashboard card (pin.js
-// showState: Buat PIN, or the PIN with Salin PIN, Salin pesan untuk pengantin, Lihat PIN and Buat PIN baru).
+// showState: Buat PIN, or the PIN with Salin PIN, the WhatsApp handover icon, Lihat PIN and Buat PIN baru).
 // Returns { svg, h, at, X, Y, box } with the dialog at (X, Y), 440 wide. at.* = element rects [x, y, w, h].
 function pinDlg(X, Y, o = {}) {
   const st = o.state ?? "in", at = {};
@@ -104,11 +104,11 @@ function pinDlg(X, Y, o = {}) {
       at.pinCard = [X + 16, pt, 408, ph];
       let p = text(X + 33, pt + 28, "PIN dashboard", { size: 12, weight: 700 }) +
         text(X + 33, pt + 52, made ? "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja." : "Undangan ini belum punya PIN.", { size: 12, fill: C.faint });
-      // .pin: the output (flex 1), then the 36 px icon buttons Salin PIN and Salin pesan untuk pengantin, 4 px apart.
+      // .pin: the output (flex 1), then the 36 px icon buttons Salin PIN and the WhatsApp handover (official glyph), 4 px apart.
       if (made) {
         at.pinField = [X + 33, pt + 64, 294, 40]; at.copyPin = [X + 331, pt + 66, 36, 36]; at.handover = [X + 371, pt + 66, 36, 36];
         p += rect(...at.pinField, { r: 4, fill: C.mutedBg }) + text(X + 45, pt + 91, "482913", { size: 16, weight: 700, fill: C.strong, mono: true }).replace("<text", '<text letter-spacing="6"') +
-          icon("copy", X + 349, pt + 84, 18, C.text) + icon("message-circle", X + 389, pt + 84, 18, C.text);
+          icon("copy", X + 349, pt + 84, 18, C.text) + waLogo(X + 389, pt + 84);
         const [b, w] = btn(X + 33, pt + 112, "Lihat PIN", "primary", "reveal");
         p += b + btn(X + 33 + w + 8, pt + 112, "Buat PIN baru", "quiet", "regen")[0];
       } else p += btn(X + 33, pt + 64, "Buat PIN", "primary", "create")[0];
@@ -328,9 +328,9 @@ function pinCard(x, y) {
   return rect(x + 0.5, y + 0.5, 407, 213, { r: 8, fill: C.white, stroke: C.line }) + text(x + 17, y + 28, "PIN dashboard", { size: 12, weight: 700 }) +
     text(x + 17, y + 52, "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja.", { size: 12, fill: C.faint }) +
     rect(x + 17, y + 64, 296, 40, { r: 4, fill: C.mutedBg }) + text(x + 29, y + 91, "482190", { size: 16, weight: 700, fill: C.strong, mono: true }).replace("<text", '<text letter-spacing="6"') +
-    icon("copy", x + 335, y + 84, 18, C.text) + icon("message-circle", x + 375, y + 84, 18, C.text) +
+    icon("copy", x + 335, y + 84, 18, C.text) + waLogo(x + 375, y + 84) +
     nkBtn(x + 17, y + 116, "Lihat PIN", { size: 14, w: tw("Lihat PIN", 14, 500) + 24 }) + nkBtn(x + 17 + tw("Lihat PIN", 14, 500) + 32, y + 116, "Buat PIN baru", { variant: "quiet", size: 14, w: tw("Buat PIN baru", 14, 500) + 24 }) +
-    rect(x + 17, y + 166, 374, 32, { r: 4, fill: C.primarySoft }) + text(x + 29, y + 187, "Pesan tersalin.", { size: 12, fill: C.strong });
+    rect(x + 17, y + 166, 374, 32, { r: 4, fill: C.primarySoft }) + text(x + 29, y + 187, "WhatsApp dibuka. Pilih chat pengantin, lalu kirim.", { size: 12, fill: C.strong });
 }
 const PIN_MSG_IC = [363, 72, 24, 24], PIN_FIELD = [17, 64, 296, 40], PIN_COPIED = [17, 166, 374, 32];
 // Bisnis yang dihubungkan card (linked) over the Landing Pages row of the undangan.
@@ -578,20 +578,22 @@ const hoDlg = (pin, msg) => {
   const o = { license: ["Paket Sekali Bayar, aktif selama layanan Nikahin", "berjalan."], choose: "", active: true, pin, msg };
   return pinDlg(W / 2 - 220, Math.round((900 - pinDlg(0, 0, o).h) / 2), o);
 };
-const HO_A = hoDlg("none", null), HO_B = hoDlg("made", ["PIN dibuat. Lihat lagi kapan saja lewat Lihat PIN."]), HO_C = hoDlg("made", ["Pesan tersalin."]);
-// The pasted message on a phone (WhatsApp-like chat, not captured: no labels beyond the message, wrapped as on a phone).
-// "" = the blank line pin.js puts between the parts; a third item = inline code after the text (the PIN in backticks).
-const HO_WA = [["Undangan siap:", 0], [`https://nikahin.myscalev.com/${SLUG}`, 1], ["", 0], ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0],
-  ["https://nikahin.myscalev.com/dashboard?", 1], [`w=${ID}&link=https%3A%2F%2Fnikahin.`, 1], [`myscalev.com%2F${SLUG}`, 1], ["", 0], ["PIN: ", 0, "482913"],
-  ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1]];
+const HO_A = hoDlg("none", null), HO_B = hoDlg("made", ["PIN dibuat. Lihat lagi kapan saja lewat Lihat PIN."]), HO_C = hoDlg("made", ["WhatsApp dibuka. Pilih chat pengantin, lalu kirim."]);
+// The sent message on a phone (WhatsApp-like chat, not captured: no labels beyond the message, wrapped as on a phone).
+// "" = the blank line pin.js puts between the parts; a third item = inline code after the text (the PIN in backticks),
+// a fourth = text after that code.
+const HO_WA = [["Halo Kak Rani & Dimas 🤍 Undangan", 0], ["digitalnya sudah jadi!", 0], ["", 0], ["Undangan siap:", 0], [`https://nikahin.myscalev.com/${SLUG}`, 1], ["", 0],
+  ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0], ["https://nikahin.myscalev.com/dashboard?", 1], [`w=${ID}&link=https%3A%2F%2Fnikahin.`, 1], [`myscalev.com%2F${SLUG}`, 1], ["", 0],
+  ["PIN: ", 0, "482913", "(rahasia, cukup untuk"], ["kalian berdua)", 0], ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1], ["", 0],
+  ["Ada yang mau direvisi? Langsung chat", 0], ["di sini ya 🙏", 0]];
 const HO_BUBBLE = [PHONE.x + 60, PHONE.y + 100, 318, 24 + HO_WA.length * 20];
-// Rows of the pasted message (row i's baseline at top + 24 + i * 20): the links are rows 0-7, the PIN and video rows 9-13.
+// Rows of the message (row i's baseline at top + 24 + i * 20): greeting and links are rows 0-10, PIN to closing 12-20.
 const hoRows = (from, to) => [HO_BUBBLE[0], HO_BUBBLE[1] + 6 + from * 20, HO_BUBBLE[2], (to - from) * 20 + 26];
 const hoWa = () => {
   const { x, y, h } = PHONE, [bx, by, bw, bh] = HO_BUBBLE;
   return rect(x, y, 390, h, { fill: "#efeae2" }) + rect(x, y, 390, 64, { fill: "#f0f2f5" }) + iconX("arrow-left", x + 20, y + 32, 20, "#54656f") + circle(x + 58, y + 32, 18, { fill: "#c8d0d6" }) +
     rect(x + 86, y + 25, 90, 12, { r: 6, fill: "#d6dbe0" }) + rect(bx, by, bw, bh, { r: 8, fill: C.waSoft }) +
-    HO_WA.map(([l, link, code], i) => (!l ? "" : code ? waCode(bx + 12, by + 24 + i * 20, l, code, { fill: "#111b21" })
+    HO_WA.map(([l, link, code, after], i) => (!l ? "" : code ? waCode(bx + 12, by + 24 + i * 20, l, code, { fill: "#111b21", after })
       : text(bx + 12, by + 24 + i * 20, l, { size: 14, fill: link ? "#027eb5" : "#111b21", underline: !!link }))).join("") +
     text(bx + bw - 12, by + bh - 8, "10.02", { size: 11, fill: "#667781", anchor: "end" }) + rect(x, y + h - 64, 390, 64, { fill: "#f0f2f5" }) +
     rect(x + 12, y + h - 54, 310, 42, { r: 21, fill: C.white }) + circle(x + 354, y + h - 33, 21, { fill: C.wa }) + icon("send", x + 353, y + h - 33, 18, C.white);
@@ -800,7 +802,7 @@ export const scenes = {
     ["2. Pasang Dashboard pasangan milikmu (sekali saja)", "Template > Marketing: pasang Dashboard pasangan, sekali saja.",
       pv(edLeft(marketing()), -184, 92, [...cardXY("dashboard"), 134, 167], { lens: [cardXY("dashboard")[0] - 8, MKY - 8, 150, 245] })],
     ["3. Buat PIN dashboard", "Buat PIN dashboard di jendela NikahKit.", pv(pinCard(0, 0), -180, -240, PIN_FIELD, { lens: [0, 8, 408, 104] })],
-    ["4. Serahkan ke pasangan", "Salin pesan untuk pengantin, kirim lewat WhatsApp.", pv(pinCard(0, 0), -180, -240, PIN_MSG_IC, { more: [[PIN_COPIED]], lens: [0, 58, 408, 148] })],
+    ["4. Serahkan ke pasangan", "Klik ikon WhatsApp, pilih chat pengantin, lalu kirim.", pv(pinCard(0, 0), -180, -240, PIN_MSG_IC, { more: [[PIN_COPIED]], lens: [0, 58, 408, 148] })],
     ["5. Siapkan hari-H (opsional)", "Hari-H: tamu di-check-in dari Dashboard pasangan.", pv(scanScreen(0, 0), -189, 0, [16, 80, 358, 40], { r: 20, lens: [0, 0, 390, 136] })]
   ]),
   "mulai-alur-jualan": checklist("Bagian 5: jualan", "Bagian 5: Jualan", "Langkah 1 sampai 4.", [
@@ -1316,7 +1318,7 @@ export const scenes = {
     ]
   },
 
-  // Kreator Nikahin, serah terima: Bagikan > Kelola PIN dashboard, then Buat PIN and Salin pesan untuk pengantin. Captions
+  // Kreator Nikahin, serah terima: Bagikan > Kelola PIN dashboard, then Buat PIN and the WhatsApp handover icon. Captions
   // are the member scenes' own (pasangan-kelola-pin 1-3, tamu-pin-salin 1-4), word for word: the steps are the same and
   // the narration is shared; only the screens differ (Kreator account, nikahin.myscalev.com links).
   "gabung-kreator-pin": {
@@ -1338,7 +1340,7 @@ export const scenes = {
   },
 
   "gabung-kreator-pin-salin": {
-    title: "Membuat PIN dan menyalin pesan untuk pengantin sebagai Kreator Nikahin",
+    title: "Membuat PIN dan mengirim pesan untuk pengantin sebagai Kreator Nikahin",
     base: [...HO_BASE, hoShare, pinBtn(COUPLE_Y), dim(0, 0, W, 900)],
     els: {
       dlgA: { svg: HO_A.svg, skel: true },
@@ -1351,11 +1353,11 @@ export const scenes = {
         lens: { src: [HO_A.X + 16, HO_A.at.pinCard[1] + 8, 408, 100] }, dur: 3.4 },
       { caption: "Klik Buat PIN. PIN 6 angka langsung tampil.", focus: [HO_B.at.pinCard, HO_B.at.msg], mark: HO_A.at.create, lens: { src: [HO_B.X + 16, HO_B.at.pinCard[1], 408, 108] },
         at: mid(HO_A.at.create), click: true, hide: ["dlgA"], show: ["dlgB"], dur: 3.6 },
-      { caption: "Klik ikon Salin pesan untuk pengantin. Muncul Pesan tersalin.", mark: HO_B.at.handover, lens: { src: [HO_B.X + 16, HO_B.at.pinField[1] - 8, 408, 56], zoom: 1.5 },
+      { caption: "Klik ikon WhatsApp. WhatsApp terbuka dengan pesan sudah terisi.", mark: HO_B.at.handover, lens: { src: [HO_B.X + 16, HO_B.at.pinField[1] - 8, 408, 56], zoom: 1.5 },
         at: mid(HO_B.at.handover), click: true, show: ["copied"], dur: 3.6 },
-      { caption: "Tempel di WhatsApp pengantin: link undangan dan tautan kelola.", focus: grow(HO_BUBBLE, 8), mark: { box: hoRows(0, 7), r: 8 }, lens: { src: grow(hoRows(0, 7), 6) },
+      { caption: "Pilih chat pengantin, lalu kirim: sapaan, link undangan, dan tautan kelola.", focus: grow(HO_BUBBLE, 8), mark: { box: hoRows(0, 10), r: 8 }, lens: { src: grow(hoRows(0, 10), 6), zoom: 1.6 },
         at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], show: ["wa"], dur: 4.2 },
-      { caption: "Di bawahnya PIN dan video panduan kirim undangan ke tamu.", focus: grow(HO_BUBBLE, 8), mark: { box: hoRows(9, 13), r: 8 }, lens: { src: grow(hoRows(9, 13), 6) }, dur: 3.6 }
+      { caption: "Di bawahnya PIN, video panduan kirim undangan, dan penutup.", focus: grow(HO_BUBBLE, 8), mark: { box: hoRows(12, 20), r: 8 }, lens: { src: grow(hoRows(12, 20), 6), zoom: 1.6 }, dur: 3.6 }
     ]
   },
 
