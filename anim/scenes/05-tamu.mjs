@@ -112,9 +112,12 @@ const SHADE = dim(0, 0, 1440, 900);
 // puts between the parts; a third item = inline code after the text (the PIN in backticks).
 const WA_LINES = [
   ["Undangan siap:", 0], [PUBLIC, 1], ["", 0], ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0],
-  ["https://tokomu.myscalev.com/kelola?w=", 1], [`${WID}&link=https%3A%2F%2Ftokomu.`, 1], ["myscalev.com%2Frani-dimas", 1], ["", 0], ["PIN: ", 0, "482913"]
+  ["https://tokomu.myscalev.com/kelola?w=", 1], [`${WID}&link=https%3A%2F%2Ftokomu.`, 1], ["myscalev.com%2Frani-dimas", 1], ["", 0], ["PIN: ", 0, "482913"],
+  ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1]
 ];
 const WA_BUBBLE = [PHONE.x + 60, PHONE.y + 100, 318, 24 + WA_LINES.length * 20];
+// Rows of the pasted message (row i's baseline at top + 24 + i * 20): the links are rows 0-7, the PIN and video rows 9-13.
+const waRows = (from, to) => [WA_BUBBLE[0], WA_BUBBLE[1] + 6 + from * 20, WA_BUBBLE[2], (to - from) * 20 + 26];
 function waChat() {
   const { x, y, h } = PHONE, [bx, by, bwid, bh] = WA_BUBBLE;
   return rect(x, y, 390, h, { fill: "#efeae2" }) + rect(x, y, 390, 64, { fill: "#f0f2f5" }) +
@@ -543,7 +546,8 @@ export const scenes = {
       { caption: "Jendela NikahKit terbuka. Baca status PIN: Undangan ini belum punya PIN.", focus: PIN_CARD_A, mark: { box: PIN_CARD_A, r: 8 }, lens: { src: [PL, PIN_CARD_A[1] + 8, PW, 108] }, dur: 3.4 },
       { caption: "Klik Buat PIN. PIN 6 angka langsung tampil.", focus: [PIN_CARD_B, MSG_BOX], mark: BUAT_PIN, lens: { src: [PL, PIN_CARD_B[1], PW, 108] }, at: mid(BUAT_PIN), click: true, show: ["winB"], dur: 3.6 },
       { caption: "Klik ikon Salin pesan untuk pengantin. Muncul Pesan tersalin.", focus: [PIN_CARD_B, MSG_BOX], mark: COPY_MSG, lens: { src: PIN_LENS, zoom: 1.5 }, at: mid(COPY_MSG), click: true, show: ["copiedMsg"], dur: 3.6 },
-      { caption: "Tempel di WhatsApp pengantin: undangan, tautan kelola, dan PIN.", focus: grow(WA_BUBBLE, 8), mark: { box: WA_BUBBLE, r: 8 }, lens: { src: grow(WA_BUBBLE, 6) }, at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], hide: ["copiedMsg"], show: ["wa"], dur: 4.2 },
+      { caption: "Tempel di WhatsApp pengantin: link undangan dan tautan kelola.", focus: grow(WA_BUBBLE, 8), mark: { box: waRows(0, 7), r: 8 }, lens: { src: grow(waRows(0, 7), 6) }, at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], hide: ["copiedMsg"], show: ["wa"], dur: 4.2 },
+      { caption: "Di bawahnya PIN dan video panduan kirim undangan ke tamu.", focus: grow(WA_BUBBLE, 8), mark: { box: waRows(9, 13), r: 8 }, lens: { src: grow(waRows(9, 13), 6) }, dur: 3.6 },
       { caption: "Kembali ke jendela NikahKit.", focus: [PIN_CARD_B, MSG_BOX], hide: ["wa"], dur: 1.8 },
       { caption: "Hanya perlu PIN saja? Klik ikon Salin PIN. Muncul PIN tersalin.", mark: COPY_PIN, lens: { src: PIN_LENS, zoom: 1.5 }, at: mid(COPY_PIN), click: true, show: ["copiedPin"], dur: 3.6 }
     ]

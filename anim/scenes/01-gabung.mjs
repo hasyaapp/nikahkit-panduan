@@ -582,8 +582,11 @@ const HO_A = hoDlg("none", null), HO_B = hoDlg("made", ["PIN dibuat. Lihat lagi 
 // The pasted message on a phone (WhatsApp-like chat, not captured: no labels beyond the message, wrapped as on a phone).
 // "" = the blank line pin.js puts between the parts; a third item = inline code after the text (the PIN in backticks).
 const HO_WA = [["Undangan siap:", 0], [`https://nikahin.myscalev.com/${SLUG}`, 1], ["", 0], ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0],
-  ["https://nikahin.myscalev.com/dashboard?", 1], [`w=${ID}&link=https%3A%2F%2Fnikahin.`, 1], [`myscalev.com%2F${SLUG}`, 1], ["", 0], ["PIN: ", 0, "482913"]];
+  ["https://nikahin.myscalev.com/dashboard?", 1], [`w=${ID}&link=https%3A%2F%2Fnikahin.`, 1], [`myscalev.com%2F${SLUG}`, 1], ["", 0], ["PIN: ", 0, "482913"],
+  ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1]];
 const HO_BUBBLE = [PHONE.x + 60, PHONE.y + 100, 318, 24 + HO_WA.length * 20];
+// Rows of the pasted message (row i's baseline at top + 24 + i * 20): the links are rows 0-7, the PIN and video rows 9-13.
+const hoRows = (from, to) => [HO_BUBBLE[0], HO_BUBBLE[1] + 6 + from * 20, HO_BUBBLE[2], (to - from) * 20 + 26];
 const hoWa = () => {
   const { x, y, h } = PHONE, [bx, by, bw, bh] = HO_BUBBLE;
   return rect(x, y, 390, h, { fill: "#efeae2" }) + rect(x, y, 390, 64, { fill: "#f0f2f5" }) + iconX("arrow-left", x + 20, y + 32, 20, "#54656f") + circle(x + 58, y + 32, 18, { fill: "#c8d0d6" }) +
@@ -1350,8 +1353,9 @@ export const scenes = {
         at: mid(HO_A.at.create), click: true, hide: ["dlgA"], show: ["dlgB"], dur: 3.6 },
       { caption: "Klik ikon Salin pesan untuk pengantin. Muncul Pesan tersalin.", mark: HO_B.at.handover, lens: { src: [HO_B.X + 16, HO_B.at.pinField[1] - 8, 408, 56], zoom: 1.5 },
         at: mid(HO_B.at.handover), click: true, show: ["copied"], dur: 3.6 },
-      { caption: "Tempel di WhatsApp pengantin: undangan, tautan kelola, dan PIN.", focus: grow(HO_BUBBLE, 8), mark: { box: HO_BUBBLE, r: 8 }, lens: { src: grow(HO_BUBBLE, 6) },
-        at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], show: ["wa"], dur: 4.2 }
+      { caption: "Tempel di WhatsApp pengantin: link undangan dan tautan kelola.", focus: grow(HO_BUBBLE, 8), mark: { box: hoRows(0, 7), r: 8 }, lens: { src: grow(hoRows(0, 7), 6) },
+        at: [PHONE.x + 160, PHONE.y + PHONE.h - 33], show: ["wa"], dur: 4.2 },
+      { caption: "Di bawahnya PIN dan video panduan kirim undangan ke tamu.", focus: grow(HO_BUBBLE, 8), mark: { box: hoRows(9, 13), r: 8 }, lens: { src: grow(hoRows(9, 13), 6) }, dur: 3.6 }
     ]
   },
 

@@ -557,10 +557,11 @@ const SCENES = {
   // 1b. Jendela NikahKit (pin.html): Lihat PIN > balon chat > pesan untuk pengantin.
   "pasangan-salin-pesan": (() => {
     // "\u00a0" = the blank line pin.js puts between the parts (an empty tspan would not move the next line down). The
-    // PIN line follows as inline code (the PIN in backticks).
+    // PIN line follows as inline code (the PIN in backticks), then the video guide line.
     const msg = ["Undangan siap: " + SITE, "\u00a0", "Kelola undangan (kirim ke tamu, RSVP, ucapan, check-in): https://tokomu.myscalev.com/kelola?w=365671&link=https%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas", "\u00a0"]
       .flatMap((l) => wrap(l, 372, 14));
-    const bx = 976, by = 330, bh = 24 + (msg.length + 1) * 20 + 16, [hx, hy] = DLG_B.handover;
+    const tail = ["\u00a0", "Video panduan kirim undangan ke tamu: https://www.instagram.com/reel/DgKjwyMBFnO/"].flatMap((l) => wrap(l, 372, 14));
+    const bx = 976, by = 330, bh = 24 + (msg.length + 1 + tail.length) * 20 + 16, [hx, hy] = DLG_B.handover;
     // Kartu PIN (sebelum dan sesudah Lihat PIN) selalu di dalam jendela: focus tidak membuka redup gelap di sekitarnya.
     const pinCard = [DLG_B.pinCard[0], DLG_B.pinCard[1], 408, DLG_A.pinCard[1] + DLG_A.pinCard[3] - DLG_B.pinCard[1] + 2];
     return {
@@ -573,7 +574,8 @@ const SCENES = {
         tip: { svg: rect(hx - 150, hy + 24, 192, 24, { r: 4, fill: "#fff", stroke: "#c4c7c5" }) + text(hx - 54, hy + 40, "Salin pesan untuk pengantin", { size: 12, fill: C.crText, anchor: "middle" }), enter: "fade" },
         copied: { svg: pinNote("Pesan tersalin."), enter: "fade" },
         bubble: { svg: rect(bx, by + 2, 404, bh, { r: 8, fill: "rgba(0,0,0,.08)" }) + rect(bx, by, 404, bh, { r: 8, fill: T.soft }) +
-          para(bx + 16, by + 30, msg, { size: 14, fill: T.text, lh: 20 }) + waCode(bx + 16, by + 30 + msg.length * 20, "PIN: ", "482913", { fill: T.text }), enter: "rise" }
+          para(bx + 16, by + 30, msg, { size: 14, fill: T.text, lh: 20 }) + waCode(bx + 16, by + 30 + msg.length * 20, "PIN: ", "482913", { fill: T.text }) +
+          para(bx + 16, by + 30 + (msg.length + 1) * 20, tail, { size: 14, fill: T.text, lh: 20 }), enter: "rise" }
       },
       steps: [
         { caption: "Di jendela NikahKit, bagian PIN dashboard, klik Lihat PIN. PIN 6 angka tampil.", focus: pinCard, mark: DLG_A.lihat,
@@ -581,7 +583,7 @@ const SCENES = {
         { caption: "Klik ikon balon chat: Salin pesan untuk pengantin. Muncul Pesan tersalin.", focus: [pinCard, [516, DLG_B.noteY - 2, 408, 42]], mark: [hx - 12, hy - 12, 24, 24],
           lens: { src: [524, hy - 28, 412, 100], zoom: 1.5, at: [530, 476] },
           at: DLG_B.handover, click: true, hover: "tip", show: ["copied"], dur: 3.6 },
-        { caption: "Pesan berisi link undangan, link kelola undangan, dan PIN. Tempel di WA.", focus: [bx, by, 404, bh + 2], mark: { box: [bx, by, 404, bh], r: 8 },
+        { caption: "Pesan berisi link undangan, link kelola, PIN, dan video panduan. Tempel di WA.", focus: [bx, by, 404, bh + 2], mark: { box: [bx, by, 404, bh], r: 8 },
           lens: { src: [bx - 8, by - 8, 420, bh + 18], zoom: 1.5 }, show: ["bubble"], dur: 4.4 }
       ]
     };
