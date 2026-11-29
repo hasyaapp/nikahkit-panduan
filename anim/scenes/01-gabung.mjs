@@ -10,7 +10,7 @@
 // extension version numbers: the banner and the ZIP names keep their place, the number is left out. Not measured
 // (generic, grey bars instead of unverified labels): Scalev and Google login/consent windows, Windows Explorer, the
 // Chrome download bubble, folder picker, extension menu and prompt box.
-import { C, PHONE, rect, text, para, line, circle, group, clipped, shadow, icon, iconX, tw, wrap, clamp, textWidth, mid, grow, waCode, waLogo } from "../lib.mjs";
+import { C, PHONE, rect, text, para, line, circle, group, clipped, shadow, icon, iconX, tw, wrap, clamp, textWidth, mid, grow, waCode, waInline } from "../lib.mjs";
 import {
   CHROME_TOP, nkBtn, nkBtnBox, nkHead, nkRail, chrome, toggleCr, nkLogo, scalevEditor, scalevApp,
   svMenuAt, svMenuBox, favScalev, favChrome, ED, dim, crDownload, SV_KREATOR, svSimpan, nkToast, phoneDesk, nkInput, nkLabel
@@ -104,11 +104,12 @@ function pinDlg(X, Y, o = {}) {
       at.pinCard = [X + 16, pt, 408, ph];
       let p = text(X + 33, pt + 28, "PIN dashboard", { size: 12, weight: 700 }) +
         text(X + 33, pt + 52, made ? "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja." : "Undangan ini belum punya PIN.", { size: 12, fill: C.faint });
-      // .pin: the output (flex 1), then the 36 px icon buttons Salin PIN and the WhatsApp handover (official glyph), 4 px apart.
+      // .pin (measured in pin.html at the dialog's 440 px): the output (flex 1, 224 wide), then Salin PIN (36) and the
+      // WhatsApp button (106, the official inline logo 86 x 20 inside), 4 px apart.
       if (made) {
-        at.pinField = [X + 33, pt + 64, 294, 40]; at.copyPin = [X + 331, pt + 66, 36, 36]; at.handover = [X + 371, pt + 66, 36, 36];
+        at.pinField = [X + 33, pt + 64, 224, 40]; at.copyPin = [X + 261, pt + 66, 36, 36]; at.handover = [X + 301, pt + 66, 106, 36];
         p += rect(...at.pinField, { r: 4, fill: C.mutedBg }) + text(X + 45, pt + 91, "482913", { size: 16, weight: 700, fill: C.strong, mono: true }).replace("<text", '<text letter-spacing="6"') +
-          icon("copy", X + 349, pt + 84, 18, C.text) + waLogo(X + 389, pt + 84);
+          icon("copy", X + 279, pt + 84, 18, C.text) + waInline(X + 311, pt + 74);
         const [b, w] = btn(X + 33, pt + 112, "Lihat PIN", "primary", "reveal");
         p += b + btn(X + 33 + w + 8, pt + 112, "Buat PIN baru", "quiet", "regen")[0];
       } else p += btn(X + 33, pt + 64, "Buat PIN", "primary", "create")[0];
@@ -327,12 +328,12 @@ const SW_BIZ = [SW.x + 40, SW.y + 212, SW.w - 80, 64];
 function pinCard(x, y) {
   return rect(x + 0.5, y + 0.5, 407, 213, { r: 8, fill: C.white, stroke: C.line }) + text(x + 17, y + 28, "PIN dashboard", { size: 12, weight: 700 }) +
     text(x + 17, y + 52, "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja.", { size: 12, fill: C.faint }) +
-    rect(x + 17, y + 64, 296, 40, { r: 4, fill: C.mutedBg }) + text(x + 29, y + 91, "482190", { size: 16, weight: 700, fill: C.strong, mono: true }).replace("<text", '<text letter-spacing="6"') +
-    icon("copy", x + 335, y + 84, 18, C.text) + waLogo(x + 375, y + 84) +
+    rect(x + 17, y + 64, 224, 40, { r: 4, fill: C.mutedBg }) + text(x + 29, y + 91, "482190", { size: 16, weight: 700, fill: C.strong, mono: true }).replace("<text", '<text letter-spacing="6"') +
+    icon("copy", x + 263, y + 84, 18, C.text) + waInline(x + 295, y + 74) +
     nkBtn(x + 17, y + 116, "Lihat PIN", { size: 14, w: tw("Lihat PIN", 14, 500) + 24 }) + nkBtn(x + 17 + tw("Lihat PIN", 14, 500) + 32, y + 116, "Buat PIN baru", { variant: "quiet", size: 14, w: tw("Buat PIN baru", 14, 500) + 24 }) +
     rect(x + 17, y + 166, 374, 32, { r: 4, fill: C.primarySoft }) + text(x + 29, y + 187, "WhatsApp dibuka. Pilih chat pengantin, lalu kirim.", { size: 12, fill: C.strong });
 }
-const PIN_MSG_IC = [363, 72, 24, 24], PIN_FIELD = [17, 64, 296, 40], PIN_COPIED = [17, 166, 374, 32];
+const PIN_MSG_IC = [285, 66, 106, 36], PIN_FIELD = [17, 64, 224, 40], PIN_COPIED = [17, 166, 374, 32];
 // Bisnis yang dihubungkan card (linked) over the Landing Pages row of the undangan.
 function lpRowCard(x, y) {
   return rect(x, y + 10, 408, 121, { r: 8, fill: C.white, stroke: C.line }) + text(x + 16, y + 38, "Bisnis yang dihubungkan", { size: 12, weight: 700 }) +

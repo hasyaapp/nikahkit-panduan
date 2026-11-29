@@ -10,7 +10,7 @@
 // its save dialog, the OS file picker and Chrome's confirm and download bubble.
 // Pattern: base = the state most steps discuss; other states are full-screen `skel` elements (skeleton outside the
 // step's focus, detail inside it), so each step's focus covers whatever state is on screen during that step.
-import { C, PHONE, icon, iconX, rect, text, para, line, circle, shadow, skeleton, tw, wrap, mid, grow, clipped, waCode, waLogo } from "../lib.mjs";
+import { C, PHONE, icon, iconX, rect, text, para, line, circle, shadow, skeleton, tw, wrap, mid, grow, clipped, waCode, waInline } from "../lib.mjs";
 import {
   BAGIKAN_TOOL as BAGIKAN, NOTE, nameBox, urlBox, shareTop, shareBox, shareBtns, accessHead, switchBox, pinBtn, pinBox, coupleAll, keamananBox, devicesBox,
   accessOn, ACC_Y, COUPLE_Y, ON_Y, shareAll, shareScrolled
@@ -91,8 +91,8 @@ function pinWindow(made) {
   s += card(L, y, W2, ph) + nkH3(L + 17, y + 28, "PIN dashboard");
   if (!made) s += nkHint(L + 17, y + 52, "Undangan ini belum punya PIN.") + btn(L + 17, y + 64, "Buat PIN", { variant: "primary" });
   else s += nkHint(L + 17, y + 52, "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja.") +
-    rect(L + 17, y + 64, 294, 40, { r: 4, fill: C.mutedBg }) + `<text x="${L + 29}" y="${y + 90}" font-size="16" font-weight="700" fill="${C.strong}" letter-spacing="6" font-family="'Roboto Mono',ui-monospace,Menlo,monospace">482913</text>` +
-    icon("copy", L + 333, y + 84, 18, C.text) + waLogo(L + 373, y + 84) +
+    rect(L + 17, y + 64, 224, 40, { r: 4, fill: C.mutedBg }) + `<text x="${L + 29}" y="${y + 90}" font-size="16" font-weight="700" fill="${C.strong}" letter-spacing="6" font-family="'Roboto Mono',ui-monospace,Menlo,monospace">482913</text>` +
+    icon("copy", L + 263, y + 84, 18, C.text) + waInline(L + 295, y + 74) +
     btn(L + 17, y + 112, "Lihat PIN", { variant: "primary" }) + btn(L + 17 + bw("Lihat PIN") + 8, y + 112, "Buat PIN baru");
   y += ph + 12;
   s += card(L, y, W2, 120) + nkH3(L + 17, y + 28, "Bisnis yang dihubungkan") + text(L + 17, y + 55, "Rina WO (@rinawo)", { size: 14, fill: C.text }) + btn(L + 17, y + 68, "Hubungkan ulang");
@@ -101,8 +101,9 @@ function pinWindow(made) {
 }
 const PIN_CARD_A = [PL, pinY(false) + 236, PW, 116], BUAT_PIN = btnBox(PL + 17, pinY(false) + 236 + 64, "Buat PIN");
 const PIN_CARD_B = [PL, pinY(true) + 236, PW, 164], PIN_ROW = pinY(true) + 236 + 84; // centre of the PIN output row
-// .pin: output flex 1, then the 36 px icon buttons Salin PIN and the WhatsApp handover (official glyph), 4 px apart.
-const COPY_PIN = [PL + 315, PIN_ROW - 18, 36, 36], COPY_MSG = [PL + 355, PIN_ROW - 18, 36, 36];
+// .pin (measured in pin.html at the dialog's 440 px): output flex 1 (224 wide), then Salin PIN (36) and the WhatsApp button
+// (106, the official inline logo 86 x 20 inside), 4 px apart.
+const COPY_PIN = [PL + 245, PIN_ROW - 18, 36, 36], COPY_MSG = [PL + 285, PIN_ROW - 18, 106, 36];
 const MSG_Y = pinY(true) + 236 + 164 + 12 + 132, MSG_BOX = [PL, MSG_Y, PW, 38];
 const PIN_LENS = [PL, PIN_ROW - 26, PW, MSG_Y + 44 - PIN_ROW + 26]; // PIN row down to the copied message
 const copiedBar = (msg) => rect(...MSG_BOX, { r: 4, fill: C.primarySoft }) + text(PL + 12, MSG_Y + 23, msg, { size: 12, fill: C.strong });

@@ -7,7 +7,7 @@
 // checkin} dan nikahkit/ext/pin.html; ikon WhatsApp dan template pesan dibaca langsung dari sumbernya.
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { C, WORLD, PHONE, rect, text, line, circle, para, group, textWidth, wrap, clamp, icon, iconX, skeleton, clipped, waCode, waLogo } from "../lib.mjs";
+import { C, WORLD, PHONE, rect, text, line, circle, para, group, textWidth, wrap, clamp, icon, iconX, skeleton, clipped, waCode, waInline } from "../lib.mjs";
 import { BAGIKAN_TOOL, NO_NOTE, ACC_Y, COUPLE_Y, shareTop, shareBtns, accessHead, forCouple, pinBtn, pinHint, pinBox } from "../ui/bagikan.mjs";
 import { nkBtn, nkBtnBox, nkInput, nkLabel, nkHint, nkH3, nkNote, nkLogo, nkHead, nkAcc, scalevEditor, dim, phoneDesk, onPhone } from "../ui/kit.mjs";
 import { gLogo } from "../ui/gate.mjs";
@@ -516,13 +516,14 @@ function pinDialog(revealed) {
   const pc = y + 240, ph2 = revealed ? 160 : 112;
   s += card(pc, ph2) + nkH3(x + 32, pc + 28, "PIN dashboard") + nkHint(x + 32, pc + 50, "PIN aktif (versi 1). Lupa? Lihat lagi kapan saja.");
   const by = pc + (revealed ? 108 : 60);
-  if (revealed) s += rect(x + 32, pc + 60, 296, 40, { r: 4, fill: C.mutedBg }) + text(x + 44, pc + 86, "4 8 2 9 1 3", { size: 16, weight: 700, fill: C.strong, mono: true }) +
-    icon("copy", x + 350, pc + 80, 18, C.text) + waLogo(x + 390, pc + 80);
+  // .pin (measured in pin.html at 440 px): output 224 wide, Salin PIN (36), the WhatsApp button (106, official inline logo 86 x 20), 4 px apart.
+  if (revealed) s += rect(x + 32, pc + 60, 224, 40, { r: 4, fill: C.mutedBg }) + text(x + 44, pc + 86, "4 8 2 9 1 3", { size: 16, weight: 700, fill: C.strong, mono: true }) +
+    icon("copy", x + 278, pc + 80, 18, C.text) + waInline(x + 310, pc + 70);
   const lihat = nkBtnBox(x + 32, by, "Lihat PIN", { size: 14 });
   s += nkBtn(x + 32, by, "Lihat PIN", { size: 14 }) + nkBtn(x + 32 + lihat[2] + 8, by, "Buat PIN baru", { size: 14, variant: "quiet" });
   const bc = pc + ph2 + 12;
   s += card(bc, 121) + nkH3(x + 32, bc + 28, "Bisnis yang dihubungkan") + text(x + 32, bc + 54, "Rina WO (@rinawo)", { size: 14, fill: C.text }) + nkBtn(x + 32, bc + 70, "Hubungkan ulang", { size: 14, variant: "quiet" });
-  return { svg: s, lihat, pinCard: [x + 16, pc, 408, ph2], noteY: bc + 133, handover: [x + 390, pc + 80] };
+  return { svg: s, lihat, pinCard: [x + 16, pc, 408, ph2], noteY: bc + 133, handover: [x + 353, pc + 80] };
 }
 const DLG_A = pinDialog(false), DLG_B = pinDialog(true);
 const pinNote = (s) => nkNote(DLG_X + 16, DLG_B.noteY, 408, [s], { h: 38 });
@@ -573,7 +574,7 @@ const SCENES = {
       els: {
         dlgA: { svg: DLG_A.svg, skel: true },
         dlgB: { svg: DLG_B.svg + pinNote("PIN aktif. Berlaku sampai ada PIN baru."), enter: "fade", skel: true },
-        tip: { svg: rect(hx + 42 - tipW, hy + 24, tipW, 24, { r: 4, fill: "#fff", stroke: "#c4c7c5" }) + text(hx + 42 - tipW / 2, hy + 40, TIP, { size: 12, fill: C.crText, anchor: "middle" }), enter: "fade" },
+        tip: { svg: rect(hx + 53 - tipW, hy + 24, tipW, 24, { r: 4, fill: "#fff", stroke: "#c4c7c5" }) + text(hx + 53 - tipW / 2, hy + 40, TIP, { size: 12, fill: C.crText, anchor: "middle" }), enter: "fade" },
         copied: { svg: pinNote("WhatsApp dibuka. Pilih chat pengantin, lalu kirim."), enter: "fade" },
         bubble: { svg: rect(bx, by + 2, 404, bh, { r: 8, fill: "rgba(0,0,0,.08)" }) + rect(bx, by, 404, bh, { r: 8, fill: T.soft }) +
           para(bx + 16, by + 30, msg, { size: 14, fill: T.text, lh: 20 }) + waCode(bx + 16, by + 30 + msg.length * 20, "PIN: ", "482913", { fill: T.text, after: "(rahasia, cukup untuk kalian berdua)" }) +
@@ -582,7 +583,7 @@ const SCENES = {
       steps: [
         { caption: "Di jendela NikahKit, bagian PIN dashboard, klik Lihat PIN. PIN 6 angka tampil.", focus: pinCard, mark: DLG_A.lihat,
           lens: { src: [524, DLG_A.lihat[1] - 8, 240, 52], at: [16, 230] }, at: [DLG_A.lihat[0] + DLG_A.lihat[2] / 2, DLG_A.lihat[1] + 18], click: true, show: ["dlgB"], dur: 3.4 },
-        { caption: "Klik ikon WhatsApp. WhatsApp terbuka dengan pesan sudah terisi.", focus: [pinCard, [516, DLG_B.noteY - 2, 408, 42]], mark: [hx - 12, hy - 12, 24, 24],
+        { caption: "Klik ikon WhatsApp. WhatsApp terbuka dengan pesan sudah terisi.", focus: [pinCard, [516, DLG_B.noteY - 2, 408, 42]], mark: [hx - 53, hy - 18, 106, 36],
           lens: { src: [524, hy - 28, 412, 100], zoom: 1.5, at: [530, 476] },
           at: DLG_B.handover, click: true, hover: "tip", show: ["copied"], dur: 3.6 },
         { caption: "Pilih chat pengantin, lalu kirim: sapaan, link, PIN, video, dan penutup.", focus: [bx, by, 404, bh + 2], mark: { box: [bx, by, 404, bh], r: 8 },
