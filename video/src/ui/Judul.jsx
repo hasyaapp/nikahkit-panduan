@@ -1,17 +1,16 @@
-// Garis waktu langkah 1-5 mendatar (tegak: di atas ponsel; lanskap: di kolom kanan), lalu judul langkah yang sedang
-// berjalan. `daftar` = [[detik, tahap, judul], ...]; tahap 0 = belum mulai, 1-5 = langkah yang sedang dikerjakan, 6 = semua
-// selesai. Saat tahap naik, garis penghubung terisi ke langkah berikutnya; langkah selesai bercentang. Selama layar WhatsApp
-// (`wa`), ikon aplikasinya tampil di depan judul.
+// Garis waktu langkah mendatar (tegak: di atas ponsel; lanskap: di kolom kanan), lalu judul langkah yang sedang berjalan.
+// `langkah` = nama tiap langkah, `daftar` = [[detik, tahap, judul], ...]; tahap 0 = belum mulai, 1 sampai n = langkah yang
+// sedang dikerjakan, n + 1 = semua selesai. Saat tahap naik, garis penghubung terisi ke langkah berikutnya; langkah selesai
+// bercentang. Selama layar WhatsApp (`wa`), ikon aplikasinya tampil di depan judul.
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { Check } from "lucide-react";
 import { antara, detik, halus, HURUF, JUDUL, lepas, useTata, WARNA } from "./dasar";
 
-const LANGKAH = ["Masuk", "Tab Kirim", "Tempel", "Kirim", "WhatsApp"];
 const Y = 20;
 
-export const Judul = ({ daftar, wa }) => {
+export const Judul = ({ daftar, langkah, wa }) => {
   const f = useCurrentFrame(), { langkah: g, judul: jd } = useTata();
-  const LEBAR = g.x1 - g.x0, JARAK = LEBAR / LANGKAH.length, cx = (k) => JARAK * (k - 0.5);
+  const LEBAR = g.x1 - g.x0, JARAK = LEBAR / langkah.length, cx = (k) => JARAK * (k - 0.5);
   const i = daftar.findLastIndex(([t]) => detik(t) <= f);
   if (i < 0) return null;
   const [t, tahap, judul] = daftar[i];
@@ -20,12 +19,12 @@ export const Judul = ({ daftar, wa }) => {
   const a = antara(f, mulai, mulai + 10, 0, 1, lepas);
   return (
     <div style={{ position: "absolute", left: g.x0, top: g.y, width: LEBAR, height: jd.y - g.y + 60 }}>
-      {[1, 2, 3, 4].map((k) => (
+      {langkah.slice(1).map((_, j) => j + 1).map((k) => (
         <div key={k} style={{ position: "absolute", left: cx(k) + 24, top: Y - 2, width: JARAK - 48, height: 4, borderRadius: 2, background: "#ecdfd4", overflow: "hidden" }}>
           <div style={{ width: `${Math.max(0, Math.min(1, pr - k)) * 100}%`, height: "100%", background: WARNA.oranyeTua }} />
         </div>
       ))}
-      {LANGKAH.map((nama, j) => {
+      {langkah.map((nama, j) => {
         const k = j + 1, selesai = pr >= k + 1, aktif = !selesai && pr >= k;
         const d = aktif ? 40 : 34;
         return (

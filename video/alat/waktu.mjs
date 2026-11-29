@@ -1,9 +1,10 @@
 // node alat/waktu.mjs <video> [audio] [--cek]  →  src/<video>/waktu.json: kapan tiap kalimat dan kata naskah
 // (src/<video>/naskah.js) diucapkan di audio narasi (bawaan public/<video>/narasi.*). whisper.cpp (Homebrew `whisper-cli`)
 // mendengar kata dan waktunya; naskah lalu dijajarkan ke kata yang terdengar (urutan kata, toleran salah dengar), jadi teks
-// di video tetap teks naskah. --cek: hanya cetak kecocokan, tanpa menulis waktu.json (untuk membandingkan rekaman).
+// di video tetap teks naskah. Batas kata bertanda baca dikunci ke jeda di audio (lihat di bawah). --cek: hanya cetak
+// kecocokan, tanpa menulis waktu.json (untuk membandingkan rekaman).
 // Model: WHISPER_MODEL, bawaan ~/Library/Caches/whisper.cpp/ggml-large-v3-turbo-q5_0.bin.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -66,6 +67,36 @@ for (let i = 0; i < n; i++) {
   const from = i > 0 ? times[i - 1][1] : 0, to = k < n ? times[k][0] : durasi, step = (to - from) / (k - i);
   for (let q = i; q < k; q++) times[q] = [from + step * (q - i), from + step * (q - i + 1)];
 }
+// Waktu DTW whisper bisa meleset sampai satu detik di kalimat berjeda (narasi Kira, 30 Nov 2026: "Klik Buka Gmail, lalu ...").
+// Jeda di audio (≥ 0,2 detik di bawah -35 dB) mengunci batas kata bertanda baca: batas dan jeda (keduanya urut waktu)
+// dijajarkan, jarak sebagai biaya; batas tanpa jeda atau jeda tanpa batas (tarikan napas) dilewati. Kata di antara dua batas
+// terkunci berbagi waktunya menurut rata-rata bagian durasi whisper dan bagian panjang hurufnya.
+const jeda = [...spawnSync("ffmpeg", ["-hide_banner", "-i", wav, "-af", "silencedetect=noise=-35dB:d=0.2", "-f", "null", "-"], { encoding: "utf8" }).stderr
+  .matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+const batas = words.map((_, i) => i).filter((i) => i < n - 1 && /[,.:;?!]$/.test(words[i].text));
+const LEWAT_B = 0.8, LEWAT_J = 0.3, nb = batas.length, nj = jeda.length, C = new Float64Array((nb + 1) * (nj + 1)), Q = new Uint8Array((nb + 1) * (nj + 1));
+const cj = (i, j) => i * (nj + 1) + j;
+for (let i = 1; i <= nb; i++) { C[cj(i, 0)] = i * LEWAT_B; Q[cj(i, 0)] = 1; }
+for (let j = 1; j <= nj; j++) { C[cj(0, j)] = j * LEWAT_J; Q[cj(0, j)] = 2; }
+for (let i = 1; i <= nb; i++) for (let j = 1; j <= nj; j++) {
+  const tb = (times[batas[i - 1]][1] + times[batas[i - 1] + 1][0]) / 2, [a, b] = jeda[j - 1], d = tb < a ? a - tb : tb > b ? tb - b : 0;
+  const c = [d < 1.5 ? C[cj(i - 1, j - 1)] + d : Infinity, C[cj(i - 1, j)] + LEWAT_B, C[cj(i, j - 1)] + LEWAT_J], best = Math.min(...c);
+  C[cj(i, j)] = best; Q[cj(i, j)] = c.indexOf(best);
+}
+const kunci = [];
+for (let i = nb, j = nj; i > 0 || j > 0;) {
+  const q = Q[cj(i, j)];
+  if (i > 0 && j > 0 && q === 0) { kunci.unshift([batas[i - 1], ...jeda[j - 1]]); i--; j--; } else if (i > 0 && (j === 0 || q === 1)) i--; else j--;
+}
+for (let k = 0; k <= kunci.length; k++) {
+  const s0 = k ? kunci[k - 1][0] + 1 : 0, e0 = k < kunci.length ? kunci[k][0] : n - 1;
+  const T0 = k ? kunci[k - 1][2] : times[0][0], T1 = k < kunci.length ? kunci[k][1] : times[n - 1][1];
+  const idx = Array.from({ length: e0 - s0 + 1 }, (_, q) => s0 + q);
+  const dur = idx.map((i) => Math.max(0, times[i][1] - times[i][0])), huruf = idx.map((i) => words[i].w.length + 1);
+  const sd = dur.reduce((x, y) => x + y, 0), sh = huruf.reduce((x, y) => x + y, 0);
+  let t0 = T0;
+  idx.forEach((i, q) => { const t1 = t0 + (T1 - T0) * (sd ? (dur[q] / sd + huruf[q] / sh) / 2 : huruf[q] / sh); times[i] = [t0, t1]; t0 = t1; });
+}
 const r2 = (v) => Math.round(v * 100) / 100;
 const kalimat = NASKAH.map((k, s) => {
   const idx = words.map((w, i) => (w.s === s ? i : -1)).filter((i) => i >= 0);
@@ -77,4 +108,4 @@ const out = { audio: path.relative(path.join(VIDEO, "public"), audio), durasi: r
 if (!cek) fs.writeFileSync(path.join(VIDEO, "src", id, "waktu.json"), JSON.stringify(out, null, 1) + "\n");
 for (const k of kalimat) console.log(`${k.mulai.toFixed(2).padStart(7)} ${k.selesai.toFixed(2).padStart(7)}  ${String(Math.round(k.sama * 100)).padStart(3)}%  ${k.id}`);
 const cocok = kalimat.reduce((n, k) => n + k.sama * k.kata.length, 0) / words.length;
-console.log(`durasi ${out.durasi} s, ${words.length} kata naskah, ${heard.length} kata terdengar, ${Math.round(cocok * 1000) / 10}% kata sama${cek ? " (cek, waktu.json tidak ditulis)" : ""}`);
+console.log(`durasi ${out.durasi} s, ${words.length} kata naskah, ${heard.length} kata terdengar, ${Math.round(cocok * 1000) / 10}% kata sama, ${kunci.length}/${nb} batas bertanda baca dikunci ke jeda${cek ? " (cek, waktu.json tidak ditulis)" : ""}`);

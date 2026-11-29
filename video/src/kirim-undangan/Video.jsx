@@ -560,7 +560,8 @@ function Selesai() {
 // ---- Efek suara (Boombox Studio, src/ui/sfx.json): ketukan, ketikan, langkah baru, pindah layar/aplikasi, kirim ----
 // Narasi -16 LUFS; efek sekitar 8-14 dB di bawah puncak suara supaya terdengar tanpa menutupi narasi.
 const VOLUME = { ketuk: 0.4, ketik: 0.3, tempel: 0.45, langkah: 0.35, layar: 0.3, aplikasi: 0.55, muncul: 0.35, kirim: 0.38, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
-// Garis waktu langkah: [detik, tahap (0 belum mulai, 1-5 langkah, 6 semua selesai), judul].
+// Garis waktu langkah: nama tiap langkah, lalu [detik, tahap (0 belum mulai, 1-5 langkah, 6 semua selesai), judul].
+const LANGKAH = ["Masuk", "Tab Kirim", "Tempel", "Kirim", "WhatsApp"];
 const JUDUL = [
   [0, 0, "Cara kirim undangan ke tamu"],
   [t("masuk"), 1, "Masuk dashboard"],
@@ -626,7 +627,7 @@ export const KirimUndangan = ({ format = "tegak" }) => {
           </div>
         </div>
         <Sisipan />
-        <Judul daftar={JUDUL} wa={layarPada(f).startsWith("wa:")} />
+        <Judul daftar={JUDUL} langkah={LANGKAH} wa={layarPada(f).startsWith("wa:")} />
         <Teks potongan={POTONGAN} />
       </AbsoluteFill>
     </TataLetak.Provider>

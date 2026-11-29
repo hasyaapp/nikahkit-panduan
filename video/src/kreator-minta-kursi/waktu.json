@@ -1,0 +1,667 @@
+{
+ "audio": "kreator-minta-kursi/narasi.mp3",
+ "durasi": 51.45,
+ "kalimat": [
+  {
+   "id": "buka",
+   "text": "Halo, Kreator Nikahin. Di video ini kita minta kursi Kreator di papan, memakainya, lalu melepasnya.",
+   "mulai": 0.08,
+   "selesai": 6.74,
+   "kata": [
+    [
+     "Halo,",
+     0.08,
+     0.34
+    ],
+    [
+     "Kreator",
+     0.34,
+     0.85
+    ],
+    [
+     "Nikahin.",
+     0.85,
+     1.42
+    ],
+    [
+     "Di",
+     1.81,
+     2.06
+    ],
+    [
+     "video",
+     2.06,
+     2.35
+    ],
+    [
+     "ini",
+     2.35,
+     2.58
+    ],
+    [
+     "kita",
+     2.58,
+     2.88
+    ],
+    [
+     "minta",
+     2.88,
+     3.23
+    ],
+    [
+     "kursi",
+     3.23,
+     3.6
+    ],
+    [
+     "Kreator",
+     3.6,
+     4.07
+    ],
+    [
+     "di",
+     4.07,
+     4.24
+    ],
+    [
+     "papan,",
+     4.24,
+     4.7
+    ],
+    [
+     "memakainya,",
+     4.91,
+     5.64
+    ],
+    [
+     "lalu",
+     5.64,
+     5.96
+    ],
+    [
+     "melepasnya.",
+     5.96,
+     6.74
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "papan",
+   "text": "Buka halaman papan Kursi Kreator.",
+   "mulai": 7.44,
+   "selesai": 9.29,
+   "kata": [
+    [
+     "Buka",
+     7.44,
+     7.58
+    ],
+    [
+     "halaman",
+     7.58,
+     7.89
+    ],
+    [
+     "papan",
+     7.89,
+     8.27
+    ],
+    [
+     "Kursi",
+     8.27,
+     8.64
+    ],
+    [
+     "Kreator.",
+     8.64,
+     9.29
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "minta",
+   "text": "Klik Minta kursi dengan Google.",
+   "mulai": 9.72,
+   "selesai": 11.68,
+   "kata": [
+    [
+     "Klik",
+     9.72,
+     9.97
+    ],
+    [
+     "Minta",
+     9.97,
+     10.33
+    ],
+    [
+     "kursi",
+     10.33,
+     10.69
+    ],
+    [
+     "dengan",
+     10.69,
+     11.13
+    ],
+    [
+     "Google.",
+     11.13,
+     11.68
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "akun",
+   "text": "Pilih akunmu.",
+   "mulai": 12.22,
+   "selesai": 13,
+   "kata": [
+    [
+     "Pilih",
+     12.22,
+     12.55
+    ],
+    [
+     "akunmu.",
+     12.55,
+     13
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "antre",
+   "text": "Kursi penuh? Kamu antre dengan nomornya.",
+   "mulai": 13.48,
+   "selesai": 15.66,
+   "kata": [
+    [
+     "Kursi",
+     13.48,
+     13.73
+    ],
+    [
+     "penuh?",
+     13.73,
+     14.05
+    ],
+    [
+     "Kamu",
+     14.32,
+     14.53
+    ],
+    [
+     "antre",
+     14.53,
+     14.95
+    ],
+    [
+     "dengan",
+     14.95,
+     15.14
+    ],
+    [
+     "nomornya.",
+     15.14,
+     15.66
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "undangan",
+   "text": "Kursi kosong: undangan Scalev terkirim, dengan sisa waktu.",
+   "mulai": 16.31,
+   "selesai": 19.93,
+   "kata": [
+    [
+     "Kursi",
+     16.31,
+     16.51
+    ],
+    [
+     "kosong:",
+     16.51,
+     16.88
+    ],
+    [
+     "undangan",
+     16.88,
+     17.49
+    ],
+    [
+     "Scalev",
+     17.49,
+     17.96
+    ],
+    [
+     "terkirim,",
+     17.96,
+     18.57
+    ],
+    [
+     "dengan",
+     18.57,
+     19.04
+    ],
+    [
+     "sisa",
+     19.04,
+     19.36
+    ],
+    [
+     "waktu.",
+     19.36,
+     19.93
+    ]
+   ],
+   "sama": 0.88
+  },
+  {
+   "id": "gmail",
+   "text": "Klik Buka Gmail, lalu terima undangan dari Scalev.",
+   "mulai": 20.45,
+   "selesai": 23.74,
+   "kata": [
+    [
+     "Klik",
+     20.45,
+     20.65
+    ],
+    [
+     "Buka",
+     20.65,
+     20.95
+    ],
+    [
+     "Gmail,",
+     20.95,
+     21.71
+    ],
+    [
+     "lalu",
+     22.01,
+     22.24
+    ],
+    [
+     "terima",
+     22.24,
+     22.59
+    ],
+    [
+     "undangan",
+     22.59,
+     23.04
+    ],
+    [
+     "dari",
+     23.04,
+     23.28
+    ],
+    [
+     "Scalev.",
+     23.28,
+     23.74
+    ]
+   ],
+   "sama": 0.88
+  },
+  {
+   "id": "milikmu",
+   "text": "Sudah bergabung? Papan menulis Kursi milikmu.",
+   "mulai": 24.37,
+   "selesai": 27.4,
+   "kata": [
+    [
+     "Sudah",
+     24.37,
+     24.58
+    ],
+    [
+     "bergabung?",
+     24.58,
+     25.27
+    ],
+    [
+     "Papan",
+     25.27,
+     25.66
+    ],
+    [
+     "menulis",
+     25.66,
+     26.19
+    ],
+    [
+     "Kursi",
+     26.19,
+     26.66
+    ],
+    [
+     "milikmu.",
+     26.66,
+     27.4
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "landing",
+   "text": "Klik Buka Landing Pages untuk membuat undangan.",
+   "mulai": 27.86,
+   "selesai": 30.34,
+   "kata": [
+    [
+     "Klik",
+     27.86,
+     28.09
+    ],
+    [
+     "Buka",
+     28.09,
+     28.33
+    ],
+    [
+     "Landing",
+     28.33,
+     28.74
+    ],
+    [
+     "Pages",
+     28.74,
+     29.04
+    ],
+    [
+     "untuk",
+     29.04,
+     29.41
+    ],
+    [
+     "membuat",
+     29.41,
+     29.76
+    ],
+    [
+     "undangan.",
+     29.76,
+     30.34
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "lainnya",
+   "text": "Kelola undangan dan Pasang NikahKit ada di bawahnya.",
+   "mulai": 30.77,
+   "selesai": 33.9,
+   "kata": [
+    [
+     "Kelola",
+     30.77,
+     31.04
+    ],
+    [
+     "undangan",
+     31.04,
+     31.57
+    ],
+    [
+     "dan",
+     31.57,
+     31.82
+    ],
+    [
+     "Pasang",
+     31.82,
+     32.29
+    ],
+    [
+     "NikahKit",
+     32.29,
+     32.77
+    ],
+    [
+     "ada",
+     32.77,
+     32.91
+    ],
+    [
+     "di",
+     32.91,
+     33.09
+    ],
+    [
+     "bawahnya.",
+     33.09,
+     33.9
+    ]
+   ],
+   "sama": 0.88
+  },
+  {
+   "id": "keluar",
+   "text": "Selesai? Klik Keluar dari bisnis, lalu setujui.",
+   "mulai": 34.19,
+   "selesai": 37.59,
+   "kata": [
+    [
+     "Selesai?",
+     34.19,
+     34.69
+    ],
+    [
+     "Klik",
+     35.1,
+     35.39
+    ],
+    [
+     "Keluar",
+     35.39,
+     35.83
+    ],
+    [
+     "dari",
+     35.83,
+     36.12
+    ],
+    [
+     "bisnis,",
+     36.12,
+     36.62
+    ],
+    [
+     "lalu",
+     36.88,
+     37.11
+    ],
+    [
+     "setujui.",
+     37.11,
+     37.59
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "lepas",
+   "text": "Kursi dilepas. Undangan yang sudah kamu buat tetap tayang.",
+   "mulai": 38,
+   "selesai": 41.59,
+   "kata": [
+    [
+     "Kursi",
+     38,
+     38.3
+    ],
+    [
+     "dilepas.",
+     38.3,
+     39.14
+    ],
+    [
+     "Undangan",
+     39.39,
+     39.66
+    ],
+    [
+     "yang",
+     39.66,
+     39.87
+    ],
+    [
+     "sudah",
+     39.87,
+     40.2
+    ],
+    [
+     "kamu",
+     40.2,
+     40.47
+    ],
+    [
+     "buat",
+     40.47,
+     40.74
+    ],
+    [
+     "tetap",
+     40.74,
+     41.07
+    ],
+    [
+     "tayang.",
+     41.07,
+     41.59
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "aturan",
+   "text": "Aturan papan: ada antrean? Kursi yang diam 30 menit pindah.",
+   "mulai": 42.01,
+   "selesai": 46.03,
+   "kata": [
+    [
+     "Aturan",
+     42.01,
+     42.21
+    ],
+    [
+     "papan:",
+     42.21,
+     42.76
+    ],
+    [
+     "ada",
+     43.01,
+     43.23
+    ],
+    [
+     "antrean?",
+     43.23,
+     43.78
+    ],
+    [
+     "Kursi",
+     43.78,
+     44.21
+    ],
+    [
+     "yang",
+     44.21,
+     44.46
+    ],
+    [
+     "diam",
+     44.46,
+     44.77
+    ],
+    [
+     "30",
+     44.77,
+     45.09
+    ],
+    [
+     "menit",
+     45.09,
+     45.44
+    ],
+    [
+     "pindah.",
+     45.44,
+     46.03
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "tutup",
+   "text": "Selesai. Sekarang kamu tahu cara minta, memakai, dan melepas kursi Kreator.",
+   "mulai": 46.64,
+   "selesai": 51.12,
+   "kata": [
+    [
+     "Selesai.",
+     46.64,
+     47.18
+    ],
+    [
+     "Sekarang",
+     47.44,
+     47.79
+    ],
+    [
+     "kamu",
+     47.79,
+     48.06
+    ],
+    [
+     "tahu",
+     48.06,
+     48.33
+    ],
+    [
+     "cara",
+     48.33,
+     48.61
+    ],
+    [
+     "minta,",
+     48.61,
+     49.01
+    ],
+    [
+     "memakai,",
+     49.01,
+     49.53
+    ],
+    [
+     "dan",
+     49.53,
+     49.74
+    ],
+    [
+     "melepas",
+     49.74,
+     50.23
+    ],
+    [
+     "kursi",
+     50.23,
+     50.52
+    ],
+    [
+     "Kreator.",
+     50.52,
+     51.12
+    ]
+   ],
+   "sama": 1
+  }
+ ]
+}

@@ -8,7 +8,9 @@
     "waktu": "node alat/waktu.mjs kirim-undangan",
     "studio": "remotion studio src/index.jsx",
     "render": "remotion render src/index.jsx KirimUndangan out/kirim-undangan.mp4",
-    "render:lanskap": "remotion render src/index.jsx KirimUndanganLanskap out/kirim-undangan-lanskap.mp4"
+    "render:lanskap": "remotion render src/index.jsx KirimUndanganLanskap out/kirim-undangan-lanskap.mp4",
+    "layar:kreator-minta-kursi": "node src/kreator-minta-kursi/rekam-layar.mjs",
+    "render:kreator-minta-kursi": "remotion render src/index.jsx KreatorMintaKursi out/kreator-minta-kursi.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",
