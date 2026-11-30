@@ -280,6 +280,13 @@ async function bukaStudio(cfg = {}) {
   await js(`window.boot(${JSON.stringify({ doc: undangan, ...cfg, buka: false })})`);
   await until(`(() => { const r = document.getElementById("nk-panel-host")?.shadowRoot; return document.documentElement.dataset.nkPanel === "open" && !!r && !!r.querySelector(".nk-rail__foot") && /Tersimpan/.test(r.querySelector(".nk-rail__foot").textContent); })()`, "panel");
   await until(`(() => { const d = document.getElementById("pv").contentDocument, i = d && d.querySelector(".inv-cover__img img"); return !!i && i.complete && i.naturalWidth > 0; })()`, "pratinjau", 40000);
+  // Gambar latar CSS sampul (cat air) juga harus sudah termuat: settle() hanya menunggu <img>.
+  await js(`(async () => {
+    const d = document.getElementById("pv").contentDocument, urls = new Set();
+    for (const el of d.querySelectorAll("*")) for (const m of getComputedStyle(el).backgroundImage.matchAll(/url\\("?([^")]+)"?\\)/g)) urls.add(new URL(m[1], d.baseURI).href);
+    await Promise.all([...urls].map((u) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+    return urls.size;
+  })()`);
   await sleep(2500);
 }
 const ED = { simpan: "#simpan", terbitkan: "#terbitkan", alat: "isi:.alat", foot: "nk .nk-rail__foot", bagikan: "nk .nk-rail__tool[title=Bagikan]", pv: "#pv", tab: "#nk-tab-button" };
@@ -299,7 +306,8 @@ await bilah("studio", "wa");
     await js(`window.proses(false); window.atur({ dirty: false })`);
     await foto("terbit", ED);
     await bukaBagikan();
-    await foto("bagikan", { ...ED, ...BAGIKAN, tamu: "nk .nk-dialog button|Salin tautan tamu", nama: "nk #nk-share-guest" });
+    await foto("bagikan", { ...ED, ...BAGIKAN, tamu: "nk .nk-dialog button|Salin tautan tamu", nama: "nk #nk-share-guest", badan: "nk .nk-dialog .nk-panel__body",
+      field: "nk .nk-dialog .nk-field" });
     // "Tersalin." hilang lagi sesudah 2,2 detik (App.jsx ShareDialog copy); ditahan supaya tangkapan tidak berpacu dengan settle().
     await js(`(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => (ms === 2200 ? 0 : st(f, ms, ...a)); return true; })()`);
     await klikNk(".nk-dialog button|Salin tautan umum");
@@ -333,7 +341,8 @@ await bilah("studio", "wa");
     await js(`(() => {
       const f = document.querySelector(".inv-wishes__form"), set = (n, v) => { const el = f.querySelector("[name=" + n + "]"); el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); };
       set("name", "Rina WO"); set("guests", "2"); f.querySelector("[name=side][value=Rani]").click(); set("message", "Selamat menempuh hidup baru, Rani & Dimas! Semoga bahagia selalu.");
-      const s = f.querySelector(".inv-wishes__submit"); scrollTo(0, s.getBoundingClientRect().top + scrollY - ${HP.h} + 140); return true; })()`);
+      // Kirim di tengah layar: tombol musik melayang (kanan bawah) dan dok menu tidak menimpanya.
+      const s = f.querySelector(".inv-wishes__submit"); scrollTo(0, s.getBoundingClientRect().top + scrollY - 380); return true; })()`);
     await sleep(1200);
     await foto("hp-isi", { kirim: ".inv-wishes__submit", ucapan: ".inv-wishes__form textarea" }, { ponsel: true, tunggu: 600 });
     await js(`document.querySelector(".inv-wishes__submit").click()`);

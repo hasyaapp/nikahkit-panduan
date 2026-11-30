@@ -42,6 +42,8 @@ function kotak(nama, kunci) {
   return b;
 }
 const tengah = (b) => [b[0] + b[2] / 2, b[1] + b[3] / 2];
+// Kotak yang membungkus dua kotak (keduanya dari layar yang sama).
+const gabung = (a, b) => { const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]); return [x, y, Math.max(a[0] + a[2], b[0] + b[2]) - x, Math.max(a[1] + a[3], b[1] + b[3]) - y]; };
 const hpKah = (nama) => !!layar.layar[nama].hp;
 
 // ---- Tata letak: garis langkah dan judul di atas, jendela Chrome (atau halaman HP) di tengah, teks narasi di bawah ----
@@ -156,7 +158,8 @@ const SOROT = [
   [kotak("editor", "terbitkan"), "Simpan & Terbitkan", TUTUP_KLIK + 0.3, TERBIT_KLIK + 0.2, { radius: 6 }],
   [kotak("proses", "terbitkan"), "Tunggu sampai selesai", t("klik", "lalu") - 0.1, SELESAI_PROSES + 0.2, { radius: 6 }],
   [kotak("terbit", "bagikan"), "Bagikan", t("lagi") - 0.1, LAGI_KLIK + 0.2, { radius: 8, pad: 4 }],
-  [kotak("bagikan-belum", "kuning"), "Tulisan kuning sudah hilang", t("lagi", "Tulisan") - 0.1, t("salin") - 0.2, { radius: 6 }],
+  // Bagian atas badan dialog (tempat tulisan kuning tadi) sampai kolom Nama tamu, di layar Bagikan sesudah terbit.
+  [gabung(kotak("bagikan", "badan").slice(0, 2).concat([kotak("bagikan", "badan")[2], 1]), kotak("bagikan", "field")), "Tulisan kuning sudah hilang", t("lagi", "Tulisan") - 0.1, t("salin") - 0.2, { radius: 6 }],
   [kotak("bagikan", "salin"), "Salin tautan umum", t("salin") - 0.05, SALIN_KLIK + 0.2, { radius: 8 }],
   [kotak("bagikan-tersalin", "tersalin"), "Tersalin", t("salin", "Tersalin") - 0.1, t("salin", "yaitu") - 0.1, { radius: 6, pad: 6 }],
   [kotak("wa-sendiri", "gelembung"), "Tautan di chat sendiri", t("sendiri", "tautannya") - 0.1, t("hp") - 0.25, { radius: 10 }],
