@@ -1,0 +1,1114 @@
+{
+ "hp": [
+  402,
+  728
+ ],
+ "sekarang": "2026-11-25T12:42:00.000Z",
+ "layar": {
+  "gerbang": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "gerbang-pin-1": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "gerbang-pin-2": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "gerbang-pin-3": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "gerbang-pin-4": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "gerbang-pin-5": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "gerbang-pin-6": {
+   "kotak": {
+    "kartu": [
+     16,
+     191.5,
+     370,
+     304.2
+    ],
+    "judul": [
+     36,
+     215.5,
+     330,
+     28
+    ],
+    "pin": [
+     36,
+     339.6,
+     330,
+     44
+    ],
+    "masuk": [
+     36,
+     399.6,
+     330,
+     40
+    ],
+    "ingat": [
+     72,
+     519.6,
+     257.9,
+     16.9
+    ]
+   }
+  },
+  "beranda": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "mundur": [
+     16,
+     112,
+     370,
+     48
+    ],
+    "estimasi": [
+     16,
+     180,
+     370,
+     232
+    ],
+    "stats": [
+     16,
+     436,
+     370,
+     192
+    ]
+   }
+  },
+  "beranda-gulir": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "stats": [
+     16,
+     80,
+     370,
+     192
+    ]
+   }
+  },
+  "kirim-kosong": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "kosong": [
+     0,
+     154,
+     401,
+     503
+    ]
+   }
+  },
+  "tambah-kosong": {
+   "kotak": {
+    "kolom": [
+     20,
+     100.2,
+     361,
+     180
+    ],
+    "label": [
+     20,
+     76,
+     361,
+     18.2
+    ],
+    "simpan": [
+     20,
+     375,
+     137.5,
+     40
+    ]
+   }
+  },
+  "tambah-isi": {
+   "kotak": {
+    "kolom": [
+     20,
+     100.2,
+     361,
+     180
+    ],
+    "label": [
+     20,
+     76,
+     361,
+     18.2
+    ],
+    "simpan": [
+     20,
+     375,
+     137.5,
+     40
+    ]
+   }
+  },
+  "daftar-toast": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "toast": [
+     142.5,
+     521,
+     117,
+     48
+    ],
+    "dewi": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ]
+   },
+   "toast": "5 tamu siap."
+  },
+  "daftar": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "dewi": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ]
+   }
+  },
+  "chat": {
+   "kotak": {
+    "gelembung": [
+     71.6,
+     116,
+     314.4,
+     1155.4
+    ],
+    "kartu": [
+     74.6,
+     119,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     883.4,
+     268.1,
+     36
+    ],
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ]
+   }
+  },
+  "chat-link": {
+   "kotak": {
+    "gelembung": [
+     71.6,
+     -287,
+     314.4,
+     1155.4
+    ],
+    "kartu": [
+     74.6,
+     -284,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     480.4,
+     268.1,
+     36
+    ],
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ]
+   }
+  },
+  "chat-bawah": {
+   "kotak": {
+    "status": [
+     12,
+     110,
+     378,
+     33.2
+    ],
+    "kirim": [
+     348,
+     544.5,
+     40,
+     40
+    ]
+   },
+   "status": "✅ Siap dikirim ke Dewi Lestari"
+  },
+  "daftar-terkirim": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "dewi": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ]
+   }
+  },
+  "tamu": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "judul": [
+     20,
+     158,
+     134.9,
+     16.9
+    ],
+    "hadir": [
+     119.3,
+     116,
+     74.4,
+     32
+    ],
+    "cari": [
+     20,
+     66,
+     362,
+     40
+    ],
+    "pills": [
+     20,
+     116,
+     362,
+     36
+    ]
+   }
+  },
+  "tamu-hadir": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "judul": [
+     20,
+     158,
+     134.9,
+     16.9
+    ],
+    "hadir": [
+     119.3,
+     116,
+     74.4,
+     32
+    ],
+    "cari": [
+     20,
+     66,
+     362,
+     40
+    ],
+    "pills": [
+     20,
+     116,
+     362,
+     36
+    ]
+   }
+  },
+  "tamu-cari": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "judul": [
+     20,
+     158,
+     134.9,
+     16.9
+    ],
+    "hadir": [
+     119.3,
+     116,
+     74.4,
+     32
+    ],
+    "cari": [
+     20,
+     66,
+     362,
+     40
+    ],
+    "pills": [
+     20,
+     116,
+     362,
+     36
+    ],
+    "dewi": [
+     10,
+     210.9,
+     382,
+     72
+    ]
+   }
+  },
+  "tamu-detail": {
+   "kotak": {
+    "kembali": [
+     5,
+     12,
+     40,
+     40
+    ],
+    "nama": [
+     101,
+     13,
+     245,
+     21
+    ],
+    "rsvp": [
+     17,
+     116,
+     313.6,
+     87
+    ],
+    "info": [
+     17,
+     255,
+     368.9,
+     268
+    ]
+   }
+  },
+  "ucapan": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "judul": [
+     20,
+     170,
+     100.2,
+     16.9
+    ],
+    "hendra": [
+     54,
+     222.9,
+     338,
+     72
+    ]
+   }
+  },
+  "ucapan-detail": {
+   "kotak": {
+    "kembali": [
+     5,
+     12,
+     40,
+     40
+    ],
+    "nama": [
+     101,
+     13,
+     245,
+     21
+    ],
+    "tulis": [
+     9,
+     668,
+     385,
+     52
+    ]
+   }
+  },
+  "ucapan-ketik": {
+   "kotak": {
+    "kolom": [
+     14,
+     651,
+     287,
+     64
+    ],
+    "kirim": [
+     349,
+     675,
+     40,
+     40
+    ]
+   }
+  },
+  "ucapan-tersimpan": {
+   "kotak": {
+    "toast": [
+     108.5,
+     644,
+     185,
+     68
+    ],
+    "ubah": [
+     9,
+     668,
+     385,
+     52
+    ],
+    "balasan": [
+     72.4,
+     215,
+     313.6,
+     54
+    ]
+   },
+   "toast": "Balasan berhasil disimpan."
+  },
+  "ucapan-dibalas": {
+   "kotak": {
+    "beranda": [
+     5.5,
+     664,
+     64,
+     58
+    ],
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "tamu": [
+     139.5,
+     664,
+     64,
+     58
+    ],
+    "ucapan": [
+     206.5,
+     664,
+     64,
+     58
+    ],
+    "harih": [
+     273.5,
+     664,
+     64,
+     58
+    ],
+    "me": [
+     340.5,
+     671,
+     56,
+     44
+    ],
+    "judul": [
+     20,
+     170,
+     100.2,
+     16.9
+    ],
+    "hendra": [
+     54,
+     222.9,
+     338,
+     72
+    ]
+   }
+  }
+ },
+ "kelola": "https://tokomu.myscalev.com/kelola?w=365671&link=https%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas",
+ "gulirLink": 403,
+ "wa": "https://api.whatsapp.com/send?phone=6282198765432&text=Kepada%20Yth.%0ABapak%2FIbu%2FSaudara%2Fi%0A*Dewi%20Lestari*%0A______%0A%0ABismillahirrahmanirrahim%2C%0AAssalamualaikum%20Warahmatullahi%20Wabarakatuh%0A%0ATanpa%20mengurangi%20rasa%20hormat%2C%20dengan%20segenap%20hati%2C%20izinkan%20kami%20mengundang%20Bapak%2FIbu%2FSaudara%2Fi%20untuk%20hadir%20dan%20memberikan%20doa%20restu%20pada%20acara%20pernikahan%20kami%3A%0A%0A%F0%9F%A4%8D%20Rani%20%26%20Dimas%20%F0%9F%A4%8D%0A%0A*Untuk%20melihat%20info%20acara%20lebih%20lengkap%20klik%20link%20berikut%3A*%0Ahttps%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas%3Fto%3DDewi%2BLestari%26u%3DMV5ZKW%0A%0AUndangan%20digital%20ini%20merupakan%20undangan%20resmi%20dari%20kami%20dan%20keluarga.%20Semoga%20maksud%20dan%20tujuan%20kami%20dapat%20tersampaikan.%0A%0AMerupakan%20suatu%20kehormatan%20dan%20kebahagiaan%20bagi%20kami%20apabila%20Bapak%2FIbu%2FSaudara%2Fi%20dan%20teman-teman%20dapat%20berkenan%20hadir%20dan%20memberikan%20doa%20restu%20pada%20acara%20pernikahan%20kami.%0A%0ATerimakasih%0AWassalamualaikum%20Warahmatullahi%20Wabarakatuh%0A%0AKami%20yang%20berbahagia%2C%0A*Keluarga%20Besar%20Kedua%20Mempelai*",
+ "pesan": "Kepada Yth.\nBapak/Ibu/Saudara/i\n*Dewi Lestari*\n______\n\nBismillahirrahmanirrahim,\nAssalamualaikum Warahmatullahi Wabarakatuh\n\nTanpa mengurangi rasa hormat, dengan segenap hati, izinkan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:\n\n🤍 Rani & Dimas 🤍\n\n*Untuk melihat info acara lebih lengkap klik link berikut:*\nhttps://tokomu.myscalev.com/rani-dimas?to=Dewi+Lestari&u=MV5ZKW\n\nUndangan digital ini merupakan undangan resmi dari kami dan keluarga. Semoga maksud dan tujuan kami dapat tersampaikan.\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i dan teman-teman dapat berkenan hadir dan memberikan doa restu pada acara pernikahan kami.\n\nTerimakasih\nWassalamualaikum Warahmatullahi Wabarakatuh\n\nKami yang berbahagia,\n*Keluarga Besar Kedua Mempelai*"
+}

@@ -1,0 +1,1875 @@
+{
+ "audio": "nk-dashboard-pengantin/narasi.mp3",
+ "durasi": 137.56,
+ "kalimat": [
+  {
+   "id": "buka",
+   "text": "Halo. Di video ini kamu mengenal Dashboard pasangan, tempat pengantin mengurus undangannya sendiri dari HP.",
+   "mulai": 0.08,
+   "selesai": 6.46,
+   "kata": [
+    [
+     "Halo.",
+     0.08,
+     0.49
+    ],
+    [
+     "Di",
+     0.49,
+     0.68
+    ],
+    [
+     "video",
+     0.68,
+     0.95
+    ],
+    [
+     "ini",
+     0.95,
+     1.18
+    ],
+    [
+     "kamu",
+     1.18,
+     1.49
+    ],
+    [
+     "mengenal",
+     1.49,
+     2.06
+    ],
+    [
+     "Dashboard",
+     2.06,
+     2.71
+    ],
+    [
+     "pasangan,",
+     2.71,
+     3.43
+    ],
+    [
+     "tempat",
+     3.43,
+     3.75
+    ],
+    [
+     "pengantin",
+     3.75,
+     4.3
+    ],
+    [
+     "mengurus",
+     4.3,
+     4.8
+    ],
+    [
+     "undangannya",
+     4.8,
+     5.5
+    ],
+    [
+     "sendiri",
+     5.5,
+     5.92
+    ],
+    [
+     "dari",
+     5.92,
+     6.18
+    ],
+    [
+     "HP.",
+     6.18,
+     6.46
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "guna",
+   "text": "Di sini pengantin mengirim undangan ke tiap tamu, melihat siapa yang datang, membaca ucapan, dan mencatat tamu di hari acara.",
+   "mulai": 6.46,
+   "selesai": 14.26,
+   "kata": [
+    [
+     "Di",
+     6.46,
+     6.55
+    ],
+    [
+     "sini",
+     6.55,
+     6.75
+    ],
+    [
+     "pengantin",
+     6.75,
+     7.41
+    ],
+    [
+     "mengirim",
+     7.41,
+     7.94
+    ],
+    [
+     "undangan",
+     7.94,
+     8.51
+    ],
+    [
+     "ke",
+     8.51,
+     8.68
+    ],
+    [
+     "tiap",
+     8.68,
+     8.98
+    ],
+    [
+     "tamu,",
+     8.98,
+     9.36
+    ],
+    [
+     "melihat",
+     9.36,
+     9.86
+    ],
+    [
+     "siapa",
+     9.86,
+     10.23
+    ],
+    [
+     "yang",
+     10.23,
+     10.54
+    ],
+    [
+     "datang,",
+     10.54,
+     11.07
+    ],
+    [
+     "membaca",
+     11.07,
+     11.59
+    ],
+    [
+     "ucapan,",
+     11.59,
+     12.11
+    ],
+    [
+     "dan",
+     12.11,
+     12.35
+    ],
+    [
+     "mencatat",
+     12.35,
+     12.93
+    ],
+    [
+     "tamu",
+     12.93,
+     13.27
+    ],
+    [
+     "di",
+     13.27,
+     13.41
+    ],
+    [
+     "hari",
+     13.41,
+     13.72
+    ],
+    [
+     "acara.",
+     13.72,
+     14.26
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "wo",
+   "text": "Kamu WO-nya? Begini yang dilihat pengantinmu.",
+   "mulai": 14.7,
+   "selesai": 16.97,
+   "kata": [
+    [
+     "Kamu",
+     14.7,
+     14.86
+    ],
+    [
+     "WO-nya?",
+     14.86,
+     15.41
+    ],
+    [
+     "Begini",
+     15.65,
+     15.95
+    ],
+    [
+     "yang",
+     15.95,
+     16.1
+    ],
+    [
+     "dilihat",
+     16.1,
+     16.41
+    ],
+    [
+     "pengantinmu.",
+     16.41,
+     16.97
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "pesan",
+   "text": "Semuanya dimulai dari pesan WhatsApp WO, berisi link Kelola undangan dan PIN enam angka.",
+   "mulai": 17.58,
+   "selesai": 23.24,
+   "kata": [
+    [
+     "Semuanya",
+     17.58,
+     17.92
+    ],
+    [
+     "dimulai",
+     17.92,
+     18.52
+    ],
+    [
+     "dari",
+     18.52,
+     18.73
+    ],
+    [
+     "pesan",
+     18.73,
+     19.12
+    ],
+    [
+     "WhatsApp",
+     19.12,
+     19.73
+    ],
+    [
+     "WO,",
+     19.73,
+     19.98
+    ],
+    [
+     "berisi",
+     19.98,
+     20.45
+    ],
+    [
+     "link",
+     20.45,
+     20.77
+    ],
+    [
+     "Kelola",
+     20.77,
+     21.28
+    ],
+    [
+     "undangan",
+     21.28,
+     21.86
+    ],
+    [
+     "dan",
+     21.86,
+     22.09
+    ],
+    [
+     "PIN",
+     22.09,
+     22.34
+    ],
+    [
+     "enam",
+     22.34,
+     22.63
+    ],
+    [
+     "angka.",
+     22.63,
+     23.24
+    ]
+   ],
+   "sama": 0.93
+  },
+  {
+   "id": "link",
+   "text": "Ketuk link Kelola undangan. Halamannya terbuka di browser HP.",
+   "mulai": 23.24,
+   "selesai": 27.16,
+   "kata": [
+    [
+     "Ketuk",
+     23.24,
+     23.58
+    ],
+    [
+     "link",
+     23.58,
+     23.95
+    ],
+    [
+     "Kelola",
+     23.95,
+     24.34
+    ],
+    [
+     "undangan.",
+     24.34,
+     25.08
+    ],
+    [
+     "Halamannya",
+     25.08,
+     25.76
+    ],
+    [
+     "terbuka",
+     25.76,
+     26.24
+    ],
+    [
+     "di",
+     26.24,
+     26.4
+    ],
+    [
+     "browser",
+     26.4,
+     26.89
+    ],
+    [
+     "HP.",
+     26.89,
+     27.16
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "pin",
+   "text": "Ketuk kolom PIN atau kode staff, lalu ketik PIN tadi.",
+   "mulai": 27.16,
+   "selesai": 30.81,
+   "kata": [
+    [
+     "Ketuk",
+     27.16,
+     27.56
+    ],
+    [
+     "kolom",
+     27.56,
+     27.96
+    ],
+    [
+     "PIN",
+     27.96,
+     28.22
+    ],
+    [
+     "atau",
+     28.22,
+     28.54
+    ],
+    [
+     "kode",
+     28.54,
+     28.87
+    ],
+    [
+     "staff,",
+     28.87,
+     29.39
+    ],
+    [
+     "lalu",
+     29.39,
+     29.76
+    ],
+    [
+     "ketik",
+     29.76,
+     30.08
+    ],
+    [
+     "PIN",
+     30.08,
+     30.38
+    ],
+    [
+     "tadi.",
+     30.38,
+     30.81
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "masuk",
+   "text": "Ketuk Masuk. PIN ini kunci semua data tamu, jadi simpan untuk berdua saja.",
+   "mulai": 31.21,
+   "selesai": 36.06,
+   "kata": [
+    [
+     "Ketuk",
+     31.21,
+     31.49
+    ],
+    [
+     "Masuk.",
+     31.49,
+     32.04
+    ],
+    [
+     "PIN",
+     32.28,
+     32.54
+    ],
+    [
+     "ini",
+     32.54,
+     32.77
+    ],
+    [
+     "kunci",
+     32.77,
+     33.14
+    ],
+    [
+     "semua",
+     33.14,
+     33.48
+    ],
+    [
+     "data",
+     33.48,
+     33.77
+    ],
+    [
+     "tamu,",
+     33.77,
+     34.13
+    ],
+    [
+     "jadi",
+     34.13,
+     34.42
+    ],
+    [
+     "simpan",
+     34.42,
+     34.83
+    ],
+    [
+     "untuk",
+     34.83,
+     35.19
+    ],
+    [
+     "berdua",
+     35.19,
+     35.61
+    ],
+    [
+     "saja.",
+     35.61,
+     36.06
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "ingat",
+   "text": "PIN hanya diingat selama tab ini terbuka.",
+   "mulai": 36.06,
+   "selesai": 38.47,
+   "kata": [
+    [
+     "PIN",
+     36.06,
+     36.27
+    ],
+    [
+     "hanya",
+     36.27,
+     36.61
+    ],
+    [
+     "diingat",
+     36.61,
+     37.07
+    ],
+    [
+     "selama",
+     37.07,
+     37.46
+    ],
+    [
+     "tab",
+     37.46,
+     37.64
+    ],
+    [
+     "ini",
+     37.64,
+     37.96
+    ],
+    [
+     "terbuka.",
+     37.96,
+     38.47
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "beranda",
+   "text": "Beranda terbuka, berisi ringkasan undanganmu.",
+   "mulai": 38.99,
+   "selesai": 41.49,
+   "kata": [
+    [
+     "Beranda",
+     38.99,
+     39.26
+    ],
+    [
+     "terbuka,",
+     39.26,
+     39.77
+    ],
+    [
+     "berisi",
+     39.77,
+     40.11
+    ],
+    [
+     "ringkasan",
+     40.11,
+     40.72
+    ],
+    [
+     "undanganmu.",
+     40.72,
+     41.49
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "mundur",
+   "text": "Paling atas, hitung mundur menuju acara.",
+   "mulai": 41.49,
+   "selesai": 44.02,
+   "kata": [
+    [
+     "Paling",
+     41.49,
+     41.93
+    ],
+    [
+     "atas,",
+     41.93,
+     42.26
+    ],
+    [
+     "hitung",
+     42.26,
+     42.67
+    ],
+    [
+     "mundur",
+     42.67,
+     43.09
+    ],
+    [
+     "menuju",
+     43.09,
+     43.5
+    ],
+    [
+     "acara.",
+     43.5,
+     44.02
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "estimasi",
+   "text": "Estimasi tamu hadir menjumlahkan semua orang yang konfirmasi hadir, termasuk pendampingnya.",
+   "mulai": 44.47,
+   "selesai": 49.7,
+   "kata": [
+    [
+     "Estimasi",
+     44.47,
+     44.78
+    ],
+    [
+     "tamu",
+     44.78,
+     45
+    ],
+    [
+     "hadir",
+     45,
+     45.37
+    ],
+    [
+     "menjumlahkan",
+     45.37,
+     46.1
+    ],
+    [
+     "semua",
+     46.1,
+     46.45
+    ],
+    [
+     "orang",
+     46.45,
+     46.79
+    ],
+    [
+     "yang",
+     46.79,
+     47.08
+    ],
+    [
+     "konfirmasi",
+     47.08,
+     47.76
+    ],
+    [
+     "hadir,",
+     47.76,
+     48.15
+    ],
+    [
+     "termasuk",
+     48.15,
+     48.68
+    ],
+    [
+     "pendampingnya.",
+     48.68,
+     49.7
+    ]
+   ],
+   "sama": 0.91
+  },
+  {
+   "id": "angka",
+   "text": "Di bawahnya: jumlah konfirmasi, tamu yang sudah datang, ucapan, dan tamu yang membuka undangan.",
+   "mulai": 49.7,
+   "selesai": 56.1,
+   "kata": [
+    [
+     "Di",
+     49.7,
+     49.83
+    ],
+    [
+     "bawahnya:",
+     49.83,
+     50.47
+    ],
+    [
+     "jumlah",
+     50.47,
+     50.91
+    ],
+    [
+     "konfirmasi,",
+     50.91,
+     51.69
+    ],
+    [
+     "tamu",
+     51.9,
+     52.21
+    ],
+    [
+     "yang",
+     52.21,
+     52.55
+    ],
+    [
+     "sudah",
+     52.55,
+     52.9
+    ],
+    [
+     "datang,",
+     52.9,
+     53.42
+    ],
+    [
+     "ucapan,",
+     53.42,
+     53.93
+    ],
+    [
+     "dan",
+     53.93,
+     54.17
+    ],
+    [
+     "tamu",
+     54.17,
+     54.48
+    ],
+    [
+     "yang",
+     54.48,
+     54.79
+    ],
+    [
+     "membuka",
+     54.79,
+     55.31
+    ],
+    [
+     "undangan.",
+     55.31,
+     56.1
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "tab",
+   "text": "Di bawah layar ada tab Beranda, Kirim, Tamu, Ucapan, dan Hari-H.",
+   "mulai": 56.1,
+   "selesai": 61.72,
+   "kata": [
+    [
+     "Di",
+     56.1,
+     56.2
+    ],
+    [
+     "bawah",
+     56.2,
+     56.49
+    ],
+    [
+     "layar",
+     56.49,
+     56.98
+    ],
+    [
+     "ada",
+     56.98,
+     57.2
+    ],
+    [
+     "tab",
+     57.2,
+     57.48
+    ],
+    [
+     "Beranda,",
+     57.48,
+     58.17
+    ],
+    [
+     "Kirim,",
+     58.43,
+     58.95
+    ],
+    [
+     "Tamu,",
+     59.24,
+     59.44
+    ],
+    [
+     "Ucapan,",
+     59.44,
+     59.72
+    ],
+    [
+     "dan",
+     60,
+     60.53
+    ],
+    [
+     "Hari-H.",
+     60.53,
+     61.72
+    ]
+   ],
+   "sama": 0.91
+  },
+  {
+   "id": "kirim",
+   "text": "Untuk mengirim undangan, buka tab Kirim, lalu ketuk tombol tambah hijau.",
+   "mulai": 61.94,
+   "selesai": 66.49,
+   "kata": [
+    [
+     "Untuk",
+     61.94,
+     62.16
+    ],
+    [
+     "mengirim",
+     62.16,
+     62.71
+    ],
+    [
+     "undangan,",
+     62.71,
+     63.24
+    ],
+    [
+     "buka",
+     63.24,
+     63.55
+    ],
+    [
+     "tab",
+     63.55,
+     63.77
+    ],
+    [
+     "Kirim,",
+     63.77,
+     64.22
+    ],
+    [
+     "lalu",
+     64.44,
+     64.74
+    ],
+    [
+     "ketuk",
+     64.74,
+     65.13
+    ],
+    [
+     "tombol",
+     65.13,
+     65.56
+    ],
+    [
+     "tambah",
+     65.56,
+     66
+    ],
+    [
+     "hijau.",
+     66,
+     66.49
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "tempel",
+   "text": "Tempel daftar tamu, satu per baris. Nomor WhatsApp boleh ditulis setelah nama, dipisah tanda strip.",
+   "mulai": 66.49,
+   "selesai": 72.6,
+   "kata": [
+    [
+     "Tempel",
+     66.49,
+     66.76
+    ],
+    [
+     "daftar",
+     66.76,
+     67.23
+    ],
+    [
+     "tamu,",
+     67.23,
+     67.57
+    ],
+    [
+     "satu",
+     67.57,
+     67.89
+    ],
+    [
+     "per",
+     67.89,
+     68.13
+    ],
+    [
+     "baris.",
+     68.13,
+     68.67
+    ],
+    [
+     "Nomor",
+     68.9,
+     69.11
+    ],
+    [
+     "WhatsApp",
+     69.11,
+     69.68
+    ],
+    [
+     "boleh",
+     69.68,
+     69.97
+    ],
+    [
+     "ditulis",
+     69.97,
+     70.45
+    ],
+    [
+     "setelah",
+     70.45,
+     70.93
+    ],
+    [
+     "nama,",
+     70.93,
+     71.28
+    ],
+    [
+     "dipisah",
+     71.28,
+     71.76
+    ],
+    [
+     "tanda",
+     71.76,
+     72.13
+    ],
+    [
+     "strip.",
+     72.13,
+     72.6
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "simpan",
+   "text": "Ketuk Simpan daftar. Tiap tamu langsung mendapat link pribadi.",
+   "mulai": 72.6,
+   "selesai": 76.34,
+   "kata": [
+    [
+     "Ketuk",
+     72.6,
+     72.82
+    ],
+    [
+     "Simpan",
+     72.82,
+     73.29
+    ],
+    [
+     "daftar.",
+     73.29,
+     73.88
+    ],
+    [
+     "Tiap",
+     74.25,
+     74.39
+    ],
+    [
+     "tamu",
+     74.39,
+     74.56
+    ],
+    [
+     "langsung",
+     74.56,
+     75.06
+    ],
+    [
+     "mendapat",
+     75.06,
+     75.53
+    ],
+    [
+     "link",
+     75.53,
+     75.79
+    ],
+    [
+     "pribadi.",
+     75.79,
+     76.34
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "kenapa",
+   "text": "Dengan link pribadi, nama tamu tampil di sampul undangan, dan kamu tahu siapa yang sudah membuka.",
+   "mulai": 76.34,
+   "selesai": 81.7,
+   "kata": [
+    [
+     "Dengan",
+     76.34,
+     76.68
+    ],
+    [
+     "link",
+     76.68,
+     77.02
+    ],
+    [
+     "pribadi,",
+     77.02,
+     77.44
+    ],
+    [
+     "nama",
+     77.44,
+     77.71
+    ],
+    [
+     "tamu",
+     77.71,
+     77.96
+    ],
+    [
+     "tampil",
+     77.96,
+     78.34
+    ],
+    [
+     "di",
+     78.34,
+     78.48
+    ],
+    [
+     "sampul",
+     78.48,
+     78.86
+    ],
+    [
+     "undangan,",
+     78.86,
+     79.46
+    ],
+    [
+     "dan",
+     79.67,
+     79.82
+    ],
+    [
+     "kamu",
+     79.82,
+     79.96
+    ],
+    [
+     "tahu",
+     79.96,
+     80.22
+    ],
+    [
+     "siapa",
+     80.22,
+     80.64
+    ],
+    [
+     "yang",
+     80.64,
+     80.8
+    ],
+    [
+     "sudah",
+     80.8,
+     81.12
+    ],
+    [
+     "membuka.",
+     81.12,
+     81.7
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "chat",
+   "text": "Ketuk nama tamu, misalnya Dewi Lestari. Pesannya sudah siap, lengkap dengan link pribadinya.",
+   "mulai": 81.93,
+   "selesai": 87.89,
+   "kata": [
+    [
+     "Ketuk",
+     81.93,
+     82.13
+    ],
+    [
+     "nama",
+     82.13,
+     82.37
+    ],
+    [
+     "tamu,",
+     82.37,
+     82.84
+    ],
+    [
+     "misalnya",
+     82.84,
+     83.41
+    ],
+    [
+     "Dewi",
+     83.41,
+     83.74
+    ],
+    [
+     "Lestari.",
+     83.74,
+     84.45
+    ],
+    [
+     "Pesannya",
+     84.83,
+     85.07
+    ],
+    [
+     "sudah",
+     85.07,
+     85.37
+    ],
+    [
+     "siap,",
+     85.37,
+     85.7
+    ],
+    [
+     "lengkap",
+     85.94,
+     86.4
+    ],
+    [
+     "dengan",
+     86.4,
+     86.81
+    ],
+    [
+     "link",
+     86.81,
+     87.09
+    ],
+    [
+     "pribadinya.",
+     87.09,
+     87.89
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "tombol",
+   "text": "Ketuk tombol kirim hijau. WhatsApp terbuka di chat Dewi dengan pesan terisi.",
+   "mulai": 87.89,
+   "selesai": 92.56,
+   "kata": [
+    [
+     "Ketuk",
+     87.89,
+     88.1
+    ],
+    [
+     "tombol",
+     88.1,
+     88.48
+    ],
+    [
+     "kirim",
+     88.48,
+     88.87
+    ],
+    [
+     "hijau.",
+     88.87,
+     89.42
+    ],
+    [
+     "WhatsApp",
+     89.67,
+     90.01
+    ],
+    [
+     "terbuka",
+     90.01,
+     90.57
+    ],
+    [
+     "di",
+     90.57,
+     90.67
+    ],
+    [
+     "chat",
+     90.67,
+     90.94
+    ],
+    [
+     "Dewi",
+     90.94,
+     91.23
+    ],
+    [
+     "dengan",
+     91.23,
+     91.65
+    ],
+    [
+     "pesan",
+     91.65,
+     92
+    ],
+    [
+     "terisi.",
+     92,
+     92.56
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "wa",
+   "text": "Tinggal tekan kirim.",
+   "mulai": 92.56,
+   "selesai": 93.65,
+   "kata": [
+    [
+     "Tinggal",
+     92.56,
+     92.83
+    ],
+    [
+     "tekan",
+     92.83,
+     93.14
+    ],
+    [
+     "kirim.",
+     93.14,
+     93.65
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "terkirim",
+   "text": "Kembali ke dashboard, Dewi tercatat Terkirim. Ulangi untuk tamu berikutnya.",
+   "mulai": 94.21,
+   "selesai": 98.44,
+   "kata": [
+    [
+     "Kembali",
+     94.21,
+     94.45
+    ],
+    [
+     "ke",
+     94.45,
+     94.54
+    ],
+    [
+     "dashboard,",
+     94.54,
+     95.25
+    ],
+    [
+     "Dewi",
+     95.25,
+     95.54
+    ],
+    [
+     "tercatat",
+     95.54,
+     96.09
+    ],
+    [
+     "Terkirim.",
+     96.09,
+     96.82
+    ],
+    [
+     "Ulangi",
+     96.82,
+     97.07
+    ],
+    [
+     "untuk",
+     97.07,
+     97.35
+    ],
+    [
+     "tamu",
+     97.35,
+     97.66
+    ],
+    [
+     "berikutnya.",
+     97.66,
+     98.44
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "tamu",
+   "text": "Saat tamu mulai konfirmasi, buka tab Tamu.",
+   "mulai": 98.96,
+   "selesai": 101.66,
+   "kata": [
+    [
+     "Saat",
+     98.96,
+     99.12
+    ],
+    [
+     "tamu",
+     99.12,
+     99.32
+    ],
+    [
+     "mulai",
+     99.32,
+     99.78
+    ],
+    [
+     "konfirmasi,",
+     99.78,
+     100.59
+    ],
+    [
+     "buka",
+     100.59,
+     100.92
+    ],
+    [
+     "tab",
+     100.92,
+     101.17
+    ],
+    [
+     "Tamu.",
+     101.17,
+     101.66
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "saring",
+   "text": "Ketuk Hadir untuk melihat tamu yang akan datang. Angka di tombol adalah jumlahnya.",
+   "mulai": 101.66,
+   "selesai": 106.66,
+   "kata": [
+    [
+     "Ketuk",
+     101.66,
+     101.89
+    ],
+    [
+     "Hadir",
+     101.89,
+     102.17
+    ],
+    [
+     "untuk",
+     102.17,
+     102.63
+    ],
+    [
+     "melihat",
+     102.63,
+     103.05
+    ],
+    [
+     "tamu",
+     103.05,
+     103.34
+    ],
+    [
+     "yang",
+     103.34,
+     103.65
+    ],
+    [
+     "akan",
+     103.65,
+     103.95
+    ],
+    [
+     "datang.",
+     103.95,
+     104.55
+    ],
+    [
+     "Angka",
+     104.55,
+     104.87
+    ],
+    [
+     "di",
+     104.87,
+     105.06
+    ],
+    [
+     "tombol",
+     105.06,
+     105.49
+    ],
+    [
+     "adalah",
+     105.49,
+     105.9
+    ],
+    [
+     "jumlahnya.",
+     105.9,
+     106.66
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "cari",
+   "text": "Cari satu orang lewat kolom cari.",
+   "mulai": 107.07,
+   "selesai": 109.09,
+   "kata": [
+    [
+     "Cari",
+     107.07,
+     107.27
+    ],
+    [
+     "satu",
+     107.27,
+     107.43
+    ],
+    [
+     "orang",
+     107.43,
+     107.89
+    ],
+    [
+     "lewat",
+     107.89,
+     108.22
+    ],
+    [
+     "kolom",
+     108.22,
+     108.61
+    ],
+    [
+     "cari.",
+     108.61,
+     109.09
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "detail",
+   "text": "Ketuk namanya: terlihat kehadiran, jumlah orang, dan ucapannya.",
+   "mulai": 109.09,
+   "selesai": 113.3,
+   "kata": [
+    [
+     "Ketuk",
+     109.09,
+     109.32
+    ],
+    [
+     "namanya:",
+     109.32,
+     109.87
+    ],
+    [
+     "terlihat",
+     110.12,
+     110.67
+    ],
+    [
+     "kehadiran,",
+     110.67,
+     111.37
+    ],
+    [
+     "jumlah",
+     111.37,
+     111.8
+    ],
+    [
+     "orang,",
+     111.8,
+     112.27
+    ],
+    [
+     "dan",
+     112.27,
+     112.49
+    ],
+    [
+     "ucapannya.",
+     112.49,
+     113.3
+    ]
+   ],
+   "sama": 0.88
+  },
+  {
+   "id": "ucapan",
+   "text": "Tab Ucapan berisi doa dari tamu. Yang belum dijawab bertanda Belum dibalas.",
+   "mulai": 113.61,
+   "selesai": 118.9,
+   "kata": [
+    [
+     "Tab",
+     113.61,
+     113.73
+    ],
+    [
+     "Ucapan",
+     113.73,
+     114.05
+    ],
+    [
+     "berisi",
+     114.05,
+     114.55
+    ],
+    [
+     "doa",
+     114.55,
+     114.8
+    ],
+    [
+     "dari",
+     114.8,
+     115.15
+    ],
+    [
+     "tamu.",
+     115.15,
+     115.61
+    ],
+    [
+     "Yang",
+     115.93,
+     116.16
+    ],
+    [
+     "belum",
+     116.16,
+     116.48
+    ],
+    [
+     "dijawab",
+     116.48,
+     117.09
+    ],
+    [
+     "bertanda",
+     117.09,
+     117.72
+    ],
+    [
+     "Belum",
+     117.72,
+     118.15
+    ],
+    [
+     "dibalas.",
+     118.15,
+     118.9
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "balas",
+   "text": "Ketuk satu ucapan, lalu Tulis balasan.",
+   "mulai": 118.9,
+   "selesai": 121.17,
+   "kata": [
+    [
+     "Ketuk",
+     118.9,
+     119.16
+    ],
+    [
+     "satu",
+     119.16,
+     119.45
+    ],
+    [
+     "ucapan,",
+     119.45,
+     120.13
+    ],
+    [
+     "lalu",
+     120.34,
+     120.53
+    ],
+    [
+     "Tulis",
+     120.53,
+     120.77
+    ],
+    [
+     "balasan.",
+     120.77,
+     121.17
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "ketik",
+   "text": "Ketik balasan, lalu ketuk kirim. Muncul Balasan berhasil disimpan.",
+   "mulai": 121.51,
+   "selesai": 125.77,
+   "kata": [
+    [
+     "Ketik",
+     121.51,
+     121.76
+    ],
+    [
+     "balasan,",
+     121.76,
+     122.3
+    ],
+    [
+     "lalu",
+     122.3,
+     122.66
+    ],
+    [
+     "ketuk",
+     122.66,
+     123.05
+    ],
+    [
+     "kirim.",
+     123.05,
+     123.62
+    ],
+    [
+     "Muncul",
+     123.62,
+     123.89
+    ],
+    [
+     "Balasan",
+     123.89,
+     124.42
+    ],
+    [
+     "berhasil",
+     124.42,
+     125
+    ],
+    [
+     "disimpan.",
+     125,
+     125.77
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "tampil",
+   "text": "Balasan itu tampil di undangan, di bawah ucapannya.",
+   "mulai": 126.04,
+   "selesai": 128.88,
+   "kata": [
+    [
+     "Balasan",
+     126.04,
+     126.31
+    ],
+    [
+     "itu",
+     126.31,
+     126.48
+    ],
+    [
+     "tampil",
+     126.48,
+     126.95
+    ],
+    [
+     "di",
+     126.95,
+     127.06
+    ],
+    [
+     "undangan,",
+     127.06,
+     127.64
+    ],
+    [
+     "di",
+     127.64,
+     127.79
+    ],
+    [
+     "bawah",
+     127.79,
+     128.13
+    ],
+    [
+     "ucapannya.",
+     128.13,
+     128.88
+    ]
+   ],
+   "sama": 1
+  },
+  {
+   "id": "hari",
+   "text": "Tab Hari-H untuk mencatat tamu yang datang di hari acara.",
+   "mulai": 129.51,
+   "selesai": 133.09,
+   "kata": [
+    [
+     "Tab",
+     129.51,
+     129.64
+    ],
+    [
+     "Hari-H",
+     129.64,
+     129.83
+    ],
+    [
+     "untuk",
+     129.83,
+     130.32
+    ],
+    [
+     "mencatat",
+     130.32,
+     130.83
+    ],
+    [
+     "tamu",
+     130.83,
+     131.16
+    ],
+    [
+     "yang",
+     131.16,
+     131.5
+    ],
+    [
+     "datang",
+     131.5,
+     131.98
+    ],
+    [
+     "di",
+     131.98,
+     132.17
+    ],
+    [
+     "hari",
+     132.17,
+     132.51
+    ],
+    [
+     "acara.",
+     132.51,
+     133.09
+    ]
+   ],
+   "sama": 0.9
+  },
+  {
+   "id": "tutup",
+   "text": "Selesai. Semua urusan tamu kini ada di satu tempat.",
+   "mulai": 133.87,
+   "selesai": 137.06,
+   "kata": [
+    [
+     "Selesai.",
+     133.87,
+     134.52
+    ],
+    [
+     "Semua",
+     134.52,
+     134.87
+    ],
+    [
+     "urusan",
+     134.87,
+     135.28
+    ],
+    [
+     "tamu",
+     135.28,
+     135.56
+    ],
+    [
+     "kini",
+     135.56,
+     135.85
+    ],
+    [
+     "ada",
+     135.85,
+     136.07
+    ],
+    [
+     "di",
+     136.07,
+     136.23
+    ],
+    [
+     "satu",
+     136.23,
+     136.52
+    ],
+    [
+     "tempat.",
+     136.52,
+     137.06
+    ]
+   ],
+   "sama": 1
+  }
+ ]
+}
