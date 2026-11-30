@@ -1,0 +1,35 @@
+// Naskah narasi "Kirim undangan dari dashboard" untuk pengantin, gaya awam dan berurutan seperti nk-dashboard-pengantin.
+// Dicocokkan dengan panduan/docs/pasangan/kirim-undangan.mdx dan tab Kirim Dashboard pasangan (server/pages/src/share).
+// Satu baris = satu kalimat; id dipakai Video.jsx dan waktu.json.
+// Kalimat diubah? Buat ulang narasinya (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs nk-kirim-undangan`.
+export const NASKAH = [
+  ["buka", "Halo. Di video ini kamu belajar mengirim undangan ke tiap tamu lewat WhatsApp, dari Dashboard pasangan di HP."],
+  ["kenapa", "Tiap tamu mendapat link pribadi berisi namanya, jadi namanya tampil di sampul undangan, dan kamu tahu siapa yang sudah membuka."],
+  ["masuk", "Pastikan kamu sudah masuk dengan PIN dari WO. Link undangan dan PIN langsung terpakai, tidak perlu diketik lagi."],
+  ["tab", "Ketuk Kirim di tab bawah. Daftarnya masih kosong."],
+  ["tambah", "Ketuk tombol tambah hijau, lalu tempel daftar tamu, satu tamu per baris."],
+  ["format", "Urutannya nama, nomor WhatsApp, kategori, dan jumlah orang, dipisah tanda strip. Hanya nama yang wajib."],
+  ["nomor", "Dengan nomor, chat tamu langsung terbuka. Tanpa nomor, kamu memilih kontaknya sendiri di WhatsApp."],
+  ["kuning", "Ada baris yang perlu dicek? Kotak kuning muncul. Baris yang hanya berisi nomor dilewati, karena tiap tamu butuh nama."],
+  ["betulkan", "Tambahkan namanya, misalnya Budi."],
+  ["kembar", "Tamu dengan nama persis sama juga mendapat link yang sama, jadi bedakan namanya."],
+  ["simpan", "Ketuk Simpan daftar. Tiap tamu langsung dibuatkan link pribadi."],
+  ["daftar", "Tamu yang belum dikirimi bertanda Belum dikirim. Tamu bisa dicari lewat kolom Cari tamu."],
+  ["chat", "Ketuk nama tamu, misalnya Dewi Lestari. Pratinjau pesannya muncul."],
+  ["kartu", "Kartu tautan di atasnya sama dengan yang nanti dilihat tamu di WhatsApp. Isinya diambil dari pengaturan halaman undangan di Scalev."],
+  ["scalev", "Muncul tulisan Belum diterbitkan? Terbitkan dulu halamannya di Scalev, supaya tamu tidak melihat versi lama."],
+  ["teks", "Di bawah ada pilihan teks pengantar, bawaannya muslim. Ketuk misalnya formal, pesannya langsung berganti."],
+  ["ubah", "Pesan boleh diubah, dan berlaku untuk semua tamu."],
+  ["status", "Status hijau di atas kotak pesan berarti pesan aman dikirim."],
+  ["periksa", "Tulisan dalam kurung siku, seperti nama dan link undangan, diisi otomatis untuk tiap tamu, jadi jangan diganti sendiri."],
+  ["hapus", "Kalau link undangan dalam kurung siku terhapus, status jadi merah dan tombol kirim mati, karena tamu tidak akan dapat link."],
+  ["sisip", "Geser baris tombol ke kiri, ketuk tambah link undangan, dan status hijau lagi."],
+  ["kirim", "Ketuk tombol kirim hijau. WhatsApp terbuka di chat Dewi dengan pesan terisi. Tinggal tekan kirim."],
+  ["terkirim", "Di dashboard, Dewi langsung tercatat Terkirim, sejak tombol kirim tadi ditekan."],
+  ["batal", "Kalau ternyata batal, buka titik tiga, lalu Tandai belum dikirim."],
+  ["saringan", "Kembali ke daftar, dan pakai saringan Belum dikirim, supaya yang tampil tinggal tamu yang belum dikirimi."],
+  ["berikut", "Ulangi untuk tamu berikutnya. Keluarga Besar Surya tidak punya nomor, jadi WhatsApp meminta kamu memilih kontaknya, misalnya grup keluarga."],
+  ["sisa", "Begitu dikirim, tamu hilang dari saringan ini."],
+  ["penting", "Penting: daftar dan status kirim tersimpan di browser HP ini saja, jadi kirim dari satu HP, dan simpan daftar tamu di catatan."],
+  ["tutup", "Selesai. Kini tiap tamu menerima undangan dengan namanya sendiri."],
+].map(([id, text]) => ({ id, text }));
