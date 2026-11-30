@@ -113,6 +113,11 @@ if (perintah === "masuk") {
   const items = (await api("GET", "captions", { query: { part: "snippet", videoId: arg[0] } })).items || [];
   for (const c of items) await api("DELETE", "captions", { query: { id: c.id } }).catch((e) => console.log("lewat", c.snippet.trackKind, e.message.slice(0, 120)));
   console.log("jalur subtitle:", items.map((c) => `${c.snippet.language}/${c.snippet.trackKind}`).join(", ") || "tidak ada");
+} else if (perintah === "daftar") {
+  // Unggahan terbaru kanal (paling baru dulu): id, status, judul; untuk mencari unggahan ganda.
+  const up = (await api("GET", "channels", { query: { part: "contentDetails", mine: "true" } })).items[0].contentDetails.relatedPlaylists.uploads;
+  const it = (await api("GET", "playlistItems", { query: { part: "snippet,status", playlistId: up, maxResults: arg[0] || "30" } })).items || [];
+  for (const v of it) console.log(v.snippet.resourceId.videoId, v.status.privacyStatus.padEnd(8), v.snippet.publishedAt.slice(0, 16), v.snippet.title);
 } else {
   console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
 }
