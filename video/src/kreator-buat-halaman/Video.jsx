@@ -42,6 +42,10 @@ function kotak(nama, kunci) {
   return b;
 }
 const tengah = (b) => [b[0] + b[2] / 2, b[1] + b[3] / 2];
+const gabung = (...bs) => {
+  const x = Math.min(...bs.map((b) => b[0])), y = Math.min(...bs.map((b) => b[1]));
+  return [x, y, Math.max(...bs.map((b) => b[0] + b[2])) - x, Math.max(...bs.map((b) => b[1] + b[3])) - y];
+};
 
 // ---- Tata letak: garis langkah dan judul di atas, jendela Chrome di tengah, teks narasi di bawah ----
 const L = { ...TATA.lanskap, langkah: { x0: 510, x1: 1410, y: 18 }, judul: { y: 98, huruf: 38 }, teks: { x0: 140, x1: 1780, y0: 950, y1: 1070, huruf: 38 },
@@ -59,8 +63,8 @@ const SETTINGS_KLIK = t("settings", "Settings") + 0.1, SLUG_KLIK = t("slug", "is
 // Slug diketik huruf demi huruf dari "misalnya" sampai kata rani-dimas selesai diucapkan.
 const KETIK = [t("slug", "misalnya"), t("slug", "rani-dimas", true)], HURUF_SLUG = 10;
 const ketikan = (i) => KETIK[0] + ((KETIK[1] - KETIK[0]) * i) / HURUF_SLUG;
-// Omnibox: dari ikon cari sampai sesudah alamat.
-const URL_K = kotak("bilah-simpan", "url"), OMNI = [URL_K[0] - 34, URL_K[1] + URL_K[3] / 2 - 17, URL_K[2] + 52, 34];
+// ID halaman di ujung alamat bilah Chrome, diukur dari huruf-hurufnya di gambar bilah.
+const ID_K = kotak("bilah-simpan", "id");
 
 // ---- Urutan layar: [detik, gambar, bilah Chrome, efek masuk] ----
 const LAYAR = [
@@ -94,25 +98,25 @@ function Layar() {
   );
 }
 
-// ---- Sorotan: [kotak, label, dari, sampai, gaya] ----
-const SOROT = [
+// ---- Sorotan: [kotak, label, dari, sampai, gaya] (diekspor untuk pemeriksaan still) ----
+export const SOROT = [
   [kotak("sv-home", "biz"), "Bisnis Nikahin", t("buka", "bisnis") - 0.1, t("sebelum") - 0.3, { radius: 10, pad: 4 }],
   [kotak("sv-home", "landing"), "Landing Pages", t("menu", "klik") - 0.1, MENU_KLIK + 0.2, { radius: 8 }],
   [kotak("sv-lp", "daftar"), "Hanya halaman buatanmu", t("daftar") - 0.05, t("daftar", "Kalau") - 0.15, { radius: 6 }],
-  [kotak("sv-lp", "kosong"), "Belum ada: No Landing Pages Yet", t("daftar", "Kalau"), t("create") - 0.2, { radius: 10 }],
+  [gabung(kotak("sv-lp", "kosongJudul"), kotak("sv-lp", "kosongTeks")), "Belum ada halaman", t("daftar", "Kalau"), t("create") - 0.2, { radius: 6, pad: 8 }],
   [kotak("sv-lp", "buat"), "+ Create Landing Page", t("create") - 0.05, CREATE_KLIK + 0.1, { radius: 8 }],
   [kotak("sv-lp-menu", "menu"), "Empat pilihan", t("create", "Muncul") - 0.1, t("html") - 0.15, { radius: 8, pad: 4 }],
   [kotak("sv-lp-menu", "html"), "HTML Sales Page", t("html") - 0.05, HTML_KLIK + 0.2, { radius: 4, pad: 4 }],
-  [kotak("ed-kode-baru", "jalur"), "Nama halaman: Undangan Rani & Dimas", t("nama", "beri") - 0.1, t("settings") - 0.2, { radius: 6, pad: 6 }],
-  [kotak("ed-kode-baru", "settings"), "Tab Settings", t("settings", "Klik") - 0.1, SETTINGS_KLIK + 0.2, { radius: 8, pad: 4 }],
+  [kotak("ed-kode-baru", "jalur"), "Nama halaman: Undangan Rani & Dimas", t("nama", "beri") - 0.1, t("settings") - 0.2, { radius: 6, pad: 6, sisi: "bawah" }],
+  [kotak("ed-kode-baru", "settings"), "Tab Settings", t("settings", "Klik") - 0.1, SETTINGS_KLIK + 0.2, { radius: 6, pad: 6 }],
   [kotak("ed-settings", "domain"), "DOMAIN / URL", t("settings", "cari") - 0.1, t("slug") - 0.2, { radius: 10, pad: 4 }],
   [kotak("ed-settings", "slug"), "Slug URL", t("slug") - 0.05, KETIK[1] + 0.3, { radius: 6 }],
   [kotak("ed-slug-10", "slug"), "Ujung alamat undangan", t("alamat") - 0.05, t("alamat", "jadi") - 0.1, { radius: 6 }],
   [kotak("ed-slug-10", "slug"), "Singkat dan mudah diketik", t("pilih") - 0.05, t("simpan") - 0.2, { radius: 6 }],
   [kotak("ed-slug-10", "simpan"), "Simpan", t("simpan") - 0.05, SIMPAN_KLIK + 0.2, { radius: 6 }],
-  [OMNI, "Angka 365671 = ID undangan", t("id", "alamat") - 0.1, t("draft") - 0.25, { radius: 22, pad: 5 }],
+  [ID_K, "ID undangan", t("id", "alamat") - 0.1, t("draft") - 0.25, { radius: 6, pad: 5 }],
   [kotak("ed-simpan", "terbit"), "Terbitkan nanti, sesudah isinya jadi", t("draft", "Itu") - 0.1, t("lanjut") - 0.25, { radius: 6 }],
-  [kotak("ed-simpan", "nikahkit"), "Berikutnya: tab NikahKit", t("lanjut", "buka") - 0.1, t("tutup") - 0.25, { radius: 6, pad: 4 }],
+  [kotak("ed-simpan", "nikahkit"), "Berikutnya: tab NikahKit", t("lanjut", "buka") - 0.1, t("tutup") - 0.25, { radius: 6, pad: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -125,11 +129,11 @@ const KURSOR = [
   [SETTINGS_KLIK, ...tengah(kotak("ed-kode-baru", "settings")), true],
   [SLUG_KLIK, ...tengah(kotak("ed-settings", "slug")), true],
   [SIMPAN_KLIK, ...tengah(kotak("ed-simpan", "simpan")), true],
-  [t("id", "alamat"), OMNI[0] + OMNI[2] + 16, OMNI[1] + OMNI[3] / 2 + 8],
+  [t("id", "alamat"), ID_K[0] + ID_K[2] + 24, ID_K[1] + ID_K[3] / 2 + 8],
   [t("draft", "Itu"), ...tengah(kotak("ed-simpan", "terbit"))],
   [t("lanjut", "buka"), ...tengah(kotak("ed-simpan", "nikahkit"))],
 ];
-const KLIK = KURSOR.filter((k) => k[3]);
+export const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
 function Kursor() {
   const f = useCurrentFrame(), u = 1 / S;

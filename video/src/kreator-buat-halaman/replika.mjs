@@ -225,6 +225,6 @@ export const REPLIKA = {
 };
 export const KOTAK_REPLIKA = {
   "sv-home": { landing: "#m-1", menu: ".sb", biz: ".biz" },
-  "sv-lp": { landing: "#m-1", buat: "#buat", kosong: "#kosong", daftar: ".daf" },
+  "sv-lp": { landing: "#m-1", buat: "#buat", kosong: "#kosong", kosongJudul: "isi:#kosong b", kosongTeks: "isi:#kosong p", daftar: ".daf" },
   "sv-lp-menu": { html: "#m-html", menu: ".menu" },
 };

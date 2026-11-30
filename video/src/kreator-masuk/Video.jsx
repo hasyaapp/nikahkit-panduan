@@ -34,6 +34,12 @@ function t(id, kata, akhir) {
   return akhir ? w[2] : w[1];
 }
 const fr = (s) => Math.round(s * FPS);
+// Seperti t, tetapi kemunculan terakhir kata itu (kalimat rail menyebut Template dan Media dua kali).
+function tAkhir(id, kata) {
+  const w = K[id].kata.filter(([x]) => norm(x).startsWith(norm(kata))).at(-1);
+  if (!w) throw new Error(`kata "${kata}" tidak ada di kalimat "${id}"`);
+  return w[1];
+}
 // Kotak elemen dari layar.json, px CSS jendela Chrome (y 0 = atas bilah tab).
 function kotak(nama, kunci) {
   const b = layar.layar[nama] && layar.layar[nama].kotak[kunci];
@@ -59,8 +65,8 @@ const TUTUP_SENDIRI = t("gratis", "menutup") + 0.1, CHIP_KLIK = t("cek", "Kreato
 const POP = { x: 812, y: 112, w: 460, h: 560, dari: t("jendela", "Google") - 0.3, sampai: AKUN_KLIK + 0.15 };
 const pop = (kunci) => { const b = kotak("google", kunci); return [POP.x + b[0], POP.y + b[1] - BILAH, b[2], b[3]]; };
 const AKUN_TITIK = ((b) => [b[0] + b[2] - 60, b[1] + b[3] / 2])(pop("akun")); // kanan baris akun, tidak menutupi email
-// Omnibox: dari ikon cari sampai sesudah alamat.
-const URL_K = kotak("bilah-simpan", "url"), OMNI = [URL_K[0] - 34, URL_K[1] + URL_K[3] / 2 - 17, URL_K[2] + 52, 34];
+// Alamat di bilah Chrome (tulisannya) dan ID halaman di ujungnya, diukur dari huruf-hurufnya di gambar bilah.
+const URL_K = kotak("bilah-simpan", "url"), ID_K = kotak("bilah-simpan", "id");
 
 // ---- Urutan layar: [detik, gambar, efek masuk] (bilah Chrome tetap: editor app.scalev.com/pages/365671) ----
 const LAYAR = [
@@ -105,20 +111,21 @@ function Google() {
   );
 }
 
-// ---- Sorotan: [kotak, label, dari, sampai, gaya] ----
-const SOROT = [
-  [OMNI, "app.scalev.com/pages/...", t("editor", "Alamatnya") - 0.1, t("editor", "lalu") - 0.1, { radius: 22, pad: 5 }],
-  [OMNI, "Angka di ujung = ID halaman", t("editor", "lalu"), t("tab") - 0.25, { radius: 22, pad: 5 }],
-  [kotak("ed-kode", "nikahkit"), "Tab NikahKit", t("tab", "klik") - 0.1, TAB_KLIK + 0.2, { radius: 6, pad: 4 }],
+// ---- Sorotan: [kotak, label, dari, sampai, gaya] (diekspor untuk pemeriksaan still) ----
+export const SOROT = [
+  [URL_K, "app.scalev.com/pages/...", t("editor", "Alamatnya") - 0.1, t("editor", "lalu") - 0.1, { radius: 6, pad: 6 }],
+  [ID_K, "ID halaman", t("editor", "lalu"), t("tab") - 0.25, { radius: 6, pad: 5 }],
+  [kotak("ed-kode", "nikahkit"), "Tab NikahKit", t("tab", "klik") - 0.1, TAB_KLIK + 0.2, { radius: 6, pad: 6 }],
   [kotak("nk-gerbang", "note"), "Masuk ke NikahKit", t("gerbang") - 0.05, t("gerbang", "dengan") - 0.1, { radius: 6 }],
   [kotak("nk-gerbang", "google"), "Masuk dengan Google", t("gerbang", "dengan"), MASUK_KLIK + 0.2, { radius: 6 }],
   [kotak("nk-jendela", "kartu"), "Jendela NikahKit", t("jendela") - 0.05, POP.dari - 0.1, { radius: 10, pad: 4 }],
   [pop("akun"), "Akun yang didaftarkan tim Nikahin", t("akun") - 0.05, t("kenapa") - 0.15, { radius: 6, pad: 4 }],
-  [pop("email"), "Paket Kreator terhubung ke email ini", t("kenapa"), AKUN_KLIK + 0.1, { radius: 6, pad: 6 }],
+  [pop("email"), "Paket Kreator terhubung ke email ini", t("kenapa"), AKUN_KLIK + 0.1, { radius: 6, pad: 5, sisi: "bawah" }],
   [kotak("nk-akun", "paket"), "Paket Sekali Bayar aktif", t("gratis") - 0.05, TUTUP_SENDIRI - 0.15, { radius: 8 }],
   [kotak("nk-template", "chip"), "Kreator", t("chip", "Di") - 0.1, t("rail") - 0.25, { radius: 16, pad: 6 }],
   [kotak("nk-template", "rail"), "Menu NikahKit", t("rail") - 0.05, t("rail", "Sebelum") - 0.15, { radius: 4, pad: 2 }],
-  [kotak("nk-template", "rail"), "Baru Template dan Media yang aktif", t("rail", "Sebelum") - 0.05, t("cek") - 0.25, { radius: 4, pad: 2 }],
+  [kotak("nk-template", "template"), "Bisa diklik: Template", t("rail", "Sebelum") - 0.05, tAkhir("rail", "Media") - 0.1, { radius: 4, pad: 2 }],
+  [kotak("nk-template", "media"), "Bisa diklik: Media", tAkhir("rail", "Media") - 0.05, t("cek") - 0.25, { radius: 4, pad: 2 }],
   [kotak("nk-template", "chip"), "Klik chip Kreator", t("cek", "Klik") - 0.1, CHIP_KLIK + 0.2, { radius: 16, pad: 6 }],
   [kotak("nk-akun", "paket"), "Paket Sekali Bayar", t("paket") - 0.05, t("bisnis") - 0.15, { radius: 8 }],
   [kotak("nk-akun", "bisnis"), "Belum terhubung: wajar untuk Kreator", t("bisnis") - 0.05, t("jangan") - 0.15, { radius: 8 }],
@@ -128,7 +135,7 @@ const SOROT = [
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
   [0, 820, 470],
-  [t("editor", "Alamatnya"), OMNI[0] + OMNI[2] + 16, OMNI[1] + OMNI[3] / 2 + 8],
+  [t("editor", "Alamatnya"), URL_K[0] + URL_K[2] + 24, URL_K[1] + URL_K[3] / 2 + 8],
   [TAB_KLIK, ...tengah(kotak("ed-kode", "nikahkit")), true],
   [MASUK_KLIK, ...tengah(kotak("nk-gerbang", "google")), true],
   [t("akun", "Pilih") + 0.2, ...AKUN_TITIK],
@@ -140,7 +147,7 @@ const KURSOR = [
   [t("jangan", "Hubungkan"), ...((b) => [b[0] + b[2] + 14, b[1] + b[3] / 2 + 6])(kotak("nk-akun", "hubungkan"))],
   [TUTUP_KLIK, ...tengah(kotak("nk-akun", "tutup")), true],
 ];
-const KLIK = KURSOR.filter((k) => k[3]);
+export const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
 function Kursor() {
   const f = useCurrentFrame(), u = 1 / S;
