@@ -406,8 +406,6 @@ async function klienBayar() {
   await foto("bayar-form", BAYAR, { gulir: await puncak("#pesan") });
   await foto("bayar-isi", BAYAR, { gulir: await puncak("#payName", 220) });
   await isiKontak("bayar");
-  const yKode = await puncak("#payName", 220);
-  await foto("bayar-siap", BAYAR, { gulir: yKode });
   await klik("#payBtn");
   await until(`document.getElementById("payWait").textContent === "Menunggu pembayaran"`, "kode QRIS");
   await foto("bayar-qris", KODE, { gulir: await puncak("#payCard", 24) });
@@ -429,8 +427,7 @@ async function klienBayar() {
   tahanOrder = false;
   await until(`location.pathname === "/order" && document.readyState === "complete" && !!document.querySelector("#orderForm, form")`, "form Data undangan");
   await sleep(800);
-  fs.writeFileSync("/tmp/order.html", await js("document.body.innerHTML"));
-  await foto("order", { judul: "h1", form: "form", langkah: ".progress, nav", pilihan: ".picked" });
+  await foto("order", { judul: "h1", form: "form", pilihan: ".picked" });
   // Virtual account (pesanan lain, dari awal).
   toko.lunas = false;
   await bukaLanding(doc, LANDING, null, { bersih: true });
@@ -439,7 +436,6 @@ async function klienBayar() {
   await isiKontak(null);
   await js(`(() => { const s = document.getElementById("payMethod"); s.value = "va_bca"; s.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
   await sleep(600);
-  await foto("bayar-va-pilih", BAYAR, { gulir: yKode });
   await klik("#payBtn");
   await until(`document.getElementById("payWait").textContent === "Menunggu pembayaran"`, "nomor VA");
   await foto("bayar-va", KODE, { gulir: await puncak("#payCard", 24) });
@@ -455,12 +451,9 @@ async function klienBayar() {
   await foto("studio-klien", { ...ED, ...PANEL, angka: "nk .nk-inbox__count" });
   await klikNk(".nk-inbox");
   await until(`!!document.getElementById("nk-panel-host").shadowRoot.querySelector(".nk-order")`, "Pesanan masuk");
-  fs.writeFileSync("/tmp/nk-inbox.html", await nk(`r.querySelector(".nk-dialog").outerHTML`));
   const INBOX = { dialog: "nk .nk-dialog", baris: "nk .nk-orders__row", rani: "nk .nk-order|Rani & Dimas", baru: "nk .nk-badge--todo", penjualan: "nk details.nk-box|Penjualan katalog",
     komisi: "nk details.nk-box summary .nk-badge--ok", lead: "nk .nk-lead|pesanan lunas" };
   await foto("pesanan", INBOX);
-  await nk(`[...r.querySelectorAll("details.nk-box")].find((d) => d.textContent.includes("Penjualan katalog")).scrollIntoView({ block: "start" })`);
-  await foto("penjualan", INBOX);
   simpan("kreator-klien-bayar");
 }
 
