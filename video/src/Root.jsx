@@ -5,6 +5,7 @@ import { Composition } from "remotion";
 import { FPS, TATA } from "./ui/dasar";
 import { DURASI, KirimUndangan } from "./kirim-undangan/Video";
 import { DURASI as DURASI_MINTA_KURSI, KreatorMintaKursi } from "./kreator-minta-kursi/Video";
+import { DURASI as DURASI_TEMPLATE_CANVA, KreatorTemplateCanva } from "./kreator-template-canva/Video";
 
 export const Root = () => (
   <>
@@ -13,5 +14,6 @@ export const Root = () => (
     <Composition id="KirimUndanganLanskap" component={KirimUndangan} defaultProps={{ format: "lanskap" }} durationInFrames={DURASI} fps={FPS}
       width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorMintaKursi" component={KreatorMintaKursi} durationInFrames={DURASI_MINTA_KURSI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorTemplateCanva" component={KreatorTemplateCanva} durationInFrames={DURASI_TEMPLATE_CANVA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
