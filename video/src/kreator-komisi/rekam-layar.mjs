@@ -126,11 +126,23 @@ const b64 = (s) => Buffer.from(s).toString("base64");
 const jawabJson = (requestId, data) => send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: b64(JSON.stringify(data)),
   responseHeaders: [{ name: "Content-Type", value: "application/json" }, { name: "Access-Control-Allow-Origin", value: "*" }] });
 const METODE = { data: [{ code: "qris", label: "QRIS", enabled: true }, { code: "va_bca", label: "BCA Virtual Account", enabled: true }] };
+// Aset template di cdn.scalev.com (media.json tiap template) dilayani dari berkas lokalnya, seperti kreator-template; hanya
+// alamat logo contoh yang dijawab logo Rina WO. Aset lain di cdn.scalev.com diambil apa adanya.
+const ASET = {};
+for (const id of fs.readdirSync(path.join(NK, "templates"))) {
+  const f = path.join(NK, "templates", id, "media.json");
+  if (fs.existsSync(f)) for (const [nama, m] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")))) ASET[m.url] = path.join(NK, "templates", id, "aset", nama);
+}
+const TIPE = { ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".woff2": "font/woff2" };
+const berkas = (requestId, file) => send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: fs.readFileSync(file).toString("base64"),
+  responseHeaders: [{ name: "Content-Type", value: TIPE[path.extname(file)] || "application/octet-stream" }, { name: "Access-Control-Allow-Origin", value: "*" }] });
 handlers["Fetch.requestPaused"] = async ({ requestId, request }) => {
-  const u = new URL(request.url);
+  const u = new URL(request.url), bersih = u.origin + u.pathname;
   try {
     if (u.hostname === "api.scalev.com") return await jawabJson(requestId, u.pathname.endsWith("/payment-methods") ? METODE : {});
-    if (u.hostname === "cdn.scalev.com") return await send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: b64(LOGO_SVG), responseHeaders: [{ name: "Content-Type", value: "image/svg+xml" }] });
+    if (bersih === LOGO) return await send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: b64(LOGO_SVG), responseHeaders: [{ name: "Content-Type", value: "image/svg+xml" }] });
+    if (ASET[bersih] && fs.existsSync(ASET[bersih])) return await berkas(requestId, ASET[bersih]);
+    if (u.hostname === "cdn.scalev.com") { console.warn("  aset luar:", request.url); return await send("Fetch.continueRequest", { requestId }); }
     const th = /^\/templates\/thumb\/([a-z0-9-]+)$/.exec(u.pathname), file = th && path.join(NK, "templates", th[1], "thumb.jpg");
     if (file && fs.existsSync(file)) return await send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: fs.readFileSync(file).toString("base64"), responseHeaders: [{ name: "Content-Type", value: "image/jpeg" }] });
     if (th) return await send("Fetch.continueRequest", { requestId });
@@ -256,6 +268,14 @@ const panelBuka = `document.documentElement.getAttribute("data-nk-panel") === "o
 await until(panelBuka, "panel terbuka sendiri");
 await js(`document.getElementById("nk-tab-button").click(), true`);
 await until(`!(${panelBuka})`, "panel tertutup");
+// Pratinjau undangan harus lengkap: semua huruf termuat dan tidak ada gambar gagal (selain itu galat).
+const pratinjau = await js(`(async () => { const d = document.getElementById("pv").contentDocument; await d.fonts.ready;
+  const huruf = [...d.fonts].filter((f) => f.status !== "unloaded").map((f) => f.family.replace(/"/g, "") + ":" + f.status);
+  const gagal = [...d.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src);
+  const bg = [...d.querySelectorAll("*")].map((e) => getComputedStyle(e).backgroundImage).filter((b) => b.includes("url(")).length;
+  return { huruf: [...new Set(huruf)], gagal, bg }; })()`);
+console.log("  pratinjau:", JSON.stringify(pratinjau));
+if (pratinjau.gagal.length || pratinjau.huruf.some((h) => !h.endsWith(":loaded"))) throw new Error("pratinjau undangan tidak lengkap");
 await foto("editor", { tabNk: "#nk-tab-button", pv: "#pv" });
 await js(`document.getElementById("nk-tab-button").click(), true`);
 await until(panelBuka, "panel NikahKit terbuka");
