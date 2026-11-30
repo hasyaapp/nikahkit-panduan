@@ -227,7 +227,8 @@ async function foto(name, spec = {}, { penuh, gulir } = {}) {
   const r = await send("Page.captureScreenshot", { format: "png", clip: { ...ISI, y: sy, height: h, scale: 1 }, captureBeyondViewport: h > VIEW });
   fs.writeFileSync(path.join(OUT, name + ".png"), Buffer.from(r.data, "base64"));
   const hilang = Object.keys(spec).filter((k) => !kotak[k]);
-  manifest.layar[name] = { kotak, ...(h > VIEW ? { tinggi: h } : {}), ...(gulir != null ? { gulir } : {}) };
+  // gulir = posisi gulir yang benar-benar dipakai (diminta bisa melewati batas bawah halaman).
+  manifest.layar[name] = { kotak, ...(h > VIEW ? { tinggi: h } : {}), ...(gulir != null ? { gulir: sy } : {}) };
   console.log("layar", name, Object.keys(kotak).join(" "), hilang.length ? "TIDAK ADA: " + hilang.join(" ") : "");
 }
 async function bilah(...nama) {
