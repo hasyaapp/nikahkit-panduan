@@ -1,21 +1,26 @@
-// Naskah narasi "Kreator Nikahin: Minta kursi" = teks langkah panduan (anim/scenes/01-gabung.mjs, gabung-kreator-kursi-minta dan
-// gabung-kreator-kursi-milikmu) plus pembuka dan penutup seri kreator-minta-kursi (series.json), dicocokkan dengan papan
-// Kursi Kreator (server/pages/src/kreator-nikahin) pada 30 Nov 2026 (keputusan pemilik: teks panduan yang sekarang).
-// Satu baris = satu kalimat; id dipakai adegan (Video.jsx) dan waktu.json (waktu.mjs) sebagai jangkar.
-// Kalimat diubah? Buat ulang narasinya (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs minta-kursi`.
+// Naskah narasi "Kreator Nikahin: Minta kursi", revisi founder 30 Nov: bahasa awam, berurutan, dengan alasan tiap langkah
+// (draf disetujui lewat wawancara). Dicocokkan dengan papan Kursi Kreator (server/pages/src/kreator-nikahin) dan panduan
+// gabung/kreator-nikahin.mdx. Satu baris = satu kalimat; id dipakai adegan (Video.jsx) dan waktu.json (waktu.mjs).
+// Kalimat diubah? Buat ulang narasinya (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs kreator-minta-kursi`.
 export const NASKAH = [
-  ["buka", "Halo, Kreator Nikahin. Di video ini kita minta kursi Kreator di papan, memakainya, lalu melepasnya."],
-  ["papan", "Buka halaman papan Kursi Kreator."],
-  ["minta", "Klik Minta kursi dengan Google."],
-  ["akun", "Pilih akunmu."],
-  ["antre", "Kursi penuh? Kamu antre dengan nomornya."],
-  ["undangan", "Kursi kosong: undangan Scalev terkirim, dengan sisa waktu."],
-  ["gmail", "Klik Buka Gmail, lalu terima undangan dari Scalev."],
-  ["milikmu", "Sudah bergabung? Papan menulis Kursi milikmu."],
-  ["landing", "Klik Buka Landing Pages untuk membuat undangan."],
-  ["lainnya", "Kelola undangan dan Pasang NikahKit ada di bawahnya."],
-  ["keluar", "Selesai? Klik Keluar dari bisnis, lalu setujui."],
-  ["lepas", "Kursi dilepas. Undangan yang sudah kamu buat tetap tayang."],
-  ["aturan", "Aturan papan: ada antrean? Kursi yang diam 30 menit pindah."],
-  ["tutup", "Selesai. Sekarang kamu tahu cara minta, memakai, dan melepas kursi Kreator."],
+  ["buka", "Halo, Kreator Nikahin. Di video ini kamu belajar memakai kursi Kreator: cara memintanya, apa yang dikerjakan selama memegang kursi, dan kapan melepasnya."],
+  ["apa", "Kursi Kreator adalah tempat kerja bersama di bisnis Nikahin di Scalev. Selama memegang kursi, kamu bisa membuat undangan tanpa punya bisnis Scalev sendiri."],
+  ["terbatas", "Jumlah kursinya terbatas, hanya empat, jadi dipakai bergantian."],
+  ["papan", "Pertama, buka nikahin.id/kreator-nikahin di Google Chrome, di laptop atau komputer."],
+  ["minta", "Di kotak Kursimu, klik Minta kursi dengan Google."],
+  ["akun", "Pilih akun Google yang emailnya didaftarkan tim Nikahin."],
+  ["antre", "Kalau keempat kursi sedang dipakai, kamu otomatis masuk antrean. Nomor antrean dan perkiraan jam masukmu tertulis di kotak Kursimu."],
+  ["undangan", "Begitu ada kursi kosong, Scalev mengirim email undangan ke Gmail-mu, dan papan menulis Undangan terkirim."],
+  ["sisa", "Perhatikan sisa waktunya. Kalau ada yang antre, undangan yang tidak diterima dalam lima menit pindah ke orang berikutnya."],
+  ["gmail", "Jadi segera klik Buka Gmail. Buka email dari Scalev, lalu klik Terima Undangan."],
+  ["scalev", "Scalev terbuka. Masuk dengan akun Google yang sama, klik kotak bisnis di kiri atas, pilih Nikahin, lalu klik Bergabung ke Bisnis."],
+  ["milikmu", "Kembali ke papan. Sekarang kotak Kursimu menulis Kursi milikmu. Artinya kursi ini sedang kamu pakai."],
+  ["landing", "Klik Buka Landing Pages untuk mulai membuat undangan di Scalev. Caranya ada di video Buat halaman."],
+  ["lainnya", "Di bawahnya ada Kelola undangan untuk melihat undangan yang sudah kamu buat, dan Pasang NikahKit kalau ekstensinya belum terpasang."],
+  ["diam", "Selama mengerjakan undangan, biarkan NikahKit terbuka. Kalau ada yang antre dan kursimu diam tiga puluh menit, kursinya pindah ke orang berikutnya."],
+  ["kapan", "Kapan melepas kursi? Setelah semua pekerjaanmu selesai: undangan sudah dibuat, disimpan, diterbitkan, dan linknya dikirim ke klien."],
+  ["keluar", "Baru setelah itu, klik Keluar dari bisnis, lalu klik Oke di kotak konfirmasi."],
+  ["aman", "Tenang, undangan yang sudah kamu buat tetap tayang dan tetap bisa dikelola. Hanya kursinya yang diberikan ke Kreator berikutnya."],
+  ["lagi", "Papan menulis Belum memegang kursi. Ada pesanan baru? Klik Minta kursi lagi dan ulangi dari awal."],
+  ["tutup", "Selesai. Sekarang kamu tahu cara minta kursi, memakainya, dan melepasnya setelah pekerjaan beres."],
 ].map(([id, text]) => ({ id, text }));

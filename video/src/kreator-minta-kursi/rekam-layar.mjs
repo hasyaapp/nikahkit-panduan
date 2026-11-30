@@ -1,10 +1,10 @@
-// npm run layar:kreator-minta-kursi  →  public/kreator-minta-kursi/layar/*.png (2x) dan layar.json: kotak elemen per layar
-// dalam px CSS jendela Chrome 1440 x 900 (y 0 = atas bilah tab, isi halaman mulai di bawah bilah Chrome, y 85).
+// npm run layar:kreator-minta-kursi  →  public/kreator-minta-kursi/layar/*.png (3x, tajam di render 4K) dan layar.json:
+// kotak elemen per layar dalam px CSS jendela Chrome 1280 x 800 (y 0 = atas bilah tab, isi halaman mulai di y 85).
 // Papan Kursi Kreator asli (server/pages/kreator-nikahin/scalev_kreator-nikahin.html, hasil build) dibuka di Chrome tanpa
-// jendela, 1440 x 815, dengan API worker diganti tiruan lokal per keadaan kursi (bentuk jawaban = server/kursi-kreator.mjs,
-// tanpa menyentuh produksi). Bilah atas Chrome, Pilih akun Google, email undangan Scalev di Gmail, dan Landing Pages Scalev
-// (tampilan baru) = gambar animasi panduan (panduan/anim), jadi video dan panduan menunjukkan layar yang sama. Jam beku
-// 25 Nov 2026 19.42 WIB. CHROME=<path> untuk browser lain (bawaan: Chrome dari cache Playwright).
+// jendela, 1280 x 715, dengan API worker diganti tiruan lokal per keadaan kursi (bentuk jawaban = server/kursi-kreator.mjs,
+// tanpa menyentuh produksi). Layar Google, Gmail, dan Scalev = replika HTML dengan data contoh (replika.mjs); bilah atas
+// Chrome = gambar panduan (panduan/anim/ui/kit.mjs). Jam beku 25 Nov 2026 19.42 WIB. CHROME=<path> untuk browser lain
+// (bawaan: Chrome dari cache Playwright).
 // ponytail: penghubung Chrome (send/js/until/settle) disalin dari kirim-undangan/rekam-layar.mjs; pindahkan ke alat/ saat
 // video ketiga dibuat.
 import { spawn } from "node:child_process";
@@ -12,9 +12,8 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { scenes } from "../../../anim/scenes/01-gabung.mjs";
-import { PHOTO_DEFS } from "../../../anim/ui/invitation.mjs";
 import { chrome as jendela, CHROME_TOP, favScalev } from "../../../anim/ui/kit.mjs";
+import { KOTAK_REPLIKA, REPLIKA } from "./replika.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(here, "..", "..", "..", "..");
@@ -22,11 +21,10 @@ const OUT = path.join(here, "..", "..", "public", "kreator-minta-kursi", "layar"
 const PAPAN = path.join(REPO, "server", "pages", "kreator-nikahin", "scalev_kreator-nikahin.html");
 const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
 const SEKARANG = Date.parse("2026-11-25T19:42:00+07:00");
-// Jendela Chrome di layar MacBook: 1440 x 900, bilah tab + alat 85 (CHROME_TOP), isi halaman 1440 x 815, seperti animasi panduan.
-const JENDELA = { w: 1440, h: 900 }, VIEW = JENDELA.h - CHROME_TOP;
+// Jendela Chrome 1280 x 800: bilah tab + alat 85 (CHROME_TOP), isi halaman 1280 x 715. Tangkapan 3x.
+const JENDELA = { w: 1280, h: 800 }, VIEW = JENDELA.h - CHROME_TOP, DSF = 3;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
-// Huruf akar SVG panduan (panduan/anim/lib.mjs FONT).
-const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`;
+const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`; // = panduan/anim/lib.mjs FONT
 
 // ---- Papan tiruan: Rina WO (data contoh panduan) minta kursi saat empat kursi penuh ----
 const masked = (e) => { const [u, d] = e.split("@"); return u.slice(0, 2) + "***@" + d; }; // = server/shared.mjs masked
@@ -55,7 +53,7 @@ function api(jalur) {
   return { ok: false, error: "tiruan" };
 }
 
-// ---- Gambar panduan: bilah atas Chrome per tab, dan layar di luar Nikahin ----
+// ---- Bilah atas Chrome per urutan tab (gambar panduan) ----
 const KURSI_URL = "nikahin.id/kreator-nikahin"; // domain contoh video = nikahin.id (keputusan founder 30 Nov)
 const TAB = { kursi: { title: "Kursi Kreator · Nikahin", fav: favScalev }, gmail: { title: "Gmail" }, scalev: { title: "Scalev", fav: favScalev } };
 const aktif = (t) => ({ ...t, active: true });
@@ -63,23 +61,15 @@ const BILAH = {
   kursi: { tabs: [aktif(TAB.kursi)], url: KURSI_URL },
   google: { tabs: [{ title: "accounts.google.com", active: true }], url: "accounts.google.com" },
   gmail: { tabs: [TAB.kursi, aktif(TAB.gmail)], url: "mail.google.com" },
-  "kursi-gmail": { tabs: [aktif(TAB.kursi), TAB.gmail], url: KURSI_URL },
-  scalev: { tabs: [TAB.kursi, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/pages" },
-  "kursi-scalev": { tabs: [aktif(TAB.kursi), TAB.gmail, TAB.scalev], url: KURSI_URL },
+  "scalev-login": { tabs: [TAB.kursi, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/login" },
+  "scalev-home": { tabs: [TAB.kursi, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/dashboard" },
+  "kursi-2": { tabs: [aktif(TAB.kursi), TAB.gmail, TAB.scalev], url: KURSI_URL },
+  "scalev-lp": { tabs: [TAB.kursi, TAB.gmail, TAB.scalev, aktif(TAB.scalev)], url: "app.scalev.com/pages" },
+  "kursi-3": { tabs: [aktif(TAB.kursi), TAB.gmail, TAB.scalev, TAB.scalev], url: KURSI_URL },
 };
-// [svg, kotak]: kotak = teks yang dicari di gambar ("teks" = kotak tulisannya, "tombol:teks" = persegi terkecil di bawahnya).
-const S = scenes;
-const ANIM = {
-  ...Object.fromEntries(Object.entries(BILAH).map(([nama, o]) => ["bilah-" + nama, [jendela(0, 0, JENDELA.w, JENDELA.h, o), { url: o.url }]])),
-  // Google Pilih akun di tab yang sama (gabung-kreator-kursi-minta).
-  google: [S["gabung-kreator-kursi-minta"].els.google.svg, { judul: "Pilih akun", nama: "Rina WO", email: SAYA.email }],
-  // Email undangan Scalev di Gmail (gabung-kreator-terima-undangan).
-  gmail: [S["gabung-kreator-terima-undangan"].base[1], { subjek: "You are invited to join Scalev", terima: "tombol:Terima Undangan" }],
-  // Landing Pages bisnis Nikahin untuk Kreator, dasbor Scalev baru (gabung-kreator-buat-halaman), di bawah bilah Chrome.
-  scalev: [`<g transform="translate(0 ${CHROME_TOP})">${S["gabung-kreator-buat-halaman"].els.lp.svg}</g>`, { buat: "tombol:+ Create Landing Page" }],
-};
+const ANIM = Object.fromEntries(Object.entries(BILAH).map(([nama, o]) => ["bilah-" + nama, [jendela(0, 0, JENDELA.w, JENDELA.h, o), { url: o.url }]]));
 const svgDoc = (markup) => `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}</style>` +
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${JENDELA.w} ${JENDELA.h}" width="${JENDELA.w}" height="${JENDELA.h}" font-family='${HURUF_ANIM}'>${PHOTO_DEFS}${markup}</svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${JENDELA.w} ${JENDELA.h}" width="${JENDELA.w}" height="${JENDELA.h}" font-family='${HURUF_ANIM}'>${markup}</svg>`;
 
 // ---- Server lokal: papan dengan alamat worker diganti /api server ini, dan gambar panduan ----
 const server = http.createServer((req, res) => {
@@ -95,10 +85,10 @@ const server = http.createServer((req, res) => {
     res.end(fs.readFileSync(PAPAN, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`));
     return;
   }
-  const anim = /^\/anim\/(.+)$/.exec(url.pathname);
-  if (anim && ANIM[anim[1]]) {
+  const anim = /^\/anim\/(.+)$/.exec(url.pathname), rep = /^\/replika\/(.+)$/.exec(url.pathname);
+  if ((anim && ANIM[anim[1]]) || (rep && REPLIKA[rep[1]])) {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    res.end(svgDoc(ANIM[anim[1]][0]));
+    res.end(anim ? svgDoc(ANIM[anim[1]][0]) : REPLIKA[rep[1]]);
     return;
   }
   res.writeHead(404); res.end();
@@ -153,7 +143,7 @@ await send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
 await send("Emulation.setTimezoneOverride", { timezoneId: "Asia/Jakarta" });
 await send("Emulation.setLocaleOverride", { locale: "id-ID" });
 await send("Emulation.setUserAgentOverride", { userAgent: UA, platform: "MacIntel" });
-const ukuran = (h) => send("Emulation.setDeviceMetricsOverride", { width: JENDELA.w, height: h, deviceScaleFactor: 2, mobile: false });
+const ukuran = (h) => send("Emulation.setDeviceMetricsOverride", { width: JENDELA.w, height: h, deviceScaleFactor: DSF, mobile: false });
 
 // Kotak elemen halaman ("pemilih" atau "pemilih|teks"; awalan "isi:" = kotak tulisannya saja, bukan selebar bloknya), px
 // CSS jendela: isi halaman mulai di y CHROME_TOP.
@@ -221,24 +211,30 @@ async function papan(name, k, spec, { sesudah, penuh } = {}) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-// 1. Gambar panduan: jendela 1440 x 900; bilah = 85 baris atas, layar = isi di bawahnya.
+// 1. Bilah atas Chrome (gambar panduan, jendela 1280 x 800, 85 baris atas).
 await ukuran(JENDELA.h);
 for (const [nama, [, spec]] of Object.entries(ANIM)) {
   await send("Page.navigate", { url: `http://127.0.0.1:${PORT}/anim/${nama}` });
   await until(`document.readyState === "complete" && !!document.querySelector("svg")`, nama);
-  const kotak = await js(`(${KOTAK_SVG})(${JSON.stringify(spec)})`);
-  const bilah = nama.startsWith("bilah-");
-  await foto(nama, bilah ? { x: 0, y: 0, width: JENDELA.w, height: CHROME_TOP } : { x: 0, y: CHROME_TOP, width: JENDELA.w, height: VIEW }, kotak);
+  await foto(nama, { x: 0, y: 0, width: JENDELA.w, height: CHROME_TOP }, await js(`(${KOTAK_SVG})(${JSON.stringify(spec)})`));
 }
 
-// 2. Papan Kursi Kreator per keadaan, isi jendela 1440 x 815.
+// 2. Replika Google, Gmail, Scalev, isi jendela 1280 x 715.
 await ukuran(VIEW);
+for (const nama of Object.keys(REPLIKA)) {
+  await send("Page.navigate", { url: `http://127.0.0.1:${PORT}/replika/${nama}` });
+  await until(`document.readyState === "complete"`, nama);
+  await foto(nama, ISI, await js(`(${KOTAK})(${JSON.stringify(KOTAK_REPLIKA[nama])})`));
+}
+
+// 3. Papan Kursi Kreator per keadaan; papan dan milikmu seluruh halaman (video menggulir ke tabel pemegang kursi).
 const KARTU = { kartu: "#me", teks: "#meText", tombol: "#me .actions .btn" };
-const STAT = { terpakai: ".stat|kursi terpakai", antre: ".stat|orang antre", kosong: ".stat|kursi kosong" };
-await papan("papan", "keluar", { ...KARTU, ...STAT, judul: "h1", minta: "#googleBtn" });
+const STAT = { terpakai: ".stat|kursi terpakai", antre: ".stat|orang antre", kosong: ".stat|kursi kosong", stats: ".stats" };
+await papan("papan", "keluar", { ...KARTU, ...STAT, judul: "h1", intro: "isi:.intro", minta: "#googleBtn", pemegang: "h2|Sedang memegang kursi", tabel: ".holders",
+  "tim": "#others" }, { penuh: true });
 await papan("antre", "antre", { ...KARTU, ...STAT, nomor: "#meText b", baris: ".queue tr.you" });
 // Undangan terkirim: hitung mundur 4:52 lalu turun satu detik per gambar (diundang-1 sampai -6).
-for (let i = 1; i <= 6; i++) {
+for (let i = 1; i <= 14; i++) {
   if (i === 1) await papan("diundang-1", "diundang", { ...KARTU, terkirim: "#meText b|Undangan terkirim", sisa: "#meText .count", gmail: "#me .actions .btn|Buka Gmail", baris: ".holders tr.you" },
     { sesudah: `globalThis.__jam = ${DIUNDANG_SAMPAI - 292e3}; new Promise((r) => setTimeout(r, 1200))` });
   else {
@@ -248,10 +244,9 @@ for (let i = 1; i <= 6; i++) {
   console.log("  sisa waktu", await js(`document.querySelector("#meText .count").textContent`));
 }
 const LINK = { kelola: "#me .more a|Kelola undangan", pasang: "#me .more a|Pasang NikahKit", keluar: "#me .more button|Keluar dari bisnis" };
-await papan("milikmu", "aktif", { ...KARTU, milikmu: "#meText b|Kursi milikmu", landing: "#me .actions .btn|Buka Landing Pages", ...LINK, baris: ".holders tr.you" });
-// Kursi dilepas: seluruh halaman, supaya video bisa menggulir sampai bagian Aturan.
-await papan("lepas", "lepas", { ...KARTU, ...STAT, belum: "#meText b|Belum memegang kursi", minta: "#me [data-ask]",
-  "judul-aturan": "h2|Aturan", aturan: "#rules", "aturan-3": "#rules li:nth-child(3)", "aturan-3-isi": "isi:#rules li:nth-child(3)" }, { penuh: true });
+await papan("milikmu", "aktif", { ...KARTU, milikmu: "#meText b|Kursi milikmu", landing: "#me .actions .btn|Buka Landing Pages", ...LINK, baris: ".holders tr.you",
+  bisa: ".holders tr.you td[data-l='Bisa digantikan']", pemegang: "h2|Sedang memegang kursi" }, { penuh: true });
+await papan("lepas", "lepas", { ...KARTU, ...STAT, belum: "#meText b|Belum memegang kursi", minta: "#me [data-ask]" });
 
 fs.writeFileSync(path.join(here, "layar.json"), JSON.stringify(manifest, null, 1) + "\n");
 ws.close(); chrome.kill(); server.close();
