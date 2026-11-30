@@ -6,6 +6,8 @@
 //   playlist <playlistId> <videoId> <posisi>   pasang / pindahkan video ke posisi (0 = pertama)
 //   keluarkan <playlistId> <videoId>           keluarkan video dari playlist
 //   subtitle-hapus <videoId>                    hapus semua jalur subtitle (teks sudah ada di dalam video)
+//   ganti <mp4> <videoLama> [--judul "..."]     unggah video baru dengan judul, deskripsi, kategori, dan tag video lama, taruh di
+//                                               posisi video lama di setiap playlist kanal, keluarkan yang lama, lalu lama → Tidak publik
 // Klien OAuth: ~/.config/nikahin/youtube-oauth-client.json (600). Token: Keychain, layanan "nikahin-youtube".
 // Batas: proyek API yang belum diaudit YouTube, video hasil `unggah` terkunci Pribadi sampai audit lolos; aplikasi OAuth
 // masih mode Testing, jadi izin perlu `masuk` ulang tiap 7 hari. Kuota 10.000 unit/hari, unggah = 1.600.
@@ -61,10 +63,13 @@ if (perintah === "masuk") {
   simpan({ refresh_token: j.refresh_token, access_token: j.access_token, kedaluwarsa: Date.now() + j.expires_in * 1e3 });
   const kanal = await api("GET", "channels", { query: { part: "snippet", mine: "true" } });
   console.log("masuk sebagai kanal:", kanal.items?.[0]?.snippet?.title);
-} else if (perintah === "unggah") {
-  const [file, judul, deskFile] = arg;
+} else if (perintah === "unggah" || perintah === "ganti") {
+  const [file, b, deskFile] = arg;
+  const lama = perintah === "ganti" ? (await api("GET", "videos", { query: { part: "snippet", id: b } })).items[0] : null;
+  if (perintah === "ganti" && !lama) throw new Error(`video lama ${b} tidak ada`);
   const ukuran = fs.statSync(file).size;
-  const meta = { snippet: { title: judul, description: fs.readFileSync(deskFile, "utf8"), categoryId: "22", defaultLanguage: "id", defaultAudioLanguage: "id" },
+  const meta = { snippet: lama ? { title: opsi("judul", lama.snippet.title), description: lama.snippet.description, categoryId: lama.snippet.categoryId, tags: lama.snippet.tags,
+      defaultLanguage: "id", defaultAudioLanguage: "id" } : { title: b, description: fs.readFileSync(deskFile, "utf8"), categoryId: "22", defaultLanguage: "id", defaultAudioLanguage: "id" },
     status: { privacyStatus: opsi("status", "public"), selfDeclaredMadeForKids: false, embeddable: true } };
   const awal = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", { method: "POST",
     headers: { authorization: `Bearer ${await akses()}`, "content-type": "application/json", "x-upload-content-type": "video/mp4", "x-upload-content-length": String(ukuran) }, body: JSON.stringify(meta) });
@@ -75,6 +80,20 @@ if (perintah === "masuk") {
   console.log("video:", v.id, "https://youtu.be/" + v.id, "status:", v.status?.privacyStatus, v.status?.uploadStatus);
   const pl = opsi("playlist");
   if (pl) await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet: { playlistId: pl, position: +opsi("posisi", 0), resourceId: { kind: "youtube#video", videoId: v.id } } } });
+  if (lama) {
+    const daftar = (await api("GET", "playlists", { query: { part: "snippet", mine: "true", maxResults: "50" } })).items || [];
+    for (const p of daftar) {
+      const ada = (await api("GET", "playlistItems", { query: { part: "snippet", playlistId: p.id, videoId: b, maxResults: "5" } })).items || [];
+      for (const it of ada) {
+        await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet: { playlistId: p.id, position: it.snippet.position, resourceId: { kind: "youtube#video", videoId: v.id } } } });
+        await api("DELETE", "playlistItems", { query: { id: it.id } });
+        console.log("playlist:", p.snippet.title, "posisi", it.snippet.position);
+      }
+    }
+    const s = (await api("GET", "videos", { query: { part: "status", id: b } })).items[0].status;
+    await api("PUT", "videos", { query: { part: "status" }, body: { id: b, status: { ...s, privacyStatus: "unlisted" } } });
+    console.log("lama:", b, "→ unlisted");
+  }
 } else if (perintah === "status") {
   const [id, status] = arg;
   const v = (await api("GET", "videos", { query: { part: "status", id } })).items[0];
