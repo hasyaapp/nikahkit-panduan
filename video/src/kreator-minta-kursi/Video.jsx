@@ -1,7 +1,7 @@
-// Video panduan "Kreator Nikahin: Minta kursi", lanskap 1920x1080 (KreatorMintaKursi). Chrome di MacBook: papan Kursi
-// Kreator = tangkapan layar asli (rekam-layar.mjs, layar.json); bilah Chrome, Pilih akun Google, email undangan Scalev, dan
-// Landing Pages Scalev (tampilan baru) = gambar animasi panduan. Garis langkah, judul, dan teks narasi di kolom kanan seperti
-// video Kirim undangan (ui/dasar.js TATA.lanskap). Waktu dijangkarkan ke kata narasi (waktu.json dari naskah.js), jadi narasi
+// Video panduan "Kreator Nikahin: Minta kursi", lanskap 1920x1080 (KreatorMintaKursi). Jendela Chrome penuh (tanpa bingkai
+// perangkat): papan Kursi Kreator = tangkapan layar asli (rekam-layar.mjs, layar.json); bilah Chrome, Pilih akun Google, email
+// undangan, dan Landing Pages (tampilan baru) = gambar animasi panduan. Garis langkah dan judul di atas, teks narasi di bawah.
+// Gaya sama dengan video Kirim undangan. Waktu dijangkarkan ke kata narasi (waktu.json dari naskah.js), jadi narasi
 // baru cukup `node alat/waktu.mjs kreator-minta-kursi` lalu render ulang; kata jangkar yang hilang langsung jadi galat.
 // ponytail: t/kotak/gabung/muncul/Pil/Selesai/Bunyi disalin dari kirim-undangan/Video.jsx; pindahkan ke ui/ saat seri
 // lain dibuat ulang dengan Remotion.
@@ -12,7 +12,6 @@ import { antara, FPS, halus, HURUF, IOS, lepas, TATA, TataLetak, useTata, WARNA 
 import { Judul } from "../ui/Judul";
 import { Kamera, useKamera } from "../ui/kamera";
 import { Ketuk } from "../ui/Ketuk";
-import mockup from "../ui/mockup.json";
 import SFX from "../ui/sfx.json";
 import { Sorot } from "../ui/Sorot";
 import { potong, Teks } from "../ui/Teks";
@@ -47,20 +46,17 @@ const gabung = (...bs) => {
 };
 const tengah = (b) => [b[0] + b[2] / 2, b[1] + b[3] / 2];
 
-// ---- MacBook Neo (public/mockup/macbook.png) dengan jendela Chrome 1440 x 900 memenuhi layarnya ----
-const [JW] = layar.jendela, BILAH = layar.bilah;
-const MB = mockup.macbook, MB_PT = MB.layar.w / JW;
-const MAC = { w: JW, h: MB.layar.h / MB_PT, x: MB.layar.x / MB_PT, y: MB.layar.y / MB_PT, r: MB.layar.r / MB_PT, bw: MB.w / MB_PT, bh: MB.h / MB_PT };
-// Kolom kanan sama dengan lanskap Kirim undangan; panggung kiri selebar MacBook utuh (TATA.lanskap.laptop), di tengah tinggi.
-const L = { ...TATA.lanskap, panggung: { x0: 60, x1: 980, y0: 60, y1: 1020 }, pusat: { x: 520, y: 540 } };
-const S0 = TATA.lanskap.laptop / MAC.bw;
-const LX = L.pusat.x - (MAC.bw * S0) / 2, LY = L.pusat.y - (MAC.bh * S0) / 2;
-const Laptop = ({ children }) => (
-  <div style={{ position: "absolute", left: LX, top: LY, width: MAC.bw, height: MAC.bh, transform: `scale(${S0})`, transformOrigin: "0 0" }}>
-    <div style={{ position: "absolute", left: MAC.bw * 0.04, right: MAC.bw * 0.04, bottom: -18, height: 90, borderRadius: "50%", background: "rgba(43,26,7,.16)", filter: "blur(28px)" }} />
-    <div style={{ position: "absolute", left: MAC.x, top: MAC.y, width: MAC.w, height: MAC.h, overflow: "hidden", borderRadius: MAC.r, background: "#fff" }}>{children}</div>
-    <Img src={staticFile("mockup/macbook.png")} style={{ position: "absolute", left: 0, top: 0, width: MAC.bw, height: MAC.bh, pointerEvents: "none" }} />
-  </div>
+// ---- Jendela Chrome 1440 x 900 penuh di panggung, tanpa bingkai perangkat (revisi founder 30 Nov): garis langkah dan
+// judul di atas, teks narasi di bawah, panggung di antaranya dengan padding. ----
+const [JW, JH] = layar.jendela, BILAH = layar.bilah;
+const MAC = { w: JW, h: JH };
+const L = { ...TATA.lanskap, langkah: { x0: 460, x1: 1460, y: 26 }, judul: { y: 92, huruf: 40 }, teks: { x0: 160, x1: 1760, y0: 938, y1: 1060, huruf: 40 },
+  panggung: { x0: 60, x1: 1860, y0: 168, y1: 912 }, pusat: { x: 960, y: 540 } };
+const S0 = (L.panggung.y1 - L.panggung.y0) / JH;
+const LX = L.pusat.x - (JW * S0) / 2, LY = L.panggung.y0;
+const Bingkai = ({ children }) => (
+  <div style={{ position: "absolute", left: LX, top: LY, width: JW, height: JH, transform: `scale(${S0})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 14,
+    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.18), 0 0 0 1.5px rgba(43,26,7,.1)" }}>{children}</div>
 );
 
 // ---- Klik dan jangkar layar ----
@@ -119,26 +115,26 @@ function Layar() {
   );
 }
 
-// ---- Kamera: [mulai, lama (detik), perbesaran, fokus x, fokus y (pt layar)]. Perbesaran 1 = MacBook utuh selebar
-// panggung; fokus dijepit di dalam MacBook, dan mulai perbesaran 1,5 di dalam layarnya (papan ketik tidak ikut tampak). ----
-const TENGAH = [MAC.bw / 2 - MAC.x, MAC.bh / 2 - MAC.y];
+// ---- Kamera: [mulai, lama (detik), perbesaran, fokus x, fokus y (pt jendela)]. Perbesaran 1 = jendela utuh setinggi
+// panggung; fokus dijepit supaya tidak lewat dari tepi jendela. ----
+const TENGAH = [JW / 2, JH / 2];
 const KAMERA = [
-  [t("papan") - 0.3, 0.7, 1.9, 560, 300],
-  [t("minta") - 0.35, 0.6, 2.2, 720, 503],
-  [MINTA_KLIK + 0.25, 0.6, 2.3, 720, 360],
-  [AKUN_KLIK + 0.25, 0.6, 2.0, 720, 560],
-  [DIUNDANG - 0.05, 0.6, 2.15, 720, 545],
-  [GMAIL_KLIK + 0.2, 0.6, 1.9, 720, 470],
-  [t("milikmu") - 0.35, 0.6, 2.2, 720, 531],
-  [LANDING_KLIK + 0.2, 0.6, 2.0, 560, 330],
-  [t("lainnya") - 0.4, 0.6, 2.5, 600, 560],
-  [t("keluar", "Klik") - 0.3, 0.6, 2.15, 720, 358],
-  [OKE_KLIK + 0.15, 0.6, 2.2, 720, 503],
-  [t("aturan") - 0.2, 0.9, 2.5, 560, 360],
+  [t("papan") - 0.3, 0.7, 1.15, 560, 300],
+  [t("minta") - 0.35, 0.6, 1.33, 720, 503],
+  [MINTA_KLIK + 0.25, 0.6, 1.4, 720, 360],
+  [AKUN_KLIK + 0.25, 0.6, 1.22, 720, 560],
+  [DIUNDANG - 0.05, 0.6, 1.3, 720, 545],
+  [GMAIL_KLIK + 0.2, 0.6, 1.15, 720, 470],
+  [t("milikmu") - 0.35, 0.6, 1.33, 720, 531],
+  [LANDING_KLIK + 0.2, 0.6, 1.22, 560, 330],
+  [t("lainnya") - 0.4, 0.6, 1.52, 600, 560],
+  [t("keluar", "Klik") - 0.3, 0.6, 1.3, 720, 358],
+  [OKE_KLIK + 0.15, 0.6, 1.33, 720, 503],
+  [t("aturan") - 0.2, 0.9, 1.52, 560, 360],
   [t("tutup") - 0.2, 0.9, 1, ...TENGAH],
 ];
-// Pudaran tepi panggung (px kanvas): 0 saat MacBook utuh, lembut saat diperbesar.
-const pudar = (k) => 90 * Math.max(0, Math.min(1, (k - 1) / 0.25));
+// Pudaran tepi panggung (px kanvas): 0 saat jendela utuh, lembut saat diperbesar.
+const pudar = (k) => 70 * Math.max(0, Math.min(1, (k - 1) / 0.15));
 function kamera(f) {
   let k = 1, [fx, fy] = TENGAH;
   for (const [mulai, lama, k2, x2, y2] of KAMERA) {
@@ -148,13 +144,12 @@ function kamera(f) {
     k += (k2 - k) * p; fx += (x2 - fx) * p; fy += (y2 - fy) * p;
   }
   const g = L.panggung, s = S0 * k, hw = (g.x1 - g.x0) / 2 / s, hh = (g.y1 - g.y0) / 2 / s, tepi = pudar(k) / s;
-  const m = Math.max(0, Math.min(1, (k - 1) / 0.5)), ke = (a, b) => a + (b - a) * m;
   const jepit = (v, lo, hi, h) => (hi - lo <= 2 * h ? (lo + hi) / 2 : Math.max(lo + h, Math.min(hi - h, v)));
-  fx = jepit(fx, ke(-MAC.x, -tepi), ke(MAC.bw - MAC.x, MAC.w + tepi), hw); fy = jepit(fy, -MAC.y, ke(MAC.bh - MAC.y, MAC.h + tepi), hh);
-  const px = LX + (MAC.x + fx) * S0, py = LY + (MAC.y + fy) * S0;
+  fx = jepit(fx, -tepi, JW + tepi, hw); fy = jepit(fy, -tepi, JH + tepi, hh);
+  const px = LX + fx * S0, py = LY + fy * S0;
   return { k, s, lihat: [fx - hw + tepi, fy - hh + tepi, fx + hw - tepi, fy + hh - tepi], transform: `translate(${L.pusat.x - k * px}px, ${L.pusat.y - k * py}px) scale(${k})` };
 }
-// Saat diperbesar keempat tepi panggung memudar, jadi layar tidak masuk ke kolom kanan.
+// Saat diperbesar keempat tepi panggung memudar, jadi layar tidak masuk ke garis langkah dan teks narasi.
 const masker = (k) => {
   const g = L.panggung, p = pudar(k);
   const v = `linear-gradient(to bottom, transparent ${g.y0 - 24}px, #000 ${g.y0 + p}px, #000 ${g.y1 - p}px, transparent ${g.y1 + 40}px)`;
@@ -223,7 +218,7 @@ function Konfirmasi() {
   return (
     <div style={{ position: "absolute", left: CF.x, top: CF.y, width: CF.w, height: CF.h, borderRadius: 12, background: "#fff", opacity: o, transform: `scale(${0.96 + 0.04 * o})`,
       transformOrigin: "50% 0", boxShadow: "0 2px 6px rgba(0,0,0,.15), 0 12px 32px rgba(0,0,0,.2)", color: "#1f1f1f" }}>
-      <div style={{ position: "absolute", left: 24, top: 22, font: `500 15px/20px ${IOS}` }}>nikahin.myscalev.com menyatakan</div>
+      <div style={{ position: "absolute", left: 24, top: 22, font: `500 15px/20px ${IOS}` }}>nikahin.id menyatakan</div>
       <div style={{ position: "absolute", left: 24, right: 24, top: 54, font: `400 14px/20px ${IOS}` }}>{PESAN_KELUAR}</div>
       <Tombol box={BATAL} teks="Batal" />
       <Tombol box={OKE} teks="Oke" utama />
@@ -303,13 +298,13 @@ export const KreatorMintaKursi = () => {
           <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: kam.transform, opacity: awal }}>
             <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - awal) * 60}px)` }}>
               <Kamera.Provider value={{ s: kam.s, lihat: kam.lihat, ukuran: [MAC.w, MAC.h] }}>
-                <Laptop>
+                <Bingkai>
                   <Layar />
                   <Konfirmasi />
                   {SOROT.map(([k, label, a, b, o], i) => <Sorot key={i} kotak={k} label={label} dari={fr(a)} sampai={fr(b)} {...o} />)}
                   {KLIK.map(([s, x, y], i) => <Ketuk key={i} x={x} y={y} pada={fr(s)} />)}
                   <Kursor />
-                </Laptop>
+                </Bingkai>
               </Kamera.Provider>
             </div>
           </div>

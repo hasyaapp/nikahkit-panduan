@@ -56,7 +56,7 @@ function api(jalur) {
 }
 
 // ---- Gambar panduan: bilah atas Chrome per tab, dan layar di luar Nikahin ----
-const KURSI_URL = "nikahin.myscalev.com/kreator-nikahin";
+const KURSI_URL = "nikahin.id/kreator-nikahin"; // domain contoh video = nikahin.id (keputusan founder 30 Nov)
 const TAB = { kursi: { title: "Kursi Kreator · Nikahin", fav: favScalev }, gmail: { title: "Gmail" }, scalev: { title: "Scalev", fav: favScalev } };
 const aktif = (t) => ({ ...t, active: true });
 const BILAH = {
