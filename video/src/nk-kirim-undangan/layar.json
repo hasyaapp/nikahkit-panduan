@@ -1,0 +1,1045 @@
+{
+ "hp": [
+  402,
+  728
+ ],
+ "sekarang": "2026-11-25T12:42:00.000Z",
+ "layar": {
+  "beranda": {
+   "kotak": {
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ]
+   }
+  },
+  "kirim-kosong": {
+   "kotak": {
+    "kirim": [
+     72.5,
+     664,
+     64,
+     58
+    ],
+    "judul": [
+     16,
+     18,
+     329,
+     28
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "kosong": [
+     0,
+     154,
+     401,
+     503
+    ]
+   }
+  },
+  "tambah-kosong": {
+   "kotak": {
+    "judul": [
+     64,
+     18,
+     329,
+     28
+    ],
+    "kolom": [
+     20,
+     100.2,
+     361,
+     180
+    ],
+    "label": [
+     20,
+     76,
+     361,
+     18.2
+    ],
+    "petunjuk": [
+     20,
+     291,
+     361,
+     68
+    ],
+    "simpan": [
+     20,
+     375,
+     137.5,
+     40
+    ],
+    "csv": [
+     165.5,
+     375,
+     114.5,
+     40
+    ]
+   }
+  },
+  "tambah-salah": {
+   "kotak": {
+    "judul": [
+     64,
+     18,
+     329,
+     28
+    ],
+    "kolom": [
+     20,
+     100.2,
+     361,
+     180
+    ],
+    "label": [
+     20,
+     76,
+     361,
+     18.2
+    ],
+    "petunjuk": [
+     20,
+     291,
+     361,
+     68
+    ],
+    "simpan": [
+     20,
+     419,
+     137.5,
+     40
+    ],
+    "csv": [
+     165.5,
+     419,
+     114.5,
+     40
+    ],
+    "kuning": [
+     20,
+     369,
+     361,
+     34
+    ]
+   },
+   "kuning": "⚠️ 1 baris tanpa nama dilewati: 081277778888."
+  },
+  "tambah-isi": {
+   "kotak": {
+    "judul": [
+     64,
+     18,
+     329,
+     28
+    ],
+    "kolom": [
+     20,
+     100.2,
+     361,
+     180
+    ],
+    "label": [
+     20,
+     76,
+     361,
+     18.2
+    ],
+    "petunjuk": [
+     20,
+     291,
+     361,
+     68
+    ],
+    "simpan": [
+     20,
+     375,
+     137.5,
+     40
+    ],
+    "csv": [
+     165.5,
+     375,
+     114.5,
+     40
+    ]
+   }
+  },
+  "daftar-toast": {
+   "kotak": {
+    "cari": [
+     20,
+     66,
+     361,
+     40
+    ],
+    "semua": [
+     20,
+     116,
+     84.5,
+     32
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "dewi": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "surya": [
+     10,
+     158,
+     381,
+     72
+    ],
+    "daftar": [
+     0,
+     154,
+     401,
+     503
+    ],
+    "belumLabel": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "toast": [
+     142.5,
+     521,
+     117,
+     48
+    ]
+   },
+   "toast": "6 tamu siap."
+  },
+  "daftar": {
+   "kotak": {
+    "cari": [
+     20,
+     66,
+     361,
+     40
+    ],
+    "semua": [
+     20,
+     116,
+     84.5,
+     32
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "dewi": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "surya": [
+     10,
+     158,
+     381,
+     72
+    ],
+    "daftar": [
+     0,
+     154,
+     401,
+     503
+    ],
+    "belumLabel": [
+     10,
+     302,
+     381,
+     72
+    ]
+   }
+  },
+  "daftar-cari": {
+   "kotak": {
+    "cari": [
+     20,
+     66,
+     361,
+     40
+    ],
+    "dewi": [
+     10,
+     158,
+     381,
+     72
+    ]
+   }
+  },
+  "chat": {
+   "kotak": {
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ],
+    "sub": [
+     44,
+     34,
+     310,
+     17
+    ],
+    "menu": [
+     356,
+     12,
+     38,
+     40
+    ],
+    "kembali": [
+     4,
+     12,
+     38,
+     40
+    ],
+    "gelembung": [
+     71.6,
+     116,
+     314.4,
+     1155.4
+    ],
+    "kartu": [
+     74.6,
+     119,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     883.4,
+     268.1,
+     36
+    ],
+    "hari": [
+     151.1,
+     80,
+     99.8,
+     24
+    ]
+   }
+  },
+  "chat-bawah": {
+   "kotak": {
+    "tpls": [
+     8,
+     72,
+     386,
+     38
+    ],
+    "status": [
+     12,
+     110,
+     378,
+     33.2
+    ],
+    "kotak": [
+     8,
+     -229.5,
+     386,
+     820
+    ],
+    "kirim": [
+     348,
+     544.5,
+     40,
+     40
+    ],
+    "periksa": [
+     16,
+     598.5,
+     370,
+     121
+    ],
+    "muslim": [
+     83,
+     72,
+     70.1,
+     30
+    ],
+    "formal": [
+     12,
+     72,
+     65,
+     30
+    ]
+   },
+   "status": "✅ Siap dikirim ke Dewi Lestari"
+  },
+  "chat-formal": {
+   "kotak": {
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ],
+    "sub": [
+     44,
+     34,
+     310,
+     17
+    ],
+    "menu": [
+     356,
+     12,
+     38,
+     40
+    ],
+    "kembali": [
+     4,
+     12,
+     38,
+     40
+    ],
+    "gelembung": [
+     71.6,
+     116,
+     314.4,
+     984.4
+    ],
+    "kartu": [
+     74.6,
+     119,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     788.4,
+     268.1,
+     36
+    ],
+    "hari": [
+     151.1,
+     80,
+     99.8,
+     24
+    ],
+    "toast": [
+     108.6,
+     592,
+     184.7,
+     48
+    ]
+   }
+  },
+  "chat-formal-bawah": {
+   "kotak": {
+    "tpls": [
+     8,
+     72,
+     386,
+     38
+    ],
+    "status": [
+     12,
+     110,
+     378,
+     33.2
+    ],
+    "kotak": [
+     8,
+     -63.5,
+     386,
+     654
+    ],
+    "kirim": [
+     348,
+     544.5,
+     40,
+     40
+    ],
+    "periksa": [
+     16,
+     598.5,
+     370,
+     121
+    ],
+    "muslim": [
+     83,
+     72,
+     70.1,
+     30
+    ],
+    "formal": [
+     12,
+     72,
+     65,
+     30
+    ]
+   }
+  },
+  "chat-hapus": {
+   "kotak": {
+    "tpls": [
+     8,
+     72,
+     386,
+     38
+    ],
+    "status": [
+     12,
+     110,
+     378,
+     51.4
+    ],
+    "kotak": [
+     8,
+     -80.3,
+     386,
+     654
+    ],
+    "kirim": [
+     348,
+     527.7,
+     40,
+     40
+    ],
+    "periksa": [
+     16,
+     581.7,
+     370,
+     138.5
+    ],
+    "muslim": [
+     83,
+     72,
+     70.1,
+     30
+    ],
+    "formal": [
+     12,
+     72,
+     65,
+     30
+    ]
+   },
+   "status": "❌ Belum bisa dikirim · [link-undangan] terhapus, tamu tidak dapat tautan undangan"
+  },
+  "chat-geser": {
+   "kotak": {
+    "tpls": [
+     8,
+     72,
+     386,
+     38
+    ],
+    "status": [
+     12,
+     110,
+     378,
+     51.4
+    ],
+    "kotak": [
+     8,
+     -80.3,
+     386,
+     654
+    ],
+    "kirim": [
+     348,
+     527.7,
+     40,
+     40
+    ],
+    "periksa": [
+     16,
+     581.7,
+     370,
+     138.5
+    ],
+    "muslim": [
+     -249,
+     72,
+     70.1,
+     30
+    ],
+    "formal": [
+     -320,
+     72,
+     65,
+     30
+    ],
+    "sisip": [
+     144.7,
+     72,
+     133.6,
+     30
+    ],
+    "nama": [
+     59.1,
+     72,
+     79.6,
+     30
+    ],
+    "pasangan": [
+     284.3,
+     72,
+     106,
+     30
+    ]
+   }
+  },
+  "chat-sisip": {
+   "kotak": {
+    "tpls": [
+     8,
+     72,
+     386,
+     38
+    ],
+    "status": [
+     12,
+     110,
+     378,
+     33.2
+    ],
+    "kotak": [
+     8,
+     -63.5,
+     386,
+     654
+    ],
+    "kirim": [
+     348,
+     544.5,
+     40,
+     40
+    ],
+    "periksa": [
+     16,
+     598.5,
+     370,
+     121
+    ],
+    "muslim": [
+     -249,
+     72,
+     70.1,
+     30
+    ],
+    "formal": [
+     -320,
+     72,
+     65,
+     30
+    ],
+    "sisip": [
+     144.7,
+     72,
+     133.6,
+     30
+    ],
+    "nama": [
+     59.1,
+     72,
+     79.6,
+     30
+    ],
+    "pasangan": [
+     284.3,
+     72,
+     106,
+     30
+    ]
+   },
+   "status": "✅ Siap dikirim ke Dewi Lestari"
+  },
+  "chat-terkirim": {
+   "kotak": {
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ],
+    "sub": [
+     44,
+     34,
+     310,
+     17
+    ],
+    "menu": [
+     356,
+     12,
+     38,
+     40
+    ],
+    "kembali": [
+     4,
+     12,
+     38,
+     40
+    ],
+    "gelembung": [
+     71.6,
+     116,
+     314.4,
+     966.4
+    ],
+    "kartu": [
+     74.6,
+     119,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     788.4,
+     268.1,
+     36
+    ],
+    "hari": [
+     128.3,
+     80,
+     145.4,
+     24
+    ],
+    "toast": [
+     100.5,
+     572,
+     201,
+     68
+    ]
+   },
+   "toast": "WhatsApp dibuka untuk Dewi Lestari."
+  },
+  "chat-terkirim-bersih": {
+   "kotak": {
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ],
+    "sub": [
+     44,
+     34,
+     310,
+     17
+    ],
+    "menu": [
+     356,
+     12,
+     38,
+     40
+    ],
+    "kembali": [
+     4,
+     12,
+     38,
+     40
+    ],
+    "gelembung": [
+     71.6,
+     116,
+     314.4,
+     966.4
+    ],
+    "kartu": [
+     74.6,
+     119,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     788.4,
+     268.1,
+     36
+    ],
+    "hari": [
+     128.3,
+     80,
+     145.4,
+     24
+    ]
+   }
+  },
+  "chat-menu": {
+   "kotak": {
+    "menu": [
+     149.1,
+     60,
+     236.9,
+     213.5
+    ],
+    "tandai": [
+     157.1,
+     186.5,
+     220.9,
+     39.5
+    ],
+    "titik": [
+     356,
+     12,
+     38,
+     40
+    ]
+   },
+   "tandai": "Tandai belum dikirim",
+   "isi": "Buka undangan tamu ini | Salin tautan | Salin pesan | Tandai belum dikirim | Hapus tamu"
+  },
+  "daftar-terkirim": {
+   "kotak": {
+    "cari": [
+     20,
+     66,
+     361,
+     40
+    ],
+    "semua": [
+     20,
+     116,
+     84.5,
+     32
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ],
+    "fab": [
+     329,
+     585,
+     56,
+     56
+    ],
+    "dewi": [
+     10,
+     302,
+     381,
+     72
+    ],
+    "surya": [
+     10,
+     158,
+     381,
+     72
+    ],
+    "daftar": [
+     0,
+     154,
+     401,
+     503
+    ],
+    "belumLabel": [
+     10,
+     302,
+     381,
+     72
+    ]
+   }
+  },
+  "daftar-belum": {
+   "kotak": {
+    "cari": [
+     20,
+     66,
+     361,
+     40
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "surya": [
+     10,
+     158,
+     381,
+     72
+    ],
+    "daftar": [
+     0,
+     154,
+     401,
+     503
+    ]
+   }
+  },
+  "surya": {
+   "kotak": {
+    "nama": [
+     44,
+     13,
+     310,
+     21
+    ],
+    "sub": [
+     44,
+     34,
+     310,
+     17
+    ],
+    "menu": [
+     356,
+     12,
+     38,
+     40
+    ],
+    "kembali": [
+     4,
+     12,
+     38,
+     40
+    ],
+    "gelembung": [
+     71.6,
+     116,
+     314.4,
+     984.4
+    ],
+    "kartu": [
+     74.6,
+     119,
+     308.4,
+     396.4
+    ],
+    "link": [
+     80.6,
+     788.4,
+     268.1,
+     36
+    ],
+    "hari": [
+     151.1,
+     80,
+     99.8,
+     24
+    ]
+   }
+  },
+  "surya-bawah": {
+   "kotak": {
+    "tpls": [
+     8,
+     72,
+     386,
+     38
+    ],
+    "status": [
+     12,
+     110,
+     378,
+     33.2
+    ],
+    "kotak": [
+     8,
+     -63.5,
+     386,
+     654
+    ],
+    "kirim": [
+     348,
+     544.5,
+     40,
+     40
+    ],
+    "periksa": [
+     16,
+     598.5,
+     370,
+     121
+    ],
+    "muslim": [
+     -249,
+     72,
+     70.1,
+     30
+    ],
+    "formal": [
+     -320,
+     72,
+     65,
+     30
+    ]
+   },
+   "status": "✅ Siap dikirim ke Keluarga Besar Surya"
+  },
+  "daftar-belum-2": {
+   "kotak": {
+    "cari": [
+     20,
+     66,
+     361,
+     40
+    ],
+    "belum": [
+     112.5,
+     116,
+     129.4,
+     32
+    ],
+    "terkirim": [
+     249.9,
+     116,
+     91,
+     32
+    ],
+    "daftar": [
+     0,
+     154,
+     401,
+     503
+    ]
+   }
+  }
+ },
+ "wa": "https://api.whatsapp.com/send?phone=6281211112222&text=Yang%20Terhormat%2C%0ABapak%2FIbu%2FSaudara%2Fi%0A*Dewi%20Lestari*%0A______%0A%0ADengan%20penuh%20kerendahan%20hati%2C%20kami%20mengundang%20Bapak%2FIbu%2FSaudara%2Fi%20untuk%20hadir%20dan%20memberikan%20doa%20restu%20pada%20acara%20pernikahan%20kami%3A%0A%0A%F0%9F%A4%8D%20Rani%20%26%20Dimas%20%F0%9F%A4%8D%0A%0A*Untuk%20melihat%20info%20acara%20lebih%20lengkap%20klik%20link%20berikut%3A*%0Ahttps%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas%3Fto%3DDewi%2BLestari%26u%3DMV5ZKW%0A%0AUndangan%20digital%20ini%20merupakan%20undangan%20resmi%20dari%20kami%20dan%20keluarga.%20Semoga%20maksud%20dan%20tujuan%20kami%20dapat%20tersampaikan.%0A%0AKami%20akan%20sangat%20senang%20dan%20berterima%20kasih%20atas%20kehadiran%20Bapak%2FIbu%2FSaudara%2Fi%20serta%20teman-teman%20di%20acara%20pernikahan%20kami.%0A%0ATerima%20kasih%20atas%20perhatian%20dan%20doanya.%0A%0AHormat%20kami%2C%0A*Keluarga%20Besar%20Kedua%20Mempelai*",
+ "pesan": "Yang Terhormat,\nBapak/Ibu/Saudara/i\n*Dewi Lestari*\n______\n\nDengan penuh kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:\n\n🤍 Rani & Dimas 🤍\n\n*Untuk melihat info acara lebih lengkap klik link berikut:*\nhttps://tokomu.myscalev.com/rani-dimas?to=Dewi+Lestari&u=MV5ZKW\n\nUndangan digital ini merupakan undangan resmi dari kami dan keluarga. Semoga maksud dan tujuan kami dapat tersampaikan.\n\nKami akan sangat senang dan berterima kasih atas kehadiran Bapak/Ibu/Saudara/i serta teman-teman di acara pernikahan kami.\n\nTerima kasih atas perhatian dan doanya.\n\nHormat kami,\n*Keluarga Besar Kedua Mempelai*",
+ "nomor": "6281211112222",
+ "waSurya": "https://api.whatsapp.com/send?text=Yang%20Terhormat%2C%0ABapak%2FIbu%2FSaudara%2Fi%0A*Keluarga%20Besar%20Surya*%0A______%0A%0ADengan%20penuh%20kerendahan%20hati%2C%20kami%20mengundang%20Bapak%2FIbu%2FSaudara%2Fi%20untuk%20hadir%20dan%20memberikan%20doa%20restu%20pada%20acara%20pernikahan%20kami%3A%0A%0A%F0%9F%A4%8D%20Rani%20%26%20Dimas%20%F0%9F%A4%8D%0A%0A*Untuk%20melihat%20info%20acara%20lebih%20lengkap%20klik%20link%20berikut%3A*%0Ahttps%3A%2F%2Ftokomu.myscalev.com%2Frani-dimas%3Fto%3DKeluarga%2BBesar%2BSurya%26u%3D8GRPTB%0A%0AUndangan%20digital%20ini%20merupakan%20undangan%20resmi%20dari%20kami%20dan%20keluarga.%20Semoga%20maksud%20dan%20tujuan%20kami%20dapat%20tersampaikan.%0A%0AKami%20akan%20sangat%20senang%20dan%20berterima%20kasih%20atas%20kehadiran%20Bapak%2FIbu%2FSaudara%2Fi%20serta%20teman-teman%20di%20acara%20pernikahan%20kami.%0A%0ATerima%20kasih%20atas%20perhatian%20dan%20doanya.%0A%0AHormat%20kami%2C%0A*Keluarga%20Besar%20Kedua%20Mempelai*",
+ "pesanSurya": "Yang Terhormat,\nBapak/Ibu/Saudara/i\n*Keluarga Besar Surya*\n______\n\nDengan penuh kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:\n\n🤍 Rani & Dimas 🤍\n\n*Untuk melihat info acara lebih lengkap klik link berikut:*\nhttps://tokomu.myscalev.com/rani-dimas?to=Keluarga+Besar+Surya&u=8GRPTB\n\nUndangan digital ini merupakan undangan resmi dari kami dan keluarga. Semoga maksud dan tujuan kami dapat tersampaikan.\n\nKami akan sangat senang dan berterima kasih atas kehadiran Bapak/Ibu/Saudara/i serta teman-teman di acara pernikahan kami.\n\nTerima kasih atas perhatian dan doanya.\n\nHormat kami,\n*Keluarga Besar Kedua Mempelai*"
+}
