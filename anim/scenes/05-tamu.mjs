@@ -291,12 +291,12 @@ function staffBody(x, y, st) {
   let s = nkHint(x, y + 12, STAFF_HINT), h;
   if (st === "code") {
     s += rect(x + 0.5, y + 24.5, w - 1, 119, { r: 8, fill: C.mutedBg, stroke: C.line }) +
-      text(x + 13, y + 51, ["Kode untuk Rina: ", { t: "K7PM3QXA", w: 700 }], { fill: C.text }) +
+      text(x + 13, y + 51, ["Kode untuk Dewi: ", { t: "K7PM3QXA", w: 700 }], { fill: C.text }) +
       nkHint(x + 13, y + 82, "Kode hanya tampil sekali. Hilang? Cabut, lalu buat baru.");
     let bx = x + 13;
     for (const l of CODE_BTNS) { s += btn(bx, y + 96, l); bx += bw(l) + 8; }
     h = 144;
-    s += text(x, y + h + 26, "Rina", { size: 14, weight: 700, fill: C.text }) + text(x, y + h + 48, "Dibuat 14 Okt 2026, 09.12", { size: 12, fill: C.faint }) +
+    s += text(x, y + h + 26, "Dewi", { size: 14, weight: 700, fill: C.text }) + text(x, y + h + 48, "Dibuat 14 Okt 2026, 09.12", { size: 12, fill: C.faint }) +
       btn(x + w - bw("Cabut", 12, 28), y + h + 10, "Cabut", { size: 12, h: 28, danger: true });
     h += 72;
   } else {
@@ -353,7 +353,7 @@ function phoneHariH() {
 // Chrome confirm dialog (450 wide, top centre of the viewport).
 const CF = 495, CONFIRM_OK = [CF + 357, 108, 72, 32];
 const confirmDlg = shadow(CF, 12, 450, 132, 12, 3) + rect(CF, 12, 450, 132, { r: 12, fill: C.white }) +
-  para(CF + 24, 48, ["Cabut kode Rina? Kodenya langsung tidak berlaku."], { size: 14, fill: C.crText, lh: 20 }) +
+  para(CF + 24, 48, ["Cabut kode Dewi? Kodenya langsung tidak berlaku."], { size: 14, fill: C.crText, lh: 20 }) +
   rect(CF + 268.5, 108.5, 79, 31, { r: 16, fill: C.white, stroke: "#c4c7c5" }) + text(CF + 308, 129, "Batal", { size: 13, weight: 500, fill: C.crBlue, anchor: "middle" }) +
   rect(...CONFIRM_OK, { r: 16, fill: C.crBlue }) + text(CF + 393, 129, "OK", { size: 13, weight: 500, fill: C.white, anchor: "middle" });
 // Chrome's download bubble (kit crDownload, 360x76) at the top right, where it hangs under the toolbar.
@@ -630,7 +630,7 @@ export const scenes = {
       open: { svg: detail({ staff: "open" }), skel: true, enter: "fade" },
       d0: { svg: detail(), skel: true, enter: "fade" },
       list: { svg: appShell() + listView(), skel: true, enter: "fade" },
-      name: text(NAME_IN[0] + 13, NAME_IN[1] + 24, "Rina", { size: 14, fill: C.strong }),
+      name: text(NAME_IN[0] + 13, NAME_IN[1] + 24, "Dewi", { size: 14, fill: C.strong }),
       phone: { svg: phoneDesk(phoneGate(), { screen: C.waWash }), skel: true, enter: "fade" },
       masuk: { svg: masukBtn(), enter: "fade" },
       dots: text(GATE_IN[0] + 14, GATE_IN[1] + 28, "••••••••", { size: 16, fill: C.waText }),
@@ -641,8 +641,8 @@ export const scenes = {
       { caption: "Di Buku Tamu, klik kartu undangan.", focus: [BX - 8, 92, BW2 + 16, 252], mark: { box: CARD0, r: 8 }, lens: { src: CARD_LENS }, at: CARD0_AT, click: true, hide: ["list"], dur: 3 },
       { caption: "Klik Staff penerima tamu di bawah ringkasan kehadiran.", focus: [BX - 8, DY.staff - 8, BW2 + 16, 136], mark: { box: STAFF, r: 8 }, lens: { src: [BX, DY.staff - 4, 360, 44] }, at: [BX + 110, DY.staff + 26], click: true, hide: ["d0"] },
       { caption: "Klik + Tambah staff. Kolom Nama staff muncul.", focus: [BX - 8, DY.staff - 8, BW2 + 16, 310], mark: TAMBAH, lens: { src: [SB.x - 8, SB.y + 74, BW2 - 18, 138], zoom: 1.5 }, at: mid(TAMBAH), click: true, hide: ["open"] },
-      { caption: "Ketik nama staff, misalnya Rina.", mark: NAME_IN, lens: { src: [SB.x - 8, NAME_IN[1] - 26, BW2 - 18, 70], zoom: 1.5 }, at: [NAME_IN[0] + 180, NAME_IN[1] + 19], show: ["name"], type: [{ id: "name", n: 4, box: [NAME_IN[0] + 13, NAME_IN[1] + 8, tw("Rina", 14) + 4, 22] }], dur: 2.8 },
-      { caption: "Klik Buat kode. Muncul Kode untuk Rina, 8 karakter.", focus: [BX - 8, SB.y + 16, BW2 + 16, 240], mark: BUAT_KODE, lens: { src: CODE_LENS, zoom: 1.5 }, at: mid(BUAT_KODE), click: true, hide: ["name", "form"], dur: 3.4 },
+      { caption: "Ketik nama staff, misalnya Dewi.", mark: NAME_IN, lens: { src: [SB.x - 8, NAME_IN[1] - 26, BW2 - 18, 70], zoom: 1.5 }, at: [NAME_IN[0] + 180, NAME_IN[1] + 19], show: ["name"], type: [{ id: "name", n: 4, box: [NAME_IN[0] + 13, NAME_IN[1] + 8, tw("Dewi", 14) + 4, 22] }], dur: 2.8 },
+      { caption: "Klik Buat kode. Muncul Kode untuk Dewi, 8 karakter.", focus: [BX - 8, SB.y + 16, BW2 + 16, 240], mark: BUAT_KODE, lens: { src: CODE_LENS, zoom: 1.5 }, at: mid(BUAT_KODE), click: true, hide: ["name", "form"], dur: 3.4 },
       { caption: "Kode hanya tampil sekali. Kirim lewat WA, Salin pesan, atau Salin kode.", mark: CODE_BAR, lens: { src: CODE_LENS, zoom: 1.5 }, at: mid(CODE_BAR), dur: 3.8 },
       { caption: "Staff membuka tautan di HP, lalu mengisi PIN atau kode staff.", focus: GATE_CARDP, mark: { box: GATE_IN, r: 8 }, lens: { src: [GX + 16, GY + 370, 358, 132] }, at: [GATE_IN[0] + 260, GATE_IN[1] + 22], show: ["phone", "masuk", "dots"], type: [{ id: "dots", n: 8, box: [GATE_IN[0] + 14, GATE_IN[1] + 11, 80, 24] }], dur: 3.6 },
       { caption: "Klik Masuk. Staff langsung masuk ke Hari-H, hanya untuk check-in.", focus: [[GX, GY, 390, 220], [GX, GY + 774, 390, 70]], mark: pill(MASUK), lens: { src: [GX, GY, 390, 128] }, at: mid(MASUK), click: true, press: "masuk", hide: ["masuk", "dots"], show: ["hariH"], dur: 3.8 },
