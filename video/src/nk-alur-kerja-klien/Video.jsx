@@ -2,7 +2,7 @@
 // kreator-minta-kursi (revisi founder 30 Nov): tanpa bingkai perangkat dan tanpa zoom, jendela Chrome 1280 x 800 penuh di
 // tengah, sebelas langkah alur (jualan/alur-dengan-klien.mdx) sebagai garis langkah di atas, judul, teks narasi di bawah.
 // Tiap langkah memakai layar asli dari video seri ini: "lp/" Pasang Landing page, "fk/" Form data klien, "pm/" Proses Pesanan
-// masuk, dan "ks/" Serahkan undangan (kreator-serahkan: pesan untuk pengantin di WhatsApp Web, Dashboard pasangan di HP; bilah
+// masuk, dan "ks/" Serahkan ke pasangan (nk-serahkan-ke-pasangan: pesan untuk pengantin di WhatsApp Web, Dashboard pasangan di HP; bilah
 // Chrome-nya diganti bilah video ini). Daftar Landing Pages dan WhatsApp pembayaran = replika dengan data contoh
 // (../nk-landing-page/rekam-layar.mjs). PIN dashboard, hari-H, dan Buka untuk semua = kartu keterangan.
 // Waktu dijangkarkan ke kata narasi (waktu.json dari naskah.js); kata jangkar yang hilang langsung jadi galat.
@@ -21,7 +21,7 @@ import { potong, Teks } from "../ui/Teks";
 import layarLp from "../nk-landing-page/layar.json";
 import layarFk from "../nk-form-data-klien/layar.json";
 import layarPm from "../nk-pesanan-masuk/layar.json";
-import layarKs from "../kreator-serahkan/layar.json";
+import layarKs from "../nk-serahkan-ke-pasangan/layar.json";
 import layar from "./layar.json";
 import waktu from "./waktu.json";
 
@@ -42,7 +42,7 @@ function t(id, kata, akhir) {
 }
 const fr = (s) => Math.round(s * FPS);
 // Layar "<video>/<nama>" = layar video lain (gambar dan kotaknya di sana).
-const LUAR = { lp: ["nk-landing-page", layarLp], fk: ["nk-form-data-klien", layarFk], pm: ["nk-pesanan-masuk", layarPm], ks: ["kreator-serahkan", layarKs] };
+const LUAR = { lp: ["nk-landing-page", layarLp], fk: ["nk-form-data-klien", layarFk], pm: ["nk-pesanan-masuk", layarPm], ks: ["nk-serahkan-ke-pasangan", layarKs] };
 const sumber = (nama) => { const m = /^(lp|fk|pm|ks)\/(.+)$/.exec(nama); return m ? [...LUAR[m[1]], m[2]] : [ASET, layar, nama]; };
 // Kotak elemen dari layar.json: px CSS jendela Chrome (y 0 = atas bilah tab), atau px CSS isi HP untuk layar HP.
 function kotak(nama, kunci) {
@@ -82,7 +82,7 @@ const Ponsel = ({ children, o, url }) => (
 const TERBIT_KLIK = t("l7", "Terbitkan") + 0.1, NAMA_KLIK = t("l5", "nama") + 0.1;
 
 // ---- Urutan layar: [detik, gambar, bilah Chrome (layar HP: alamat di bilah HP), efek masuk] ----
-const URL_LP = "tokomu.myscalev.com/rina-wo", URL_F = "nikahin.id/order?k=rinawo27", URL_D = "nikahin.id/dashboard";
+const URL_LP = "tokomu.myscalev.com/rina-wo", URL_F = "nikahin.id/order?k=rinawo27", URL_D = "tokomu.myscalev.com/kelola";
 const LAYAR = [
   [0, "lp/landing-atas", "lp/landing"],
   [t("persiapan", "Profil") - 0.3, "lp/mk-terisi", "lp/studio", "tab"],
