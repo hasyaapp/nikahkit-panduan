@@ -132,6 +132,12 @@ if (perintah === "masuk") {
     for (const v of await semua("playlistItems", { part: "snippet,status", playlistId: p.id }))
       console.log(String(v.snippet.position).padStart(3), v.snippet.resourceId.videoId, (v.status?.privacyStatus || "?").padEnd(8), v.snippet.title);
   }
+} else if (perintah === "playlist-baru") {
+  // playlist-baru <judul> <deskripsi> <videoId...>: buat playlist Publik lalu isi berurutan.
+  const [judul, deskripsi, ...ids] = arg;
+  const p = await api("POST", "playlists", { query: { part: "snippet,status" }, body: { snippet: { title: judul, description: deskripsi, defaultLanguage: "id" }, status: { privacyStatus: "public" } } });
+  for (const [i, id] of ids.entries()) await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet: { playlistId: p.id, position: i, resourceId: { kind: "youtube#video", videoId: id } } } });
+  console.log("playlist:", p.id, judul, ids.length, "video");
 } else {
   console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
 }
