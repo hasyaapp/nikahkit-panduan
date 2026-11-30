@@ -15,6 +15,9 @@ import { DURASI as DURASI_KOMISI, KreatorKomisi } from "./kreator-komisi/Video";
 import { DURASI as DURASI_DASHBOARD_HP, KreatorDashboardHp } from "./kreator-dashboard-hp/Video";
 import { DURASI as DURASI_LANDING, KreatorLanding } from "./kreator-landing/Video";
 import { DURASI as DURASI_KLIEN_BAYAR, KreatorKlienBayar } from "./kreator-klien-bayar/Video";
+import { DURASI as DURASI_BUKU_TAMU, KreatorBukuTamu } from "./kreator-buku-tamu/Video";
+import { DURASI as DURASI_TERBITKAN, KreatorTerbitkan } from "./kreator-terbitkan/Video";
+import { DURASI as DURASI_SERAHKAN, KreatorSerahkan } from "./kreator-serahkan/Video";
 
 export const Root = () => (
   <>
@@ -33,5 +36,8 @@ export const Root = () => (
     <Composition id="KreatorDashboardHp" component={KreatorDashboardHp} durationInFrames={DURASI_DASHBOARD_HP} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorLanding" component={KreatorLanding} durationInFrames={DURASI_LANDING} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorKlienBayar" component={KreatorKlienBayar} durationInFrames={DURASI_KLIEN_BAYAR} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorBukuTamu" component={KreatorBukuTamu} durationInFrames={DURASI_BUKU_TAMU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorTerbitkan" component={KreatorTerbitkan} durationInFrames={DURASI_TERBITKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorSerahkan" component={KreatorSerahkan} durationInFrames={DURASI_SERAHKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
