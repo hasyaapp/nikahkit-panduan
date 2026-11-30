@@ -187,6 +187,7 @@ const JUDUL = [
   [t("silang"), 3, "Tanda silang"],
   [t("custom"), 3, "Request desain custom"],
   [t("habis"), 3, "Saat masa aktif habis"],
+  [t("catatan"), 3, "Catatan di bawah tabel"],
   [t("pilih"), 4, "Klik Pilih"],
   [t("tutup"), 5, "Selesai!"],
 ];

@@ -15,6 +15,7 @@ export const NASKAH = [
   ["tahunan", "Tahunan, Rp349.000 setahun, ditandai Paling hemat."],
   ["sekali", "Dan Sekali Bayar, Rp799.000, tanpa perlu diperpanjang."],
   ["sama", "Di semua paket, jumlah undangan tanpa batas, dan kamu dapat editor NikahKit, buku tamu digital, PIN dashboard, dan semua template."],
+  ["silang", "Tanda silang berarti fiturnya tidak ada. Kode staff penerima tamu, impor tamu dari CSV, dan undangan khusus tidak ada di Bulanan."],
   ["custom", "Gulir ke bawah. Baris Custom menunjukkan berapa kali kamu bisa request desain: 1, 15, atau 50 kali."],
   ["habis", "Baris terakhir menjelaskan saat masa aktif habis. Bulanan dan Tahunan dapat tenggang tujuh hari, dan undangan tetap tampil."],
   ["catatan", "Catatan di bawah tabel: harganya belum termasuk biaya layanan Scalev, dan sisa masa aktif tetap dihitung saat kamu memperpanjang."],
