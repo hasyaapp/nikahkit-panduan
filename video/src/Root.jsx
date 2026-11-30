@@ -31,6 +31,8 @@ import { DURASI as DURASI_NK_KENALI_EDITOR, NkKenaliEditor } from "./nk-kenali-e
 import { DURASI as DURASI_NK_PILIH_TEMPLATE, NkPilihTemplate } from "./nk-pilih-template/Video";
 import { DURASI as DURASI_NK_IZIN_DOMAIN, NkIzinDomain } from "./nk-izin-domain/Video";
 import { DURASI as DURASI_NK_DASHBOARD_PENGANTIN, NkDashboardPengantin } from "./nk-dashboard-pengantin/Video";
+import { DURASI as DURASI_NK_KIRIM_UNDANGAN, NkKirimUndangan } from "./nk-kirim-undangan/Video";
+import { DURASI as DURASI_PANDUAN_PASANGAN, PanduanPasanganDashboard } from "./panduan-pasangan-dashboard/Video";
 import { DURASI as DURASI_NK_BAGIKAN_UNDANGAN, NkBagikanUndangan } from "./nk-bagikan-undangan/Video";
 import { DURASI as DURASI_NK_PASANG_DASHBOARD, NkPasangDashboard } from "./nk-pasang-dashboard/Video";
 import { DURASI as DURASI_NK_PIN_DASHBOARD, NkPinDashboard } from "./nk-pin-dashboard/Video";
@@ -53,6 +55,8 @@ import { DURASI as DURASI_NK_MASUK_GOOGLE, NkMasukGoogle } from "./nk-masuk-goog
 import { DURASI as DURASI_NK_PILIH_PAKET, NkPilihPaket } from "./nk-pilih-paket/Video";
 import { DURASI as DURASI_NK_BAYAR_MEMBERSHIP, NkBayarMembership } from "./nk-bayar-membership/Video";
 import { DURASI as DURASI_NK_GAYA, NkGaya } from "./nk-gaya/Video";
+import { DURASI as DURASI_PANDUAN_MEMBER_NIKAHKIT, PanduanMemberNikahkit } from "./panduan-member-nikahkit/Video";
+import { DURASI as DURASI_PANDUAN_MEMBER_JUALAN, PanduanMemberJualan } from "./panduan-member-jualan/Video";
 
 export const Root = () => (
   <>
@@ -87,6 +91,8 @@ export const Root = () => (
     <Composition id="NkPilihTemplate" component={NkPilihTemplate} durationInFrames={DURASI_NK_PILIH_TEMPLATE} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkIzinDomain" component={NkIzinDomain} durationInFrames={DURASI_NK_IZIN_DOMAIN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkDashboardPengantin" component={NkDashboardPengantin} durationInFrames={DURASI_NK_DASHBOARD_PENGANTIN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkKirimUndangan" component={NkKirimUndangan} durationInFrames={DURASI_NK_KIRIM_UNDANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PanduanPasanganDashboard" component={PanduanPasanganDashboard} durationInFrames={DURASI_PANDUAN_PASANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkBagikanUndangan" component={NkBagikanUndangan} durationInFrames={DURASI_NK_BAGIKAN_UNDANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkPasangDashboard" component={NkPasangDashboard} durationInFrames={DURASI_NK_PASANG_DASHBOARD} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkPinDashboard" component={NkPinDashboard} durationInFrames={DURASI_NK_PIN_DASHBOARD} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
@@ -109,5 +115,7 @@ export const Root = () => (
     <Composition id="NkPilihPaket" component={NkPilihPaket} durationInFrames={DURASI_NK_PILIH_PAKET} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkBayarMembership" component={NkBayarMembership} durationInFrames={DURASI_NK_BAYAR_MEMBERSHIP} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkGaya" component={NkGaya} durationInFrames={DURASI_NK_GAYA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PanduanMemberNikahkit" component={PanduanMemberNikahkit} durationInFrames={DURASI_PANDUAN_MEMBER_NIKAHKIT} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PanduanMemberJualan" component={PanduanMemberJualan} durationInFrames={DURASI_PANDUAN_MEMBER_JUALAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
