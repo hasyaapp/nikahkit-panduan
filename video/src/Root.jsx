@@ -13,6 +13,8 @@ import { DURASI as DURASI_BUAT_HALAMAN, KreatorBuatHalaman } from "./kreator-bua
 import { DURASI as DURASI_MASUK, KreatorMasuk } from "./kreator-masuk/Video";
 import { DURASI as DURASI_KOMISI, KreatorKomisi } from "./kreator-komisi/Video";
 import { DURASI as DURASI_DASHBOARD_HP, KreatorDashboardHp } from "./kreator-dashboard-hp/Video";
+import { DURASI as DURASI_TEMPLATE, KreatorTemplate } from "./kreator-template/Video";
+import { DURASI as DURASI_ISI_PESANAN, KreatorIsiPesanan } from "./kreator-isi-pesanan/Video";
 import { DURASI as DURASI_LANDING, KreatorLanding } from "./kreator-landing/Video";
 import { DURASI as DURASI_KLIEN_BAYAR, KreatorKlienBayar } from "./kreator-klien-bayar/Video";
 import { DURASI as DURASI_BUKU_TAMU, KreatorBukuTamu } from "./kreator-buku-tamu/Video";
@@ -34,6 +36,8 @@ export const Root = () => (
     <Composition id="KreatorMasuk" component={KreatorMasuk} durationInFrames={DURASI_MASUK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorKomisi" component={KreatorKomisi} durationInFrames={DURASI_KOMISI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorDashboardHp" component={KreatorDashboardHp} durationInFrames={DURASI_DASHBOARD_HP} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorTemplate" component={KreatorTemplate} durationInFrames={DURASI_TEMPLATE} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorIsiPesanan" component={KreatorIsiPesanan} durationInFrames={DURASI_ISI_PESANAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorLanding" component={KreatorLanding} durationInFrames={DURASI_LANDING} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorKlienBayar" component={KreatorKlienBayar} durationInFrames={DURASI_KLIEN_BAYAR} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorBukuTamu" component={KreatorBukuTamu} durationInFrames={DURASI_BUKU_TAMU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
