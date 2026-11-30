@@ -113,6 +113,12 @@ if (perintah === "masuk") {
   const items = (await api("GET", "captions", { query: { part: "snippet", videoId: arg[0] } })).items || [];
   for (const c of items) await api("DELETE", "captions", { query: { id: c.id } }).catch((e) => console.log("lewat", c.snippet.trackKind, e.message.slice(0, 120)));
   console.log("jalur subtitle:", items.map((c) => `${c.snippet.language}/${c.snippet.trackKind}`).join(", ") || "tidak ada");
+} else if (perintah === "judul") {
+  // judul <videoId> <judul baru>: ganti judul saja (kategori wajib ikut dikirim API).
+  const [id, judul] = arg;
+  const v = (await api("GET", "videos", { query: { part: "snippet", id } })).items[0];
+  await api("PUT", "videos", { query: { part: "snippet" }, body: { id, snippet: { ...v.snippet, title: judul } } });
+  console.log(id, "→", judul);
 } else if (perintah === "daftar") {
   // Unggahan terbaru kanal (paling baru dulu): id, status, judul; untuk mencari unggahan ganda.
   const up = (await api("GET", "channels", { query: { part: "contentDetails", mine: "true" } })).items[0].contentDetails.relatedPlaylists.uploads;
