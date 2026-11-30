@@ -124,6 +124,14 @@ if (perintah === "masuk") {
   const up = (await api("GET", "channels", { query: { part: "contentDetails", mine: "true" } })).items[0].contentDetails.relatedPlaylists.uploads;
   const it = (await api("GET", "playlistItems", { query: { part: "snippet,status", playlistId: up, maxResults: arg[0] || "30" } })).items || [];
   for (const v of it) console.log(v.snippet.resourceId.videoId, v.status.privacyStatus.padEnd(8), v.snippet.publishedAt.slice(0, 16), v.snippet.title);
+} else if (perintah === "isi-playlist") {
+  // Semua playlist kanal beserta isinya: posisi, id, status video, judul; untuk merapikan urutan dan mencari video Tidak publik.
+  const semua = async (jalur, query) => { let out = [], page; do { const j = await api("GET", jalur, { query: { ...query, maxResults: "50", ...(page ? { pageToken: page } : {}) } }); out = out.concat(j.items || []); page = j.nextPageToken; } while (page); return out; };
+  for (const p of await semua("playlists", { part: "snippet,status", mine: "true" })) {
+    console.log(`\n# ${p.snippet.title} (${p.id}, ${p.status.privacyStatus})`);
+    for (const v of await semua("playlistItems", { part: "snippet,status", playlistId: p.id }))
+      console.log(String(v.snippet.position).padStart(3), v.snippet.resourceId.videoId, (v.status?.privacyStatus || "?").padEnd(8), v.snippet.title);
+  }
 } else {
   console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
 }
