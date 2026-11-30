@@ -8,8 +8,11 @@ import { DURASI as DURASI_MINTA_KURSI, KreatorMintaKursi } from "./kreator-minta
 import { DURASI as DURASI_TERIMA_UNDANGAN, KreatorTerimaUndangan } from "./kreator-terima-undangan/Video";
 import { DURASI as DURASI_BERGABUNG, KreatorBergabung } from "./kreator-bergabung/Video";
 import { DURASI as DURASI_TEMPLATE_CANVA, KreatorTemplateCanva } from "./kreator-template-canva/Video";
+import { DURASI as DURASI_PROFIL_MEREK, KreatorProfilMerek } from "./kreator-profil-merek/Video";
 import { DURASI as DURASI_BUAT_HALAMAN, KreatorBuatHalaman } from "./kreator-buat-halaman/Video";
 import { DURASI as DURASI_MASUK, KreatorMasuk } from "./kreator-masuk/Video";
+import { DURASI as DURASI_LANDING, KreatorLanding } from "./kreator-landing/Video";
+import { DURASI as DURASI_KLIEN_BAYAR, KreatorKlienBayar } from "./kreator-klien-bayar/Video";
 
 export const Root = () => (
   <>
@@ -21,7 +24,10 @@ export const Root = () => (
     <Composition id="KreatorTerimaUndangan" component={KreatorTerimaUndangan} durationInFrames={DURASI_TERIMA_UNDANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorBergabung" component={KreatorBergabung} durationInFrames={DURASI_BERGABUNG} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorTemplateCanva" component={KreatorTemplateCanva} durationInFrames={DURASI_TEMPLATE_CANVA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorProfilMerek" component={KreatorProfilMerek} durationInFrames={DURASI_PROFIL_MEREK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorBuatHalaman" component={KreatorBuatHalaman} durationInFrames={DURASI_BUAT_HALAMAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorMasuk" component={KreatorMasuk} durationInFrames={DURASI_MASUK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorLanding" component={KreatorLanding} durationInFrames={DURASI_LANDING} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorKlienBayar" component={KreatorKlienBayar} durationInFrames={DURASI_KLIEN_BAYAR} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
