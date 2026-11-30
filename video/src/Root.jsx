@@ -20,6 +20,39 @@ import { DURASI as DURASI_KLIEN_BAYAR, KreatorKlienBayar } from "./kreator-klien
 import { DURASI as DURASI_BUKU_TAMU, KreatorBukuTamu } from "./kreator-buku-tamu/Video";
 import { DURASI as DURASI_TERBITKAN, KreatorTerbitkan } from "./kreator-terbitkan/Video";
 import { DURASI as DURASI_SERAHKAN, KreatorSerahkan } from "./kreator-serahkan/Video";
+import { DURASI as DURASI_PANDUAN_KREATOR, PanduanKreatorNikahin } from "./panduan-kreator-nikahin/Video";
+import { DURASI as DURASI_NK_TERBITKAN_CEK_HP, NkTerbitkanCekHp } from "./nk-terbitkan-cek-hp/Video";
+import { DURASI as DURASI_NK_DOMAIN_SENDIRI, NkDomainSendiri } from "./nk-domain-sendiri/Video";
+import { DURASI as DURASI_NK_PROFIL_MEREK, NkProfilMerek } from "./nk-profil-merek/Video";
+import { DURASI as DURASI_NK_STAFF_PENERIMA_TAMU, NkStaffPenerimaTamu } from "./nk-staff-penerima-tamu/Video";
+import { DURASI as DURASI_NK_MUSIK, NkMusik } from "./nk-musik/Video";
+import { DURASI as DURASI_NK_LAPISAN, NkLapisan } from "./nk-lapisan/Video";
+import { DURASI as DURASI_NK_KENALI_EDITOR, NkKenaliEditor } from "./nk-kenali-editor/Video";
+import { DURASI as DURASI_NK_PILIH_TEMPLATE, NkPilihTemplate } from "./nk-pilih-template/Video";
+import { DURASI as DURASI_NK_IZIN_DOMAIN, NkIzinDomain } from "./nk-izin-domain/Video";
+import { DURASI as DURASI_NK_DASHBOARD_PENGANTIN, NkDashboardPengantin } from "./nk-dashboard-pengantin/Video";
+import { DURASI as DURASI_NK_BAGIKAN_UNDANGAN, NkBagikanUndangan } from "./nk-bagikan-undangan/Video";
+import { DURASI as DURASI_NK_PASANG_DASHBOARD, NkPasangDashboard } from "./nk-pasang-dashboard/Video";
+import { DURASI as DURASI_NK_PIN_DASHBOARD, NkPinDashboard } from "./nk-pin-dashboard/Video";
+import { DURASI as DURASI_NK_SERAHKAN_KE_PASANGAN, NkSerahkanKePasangan } from "./nk-serahkan-ke-pasangan/Video";
+import { DURASI as DURASI_NK_HARI_H, NkHariH } from "./nk-hari-h/Video";
+import { DURASI as DURASI_NK_ISI_MEMPELAI_ACARA, NkIsiMempelaiAcara } from "./nk-isi-mempelai-acara/Video";
+import { DURASI as DURASI_NK_ISI_CERITA_GALERI, NkIsiCeritaGaleri } from "./nk-isi-cerita-galeri/Video";
+import { DURASI as DURASI_NK_ISI_RSVP_HADIAH, NkIsiRsvpHadiah } from "./nk-isi-rsvp-hadiah/Video";
+import { DURASI as DURASI_NK_FOTO_DAN_MEDIA, NkFotoDanMedia } from "./nk-foto-dan-media/Video";
+import { DURASI as DURASI_NK_HUBUNGKAN_SCALEV, NkHubungkanScalev } from "./nk-hubungkan-scalev/Video";
+import { DURASI as DURASI_NK_BUAT_HALAMAN, NkBuatHalaman } from "./nk-buat-halaman/Video";
+import { DURASI as DURASI_NK_SIMPAN_TERBITKAN, NkSimpanTerbitkan } from "./nk-simpan-terbitkan/Video";
+import { DURASI as DURASI_NK_UBAH_SLUG, NkUbahSlug } from "./nk-ubah-slug/Video";
+import { DURASI as DURASI_NK_LANDING_PAGE, NkLandingPage } from "./nk-landing-page/Video";
+import { DURASI as DURASI_NK_FORM_DATA_KLIEN, NkFormDataKlien } from "./nk-form-data-klien/Video";
+import { DURASI as DURASI_NK_PESANAN_MASUK, NkPesananMasuk } from "./nk-pesanan-masuk/Video";
+import { DURASI as DURASI_NK_ALUR_KERJA_KLIEN, NkAlurKerjaKlien } from "./nk-alur-kerja-klien/Video";
+import { DURASI as DURASI_NK_PASANG_EKSTENSI, NkPasangEkstensi } from "./nk-pasang-ekstensi/Video";
+import { DURASI as DURASI_NK_MASUK_GOOGLE, NkMasukGoogle } from "./nk-masuk-google/Video";
+import { DURASI as DURASI_NK_PILIH_PAKET, NkPilihPaket } from "./nk-pilih-paket/Video";
+import { DURASI as DURASI_NK_BAYAR_MEMBERSHIP, NkBayarMembership } from "./nk-bayar-membership/Video";
+import { DURASI as DURASI_NK_GAYA, NkGaya } from "./nk-gaya/Video";
 
 export const Root = () => (
   <>
@@ -43,5 +76,38 @@ export const Root = () => (
     <Composition id="KreatorBukuTamu" component={KreatorBukuTamu} durationInFrames={DURASI_BUKU_TAMU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorTerbitkan" component={KreatorTerbitkan} durationInFrames={DURASI_TERBITKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorSerahkan" component={KreatorSerahkan} durationInFrames={DURASI_SERAHKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PanduanKreatorNikahin" component={PanduanKreatorNikahin} durationInFrames={DURASI_PANDUAN_KREATOR} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkTerbitkanCekHp" component={NkTerbitkanCekHp} durationInFrames={DURASI_NK_TERBITKAN_CEK_HP} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkDomainSendiri" component={NkDomainSendiri} durationInFrames={DURASI_NK_DOMAIN_SENDIRI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkProfilMerek" component={NkProfilMerek} durationInFrames={DURASI_NK_PROFIL_MEREK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkStaffPenerimaTamu" component={NkStaffPenerimaTamu} durationInFrames={DURASI_NK_STAFF_PENERIMA_TAMU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkMusik" component={NkMusik} durationInFrames={DURASI_NK_MUSIK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkLapisan" component={NkLapisan} durationInFrames={DURASI_NK_LAPISAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkKenaliEditor" component={NkKenaliEditor} durationInFrames={DURASI_NK_KENALI_EDITOR} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPilihTemplate" component={NkPilihTemplate} durationInFrames={DURASI_NK_PILIH_TEMPLATE} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkIzinDomain" component={NkIzinDomain} durationInFrames={DURASI_NK_IZIN_DOMAIN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkDashboardPengantin" component={NkDashboardPengantin} durationInFrames={DURASI_NK_DASHBOARD_PENGANTIN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkBagikanUndangan" component={NkBagikanUndangan} durationInFrames={DURASI_NK_BAGIKAN_UNDANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPasangDashboard" component={NkPasangDashboard} durationInFrames={DURASI_NK_PASANG_DASHBOARD} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPinDashboard" component={NkPinDashboard} durationInFrames={DURASI_NK_PIN_DASHBOARD} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkSerahkanKePasangan" component={NkSerahkanKePasangan} durationInFrames={DURASI_NK_SERAHKAN_KE_PASANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkHariH" component={NkHariH} durationInFrames={DURASI_NK_HARI_H} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkIsiMempelaiAcara" component={NkIsiMempelaiAcara} durationInFrames={DURASI_NK_ISI_MEMPELAI_ACARA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkIsiCeritaGaleri" component={NkIsiCeritaGaleri} durationInFrames={DURASI_NK_ISI_CERITA_GALERI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkIsiRsvpHadiah" component={NkIsiRsvpHadiah} durationInFrames={DURASI_NK_ISI_RSVP_HADIAH} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkFotoDanMedia" component={NkFotoDanMedia} durationInFrames={DURASI_NK_FOTO_DAN_MEDIA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkHubungkanScalev" component={NkHubungkanScalev} durationInFrames={DURASI_NK_HUBUNGKAN_SCALEV} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkBuatHalaman" component={NkBuatHalaman} durationInFrames={DURASI_NK_BUAT_HALAMAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkSimpanTerbitkan" component={NkSimpanTerbitkan} durationInFrames={DURASI_NK_SIMPAN_TERBITKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkUbahSlug" component={NkUbahSlug} durationInFrames={DURASI_NK_UBAH_SLUG} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkLandingPage" component={NkLandingPage} durationInFrames={DURASI_NK_LANDING_PAGE} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkFormDataKlien" component={NkFormDataKlien} durationInFrames={DURASI_NK_FORM_DATA_KLIEN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPesananMasuk" component={NkPesananMasuk} durationInFrames={DURASI_NK_PESANAN_MASUK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkAlurKerjaKlien" component={NkAlurKerjaKlien} durationInFrames={DURASI_NK_ALUR_KERJA_KLIEN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPasangEkstensi" component={NkPasangEkstensi} durationInFrames={DURASI_NK_PASANG_EKSTENSI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkMasukGoogle" component={NkMasukGoogle} durationInFrames={DURASI_NK_MASUK_GOOGLE} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPilihPaket" component={NkPilihPaket} durationInFrames={DURASI_NK_PILIH_PAKET} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkBayarMembership" component={NkBayarMembership} durationInFrames={DURASI_NK_BAYAR_MEMBERSHIP} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkGaya" component={NkGaya} durationInFrames={DURASI_NK_GAYA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
