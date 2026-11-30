@@ -1,0 +1,37 @@
+// Naskah narasi "NikahKit: Atur warna, huruf, dan bentuk", gaya awam dan berurutan seperti kreator-minta-kursi, untuk member
+// (bisnis Scalev sendiri). Dicocokkan dengan adegan editor-gaya-palet, -warna, -huruf, -font, -bentuk
+// (panduan/anim/scenes/04-editor-gaya.mjs) dan panduan/docs/editor/gaya.mdx. Satu baris = satu kalimat; id dipakai Video.jsx
+// dan waktu.json. Kalimat diubah? Buat ulang narasinya (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs nk-gaya`.
+export const NASKAH = [
+  ["buka", "Halo. Di video ini kamu mengatur tampilan undanganmu: warna, huruf, dan bentuk."],
+  ["aman", "Tenang, isi undanganmu tidak ikut berubah."],
+  ["syarat", "Sebelum mulai, buka tab NikahKit di editor Scalev. Template harus sudah terpasang, di contoh ini Kencana."],
+  ["gaya", "Klik Gaya di lajur kiri. Ada tiga tab: Warna, Huruf, dan Bentuk."],
+  ["palet", "Cara termudah: pakai palet siap pakai, yaitu lima warna yang serasi dan tetap mudah dibaca."],
+  ["gulir", "Gulir ke bawah. Paling atas ada palet asli template, berlabel Bawaan Kencana."],
+  ["terakota", "Klik satu palet, misalnya Terakota. Pratinjau di kanan langsung berganti warna."],
+  ["custom", "Ingin warna sendiri, misalnya sama dengan seragam keluarga? Pakai bagian Custom."],
+  ["lima", "Ada lima warna: Latar, Kartu, Judul, Teks, dan Aksen untuk tombol dan hiasan."],
+  ["klik", "Klik kotak warna di kiri Aksen. Pemilih warna Chrome terbuka."],
+  ["pilih", "Geser titiknya, atau ketik kode warna, lalu tutup pemilihnya."],
+  ["dipakai", "Kode barunya tampil di kanan, dan Custom diberi tanda dipakai."],
+  ["kontras", "Muncul tulisan Kurang kontras? Artinya tulisan jadi susah dibaca."],
+  ["hp", "Padahal tamu sering membuka undangan di HP, di bawah sinar matahari. Pilih warna lain sampai peringatannya hilang."],
+  ["kembali", "Atau klik Kembali ke palet bawaan untuk membuang warna Custom."],
+  ["huruf", "Sekarang, klik tab Huruf."],
+  ["besar", "Di Ukuran teks, klik Besar kalau tamumu banyak orang tua."],
+  ["pasangan", "Gulir ke Pasangan font, lalu klik yang kamu suka, misalnya Romantis."],
+  ["romantis", "Nama Rani dan Dimas di pratinjau ikut berganti."],
+  ["tebal", "Di Ketebalan teks, kamu juga bisa memilih Tebal."],
+  ["gf", "Ingin font lain? Klik Buka Google Fonts, situsnya terbuka di tab baru."],
+  ["salin", "Klik fontnya, misalnya Playfair Display, lalu salin alamat halamannya dari kolom alamat Chrome."],
+  ["tempel", "Kembali ke tab Scalev, lalu tempel di kolom Font judul dan nama."],
+  ["periksa", "Nama fontnya tampil di label kolom. Tunggu sampai tulisan Memeriksa ketebalan hilang."],
+  ["jadi", "Nama mempelai kini memakai font itu. Berubah pikiran? Klik Kembali ke pasangan bawaan."],
+  ["bentuk", "Terakhir, klik tab Bentuk."],
+  ["lembut", "Bentuk mengatur sudut tombol, kartu, dan bingkai foto. Klik Lembut, sudutnya jadi membulat."],
+  ["gerak", "Di Gerak, pilih cara bagian undangan muncul saat digulir. Hidup paling terasa."],
+  ["titik", "Tab yang diubah diberi titik kecil. Klik Kembalikan untuk kembali ke gaya asli template."],
+  ["simpan", "Penting: perubahan ini baru tersimpan setelah kamu klik Simpan di kanan atas editor Scalev."],
+  ["tutup", "Selesai. Undanganmu kini punya gaya pilihanmu sendiri."],
+].map(([id, text]) => ({ id, text }));
