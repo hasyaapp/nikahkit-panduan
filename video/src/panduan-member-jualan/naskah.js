@@ -1,0 +1,38 @@
+// Naskah narasi "Member NikahKit: Landing page dan Pesanan masuk" (seri panduan-member-jualan di series.json), pengganti video
+// YouTube lama. Ringkasan video member 28 sampai 32 sesuai urutan playlist Panduan Member NikahKit (Profil merek, Landing page,
+// Form data klien, Pesanan masuk, Alur kerja dengan klien); fakta dan label dari naskah video nk-* dan panduan jualan/*.mdx.
+// Satu baris = satu kalimat; id dipakai adegan (Video.jsx) dan waktu.json (waktu.mjs). Kalimat diubah? Buat ulang narasinya
+// (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs panduan-member-jualan`.
+export const NASKAH = [
+  ["buka", "Halo, member NikahKit. Ini ringkasan cara menjual undangan dengan NikahKit, dari Profil merek dan Landing page sampai pesanan klien menjadi undangan."],
+  ["alur", "Garis besarnya begini: isi Profil merek, pasang Landing page, terima data klien lewat form, lalu ubah pesanan menjadi undangan dengan satu klik."],
+  ["profil", "Mulai dari Profil merek. Isinya dipakai Landing page: nama bisnis dan logomu di bagian atas, paket dan harga, serta tombol Tanya lewat WhatsApp yang mengarah ke nomormu."],
+  ["kaki", "Undangan baru yang kamu buat juga memakai nama dan WhatsApp ini di Kaki Halaman, jadi tamu yang tertarik bisa memesan darimu."],
+  ["buka-profil", "Di tab NikahKit, klik Template, lalu kategori Marketing. Kotak Profil merek ada paling atas."],
+  ["isi-profil", "Nama bisnis dan nomor WhatsApp sudah terisi dari bisnis Scalev-mu. Periksa keduanya, lalu pasang logo kalau ada."],
+  ["paket", "Yang wajib adalah paket. Isi nama paket dan harganya, misalnya Undangan Digital, seratus lima puluh ribu. Paling banyak tiga paket."],
+  ["simpan-profil", "Klik Simpan profil sampai labelnya berubah menjadi Terisi. Cukup sekali, lalu dipakai di semua halamanmu."],
+  ["ubah", "Kalau nanti harga berubah, ubah di kotak yang sama. Landing page yang sudah terpasang akan menawarkan Perbarui halaman ini."],
+  ["landing", "Berikutnya, Landing page, yaitu halaman jualan undangan atas nama bisnismu. Klien melihat desain, paket, dan harga, lalu mengisi form pesanan."],
+  ["halaman", "Pasang di halaman HTML baru yang kosong, misalnya Landing Rina WO, karena Landing page mengganti seluruh isi halaman."],
+  ["kartu", "Di Marketing ada Landing Klasik, Landing Etalase, dan Landing Langit. Isinya sama, hanya tampilannya yang berbeda. Klik Landing Klasik, lalu Pasang."],
+  ["hasil", "Pratinjau berubah menjadi halaman jualan dengan nama bisnismu. Klik Simpan dan Terbitkan, karena sebelum terbit calon klien belum bisa melihatnya."],
+  ["hp", "Di HP, klien melihat nama bisnismu, memilih desain undangan, memilih paket, lalu mengisi form Isi data pesanan."],
+  ["form", "Ada klien yang tidak lewat Landing page? Kirim link form data klien, supaya klien menulis sendiri data pernikahannya."],
+  ["link", "Klik ikon kotak masuk di kepala panel, lalu Link form klien, dan klik Salin link form."],
+  ["kirim", "Tempel di chat WhatsApp klien. Bagikan hanya ke klien, karena siapa pun yang punya link ini bisa mengirim data ke Pesanan masuk-mu."],
+  ["isi-form", "Klien mengisi form langkah demi langkah di HP: pesanan, pemesan, mempelai, acara, sampai menekan kirim data."],
+  ["terkirim", "Datanya langsung masuk ke Pesanan masuk dengan label Baru. Jadi kamu tidak perlu menyalin nama, tanggal, dan alamat acara dari chat."],
+  ["pesanan", "Sekarang ubah pesanan menjadi undangan. Buat dulu halaman undangan untuk klien itu dan pasang templatenya, karena data pesanan mengganti teks halaman yang sedang terbuka."],
+  ["inbox", "Angka merah di ikon kotak masuk adalah jumlah pesanan yang belum diisi. Klik ikonnya, lalu klik nama pasangannya, Rani dan Dimas."],
+  ["terisi", "Muncul pesan Undangan terisi. Nama mempelai, orang tua, dan acara sudah terisi tanpa mengetik ulang. Salah halaman? Klik Urungkan."],
+  ["foto", "Foto tidak ikut terisi, jadi pasang foto klien lewat Media, lalu klik Simpan dan Terbitkan."],
+  ["wa", "Klien mengirim datanya lewat WhatsApp? Salin seluruh pesannya, klik Tempel data pesanan, lalu Isi undangan. Hasilnya sama."],
+  ["alur-kerja", "Terakhir, gambaran utuh alur kerjamu. Persiapannya sekali saja: Profil merek, Dashboard pasangan, dan Landing page, masing-masing di halamannya sendiri."],
+  ["klien", "Klien membuka Landing page dan mengisi form. Kamu sepakati pembayarannya lewat WhatsApp, karena cara menagih kamu atur sendiri."],
+  ["kerjakan", "Lalu buat halaman undangan, isi dari Pesanan masuk, ganti foto, dan terbitkan."],
+  ["serahkan", "Buat PIN dashboard dan kirim pesan untuk pengantin. Pengantin mengirim undangan ke tamu, dan di hari pernikahan penerima tamu memindai QR untuk check-in."],
+  ["checklist", "Sebelum menyerahkan undangan, centang dulu Checklist serah di panduan."],
+  ["playlist", "Itu ringkasannya. Video per langkahnya ada di playlist Panduan Member NikahKit."],
+  ["tutup", "Panduan tertulisnya ada di docs.page, hasyaapp, nikahkit panduan. Selamat berjualan!"],
+].map(([id, text]) => ({ id, text }));
