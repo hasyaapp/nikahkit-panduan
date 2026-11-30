@@ -1,0 +1,99 @@
+// node alat/youtube.mjs <perintah>  →  kelola kanal YouTube Nikahin (officialnikahin@gmail.com) lewat YouTube Data API v3,
+// proyek Google Cloud "nikahin-youtube" (keputusan founder 30 Nov: unggah dan kelola lewat API).
+//   masuk                                   izin OAuth sekali (buka tautan yang dicetak di browser akun officialnikahin)
+//   unggah <mp4> <judul> <deskripsi.txt> [--status public|unlisted|private] [--playlist ID] [--posisi N]
+//   status <videoId> <public|unlisted|private>
+//   playlist <playlistId> <videoId> <posisi>   pasang / pindahkan video ke posisi (0 = pertama)
+//   keluarkan <playlistId> <videoId>           keluarkan video dari playlist
+//   subtitle-hapus <videoId>                    hapus semua jalur subtitle (teks sudah ada di dalam video)
+// Klien OAuth: ~/.config/nikahin/youtube-oauth-client.json (600). Token: Keychain, layanan "nikahin-youtube".
+// Batas: proyek API yang belum diaudit YouTube, video hasil `unggah` terkunci Pribadi sampai audit lolos; aplikasi OAuth
+// masih mode Testing, jadi izin perlu `masuk` ulang tiap 7 hari. Kuota 10.000 unit/hari, unggah = 1.600.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+
+const KLIEN = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".config/nikahin/youtube-oauth-client.json"), "utf8")).installed;
+const LINGKUP = "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.upload";
+const KC = ["-s", "nikahin-youtube", "-a", "officialnikahin"];
+const simpan = (t) => execFileSync("security", ["add-generic-password", "-U", ...KC, "-w", JSON.stringify(t)]);
+const muat = () => JSON.parse(execFileSync("security", ["find-generic-password", ...KC, "-w"]).toString());
+
+async function token(body) {
+  const r = await fetch(KLIEN.token_uri, { method: "POST", body: new URLSearchParams({ client_id: KLIEN.client_id, client_secret: KLIEN.client_secret, ...body }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`token ${r.status}: ${j.error} ${j.error_description || ""}`);
+  return j;
+}
+async function akses() {
+  const t = muat();
+  if (t.kedaluwarsa > Date.now() + 60e3) return t.access_token;
+  const j = await token({ grant_type: "refresh_token", refresh_token: t.refresh_token });
+  simpan({ ...t, access_token: j.access_token, kedaluwarsa: Date.now() + j.expires_in * 1e3 });
+  return j.access_token;
+}
+async function api(method, jalur, { query = {}, body } = {}) {
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/${jalur}?${new URLSearchParams(query)}`, { method,
+    headers: { authorization: `Bearer ${await akses()}`, ...(body ? { "content-type": "application/json" } : {}) }, body: body && JSON.stringify(body) });
+  const teks = await r.text();
+  if (!r.ok) throw new Error(`${method} ${jalur} ${r.status}: ${teks.slice(0, 400)}`);
+  return teks ? JSON.parse(teks) : {};
+}
+
+const [perintah, ...arg] = process.argv.slice(2);
+const opsi = (n, b) => { const i = arg.indexOf("--" + n); return i < 0 ? b : arg[i + 1]; };
+
+if (perintah === "masuk") {
+  const server = http.createServer();
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const redirect = `http://127.0.0.1:${server.address().port}`;
+  console.log("Buka di browser akun officialnikahin:\n" + `${KLIEN.auth_uri}?${new URLSearchParams({ client_id: KLIEN.client_id, redirect_uri: redirect,
+    response_type: "code", scope: LINGKUP, access_type: "offline", prompt: "consent", login_hint: "officialnikahin@gmail.com" })}`);
+  const code = await new Promise((r) => server.on("request", (req, res) => {
+    const c = new URL(req.url, redirect).searchParams.get("code");
+    res.end(c ? "Izin YouTube tersimpan. Tab ini boleh ditutup." : "Tidak ada kode izin.");
+    if (c) r(c);
+  }));
+  server.close();
+  const j = await token({ grant_type: "authorization_code", code, redirect_uri: redirect });
+  simpan({ refresh_token: j.refresh_token, access_token: j.access_token, kedaluwarsa: Date.now() + j.expires_in * 1e3 });
+  const kanal = await api("GET", "channels", { query: { part: "snippet", mine: "true" } });
+  console.log("masuk sebagai kanal:", kanal.items?.[0]?.snippet?.title);
+} else if (perintah === "unggah") {
+  const [file, judul, deskFile] = arg;
+  const ukuran = fs.statSync(file).size;
+  const meta = { snippet: { title: judul, description: fs.readFileSync(deskFile, "utf8"), categoryId: "22", defaultLanguage: "id", defaultAudioLanguage: "id" },
+    status: { privacyStatus: opsi("status", "public"), selfDeclaredMadeForKids: false, embeddable: true } };
+  const awal = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", { method: "POST",
+    headers: { authorization: `Bearer ${await akses()}`, "content-type": "application/json", "x-upload-content-type": "video/mp4", "x-upload-content-length": String(ukuran) }, body: JSON.stringify(meta) });
+  if (!awal.ok) throw new Error(`unggah ${awal.status}: ${await awal.text()}`);
+  const r = await fetch(awal.headers.get("location"), { method: "PUT", headers: { "content-type": "video/mp4", "content-length": String(ukuran) }, body: fs.readFileSync(file) });
+  const v = await r.json();
+  if (!r.ok) throw new Error(`unggah ${r.status}: ${JSON.stringify(v).slice(0, 400)}`);
+  console.log("video:", v.id, "https://youtu.be/" + v.id, "status:", v.status?.privacyStatus, v.status?.uploadStatus);
+  const pl = opsi("playlist");
+  if (pl) await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet: { playlistId: pl, position: +opsi("posisi", 0), resourceId: { kind: "youtube#video", videoId: v.id } } } });
+} else if (perintah === "status") {
+  const [id, status] = arg;
+  const v = (await api("GET", "videos", { query: { part: "status", id } })).items[0];
+  await api("PUT", "videos", { query: { part: "status" }, body: { id, status: { ...v.status, privacyStatus: status } } });
+  console.log(id, "→", status);
+} else if (perintah === "playlist" || perintah === "keluarkan") {
+  const [pl, id, posisi] = arg;
+  const ada = (await api("GET", "playlistItems", { query: { part: "snippet", playlistId: pl, videoId: id, maxResults: "5" } })).items || [];
+  if (perintah === "keluarkan") { for (const it of ada) await api("DELETE", "playlistItems", { query: { id: it.id } }); console.log("dikeluarkan:", ada.length); }
+  else {
+    const snippet = { playlistId: pl, position: +posisi, resourceId: { kind: "youtube#video", videoId: id } };
+    if (ada[0]) await api("PUT", "playlistItems", { query: { part: "snippet" }, body: { id: ada[0].id, snippet } });
+    else await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet } });
+    console.log(id, "di", pl, "posisi", posisi);
+  }
+} else if (perintah === "subtitle-hapus") {
+  const items = (await api("GET", "captions", { query: { part: "snippet", videoId: arg[0] } })).items || [];
+  for (const c of items) await api("DELETE", "captions", { query: { id: c.id } }).catch((e) => console.log("lewat", c.snippet.trackKind, e.message.slice(0, 120)));
+  console.log("jalur subtitle:", items.map((c) => `${c.snippet.language}/${c.snippet.trackKind}`).join(", ") || "tidak ada");
+} else {
+  console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
+}
