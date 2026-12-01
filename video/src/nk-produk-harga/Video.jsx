@@ -553,7 +553,7 @@ const Sisipan = () => (
     <Selesai />
     <Kartu dari={KARTU.lanjut[0]} sampai={KARTU.lanjut[1]}>
       <KepalaKartu>Video berikutnya</KepalaKartu>
-      <Butir dari={t("tutup", "tarik")} teks="Tarik saldo hasil penjualan" Ikon={CirclePlay} warna={WARNA.oranyeTua} />
+      <Butir dari={t("tutup", "Bagikan")} teks="Bagikan form data klien" Ikon={CirclePlay} warna={WARNA.oranyeTua} />
     </Kartu>
   </>
 );

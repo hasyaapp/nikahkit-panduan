@@ -50,5 +50,5 @@ export const NASKAH = [
   ["checkout", "Klik Checkout, lalu cek nama, harga, dan metode pembayarannya. Tidak perlu mengirim pesanan uji."],
   ["samakan", "Terakhir, samakan nama paket dan harga di Profil merek NikahKit, supaya Landing page dan Scalev menulis harga yang sama."],
   ["alur", "Alurnya begini: klien memesan di Landing page, kamu konfirmasi lewat WhatsApp, lalu kirim link halaman produk untuk dibayar."],
-  ["tutup", "Selesai. Tokomu siap menerima pembayaran. Lanjut ke video berikutnya: tarik saldo hasil penjualan."],
+  ["tutup", "Selesai. Tokomu siap menerima pembayaran. Lanjut ke video berikutnya: Bagikan form data klien."],
 ].map(([id, text]) => ({ id, text }));

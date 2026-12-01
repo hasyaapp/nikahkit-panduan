@@ -304,7 +304,7 @@ const PIL = [
   [FileText, "Free: maksimal 12 halaman aktif", t("free", "Batasnya") - 0.1, t("lite") - 0.2],
   [TriangleAlert, "Kirim apa adanya, jangan ubah isinya", t("wa3", "Kirim") + 0.4, t("wa4") - 0.2],
   [Smartphone, "Misalnya Google Authenticator di HP", t("mfa2", "misalnya") - 0.1, KODE_KLIK - 0.2],
-  [ArrowRight, "Berikutnya: hubungkan bisnis Scalev ke NikahKit", t("tutup", "Lanjut") - 0.1, t("tutup", null, true) + 1],
+  [ArrowRight, "Berikutnya: Unduh, ekstrak, dan pasang lewat Load unpacked", t("tutup", "Lanjut") - 0.1, t("tutup", null, true) + 1],
 ];
 const Sisipan = () => (
   <>

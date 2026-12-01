@@ -1,6 +1,6 @@
 {
  "audio": "nk-produk-harga/narasi.mp3",
- "durasi": 394.97,
+ "durasi": 395.12,
  "kalimat": [
   {
    "id": "buka",
@@ -4841,11 +4841,11 @@
     [
      "kirim",
      385.91,
-     386.15
+     386.14
     ],
     [
      "link",
-     386.15,
+     386.14,
      386.53
     ],
     [
@@ -4856,16 +4856,16 @@
     [
      "produk",
      386.91,
-     387.28
+     387.29
     ],
     [
      "untuk",
-     387.28,
-     387.62
+     387.29,
+     387.63
     ],
     [
      "dibayar.",
-     387.62,
+     387.63,
      388.22
     ]
    ],
@@ -4873,74 +4873,74 @@
   },
   {
    "id": "tutup",
-   "text": "Selesai. Tokomu siap menerima pembayaran. Lanjut ke video berikutnya: tarik saldo hasil penjualan.",
-   "mulai": 388.47,
-   "selesai": 394.96,
+   "text": "Selesai. Tokomu siap menerima pembayaran. Lanjut ke video berikutnya: Bagikan form data klien.",
+   "mulai": 388.51,
+   "selesai": 394.72,
    "kata": [
     [
      "Selesai.",
-     388.47,
-     388.88
+     388.51,
+     388.91
     ],
     [
      "Tokomu",
-     389.32,
-     389.56
+     388.91,
+     389.43
     ],
     [
      "siap",
-     389.56,
-     389.84
+     389.43,
+     389.79
     ],
     [
      "menerima",
-     389.84,
-     390.5
+     389.79,
+     390.49
     ],
     [
      "pembayaran.",
-     390.5,
-     391.39
+     390.49,
+     391.47
     ],
     [
      "Lanjut",
-     391.39,
-     391.61
+     391.71,
+     391.87
     ],
     [
      "ke",
-     391.61,
-     391.72
+     391.87,
+     391.96
     ],
     [
      "video",
-     391.72,
-     392.04
+     391.96,
+     392.24
     ],
     [
      "berikutnya:",
-     392.04,
-     392.9
+     392.24,
+     392.93
     ],
     [
-     "tarik",
-     393.3,
-     393.63
+     "Bagikan",
+     393.23,
+     393.56
     ],
     [
-     "saldo",
-     393.63,
-     393.96
+     "form",
+     393.56,
+     393.98
     ],
     [
-     "hasil",
-     393.96,
-     394.29
+     "data",
+     393.98,
+     394.19
     ],
     [
-     "penjualan.",
-     394.29,
-     394.96
+     "klien.",
+     394.19,
+     394.72
     ]
    ],
    "sama": 1

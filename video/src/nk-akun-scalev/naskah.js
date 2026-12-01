@@ -28,5 +28,5 @@ export const NASKAH = [
   ["wa4", "Kembali ke Scalev, lalu klik Cek Verifikasi. Nomormu sekarang terverifikasi."],
   ["mfa", "Terakhir, amankan akunmu. Di bagian Security, MFA selalu aktif, dan bawaannya kode lewat email. MFA dipakai saat masuk, saat menarik saldo, dan saat mengganti pemilik bisnis."],
   ["mfa2", "Supaya lebih aman, klik Setup Authenticator. Hubungkan aplikasi Authenticator di HP, misalnya Google Authenticator, lalu masukkan kode dari aplikasi itu."],
-  ["tutup", "Selesai. Akun dan bisnis Scalev-mu siap. Lanjut ke video berikutnya: hubungkan bisnis Scalev ke NikahKit."],
+  ["tutup", "Selesai. Akun dan bisnis Scalev-mu siap. Lanjut ke video berikutnya: Unduh, ekstrak, dan pasang lewat Load unpacked."],
 ].map(([id, text]) => ({ id, text }));

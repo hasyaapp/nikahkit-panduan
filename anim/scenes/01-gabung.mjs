@@ -17,14 +17,14 @@ import {
 } from "../ui/kit.mjs";
 import {
   securityPanel, settingsPanel, slugText, slugFocus, SLUG as SLUG_BOX, SLUG_LENS, DOMAIN_ACC, lpScreen, lpPage, lpRow, lpNameBox, LP_ALL, head, genericBody,
-  CREATE, CREATE_ROW, createMenu, BIZ_BOX, BIZ_ROW, bizMenu
+  CREATE, CREATE_ROW, createMenu, BIZ_BOX, BIZ_ROW, bizMenu, storeScrolled, payDialog, payTicked, ALLPAY_ROW, ALLPAY_TICK
 } from "../ui/scalev.mjs";
 import { templatePanel, cardAt, kList, panelBody, panelBg, seg, library, LOCKED, ACCOUNT } from "../ui/editor-panels.mjs";
 import { brandClosed, brandOpen, mkCards, mkCard, dipakaiAt, BOX, MKY, cardXY, SEG, MARKETING_BOX } from "../ui/marketing.mjs";
 import { pvCover, pvBlank, pvKenang, photo, PHOTO_DEFS } from "../ui/invitation.mjs";
 import { shareTop, shareBtns, shareBox, NO_NOTE, urlBox as shareUrlBox, BAGIKAN_TOOL, accessHead, forCouple, pinBtn, pinBox, pinHint, ACC_Y, COUPLE_Y } from "../ui/bagikan.mjs";
 import { gate, gLogo, gBtn, GBTN_W, kreatorHead, KR_CHIP_BOX } from "../ui/gate.mjs";
-import { ordersDlg, linkOpen, salinBtn, SALIN_BOX, pasteOpen, LIST_Y, LINK_Y, ISI_Y, PASTE_AREA, badgeAt } from "../ui/pesanan.mjs";
+import { ordersDlg, linkOpen, salinBtn, SALIN_BOX, LIST_Y, LINK_Y, badgeAt } from "../ui/pesanan.mjs";
 import { landingTop } from "./07-jualan.mjs";
 
 const W = 1440, CT = CHROME_TOP, VIEW = 900 - CT; // Chrome content top 85, page viewport 1440 x 815
@@ -392,6 +392,8 @@ function lensSpot(src, boxes, zoom) {
 }
 // Preview sources (drawn at 0,0 in their own coordinates).
 const edLeft = (inner, o = {}) => clipped(0, o.top ?? 92, 400, 900 - (o.top ?? 92), scalevEditor(0, 0, { tab: o.tab ?? "NikahKit", rail: o.rail ?? "Template" }) + inner);
+// Landing Klasik's Pesan undangan button (lpBtn at LPY.cta in 07-jualan, 178.8 x 52).
+const LAND_CTA = [20, 253.9, 178.8, 52];
 const PV = {
   dialog: (o, key, lens) => { const d = pinDlg(0, 0, o); return pv(d.svg, -164, -40, d.at[key], { r: key === "bizCard" || key === "licCard" ? 8 : 4, lens: lens?.(d) }); },
   ext: () => pv(extPage(0, 0, { dev: true, card: true }), 360, 120, EXT_CARD, { r: 8, lens: [376, 195, 416, 158] }),
@@ -780,22 +782,25 @@ export const scenes = {
       PV.dialog({ paid: true, msg: ["Bayar di tab baru, lalu tekan Cek pembayaran."] }, "paid", (d) => grow(d.at.licCard, 8))],
     ["6. Hubungkan bisnis Scalev", "Di kartu Bisnis yang dihubungkan, klik Hubungkan bisnis Scalev dan setujui.", PV.dialog({ ...LIC_ON, biz: BIZ, msg: ["Bisnis Scalev terhubung."] }, "bizCard", (d) => grow(d.at.bizCard, 8))]
   ]),
-  "mulai-alur-scalev": checklist("Bagian 2: siapkan Scalev", "Bagian 2: Siapkan Scalev", "Langkah 1 sampai 4.", [
+  "mulai-alur-scalev": checklist("Bagian 2: siapkan Scalev", "Bagian 2: Siapkan Scalev", "Langkah 1 dan 2.", [
     ["1. Pastikan paket Scalev cukup", "Satu undangan memakai satu halaman Scalev. Cek batas halaman paketmu.",
       pv(lpScreen(), 276, 124, LP_ALL, { lens: [281, 148, 480, 124] })],
-    ["2. Buat halaman undangan dengan HTML Mode", "Buat Landing Page HTML Mode, isi slug di Settings, lalu Simpan.",
-      pv(edLeft(settingsP(), { tab: "Settings", top: 44 }), -184, 44, SLUG_FIELD(0), { lens: SLUG_LENS.src })],
-    ["3. Pahami Simpan dan Simpan & Terbitkan", "Simpan menyimpan halaman. Simpan & Terbitkan menayangkannya ke tamu.",
-      pv(scalevEditor(0, 0, { tab: "NikahKit" }) + nkOpen(0) + pvCover("Rani & Dimas"), 672, 0, SAVE_PAIR, { lens: grow(SAVE_PAIR, 5) })],
-    ["4. Atur alamat dan izin domain", "Atur alamat di Settings dan izin domain di tab Security.",
-      pv(edLeft(securityPanel(0, { at: "connect" }), { tab: "Security", rail: "", top: 44 }), -184, 44, [107, 57, 169 + tw("Settings", 12, 500) + 2 - 107, 18], { lens: [0, 44, 340, 48] })]
+    ["2. Buat halaman undangan dengan HTML Mode", "Di menu + Create Landing Page, pilih HTML Sales Page.",
+      pv(lpScreen() + createMenu(), 264, 40, CREATE_ROW(1), { lens: grow(CREATE_ROW(1), 10) })]
   ]),
-  "mulai-alur-undangan": checklist("Bagian 3: buat undangan", "Bagian 3: Buat undangan", "Langkah 1 sampai 5.", [
+  "mulai-alur-undangan": checklist("Bagian 3: buat undangan", "Bagian 3: Buat undangan", "Langkah 1 sampai 8.", [
     ["1. Kenali editor NikahKit", "Rail kiri: Template, Gaya, Audio, Media, Lapisan, Konten.", pv(edLeft(tplPanel()), -184, 92, [0, 104, 72, 332], { lens: [0, 98, 72, 342] })],
     ["2. Pilih template", "Pilih template di panel Template.", PV.template()],
     ["3. Isi Konten", "Isi Konten: mulai dari sampul, mempelai, dan acara.", pv(edLeft(kontenP(), { rail: "Konten" }), -184, 92, KONTEN_TOP3, { lens: grow(KONTEN_TOP3, 8), zoom: 1.5 })],
     ["4. Rapikan foto, musik, gaya, dan lapisan", "Rapikan lewat Gaya, Audio, Media, dan Lapisan di rail kiri.", pv(edLeft(tplPanel()), -184, 92, [0, 160, 72, 220], { lens: [0, 156, 72, 228] })],
-    ["5. Simpan & Terbitkan", "Tekan Simpan & Terbitkan supaya tamu melihat versi terbaru.",
+    ["5. Cek izin domain", "Di tab Security, cek domain yang diizinkan, mulai dari Connect Sources.",
+      pv(edLeft(securityPanel(0, { at: "connect" }), { tab: "Security", rail: "", top: 44 }), -184, 44, [105, 57, tw("Security", 12, 700) + 8, 18],
+        { more: [[[16, 136, 351, 43]]], lens: [0, 44, 399, 140] })],
+    ["6. Pahami Simpan dan Simpan & Terbitkan", "Simpan menyimpan halaman. Simpan & Terbitkan menayangkannya ke tamu.",
+      pv(scalevEditor(0, 0, { tab: "NikahKit" }) + nkOpen(0) + pvCover("Rani & Dimas"), 672, 0, SAVE_PAIR, { lens: grow(SAVE_PAIR, 5) })],
+    ["7. Atur alamat dan domain sendiri", "Di tab Settings, atur Slug URL di bagian DOMAIN / URL.",
+      pv(edLeft(settingsP(), { tab: "Settings", top: 44 }), -184, 44, SLUG_FIELD(0), { lens: SLUG_LENS.src })],
+    ["8. Simpan & Terbitkan", "Tekan Simpan & Terbitkan supaya tamu melihat versi terbaru.",
       pv(scalevEditor(0, 0, { tab: "NikahKit" }) + nkOpen(0) + pvCover("Rani & Dimas"), 672, 0, ED.terbitkanBox, { lens: grow(SAVE_PAIR, 5) })]
   ]),
   "mulai-alur-serahkan": checklist("Bagian 4: bagikan dan serahkan", "Bagian 4: Bagikan dan serahkan", "Langkah 1 sampai 5.", [
@@ -806,13 +811,17 @@ export const scenes = {
     ["4. Serahkan ke pasangan", "Klik ikon WhatsApp, pilih chat pengantin, lalu kirim.", pv(pinCard(0, 0), -180, -240, PIN_MSG_IC, { more: [[PIN_COPIED]], lens: [0, 58, 408, 148] })],
     ["5. Siapkan hari-H (opsional)", "Hari-H: tamu di-check-in dari Dashboard pasangan.", pv(scanScreen(0, 0), -189, 0, [16, 80, 358, 40], { r: 20, lens: [0, 0, 390, 136] })]
   ]),
-  "mulai-alur-jualan": checklist("Bagian 5: jualan", "Bagian 5: Jualan", "Langkah 1 sampai 4.", [
-    ["1. Isi Profil merek", "Template > Marketing: isi Profil merek, nama bisnis dan WhatsApp.", pv(edLeft(marketing({ open: true })), -184, 92, [101, 300, 253, 104], { lens: [93, 274, 269, 138] })],
-    ["2. Pasang Landing page jualan", "Pasang salah satu Landing page (Klasik, Etalase, Langit) di Marketing.", pv(edLeft(marketing()), -184, 92, [...cardXY("landing"), 134, 167], { lens: [cardXY("landing")[0] - 8, MKY - 8, 150, 245] })],
-    ["3. Bagikan form data klien dan proses Pesanan masuk", "Kirim link form ke klien. Pesanannya masuk ke Pesanan masuk.",
+  "mulai-alur-jualan": checklist("Bagian 5: jualan", "Bagian 5: Jualan", "Langkah 1 sampai 6.", [
+    ["1. Pahami alur kerja dengan klien", "Alur dimulai dari klien: buka landing page-mu, lalu klik Pesan undangan.",
+      pv(landingTop(0, 0, "Rina WO"), -189, 0, LAND_CTA, { r: 20, lens: [10, 246, 370, 68] })],
+    ["2. Isi Profil merek", "Template > Marketing: isi Profil merek, nama bisnis dan WhatsApp.", pv(edLeft(marketing({ open: true })), -184, 92, [101, 300, 253, 104], { lens: [93, 274, 269, 138] })],
+    ["3. Pasang Landing page jualan", "Pasang salah satu Landing page (Klasik, Etalase, Langit) di Marketing.", pv(edLeft(marketing()), -184, 92, [...cardXY("landing"), 134, 167], { lens: [cardXY("landing")[0] - 8, MKY - 8, 150, 245] })],
+    ["4. Siapkan produk, paket, dan harga di Scalev", "Di toko Scalev, centang ALL E-Payment supaya klien bisa membayar paketmu.",
+      pv(storeScrolled() + dim(0, 0, 1440, 900) + payDialog(true, 2) + payTicked, 328, 80, ALLPAY_TICK, { more: [[ALLPAY_ROW]], lens: [531, 372, 348, 68] })],
+    ["5. Bagikan form data klien dan proses Pesanan masuk", "Kirim link form ke klien. Pesanannya masuk ke Pesanan masuk.",
       pv(clipped(0, 92, 399, 808, ordersDlg + linkOpen + salinBtn), -184, 92, SALIN_BOX, { lens: [8, LINK_Y - 8, 382, SALIN_BOX[1] + 44 - LINK_Y + 8] })],
-    ["4. Ikuti alur kerja dengan klien", "Tempel data pesanan dari WhatsApp klien, lalu klik Isi undangan.",
-      pv(clipped(0, 92, 399, 808, ordersDlg + pasteOpen(true)), -184, 92, nkBtnBox(28, ISI_Y, "Isi undangan"), { lens: [20, PASTE_AREA[1] - 8, 358, 160] })]
+    ["6. Tarik saldo hasil penjualan", "Di dasbor Scalev, klik E-Payment. Saldo Active bisa ditarik.",
+      pv(scalevApp(0, 0, { active: "E-Payment" }) + head("E-Payment") + genericBody(), 0, 0, svMenuBox("E-Payment", { active: "E-Payment" }), { r: 6, lens: [0, 118, 256, 120] })]
   ]),
 
   // Istilah: ID undangan (address bar), slug (Settings), tab NikahKit, then the terms (guide card over the preview).
