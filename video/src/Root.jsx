@@ -57,6 +57,7 @@ import { DURASI as DURASI_NK_BAYAR_MEMBERSHIP, NkBayarMembership } from "./nk-ba
 import { DURASI as DURASI_NK_GAYA, NkGaya } from "./nk-gaya/Video";
 import { DURASI as DURASI_PANDUAN_MEMBER_NIKAHKIT, PanduanMemberNikahkit } from "./panduan-member-nikahkit/Video";
 import { DURASI as DURASI_PANDUAN_MEMBER_JUALAN, PanduanMemberJualan } from "./panduan-member-jualan/Video";
+import { DURASI as DURASI_NK_PRODUK_HARGA, NkProdukHarga } from "./nk-produk-harga/Video";
 
 export const Root = () => (
   <>
@@ -117,5 +118,6 @@ export const Root = () => (
     <Composition id="NkGaya" component={NkGaya} durationInFrames={DURASI_NK_GAYA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="PanduanMemberNikahkit" component={PanduanMemberNikahkit} durationInFrames={DURASI_PANDUAN_MEMBER_NIKAHKIT} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="PanduanMemberJualan" component={PanduanMemberJualan} durationInFrames={DURASI_PANDUAN_MEMBER_JUALAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkProdukHarga" component={NkProdukHarga} durationInFrames={DURASI_NK_PRODUK_HARGA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
