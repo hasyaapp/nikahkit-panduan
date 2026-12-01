@@ -58,6 +58,10 @@ import { DURASI as DURASI_NK_GAYA, NkGaya } from "./nk-gaya/Video";
 import { DURASI as DURASI_PANDUAN_MEMBER_NIKAHKIT, PanduanMemberNikahkit } from "./panduan-member-nikahkit/Video";
 import { DURASI as DURASI_PANDUAN_MEMBER_JUALAN, PanduanMemberJualan } from "./panduan-member-jualan/Video";
 import { DURASI as DURASI_NK_PRODUK_HARGA, NkProdukHarga } from "./nk-produk-harga/Video";
+import { DURASI as DURASI_NK_TARIK_SALDO, NkTarikSaldo } from "./nk-tarik-saldo/Video";
+import { DURASI as DURASI_NK_UPDATE_EKSTENSI, NkUpdateEkstensi } from "./nk-update-ekstensi/Video";
+import { DURASI as DURASI_NK_AKUN_SCALEV, NkAkunScalev } from "./nk-akun-scalev/Video";
+import { DURASI as DURASI_NK_UNDANGAN_KHUSUS, NkUndanganKhusus } from "./nk-undangan-khusus/Video";
 
 export const Root = () => (
   <>
@@ -119,5 +123,9 @@ export const Root = () => (
     <Composition id="PanduanMemberNikahkit" component={PanduanMemberNikahkit} durationInFrames={DURASI_PANDUAN_MEMBER_NIKAHKIT} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="PanduanMemberJualan" component={PanduanMemberJualan} durationInFrames={DURASI_PANDUAN_MEMBER_JUALAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkProdukHarga" component={NkProdukHarga} durationInFrames={DURASI_NK_PRODUK_HARGA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkTarikSaldo" component={NkTarikSaldo} durationInFrames={DURASI_NK_TARIK_SALDO} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkUpdateEkstensi" component={NkUpdateEkstensi} durationInFrames={DURASI_NK_UPDATE_EKSTENSI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkAkunScalev" component={NkAkunScalev} durationInFrames={DURASI_NK_AKUN_SCALEV} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkUndanganKhusus" component={NkUndanganKhusus} durationInFrames={DURASI_NK_UNDANGAN_KHUSUS} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );
