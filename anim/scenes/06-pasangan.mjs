@@ -899,7 +899,7 @@ const SCENES = {
   "gabung-kreator-dashboard": (() => {
     const MX = 80, MW = 302, MY = 768 - 243, card = PB(16, KG.top, 358, KG.h), btn = { box: PB(36, KG.btn, 318, 40), r: 20 }, ME_K = P(krTabX(4).me, 809);
     const menu = menuBox(MX, MY, MW, 243) + text(MX + 20, MY + 34, "Undangan Rani & Dimas", { size: 16, weight: 500, fill: T.text }) +
-      text(MX + 20, MY + 52, "https://nikahin.myscalev.com/rani-dimas", { size: 13, fill: T.sub }) + line(MX + 8, MY + 68.5, MX + MW - 8, MY + 68.5, { stroke: T.line }) +
+      text(MX + 20, MY + 52, "https://nikahin.id/rani-dimas", { size: 13, fill: T.sub }) + line(MX + 8, MY + 68.5, MX + MW - 8, MY + 68.5, { stroke: T.line }) +
       menuItem(MX + 8, MY + 75, "pelacakan", "Pelacakan") + menuItem(MX + 8, MY + 115, "akun", "Pengaturan undangan") + menuItem(MX + 8, MY + 155, "lock", "Lihat PIN pasangan") +
       menuItem(MX + 8, MY + 195, "keluar", "Keluar", true);
     return {

@@ -8,6 +8,7 @@
 //   subtitle-hapus <videoId>                    hapus semua jalur subtitle (teks sudah ada di dalam video)
 //   ganti <mp4> <videoLama> [--judul "..."]     unggah video baru dengan judul, deskripsi, kategori, dan tag video lama, taruh di
 //                                               posisi video lama di setiap playlist kanal, keluarkan yang lama, lalu lama → Tidak publik
+//   teks <lama> <baru> [--terapkan]             cari <lama> di deskripsi semua video dan playlist kanal; --terapkan menggantinya
 // Klien OAuth: ~/.config/nikahin/youtube-oauth-client.json (600). Token: Keychain, layanan "nikahin-youtube".
 // Batas: proyek API yang belum diaudit YouTube, video hasil `unggah` terkunci Pribadi sampai audit lolos; aplikasi OAuth
 // masih mode Testing, jadi izin perlu `masuk` ulang tiap 7 hari. Kuota 10.000 unit/hari, unggah = 1.600.
@@ -138,6 +139,25 @@ if (perintah === "masuk") {
   const p = await api("POST", "playlists", { query: { part: "snippet,status" }, body: { snippet: { title: judul, description: deskripsi, defaultLanguage: "id" }, status: { privacyStatus: "public" } } });
   for (const [i, id] of ids.entries()) await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet: { playlistId: p.id, position: i, resourceId: { kind: "youtube#video", videoId: id } } } });
   console.log("playlist:", p.id, judul, ids.length, "video");
+} else if (perintah === "teks") {
+  // teks <lama> <baru> [--terapkan]: tanpa --terapkan hanya mendaftar (aman); judul dan isi lain tidak disentuh.
+  const [lama, baru] = arg, terapkan = arg.includes("--terapkan");
+  if (!lama || baru === undefined) throw new Error("pakai: teks <lama> <baru> [--terapkan]");
+  const semua = async (jalur, query) => { let out = [], page; do { const j = await api("GET", jalur, { query: { ...query, maxResults: "50", ...(page ? { pageToken: page } : {}) } }); out = out.concat(j.items || []); page = j.nextPageToken; } while (page); return out; };
+  const up = (await api("GET", "channels", { query: { part: "contentDetails", mine: "true" } })).items[0].contentDetails.relatedPlaylists.uploads;
+  const ids = (await semua("playlistItems", { part: "contentDetails", playlistId: up })).map((v) => v.contentDetails.videoId);
+  const videos = [];
+  for (let i = 0; i < ids.length; i += 50) videos.push(...((await api("GET", "videos", { query: { part: "snippet", id: ids.slice(i, i + 50).join(",") } })).items || []));
+  const kena = (s) => String(s || "").split(lama).length - 1;
+  for (const v of videos.filter((x) => kena(x.snippet.description))) {
+    console.log("video", v.id, kena(v.snippet.description) + "x", v.snippet.title);
+    if (terapkan) await api("PUT", "videos", { query: { part: "snippet" }, body: { id: v.id, snippet: { ...v.snippet, description: v.snippet.description.split(lama).join(baru) } } });
+  }
+  for (const p of (await semua("playlists", { part: "snippet", mine: "true" })).filter((x) => kena(x.snippet.description))) {
+    console.log("playlist", p.id, kena(p.snippet.description) + "x", p.snippet.title);
+    if (terapkan) await api("PUT", "playlists", { query: { part: "snippet" }, body: { id: p.id, snippet: { ...p.snippet, description: p.snippet.description.split(lama).join(baru) } } });
+  }
+  console.log(`${videos.length} video diperiksa${terapkan ? ", yang tercantum sudah diganti" : " (belum diganti; tambah --terapkan)"}`);
 } else {
   console.log(fs.readFileSync(new URL(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
 }

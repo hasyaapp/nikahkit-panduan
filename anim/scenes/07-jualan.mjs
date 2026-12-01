@@ -86,7 +86,7 @@ const LPY = { cta: 253.9, art: 345.9, katalog: 681.9, chips: 843.8, grid: 927.8,
 
 // Pilihan tema (#catFilter): Semua, Eksklusif (Nikahin's exclusive designs plus the account's own Kreator templates),
 // then one button per category with its number of designs, most first. The row scrolls sideways, so a phone shows the
-// first few. [label, count, x, width] as measured on nikahin.myscalev.com/undanganman; `on` is the pressed one. Label
+// first few. [label, count, x, width] as measured on nikahin.id/undanganman; `on` is the pressed one. Label
 // and count are one centred text: the guide's SVG may fall back to another font, and two separately placed texts would collide.
 const CHIPS = [["Semua", "76", 20, 103.3], ["Eksklusif", "15", 131.3, 117.9], ["Adat", "32", 257.2, 89.7], ["Floral", "15", 354.8, 96.8], ["Elegan", "5", 459.6, 95.7],
   ["Minimalis", "5", 563.3, 114.6], ["Ceria", "4", 685.9, 83.5]];

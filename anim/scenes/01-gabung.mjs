@@ -1321,7 +1321,7 @@ export const scenes = {
 
   // Kreator Nikahin, serah terima: Bagikan > Kelola PIN dashboard, then Buat PIN and the WhatsApp handover icon. Captions
   // are the member scenes' own (pasangan-kelola-pin 1-3, tamu-pin-salin 1-4), word for word: the steps are the same and
-  // the narration is shared; only the screens differ (Kreator account, nikahin.myscalev.com links).
+  // the narration is shared; only the screens differ (Kreator account, nikahin.id links).
   "gabung-kreator-pin": {
     title: "Membuka Kelola PIN dashboard sebagai Kreator Nikahin",
     base: HO_BASE,
