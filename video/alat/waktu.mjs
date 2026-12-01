@@ -109,3 +109,9 @@ if (!cek) fs.writeFileSync(path.join(VIDEO, "src", id, "waktu.json"), JSON.strin
 for (const k of kalimat) console.log(`${k.mulai.toFixed(2).padStart(7)} ${k.selesai.toFixed(2).padStart(7)}  ${String(Math.round(k.sama * 100)).padStart(3)}%  ${k.id}`);
 const cocok = kalimat.reduce((n, k) => n + k.sama * k.kata.length, 0) / words.length;
 console.log(`durasi ${out.durasi} s, ${words.length} kata naskah, ${heard.length} kata terdengar, ${Math.round(cocok * 1000) / 10}% kata sama, ${kunci.length}/${nb} batas bertanda baca dikunci ke jeda${cek ? " (cek, waktu.json tidak ditulis)" : ""}`);
+// TTS kadang mengarang ucapan di luar naskah (narasi akun Scalev, 2 Des 2026: ±17 detik sesudah "lalu klik Edit.") dan
+// penjajaran menyerapnya diam-diam. ≥ 4 kata terdengar berturut-turut tanpa pasangan di naskah = peringatan: potong dari audio.
+const sisip = [];
+for (let j = 0, dipakai = new Set(pair); j < m; j++) if (!dipakai.has(j)) sisip.at(-1)?.at(-1) === j - 1 ? sisip.at(-1).push(j) : sisip.push([j]);
+for (const s of sisip.filter((s) => s.length >= 4))
+  console.log(`PERINGATAN ${heard[s[0]].a.toFixed(1)}-${heard[s.at(-1)].b.toFixed(1)} s terdengar di luar naskah: ${s.map((j) => heard[j].w).join(" ")}`);

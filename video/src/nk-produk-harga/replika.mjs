@@ -7,7 +7,9 @@
 // Products kosong, tanda × di pilihan contoh Small, isian di bawah Satu Varian, langkah verifikasi yang selesai, bagian bawah
 // Order Bump (Tambah Gambar, Auto Centang Order Bump, + Tambah Order Bump (1/3)), baris add-on di Pilih Produk Varian, dialog
 // Add Payment Method sesudah verifikasi (dari ui/scalev.mjs, 8 Nov) dan chip ALL E-Payment, urutan bagian di Product Detail
-// Page Studio, alamat di bilah Chrome. Tiap varian di Daftar Varian hanya digambar dengan Harga (Rp) dan Kode SKU.
+// Page Studio, alamat di bilah Chrome. Tiap varian di Daftar Varian hanya digambar dengan Harga (Rp) dan Kode SKU. Bundel
+// (04-08, mengikuti adegan scalev-bundel di 10-scalev-toko.mjs): baris varian dan harga di Pilih Produk Varian, kotak
+// centang toko di Opsi Harga Bundel, dan baris bundel di kartu + Add Bundles toko juga belum diamati.
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as L from "lucide-react";
@@ -28,9 +30,14 @@ const amp = (s) => s.replace(/&/g, "&amp;");
 export const TOKO = "Rina WO's Store", DOMAIN = "tokomu.myscalev.com", SLUG = "undangan-digital-rina-wo", PRODUK = "Undangan Digital Rina WO", PUBLIK = "Undangan Digital";
 export const URL = `https://${DOMAIN}/p/${SLUG}`;
 const PAKET = [["Paket Inti", "129.000"], ["Paket Lengkap", "229.000"], ["Paket Istimewa", "379.000"]];
-// [nama produk, harga, Judul Penawaran Order Bump (seperti 27-order-bump-isi.png)]
-const ADDON = [["Tambahan: Live streaming & video", "35.000", "Tambah Live streaming & video Rp35.000"], ["Tambahan: Ngunduh mantu", "35.000", "Tambah acara Ngunduh mantu Rp35.000"],
-  ["Tambahan: Dibantu sampai jadi (1x24 jam)", "75.000", "Dibantu sampai jadi dalam 1x24 jam Rp75.000"]];
+// Delapan add-on toko Nikahin (panduan, tabel Gambaran): [nama produk, harga].
+export const ADDON_SEMUA = [["Tambahan: Live streaming & video", "35.000"], ["Tambahan: Ngunduh mantu", "35.000"], ["Tambahan: Warna, font & bingkai Story IG", "35.000"],
+  ["Tambahan: QR check-in & layar sapa", "50.000"], ["Tambahan: Undangan khusus", "35.000"], ["Tambahan: Kado & rekening tambahan", "25.000"],
+  ["Tambahan: Masa tayang lebih lama", "50.000"], ["Tambahan: Dibantu sampai jadi (1x24 jam)", "75.000"]];
+// Tiga add-on Order Bump: [nama produk, harga, Judul Penawaran (seperti 27-order-bump-isi.png)]
+const ADDON = [[...ADDON_SEMUA[0], "Tambah Live streaming & video Rp35.000"], [...ADDON_SEMUA[1], "Tambah acara Ngunduh mantu Rp35.000"],
+  [...ADDON_SEMUA[7], "Dibantu sampai jadi dalam 1x24 jam Rp75.000"]];
+const BUNDEL = "Paket Hemat Lengkap + Live";
 
 // ---- Dasbor Scalev pemilik (1 Des 2026): sidebar 256, bilah atas 60 ----
 const SV = { line: "#e6e6e6", text: "#5b6675", ink: "#1a1a1a", on: "#008ecb", onBg: "#f0faff", grey: "#656565", dark: "#3d3d3d", page: "#f3f5f9", blue: "#4497ca", link: "#2b7fbf",
@@ -143,15 +150,17 @@ const prodCss = `.cp{position:absolute;left:24px;top:12px}.cprod{position:absolu
 .saring{position:absolute;right:24px;top:12px;width:34px;height:34px;border:1px solid #dbdfe5;border-radius:6px;background:#f6f9fc;display:grid;place-items:center}
 .tabel{position:absolute;left:280px;width:976px;top:140px}.th,.pr{display:grid;grid-template-columns:330px 44px 96px 128px 170px 130px 1fr;align-items:center;padding-left:16px}
 .th{font-size:12px;font-weight:500;color:${SV.mute};height:36px}.pr{height:84px;background:#fff;border-radius:6px;margin-bottom:10px;font-size:14px;color:${SV.title}}
+.rapat .pr{height:52px;margin-bottom:5px;font-size:13px}.rapat .pr .th2{width:36px;height:36px}.rapat .pr .fl{margin-top:2px}
 .pr .nm{display:flex;align-items:center;gap:12px;color:${SV.link};font-weight:500}.pr .th2{width:48px;height:48px;border-radius:4px;background:#f1f3f5;display:grid;place-items:center;flex:none}
 .pr small{font-size:12px;color:${SV.off}}.pr .fl{display:inline-block;margin-top:4px;font-size:10px;font-weight:500;color:${SV.link};background:#e8f6fb;border-radius:4px;padding:2px 6px}`;
-const JAM = { [PRODUK]: "21.12", [ADDON[0][0]]: "21.20", [ADDON[1][0]]: "21.23", [ADDON[2][0]]: "21.26" };
+// Jam Terakhir Diubah: paket 21.12, add-on dibuat berurutan tiap 3 menit mulai 21.20.
+const JAM = Object.fromEntries([[PRODUK, "21.12"], ...ADDON_SEMUA.map(([n], k) => [n, `21.${20 + 3 * k}`])]);
 const prodRow = ([n, v], k) => `<div class="pr" id="baris-${k}"><span class="nm"><span class="th2">${ik(L.Image, 16, "#9aa3ad")}</span><span id="nama-${k}">${amp(n)}</span></span><span>${ik(L.ExternalLink, 18, SV.tx)}</span>
 <span>${v} <small>Varian</small></span><span>Digital<br><span class="fl">File</span></span><span>1 Des 2026, ${JAM[n]}</span><span style="color:${SV.mute}">-</span><span style="text-align:right;padding-right:18px">${ik(L.Ellipsis, 20, SV.title, 2.5).replace("<svg", '<svg style="display:inline"')}</span></div>`;
-const products = (rows) => halaman(dasborCss + prodCss, dasbor("Products", "Products", `<div class="band" style="top:60px"><span class="btn cp" id="create">+ Create Product</span>
+const products = (rows, rapat) => halaman(dasborCss + prodCss, dasbor("Products", "Products", `<div class="band" style="top:60px"><span class="btn cp" id="create">+ Create Product</span>
 <div class="cprod">${ik(L.Search, 16, SV.sub)}Cari produk...</div><div class="saring">${ik(L.Funnel, 16, SV.tx)}</div></div>
-<div class="tabel"><div class="th"><span>Nama Produk</span><span></span><span>Varian</span><span>Jenis Produk</span><span>Terakhir Diubah</span><span>Collaboration</span></div>${rows.map(prodRow).join("")}</div>`));
-const P_PAKET = [PRODUK, 3], P_ADD = ADDON.map(([n]) => [n, 1]);
+<div class="tabel${rapat ? " rapat" : ""}"><div class="th"><span>Nama Produk</span><span></span><span>Varian</span><span>Jenis Produk</span><span>Terakhir Diubah</span><span>Collaboration</span></div>${rows.map(prodRow).join("")}</div>`));
+const P_PAKET = [PRODUK, 3], P_ADD = ADDON_SEMUA.map(([n]) => [n, 1]);
 
 // ---- Create Product (02, 03, 24, 25) dan jendela Your Product is live (26) ----
 const formCss = `.gulir{position:absolute;left:256px;right:0;top:120px;bottom:0;overflow:hidden}.kol{position:absolute;left:24px;top:20px;width:636px;padding-bottom:400px}
@@ -278,16 +287,60 @@ function obDialog(st) {
 <div class="ft" style="border-top:1px solid #e8ebef"><span class="btn ghost" style="width:77px;height:40px">Close</span><span class="btn" id="ob-save" style="width:80px;height:40px">Save</span></div></div>`;
 }
 const picker = (cek) => `<div class="veil" style="z-index:7"></div><div class="dlg pk" id="picker" style="z-index:8"><div class="hd">Pilih Produk Varian<small>${cek ? 1 : 0} Dipilih</small></div>
-<div class="cr">${ik(L.Search, 18, SV.title)}Pencarian Produk</div>${ADDON.map(([n], k) => `<div class="pr2" id="pk-${k}">${amp(n)}<span class="cek${cek && !k ? " on" : ""}" id="pk-cek-${k}">${cek && !k ? ik(L.Check, 12, "#fff", 3) : ""}</span></div>`).join("")}
+<div class="cr">${ik(L.Search, 18, SV.title)}Pencarian Produk</div>${ADDON_SEMUA.map(([n], k) => `<div class="pr2" id="pk-${k}">${amp(n)}<span class="cek${cek && !k ? " on" : ""}" id="pk-cek-${k}">${cek && !k ? ik(L.Check, 12, "#fff", 3) : ""}</span></div>`).join("")}
 <div class="ft"><span class="btn ghost" style="width:80px;height:42px">Cancel</span><span class="btn" id="pk-simpan" style="width:79px;height:42px">Simpan</span></div></div>`;
 const obPage = (st, gulir, d = 6) => detail({ spanduk: true, kanan: "related" }, obDialog(st) + (st.picker ? picker(st.picker === "cek") : ""), gulir ? [["#ob-badan", gulir, d]] : []);
+
+// ---- Bundles (04) dan Tambah Bundel (05-08): bundel paket hemat ----
+const bdCss = `.kosong{position:absolute;left:280px;top:140px;width:976px;height:552px;border:1.5px dashed ${SV.field};border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kosong .bi{width:52px;height:52px;border-radius:50%;background:#eaf4fa;display:grid;place-items:center;margin-bottom:22px}.kosong b{font-size:16px;color:${SV.ink}}.kosong small{font-size:13px;color:${SV.sub};margin:8px 0 22px}
+.foto{width:116px;height:92px;border:1px solid ${SV.line};border-radius:4px;display:grid;place-items:center}
+.bh,.br{display:grid;grid-template-columns:1fr 90px 110px 34px;align-items:center}.bh{font-size:12px;font-weight:500;color:${SV.sub};padding-bottom:12px;border-bottom:1px solid ${SV.line}}
+.br{height:60px;border-bottom:1px solid ${SV.line};font-size:14px;font-weight:600;color:${SV.title}}.br .j{width:66px;height:36px;border-radius:4px;background:#eef1f5;display:flex;align-items:center;padding:0 12px;font-weight:400;justify-self:center}
+.br .s{text-align:right;white-space:nowrap}.br svg{justify-self:end}.bf{display:flex;align-items:center;justify-content:space-between;padding-top:16px}
+.bf .tot{font-size:20px;font-weight:700;color:${SV.ink}}.bf .tot span{color:${SV.off};margin-right:10px}
+.ohr{display:grid;grid-template-columns:1fr 140px 24px;gap:12px;align-items:end}.ohr .fld{margin-bottom:0}.ohr svg{margin-bottom:12px}
+.pk .pv{display:flex;align-items:center;height:40px;margin:0 0 4px 16px;border:1px solid ${SV.line};border-radius:4px;padding:0 16px;font-size:14px;color:${SV.dark}}
+.pk .hg{margin-left:auto;margin-right:14px;font-size:13px;font-weight:400;color:${SV.sub}}.pk .hg + .cek{margin-left:0}`;
+const bundles = halaman(dasborCss + prodCss + bdCss, dasbor("Bundles", "Bundles", `<div class="band" style="top:60px"><span class="btn cp" id="create-bundle">+ Create Bundle</span>
+<div class="cprod" style="right:24px">${ik(L.Search, 16, SV.sub)}Cari bundel...</div></div><div class="kosong"><span class="bi">${ik(L.Info, 20, SV.blue)}</span><b>Hmm.. It seems you don't have any bundel yet</b>
+<small>Let's create your first bundel</small><span class="btn">+ Buat Bundel</span></div>`));
+const cek = (on, id) => `<span class="cek${on ? " on" : ""}" id="${id}">${on ? ik(L.Check, 12, "#fff", 3) : ""}</span>`;
+// n: jumlah yang dicentang (1 = Paket Lengkap, 2 = juga Tambahan: Live streaming & video); baris add-on di bawahnya terpotong.
+const pickerBundel = (n) => `<div class="veil" style="z-index:7"></div><div class="dlg pk" id="pkb" style="z-index:8"><div class="hd">Pilih Produk Varian<small>${n} Dipilih</small></div>
+<div class="cr">${ik(L.Search, 18, SV.title)}Pencarian Produk</div><div class="pr2" id="pkb-produk">${PRODUK}<span style="margin-left:auto">${ik(L.ChevronUp, 14, SV.mute)}</span></div>
+${PAKET.map(([v, h], k) => `<div class="pv" id="pkb-v${k}">${v}<span class="hg">Rp ${h}</span>${cek(n >= 1 && k === 1, "pkb-cek-v" + k)}</div>`).join("")}
+${ADDON_SEMUA.slice(0, 4).map(([a, h], k) => `<div class="pr2" id="pkb-a${k}">${amp(a)}<span class="hg">Rp ${h}</span>${cek(n >= 2 && !k, "pkb-cek-a" + k)}</div>`).join("")}
+<div class="ft"><span class="btn ghost" style="width:80px;height:42px">Cancel</span><span class="btn" id="pkb-simpan" style="width:79px;height:42px">Simpan</span></div></div>`;
+const ISI_BUNDEL = [[`${PRODUK} - Paket Lengkap`, "229.000"], [ADDON_SEMUA[0][0], "35.000"]];
+// o: { nama, picker (jumlah dicentang; tanpa = tertutup), isi, opsi: 1 baris kosong | 2 Nama | 3 Harga | 4 toko dicentang, gulir: [sasaran, jarak], geser }
+function bundel(o) {
+  const op = o.opsi ?? 0, fld = (id, v, ph, fokus) => `<div class="fld${v ? "" : " ph"}${fokus ? " fokus" : ""}" id="${id}">${v ? amp(v) : ph}</div>`;
+  const opsi = op ? `<div class="ohr" id="opsi-baris"><div><div class="lbl">Nama</div>${fld("opsi-nama", op >= 2 && "Harga hemat", "Harga diskon", op === 2)}</div>
+<div><div class="lbl">Harga</div><div class="fld harga${op === 3 ? " fokus" : ""}" id="opsi-harga">${op >= 3 ? "249.000" : "0"}</div></div>${ik(L.Trash2, 16, SV.red)}</div>
+<div class="lnk" style="font-size:14px;margin:18px 0">+ Tambah Opsi Harga Bundel</div><div class="hr"></div><div style="font-size:14px;font-weight:600;color:${SV.title};margin-bottom:12px">Tambahkan Harga Bundel Ini ke Toko</div>
+<div class="row" id="opsi-toko" style="gap:10px;font-size:14px;color:${SV.dark};width:max-content">${cek(op >= 4, "opsi-cek")}${TOKO}</div>`
+    : `<div class="lnk" id="tambah-opsi" style="font-size:14px;display:inline-block">+ Tambah Opsi Harga Bundel</div>`;
+  const isi = o.isi ? `<div class="kartu" id="k-isi"><div class="bh"><span>Isi Bundel</span><span style="text-align:center">Jumlah</span><span style="text-align:right">Subtotal</span><span></span></div>
+${ISI_BUNDEL.map(([n, h], k) => `<div class="br" id="isi-${k}"><span>${amp(n)}</span><span class="j">1</span><span class="s">Rp ${h}</span>${ik(L.Trash2, 16, SV.red)}</div>`).join("")}
+<div class="bf"><span class="lnk" style="font-size:14px;padding-left:12px">+ Pilih Produk</span><span class="tot" id="isi-total"><span>Total</span>Rp 264.000</span></div></div>
+<div class="kartu" id="k-opsi"><h3>Opsi Harga Bundel</h3>${opsi}</div>`
+    : `<div class="kartu" id="k-isi" style="padding:26px 36px"><span class="lnk" id="pilih-produk" style="font-size:14px">+ Pilih Produk</span></div>`;
+  return halaman(dasborCss + formCss + detCss + bdCss, dasbor("Bundles", "Tambah Bundel", `<div class="band" style="top:60px"><span class="jejak"><a>Daftar Bundel</a> / Tambah Bundel</span>
+<span style="position:absolute;right:24px;top:12px;display:flex;gap:12px"><span class="btn ghost" style="height:34px">Cancel</span><span class="btn${o.nama ? "" : " off"}" id="save" style="height:34px">Save</span></span></div>
+<div class="gulir"><div class="kol"><div class="kartu" id="k-bnama"><div class="lbl">Name <i>*</i></div>${fld("f-name", o.nama && BUNDEL, "Enter name...")}
+<div class="lbl">Public Name (for Form and Bundle Page) <i>*</i></div>${fld("f-public", o.nama && BUNDEL, "Enter public name...")}<div class="lbl">Identifier Code</div>${fld("f-kode", "", "Enter identifier code...")}
+<div class="lbl">Description</div>${EDITOR}<div class="lbl">Foto Bundel (maks. 10 foto)</div><div class="foto">${ik(L.Image, 22, SV.link)}</div></div>${isi}</div></div>
+<div class="kanan"><h3 style="margin:0 0 22px;font-size:17px;font-weight:700;color:${SV.title}">Pengaturan Bundel</h3><div class="lbl">Weight Bump (gram)</div><div class="fld">0</div>
+<div class="lbl">Tags</div><div class="lnk row" style="gap:6px">${ik(L.Tag, 13, SV.link)}Add Tag</div></div>${o.picker != null ? pickerBundel(o.picker) : ""}`, o.geser ?? 0), o.gulir ? [[".gulir", ...o.gulir]] : []);
+}
 
 // ---- Toko (09) dan Add Payment Method (ui/scalev.mjs, 8 Nov) ----
 const tokoCss = `.tkol{position:absolute;left:280px;top:140px;width:620px;bottom:0;overflow:hidden}.tk{background:#fff;border-radius:6px 6px 0 0;padding:24px;padding-bottom:400px}
 .blok{background:#f7f9fb;border-radius:4px;padding:24px;margin-bottom:24px}.blok h3{margin:0 0 22px;font-size:18px;font-weight:700;color:${SV.title}}
 .nmtk{display:flex;align-items:center;gap:22px}.nmtk .im{width:48px;height:48px;border-radius:4px;background:#fff;display:grid;place-items:center}.nmtk .in{flex:1;height:40px;border:1px solid ${SV.field};border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:14px}
 .po{background:#fff;border-radius:6px;padding:12px 10px}.poh,.por{display:grid;grid-template-columns:1fr 70px 80px 30px;align-items:center;padding:0 12px}.poh{font-size:12px;font-weight:500;color:${SV.mute};height:44px}
-.por{height:60px;font-size:14px;color:${SV.title}}.por .n{display:flex;align-items:center;gap:12px}.por small{display:block;font-size:12px;color:${SV.text};margin-top:3px}.por .im{width:26px;height:26px;border-radius:4px;background:#e5e7eb;display:grid;place-items:center;flex:none}
+.por{height:36px;font-size:13px;color:${SV.title}}.por .n{display:flex;align-items:center;gap:12px}.por small{display:block;font-size:11px;color:${SV.text};margin-top:1px}.por .im{width:24px;height:24px;border-radius:4px;background:#e5e7eb;display:grid;place-items:center;flex:none}
 .por .sw{width:31px}.ln{font-size:12px;font-weight:500;color:${SV.link};padding:14px 12px 6px}.pay{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid ${SV.field};border-radius:6px;padding:16px 18px;margin-bottom:18px}
 .pay .im{width:36px;height:36px;border-radius:4px;background:${SV.fieldBg};display:grid;place-items:center}.pay b{display:block;font-size:14px;font-weight:500;color:${SV.title}}.pay small{display:flex;align-items:center;gap:6px;font-size:12px;color:${SV.text};margin-top:4px}
 .pay .k{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:${SV.link}}.chipb{display:inline-flex;align-items:center;gap:10px;height:44px;border:1px solid ${SV.field};border-radius:4px;background:#fff;padding:0 12px;font-size:14px;font-weight:500;margin:10px 0 18px}
@@ -299,7 +352,7 @@ const tokoCss = `.tkol{position:absolute;left:280px;top:140px;width:620px;bottom
 .apm .ft{display:flex;justify-content:flex-end;gap:16px;padding:18px 0 24px}`;
 const TOKO_PROD = [[PRODUK, 3], ...P_ADD];
 const PAY = [["QRIS", "#1f2937"], ["E-Wallet", "#3b82f6"], ["ALL E-Payment", "#2bb3a3"], ["Virtual Account", "#0b4ea2"], ["Cash on Delivery (COD)", "#6b8e23"], ["No Payment", "#f5a524"], ["Bank Transfer", "#1e3a8a"]];
-// o: { allepay, gulir: pemilih sasaran, dialog: false | "tutup" | "buka" }
+// o: { allepay, gulir: pemilih sasaran, d: jarak sasaran dari atas, dialog: false | "tutup" | "buka" }
 function toko(o) {
   const right = [["Storefront Settings", `<p>Atur tampilan storefront, aset tracking, dan interaksi yang mengirim event.</p><div class="row" style="gap:6px;margin-top:14px;font-size:14px;font-weight:500">Dapat diakses publik ${ik(L.CircleCheck, 14, "#22a559")}</div>
 <div class="ub">https://${DOMAIN}<a>Copy</a></div>`], ["LMS Settings", `<p>Atur banner di halaman LMS untuk menyapa member, membagikan info kelas terbaru, atau promo khusus member.</p>`],
@@ -312,13 +365,14 @@ ${o.dialog === "buka" && n === "ALL E-Payment" ? `<div class="in" id="ap-cek-bar
   return halaman(dasborCss + detCss + tokoCss, dasbor("Stores", TOKO, `<div class="band" style="top:60px"><span class="jejak"><a>Stores</a> / ${TOKO}</span></div>
 <div class="tkol" id="tkol"><div class="tk"><div class="blok nmtk"><span class="im">${ik(L.Image, 16, SV.mute)}</span><span class="in">${TOKO}</span><span style="font-size:14px;font-weight:500;color:${SV.grey};width:44px">Save</span></div>
 <div class="blok" id="po-blok"><h3 id="po-judul">Products Offered</h3><div class="po" id="po"><div class="poh"><span>Product Name</span><span style="text-align:center">#&nbsp;of<br>variants</span><span>Visibility</span><span></span></div>
-${TOKO_PROD.map(([n, v], k) => `<div class="por" id="po-${k}"><span class="n"><span class="im">${ik(L.Image, 14, "#b8c0ca")}</span><span>${amp(n)}<small>Digital</small></span></span><span style="text-align:center">${v}</span><span class="sw on"></span>${ik(L.X, 14, "#d42a2a", 3)}</div>`).join("")}
-<div class="ln">+ Add Products</div></div><div class="po" style="margin-top:12px;padding:4px 10px 12px"><div class="ln">+ Add Bundles</div></div></div>
+${TOKO_PROD.map(([n, v], k) => `<div class="por" id="po-${k}"><span class="n"><span class="im">${ik(L.Image, 13, "#b8c0ca")}</span><span>${amp(n)}<small>Digital</small></span></span><span style="text-align:center">${v}</span><span class="sw on"></span>${ik(L.X, 14, "#d42a2a", 3)}</div>`).join("")}
+<div class="ln"><span id="add-products">+ Add Products</span></div></div><div class="po" id="po-bundel" style="margin-top:12px;padding:4px 10px 12px"><div class="por" id="po-b0"><span class="n"><span class="im">${ik(L.Layers, 13, "#b8c0ca")}</span><span>${amp(BUNDEL)}<small>Bundle</small></span></span><span style="text-align:center">1</span><span class="sw on"></span>${ik(L.X, 14, "#d42a2a", 3)}</div>
+<div class="ln"><span id="add-bundles">+ Add Bundles</span></div></div></div>
 <div class="blok" id="pm-blok"><h3>Payment Methods</h3>${o.allepay ? `<div class="lbl" style="margin:0">Selected Payment Methods:</div><div class="chipb" id="chip-allepay"><span class="tg" style="background:#2bb3a3"></span>ALL E-Payment${ik(L.X, 12, "#d42a2a", 3)}</div>` : ""}
 <div class="pay"><span class="im">${ik(L.Link, 18, SV.sub)}</span><div><b>Pengaturan PayLink</b><small><span style="width:8px;height:8px;border-radius:50%;background:${SV.blue}"></span>Bahasa Indonesia · Pemilih bahasa nonaktif</small></div><span class="k">Kelola${ik(L.ArrowRight, 14, SV.link, 2.5)}</span></div>
 <div class="lnk" id="add-pm" style="display:inline-block">+ Add Payment Method</div></div>
 <div class="blok"><h3>Extra Charges</h3><p style="margin:0;font-size:12px;color:${SV.grey}">Kelola biaya tambahan yang ditagihkan kepada customer berdasarkan metode pembayaran tertentu.</p></div></div></div>
-<div class="tkanan">${right.map(([t, h]) => `<div class="kk"><h4>${t}<a>Open</a></h4>${h}</div>`).join("")}</div>${dlg}`), [["#tkol", o.gulir ?? ".tk", o.gulir ? 20 : 0]]);
+<div class="tkanan">${right.map(([t, h]) => `<div class="kk"><h4>${t}<a>Open</a></h4>${h}</div>`).join("")}</div>${dlg}`), [["#tkol", o.gulir ?? ".tk", o.gulir ? o.d ?? 20 : 0]]);
 }
 
 // ---- Product Detail Page Studio (32) ----
@@ -397,7 +451,8 @@ ${o.testi ? `<div class="sep" style="margin-top:20px"></div><div class="testi" i
 const pdp = (o, extra = "", gulir = []) => halaman(pdpCss + `body{background:#f3f5f9}.lay{position:absolute;inset:0;overflow:hidden}`,
   `<div class="lay" id="lay"><div class="kolom">${pdpKolom(o)}</div></div>${extra}`, gulir);
 const BUMP = ADDON.map((a) => a[2]);
-const RELATED = [[ADDON[2][0], "Rp 75.000"], [ADDON[1][0], "Rp 35.000"], [ADDON[0][0], "Rp 35.000"]];
+// Related Products on Cart: add-on lain di tokomu yang bukan Order Bump; dua kartu, supaya utuh di atas tombol Checkout.
+const RELATED = [2, 3].map((k) => [ADDON_SEMUA[k][0], "Rp " + ADDON_SEMUA[k][1]]);
 const laci = (cek) => `<div style="position:absolute;inset:0;background:rgba(15,23,42,.44)"></div><div class="pg" id="laci" style="position:absolute;right:0;top:0;bottom:0;width:393px;background:#fff">
 <div style="display:flex;align-items:center;justify-content:space-between;height:55px;padding:0 16px;border-bottom:1px solid #eef0f3"><b style="font-size:16px;letter-spacing:.6px">KERANJANG</b>
 <span style="width:34px;height:34px;border-radius:6px;background:#f3f4f6;display:grid;place-items:center">${ik(L.X, 15, "#4b5563")}</span></div>
@@ -408,7 +463,7 @@ const laci = (cek) => `<div style="position:absolute;inset:0;background:rgba(15,
 <div id="bump">${BUMP.map((b, k) => `<div style="height:35px;background:#f0d876;border-top:1px dashed #d75e39;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:13px;font-weight:600" id="bump-${k}">
 ${ik(L.ArrowRight, 16, "#d75e39", 2.8)}<span class="cek${cek && !k ? " on" : ""}" id="bump-cek-${k}" style="${cek && !k ? `background:${SV.blue};border-color:${SV.blue}` : "border-color:#6b7280"}">${cek && !k ? ik(L.Check, 12, "#fff", 3) : ""}</span>
 <span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${amp(b)}</span>${ik(L.ChevronUp, 14, "#111827")}</div><div style="height:33px;background:#fefbe4"></div>`).join("")}</div></div>
-<div style="padding:18px 16px 0"><b style="font-size:14px;font-weight:600">Related Products on Cart</b><div style="font-size:11px;color:#6b7280;margin:3px 0 12px">Produk pilihan yang sering dibeli bersamaan</div>
+<div style="padding:18px 16px 0" id="related"><b style="font-size:14px;font-weight:600">Related Products on Cart</b><div style="font-size:11px;color:#6b7280;margin:3px 0 12px">Produk pilihan yang sering dibeli bersamaan</div>
 ${RELATED.map(([n, p]) => `<div style="display:flex;align-items:center;gap:12px;height:68px;border:1px solid #e5e7eb;border-radius:8px;padding:0 10px;margin-bottom:12px"><span style="width:48px;height:48px;border-radius:4px;background:#e5e7eb;display:grid;place-items:center">${ik(L.Image, 20, "#fff")}</span>
 <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${amp(n)}</div><div style="font-size:12px;font-weight:700;margin-top:4px">${p}</div></div>
 <span style="width:38px;height:38px;border:1px solid ${SV.blue};border-radius:6px;display:grid;place-items:center">${ik(L.ShoppingCart, 16, SV.blue)}</span></div>`).join("")}</div>
@@ -443,14 +498,19 @@ export const REPLIKA = {
   "sv-live": createPage({ ...VAR, opsi: "Paket", nilai: 3, harga: 3 }, ["#k-daftar", 20], live),
   "sv-products-paket": products([P_PAKET]), "sv-addon-nama": createPage({ nama: ADDON[0][0], publik: ADDON[0][0] }),
   "sv-addon-harga": createPage({ nama: ADDON[0][0], publik: ADDON[0][0], satu: ADDON[0][1] }, ["#k-inv", 20]),
-  "sv-products-addon": products([P_ADD[0], P_PAKET]), "sv-products-semua": products([P_ADD[2], P_ADD[1], P_ADD[0], P_PAKET]),
+  "sv-products-addon": products([P_ADD[0], P_PAKET]), "sv-products-semua": products([...P_ADD].reverse().concat([P_PAKET]), true),
   "sv-detail-ob": detail({ spanduk: true, kanan: "related" }), "sv-detail-gulir": detail({ spanduk: true, kanan: "related", geser: 64 }), "sv-ob-off": obPage("off"), "sv-ob-on": obPage({}), "sv-ob-picker": obPage({ picker: true }),
   "sv-ob-picker-cek": obPage({ picker: "cek" }), "sv-ob-pilih": obPage({ pilih: ADDON[0][0] }, "#obk-1"), "sv-ob-judul": obPage({ pilih: ADDON[0][0], judul: ADDON[0][2], fokus: true }, "#obk-1"),
   "sv-ob-auto": obPage({ pilih: ADDON[0][0], judul: ADDON[0][2] }, "#ob-judul-1", 30), "sv-ob-tiga": obPage({ tiga: true }, "#obk-1"),
-  "sv-store": toko({ gulir: "#po-blok" }), "sv-store-pm": toko({ gulir: "#pm-blok" }), "sv-pay": toko({ gulir: "#pm-blok", dialog: "tutup" }), "sv-pay-buka": toko({ gulir: "#pm-blok", dialog: "buka" }),
+  "sv-bundles": bundles, "sv-bundel": bundel({}), "sv-bundel-nama": bundel({ nama: true }), "sv-bundel-pilih": bundel({ nama: true, gulir: ["#k-isi", 420] }),
+  ...Object.fromEntries([0, 1, 2].map((n) => [`sv-bundel-pk${n}`, bundel({ nama: true, gulir: ["#k-isi", 420], picker: n })])),
+  "sv-bundel-isi": bundel({ nama: true, isi: true, gulir: ["#k-isi", 120] }),
+  ...Object.fromEntries([1, 2, 3, 4].map((n) => [`sv-bundel-opsi${n}`, bundel({ nama: true, isi: true, opsi: n, gulir: ["#k-opsi", 250] })])),
+  "sv-bundel-gulir": bundel({ nama: true, isi: true, opsi: 4, gulir: ["#k-opsi", 250], geser: 64 }),
+  "sv-store": toko({ gulir: "#po-judul", d: 2 }), "sv-store-pm": toko({ gulir: "#pm-blok" }), "sv-pay": toko({ gulir: "#pm-blok", dialog: "tutup" }), "sv-pay-buka": toko({ gulir: "#pm-blok", dialog: "buka" }),
   "sv-store-allepay": toko({ gulir: "#pm-blok", allepay: true }),
   "pdp-bawaan": pdp({ akses: AKSES_BAWAAN, paket: 0, testi: true }), "pdp-bawaan-testi": pdp({ akses: AKSES_BAWAAN, paket: 0, testi: true }, "", [["#lay", "#testi", 40]]),
-  "sv-detail-edit": detail({ kanan: "pdp" }), "studio": studio({}), "studio-akses": studio({ buka: "akses" }), "studio-akses-isi": studio({ buka: "akses", isi: true }),
+  "sv-detail-edit": detail({ kanan: "pdp" }), "studio": studio({}), "studio-akses": studio({ buka: "akses" }), "studio-akses-isi": studio({ buka: "akses", isi: true }), "studio-bagian": studio({ isi: true }),
   "studio-testi": studio({ buka: "testi", isi: true, gulir: "#acc-4" }), "studio-testi-on": studio({ buka: "testi", isi: true, sembunyi: true, gulir: "#acc-4" }),
   pdp: pdp({ akses: AKSES_RINA, paket: 0 }), "pdp-lengkap": pdp({ akses: AKSES_RINA, paket: 1 }), cart: pdp({ akses: AKSES_RINA, paket: 1, keranjang: true }, laci(false)),
   "cart-on": pdp({ akses: AKSES_RINA, paket: 1, keranjang: true }, laci(true)), "checkout-bawah": checkout("#co-data"),

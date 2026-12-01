@@ -6,8 +6,9 @@
 //   playlist <playlistId> <videoId> <posisi>   pasang / pindahkan video ke posisi (0 = pertama)
 //   keluarkan <playlistId> <videoId>           keluarkan video dari playlist
 //   subtitle-hapus <videoId>                    hapus semua jalur subtitle (teks sudah ada di dalam video)
-//   ganti <mp4> <videoLama> [--judul "..."]     unggah video baru dengan judul, deskripsi, kategori, dan tag video lama, taruh di
-//                                               posisi video lama di setiap playlist kanal, keluarkan yang lama, lalu lama → Tidak publik
+//   ganti <mp4> <videoLama> [--judul "..."] [--deskripsi f.txt]  unggah video baru dengan judul, deskripsi (kecuali --deskripsi),
+//                                               kategori, dan tag video lama, taruh di posisi video lama di setiap playlist kanal,
+//                                               keluarkan yang lama, lalu lama → Tidak publik
 //   teks <lama> <baru> [--terapkan]             cari <lama> di deskripsi semua video dan playlist kanal; --terapkan menggantinya
 // Klien OAuth: ~/.config/nikahin/youtube-oauth-client.json (600). Token: Keychain, layanan "nikahin-youtube".
 // Batas: proyek API yang belum diaudit YouTube, video hasil `unggah` terkunci Pribadi sampai audit lolos; aplikasi OAuth
@@ -69,7 +70,8 @@ if (perintah === "masuk") {
   const lama = perintah === "ganti" ? (await api("GET", "videos", { query: { part: "snippet", id: b } })).items[0] : null;
   if (perintah === "ganti" && !lama) throw new Error(`video lama ${b} tidak ada`);
   const ukuran = fs.statSync(file).size;
-  const meta = { snippet: lama ? { title: opsi("judul", lama.snippet.title), description: lama.snippet.description, categoryId: lama.snippet.categoryId, tags: lama.snippet.tags,
+  const meta = { snippet: lama ? { title: opsi("judul", lama.snippet.title), description: opsi("deskripsi") ? fs.readFileSync(opsi("deskripsi"), "utf8") : lama.snippet.description,
+      categoryId: lama.snippet.categoryId, tags: lama.snippet.tags,
       defaultLanguage: "id", defaultAudioLanguage: "id" } : { title: b, description: fs.readFileSync(deskFile, "utf8"), categoryId: "22", defaultLanguage: "id", defaultAudioLanguage: "id" },
     status: { privacyStatus: opsi("status", "public"), selfDeclaredMadeForKids: false, embeddable: true } };
   const awal = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", { method: "POST",

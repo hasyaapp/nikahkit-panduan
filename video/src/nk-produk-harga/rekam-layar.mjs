@@ -32,6 +32,8 @@ const BILAH = {
   "sv-prod": { tabs: [aktif(SV), TK], url: "app.scalev.com/products" },
   "sv-baru": { tabs: [aktif(SV), TK], url: "app.scalev.com/products/add" },
   "sv-det": { tabs: [aktif(SV), TK], url: "app.scalev.com/products/523456" },
+  "sv-bundel": { tabs: [aktif(SV), TK], url: "app.scalev.com/bundles" },
+  "sv-bundel-baru": { tabs: [aktif(SV), TK], url: "app.scalev.com/bundles/add" },
   "sv-toko": { tabs: [aktif(SV), TK], url: "app.scalev.com/store/104512" },
   "sv-studio": { tabs: [aktif(SV), TK], url: "app.scalev.com/store/104512/detail-page-builder" },
 };
