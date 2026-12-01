@@ -571,7 +571,7 @@ const KL_TOAST = ["Landing Klasik dipasang. Tekan", "Simpan di Scalev."];
 // Handover in the Nikahin business (App.jsx ShareDialog + ResellerPin, ext/pin.html + pin.js): the invitation's editor with
 // the Kreator chip, Bagikan with the page's nikahin.myscalev.com address and Untuk pengantin (the business's Dashboard, so
 // no "Pasang Dashboard pasangan dulu"), then pin.html with the Kreator's account (Paket Sekali Bayar without a button, no
-// business linked). The handover message links nikahin.myscalev.com/dashboard (server buku-tamu.mjs dashboardFor).
+// business linked). The handover message links nikahin.id/dashboard (server buku-tamu.mjs dashboardFor).
 const HO_BASE = [PHOTO_DEFS, scalevEditor(0, 0, { rail: "Konten" }), pvKenang(), nkRail(0, 0, "Konten") + rect(72, 92, 327, 808, { fill: C.white }) + kreatorHead("Konten") + kList().svg];
 const hoShare = rect(0, 92, 399, 808, { fill: C.white }) + shareTop(NO_NOTE) + shareUrlBox(NO_NOTE + 311, [`https://nikahin.myscalev.com/${SLUG}?`, "to=Nama+Tamu"]) + shareBtns(NO_NOTE) +
   accessHead(ACC_Y, false) + forCouple(COUPLE_Y) + pinHint(COUPLE_Y);
@@ -584,7 +584,7 @@ const HO_A = hoDlg("none", null), HO_B = hoDlg("made", ["PIN dibuat. Lihat lagi 
 // "" = the blank line pin.js puts between the parts; a third item = inline code after the text (the PIN in backticks),
 // a fourth = text after that code.
 const HO_WA = [["Halo Kak Rani & Dimas 🤍 Undangan", 0], ["digitalnya sudah jadi!", 0], ["", 0], ["Undangan siap:", 0], [`https://nikahin.myscalev.com/${SLUG}`, 1], ["", 0],
-  ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0], ["https://nikahin.myscalev.com/dashboard?", 1], [`w=${ID}&link=https%3A%2F%2Fnikahin.`, 1], [`myscalev.com%2F${SLUG}`, 1], ["", 0],
+  ["Kelola undangan (kirim ke tamu, RSVP,", 0], ["ucapan, check-in):", 0], ["https://nikahin.id/dashboard?", 1], [`w=${ID}&link=https%3A%2F%2Fnikahin.`, 1], [`myscalev.com%2F${SLUG}`, 1], ["", 0],
   ["PIN: ", 0, "482913", "(rahasia, cukup untuk"], ["kalian berdua)", 0], ["", 0], ["Video panduan kirim undangan ke tamu:", 0], ["https://www.instagram.com/reel/", 1], ["DgKjwyMBFnO/", 1], ["", 0],
   ["Ada yang mau direvisi? Langsung chat", 0], ["di sini ya 🙏", 0]];
 const HO_BUBBLE = [PHONE.x + 60, PHONE.y + 100, 318, 24 + HO_WA.length * 20];
@@ -608,7 +608,7 @@ const hoWa = () => {
 // the 16 px body text and its 1.5 line height. Texts per state from renderMe/render. Other seat holders stay grey bars
 // (no example names for them); four seats, as the worker's default. Chrome's confirm() box is drawn generic.
 const KB = { cocoa: "#2b1a07", ink: "#171717", muted: "#6f675f", mark: "#b8460d", tint: "#f7efe9", line: "rgba(43,26,7,.28)", you: "#fff3e8" };
-const KX = 340, KW = 760, KT = CT + 162, KURSI_URL = "nikahin.myscalev.com/kreator-nikahin";
+const KX = 340, KW = 760, KT = CT + 162, KURSI_URL = "nikahin.id/kreator-nikahin";
 const TAB_KURSI = { title: "Kursi Kreator · Nikahin", active: true, fav: favScalev };
 const serif = (x, y, s, size, o = {}) => text(x, y, s, { size, fill: KB.cocoa, font: PASANG_SERIF, ...o });
 // Rich text wrapped greedily at a Mac's widths: parts [{ t, w?, u? }] -> lines of runs for text().
