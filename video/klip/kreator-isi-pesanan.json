@@ -1,0 +1,74 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Siapkan halaman klien",
+    "Buka tab NikahKit",
+    "Ada pesanan baru"
+   ],
+   "detik": 20.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 992,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-1-3d566f8c44.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Isi",
+   "judul": [
+    "Buka Pesanan masuk",
+    "Cocokkan namanya",
+    "Klik nama pasangan",
+    "Undangan terisi"
+   ],
+   "detik": 37.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1253,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-2-0aa9deee77.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Desain",
+   "judul": [
+    "Cek desainnya",
+    "Ganti ke desain klien"
+   ],
+   "detik": 24,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1220,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-3-56f76ad2d6.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Rapikan",
+   "judul": [
+    "Ganti foto contoh",
+    "Bagian yang disembunyikan",
+    "Simpan"
+   ],
+   "detik": 20.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1058,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-4-30192be665.webp"
+  }
+ ]
+}

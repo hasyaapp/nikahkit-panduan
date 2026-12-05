@@ -1,7 +1,7 @@
 Halo, ini data undangan kami.
 
 *Pesanan*
-Fitur: QR check-in tamu
+Fitur: Siaran langsung, Warna, font, dan bingkai Story IG pilihan, QR check-in tamu
 Desain: Kenang Krisan
 
 *Pemesan*
@@ -53,5 +53,13 @@ Bank rekening 1: BCA
 Nomor rekening: 1234567890
 Atas nama: Rani Puspita
 
+*Tambahan*
+Link video untuk galeri: https://youtu.be/rani-dimas-prewedding
+Warna pilihan: sage dan krem
+Font pilihan: Playfair Display
+
+*Catatan*
+Catatan untuk tim: Foto sampul pakai foto prewedding di taman ya, Kak.
+
 Data untuk mengisi undangan otomatis (jangan diubah):
-#data-undangan {"v":1,"paket":"QR check-in tamu","addons":["checkin"],"preset":"islam","hashtag":"#RaniDimasBahagia","groom":{"fullName":"Dimas Pratama, S.T.","nickname":"Dimas","job":"","childOrder":"Putra pertama","father":"Bapak Joko Susilo","fatherLate":false,"mother":"Ibu Ani Lestari","motherLate":false,"city":"Bandung","social":""},"bride":{"fullName":"Rani Puspita, S.Psi.","nickname":"Rani","job":"","childOrder":"Putri kedua","father":"Bapak Hadi Santoso","fatherLate":false,"mother":"Ibu Sri Wahyuni","motherLate":false,"city":"Bandung","social":""},"events":[{"title":"Akad Nikah","start":"2027-02-14T08:00","end":"2027-02-14T10:00","place":"Masjid Al-Ikhlas","address":"Jl. Melati No. 12, Bandung","maps":"","note":""},{"title":"Resepsi","start":"2027-02-14T11:00","end":"2027-02-14T14:00","place":"Gedung Serbaguna Sejahtera","address":"Jl. Melati No. 20, Bandung","maps":"","note":""}],"story":"","dresscode":{"text":"","avoid":""},"rundown":[],"families":{"bride":[],"groom":[],"other":[]},"accounts":[{"bank":"BCA","number":"1234567890","holder":"Rani Puspita"}],"gift":{"addressName":"","address":"","maps":"","whatsapp":""},"live":{"links":[],"time":""},"youtube":"","rsvpDeadline":"","maxGuests":2}
+#data-undangan {"v":1,"paket":"Siaran langsung, Warna, font, dan bingkai Story IG pilihan, QR check-in tamu","addons":["live","gaya","checkin"],"preset":"islam","hashtag":"#RaniDimasBahagia","groom":{"fullName":"Dimas Pratama, S.T.","nickname":"Dimas","job":"","childOrder":"Putra pertama","father":"Bapak Joko Susilo","fatherLate":false,"mother":"Ibu Ani Lestari","motherLate":false,"city":"Bandung","social":""},"bride":{"fullName":"Rani Puspita, S.Psi.","nickname":"Rani","job":"","childOrder":"Putri kedua","father":"Bapak Hadi Santoso","fatherLate":false,"mother":"Ibu Sri Wahyuni","motherLate":false,"city":"Bandung","social":""},"events":[{"title":"Akad Nikah","start":"2027-02-14T08:00","end":"2027-02-14T10:00","place":"Masjid Al-Ikhlas","address":"Jl. Melati No. 12, Bandung","maps":"","note":""},{"title":"Resepsi","start":"2027-02-14T11:00","end":"2027-02-14T14:00","place":"Gedung Serbaguna Sejahtera","address":"Jl. Melati No. 20, Bandung","maps":"","note":""}],"story":"","dresscode":{"text":"","avoid":""},"rundown":[],"families":{"bride":[],"groom":[],"other":[]},"accounts":[{"bank":"BCA","number":"1234567890","holder":"Rani Puspita"}],"gift":{"addressName":"","address":"","maps":"","whatsapp":""},"live":{"links":[],"time":""},"youtube":"","rsvpDeadline":"","maxGuests":2}

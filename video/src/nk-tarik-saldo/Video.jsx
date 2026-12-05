@@ -284,8 +284,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Kirim undangan ----
-const LANGKAH = ["Saldo", "E-Payment", "Withdraw", "OTP", "Riwayat"];
-const JUDUL = [
+export const LANGKAH = ["Saldo", "E-Payment", "Withdraw", "OTP", "Riwayat"];
+export const JUDUL = [
   [0, 0, "Tarik saldo ke rekening"],
   [t("dari"), 1, "Dari mana saldonya"],
   [t("dua"), 1, "Pending dan Active Balance"],

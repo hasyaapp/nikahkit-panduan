@@ -1,0 +1,72 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Pilih paket",
+   "judul": [
+    "Buka tabel Pilih paket",
+    "Klik Pilih"
+   ],
+   "detik": 13,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 409,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-1-0936b5720f.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Bayar",
+   "judul": [
+    "Halaman tagihan Scalev",
+    "Pilih cara bayar"
+   ],
+   "detik": 25.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 410,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-2-9030b5a438.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Cek pembayaran",
+   "judul": [
+    "Kembali ke editor",
+    "Cek pembayaran",
+    "Belum tercatat?"
+   ],
+   "detik": 28.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 519,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-3-cef1e9e925.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Periksa lagi",
+   "judul": [
+    "Tutup, lalu Periksa lagi",
+    "Editor NikahKit terbuka",
+    "Belum sempat bayar?"
+   ],
+   "detik": 36.7,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 602,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-4-a9c361f99c.webp"
+  }
+ ]
+}

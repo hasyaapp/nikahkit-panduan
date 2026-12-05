@@ -1,0 +1,164 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  896
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Landing",
+   "judul": [
+    "1. Klien buka Landing page"
+   ],
+   "detik": 6.2,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 295,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-1-221f6140c5.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Form",
+   "judul": [
+    "2. Klien isi form"
+   ],
+   "detik": 5.7,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 128,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-2-4fd4b36a05.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Bayar",
+   "judul": [
+    "3. Sepakati pembayaran"
+   ],
+   "detik": 6.6,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 238,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-3-9f7cb466d8.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Halaman",
+   "judul": [
+    "4. Buat halaman undangan"
+   ],
+   "detik": 4.8,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 415,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-4-b8bf2ea8bc.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Pesanan",
+   "judul": [
+    "5. Pesanan masuk: klik nama"
+   ],
+   "detik": 8.4,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 315,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-5-1f4b60640e.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Rapikan",
+   "judul": [
+    "6. Rapikan isi, ganti foto"
+   ],
+   "detik": 5.7,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 167,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-6-04d10f30c6.webp"
+  },
+  {
+   "n": 7,
+   "nama": "Terbit",
+   "judul": [
+    "7. Simpan & Terbitkan"
+   ],
+   "detik": 4.8,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 309,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-7-c683369e7c.webp"
+  },
+  {
+   "n": 8,
+   "nama": "PIN",
+   "judul": [
+    "8. PIN dan pesan pengantin"
+   ],
+   "detik": 6,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 268,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-8-da6476a81b.webp"
+  },
+  {
+   "n": 9,
+   "nama": "Kirim",
+   "judul": [
+    "9. Kirim undangan ke tamu"
+   ],
+   "detik": 5.6,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 114,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-9-2ac5ab8807.webp"
+  },
+  {
+   "n": 10,
+   "nama": "Hari-H",
+   "judul": [
+    "10. Hari-H: check-in"
+   ],
+   "detik": 5.3,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 95,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-10-f1d3876ed9.webp"
+  },
+  {
+   "n": 11,
+   "nama": "Buka",
+   "judul": [
+    "11. Buka untuk semua"
+   ],
+   "detik": 7,
+   "ukuran": [
+    1000,
+    666
+   ],
+   "kb": 94,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-11-60d53b4131.webp"
+  }
+ ]
+}

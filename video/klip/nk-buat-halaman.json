@@ -1,0 +1,74 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Landing Pages",
+   "judul": [
+    "Buka Landing Pages"
+   ],
+   "detik": 6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 248,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-1-e6d6446f53.webp"
+  },
+  {
+   "n": 2,
+   "nama": "HTML Sales Page",
+   "judul": [
+    "Create Landing Page",
+    "Pilih HTML Sales Page",
+    "Editor halaman",
+    "Tab NikahKit",
+    "Menu masih terkunci"
+   ],
+   "detik": 31.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 683,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-2-2e5ed13eb9.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Isi slug",
+   "judul": [
+    "Tab Settings",
+    "Isi slug"
+   ],
+   "detik": 26.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 510,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-3-ccbc99153d.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan",
+    "ID undangan",
+    "Kembali ke NikahKit",
+    "Belum terbit, itu wajar"
+   ],
+   "detik": 31.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 756,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-4-561f748645.webp"
+  }
+ ]
+}

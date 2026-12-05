@@ -1,0 +1,101 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Buka editor halaman",
+    "Tab NikahKit, lalu Template",
+    "Kategori Marketing"
+   ],
+   "detik": 21,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 539,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-1-6aa02336c3.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Cek data",
+   "judul": [
+    "Nama bisnis",
+    "Nomor WhatsApp"
+   ],
+   "detik": 15.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 183,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-2-3bb52a97d7.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Logo",
+   "judul": [
+    "Logo (opsional)"
+   ],
+   "detik": 11.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 464,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-3-a15c600450.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Paket",
+   "judul": [
+    "Paket di Landing page",
+    "Nama paket dan harga",
+    "Isi paket (opsional)",
+    "Tambah paket"
+   ],
+   "detik": 31.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 941,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-4-523897903f.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan profil"
+   ],
+   "detik": 15.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 421,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-5-d0f128dea7.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Ubah",
+   "judul": [
+    "Ubah profil",
+    "Perbarui Landing page"
+   ],
+   "detik": 18.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 955,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-6-98d8c76da4.webp"
+  }
+ ]
+}

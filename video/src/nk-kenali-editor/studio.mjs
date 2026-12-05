@@ -38,6 +38,7 @@ svg{display:block;flex:none}
 .region{position:relative;flex:1;overflow:hidden}
 .kode{position:absolute;inset:0;padding:10px 0;font:12px/19px "Roboto Mono",monospace;color:#223548;overflow:hidden;white-space:pre}
 .kode div{display:flex}.kode b{width:44px;flex:none;text-align:right;padding-right:14px;color:#a0a8b3;font-weight:400}.kode .t{color:#1d6fd6}
+.kode div.hl{background:#fff4cc}.kode mark{background:#ffd666;color:inherit;border-radius:2px}
 #sec{position:absolute;inset:0;overflow:hidden;background:#fff;display:none}#sec.on{display:block}
 #secIsi{position:absolute;left:0;top:0;width:399px;height:1700px}
 #sec .tx{position:absolute;white-space:nowrap;line-height:1.2}
@@ -69,6 +70,27 @@ const KODE_KOSONG = `<!DOCTYPE html>\n<html>\n<head>\n</head>\n<body>\n</body>\n
 function kodeHtml(doc) {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return doc.split("\n").slice(0, 34).map((l, i) => `<div><b>${i + 1}</b><span>${esc(l.slice(0, 60)).replace(/(&lt;\/?[a-zA-Z!][a-zA-Z0-9]*)/g, '<span class="t">$1</span>')}</span></div>`).join("");
+}
+// Tab Code sesudah NikahKit "Lihat di kode" (host.revealSource): baris di sekitar bagian yang diubah manual, bagian itu
+// ditandai kuning dan baris pertamanya digeser supaya tanda itu terlihat.
+function kodeSorot(doc, from, to) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const warna = (s) => esc(s).replace(/(&lt;\/?[a-zA-Z!][a-zA-Z0-9]*)/g, '<span class="t">$1</span>');
+  const baris = doc.split("\n"), awalBaris = [];
+  for (let i = 0, p = 0; i < baris.length; p += baris[i].length + 1, i++) awalBaris.push(p);
+  const li = awalBaris.findLastIndex((p) => p <= from), lj = awalBaris.findLastIndex((p) => p <= Math.max(from, to - 1));
+  const dari = Math.max(0, li - 8), out = [];
+  for (let i = dari; i < Math.min(baris.length, dari + 34); i++) {
+    const l = baris[i], a = awalBaris[i];
+    const geser = i === li ? Math.max(0, from - a - 12) : 0;
+    let isi;
+    if (i >= li && i <= lj) {
+      const m0 = Math.max(0, from - a), m1 = Math.min(l.length, to - a);
+      isi = warna(l.slice(geser, m0)) + "<mark>" + warna(l.slice(m0, m1)) + "</mark>" + warna(l.slice(m1, geser + 60));
+    } else isi = warna(l.slice(0, 60));
+    out.push(`<div${i >= li && i <= lj ? ' class="hl"' : ""}><b>${i + 1}</b><span>${isi}</span></div>`);
+  }
+  return out.join("");
 }
 
 // ---- Tab Security (ui/scalev.mjs, ukuran 14 Okt): koordinat isi = koordinat editor - 92 (bawah strip tab) ----
@@ -123,6 +145,7 @@ window.$nuxt = { $config: { buildNumber: "e5cbe30-37178432877-1" } };</script>
 <script>
 const KODE_KOSONG = ${JSON.stringify(KODE_KOSONG)};
 const kodeHtml = ${kodeHtml.toString()};
+const kodeSorot = ${kodeSorot.toString()};
 let doc = KODE_KOSONG, subs = [], past = [], future = [], devSubs = [], cfg = {}, izin = new Set(), lepas = null;
 const pv = document.getElementById("pv");
 // Skrip kanvas NikahKit di pratinjau (seperti ekstensi asli), supaya kaki rel tetap Klik aktif.
@@ -141,7 +164,9 @@ const host = {
   getPageInfo: () => ({ publicUrl: "https://tokomu.myscalev.com/rani-dimas", slug: "rani-dimas", id: "4877", isNew: false }),
   getBusiness: () => ({ id: "BZRINAWO27", member: false, name: "Rina WO" }),
   isDirty: () => past.length > 0,
-  scrollPreviewAfterRender() {}, revealSource() {}, fillPageMeta() {},
+  scrollPreviewAfterRender() {}, fillPageMeta() {},
+  // Lihat di kode: tab Code terbuka dengan bagian yang diubah manual ditandai.
+  revealSource(from, to) { tab("Code"); document.getElementById("kode").innerHTML = kodeSorot(doc, from, to); },
   onDocumentChange(f) { subs.push(f); return () => {}; },
   // Izin domain halaman ini (tab Security): sudah ada = exists; cfg.manual = Scalev menolak tambahan otomatis; sisanya ditambahkan.
   ensureCsp(directive, origin) {
@@ -211,6 +236,16 @@ window.lepasAkses = () => { cfg.tahanAkses = false; if (lepas) lepas(); return t
 window.izinkan = (k) => { izin.add(k); return true; };
 window.proses = (on) => { document.getElementById("terbitkan").classList.toggle("proses", on); return true; };
 window.__doc = () => doc;
+// Edit manual di tab Code: tulisan \`cari\` (isi satu tag) pertama sesudah \`setelah\` (bawaan <body) diganti, seperti diketik
+// di CodeMirror.
+window.ubahManual = (cari, ganti, setelah = "<body") => {
+  const i = doc.indexOf(">" + cari + "<", doc.indexOf(setelah));
+  if (i < 0) throw new Error("tidak ada di kode: " + cari);
+  past.push(doc); future.length = 0;
+  doc = doc.slice(0, i + 1) + ganti + doc.slice(i + 1 + cari.length);
+  show(); fire("code");
+  return true;
+};
 window.__izin = () => [...izin];
 </script></body></html>`;
 

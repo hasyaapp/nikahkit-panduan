@@ -58,15 +58,20 @@ for (const id of fs.readdirSync(path.join(NK, "templates"))) {
   if (!fs.existsSync(f)) continue;
   for (const [nama, m] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")))) ASET[m.url] = path.join(NK, "templates", id, "aset", nama);
 }
-// Isian form klien (Rani & Dimas). Langkah Pesanan dan Pemesan diisi di layar; sisanya sudah tersimpan di HP klien.
-const ISIAN = { nama_pria: "Dimas Pratama, S.T.", panggilan_pria: "Dimas", anakke_pria: "Putra pertama", ayah_pria: "Bapak Joko Susilo", ibu_pria: "Ibu Ani Lestari",
+// Isian form klien (Rani & Dimas). Langkah Pesanan dan Pemesan diisi di layar; sisanya sudah tersimpan di HP klien. Fitur
+// Siaran langsung dan Warna/font sudah dicentang di draf supaya form meminta link video, warna, dan font: isian itu dan catatan
+// tampil di baris Pesanan masuk (CATATAN dipakai juga oleh ORDER_RANI, seperti yang dibaca server dari pesannya).
+const CATATAN = { catatan: "Foto sampul pakai foto prewedding di taman ya, Kak.", warna: "sage dan krem", font: "Playfair Display",
+  link_video: "https://youtu.be/rani-dimas-prewedding" };
+const ISIAN = { tambah: ["live", "gaya"], nama_pria: "Dimas Pratama, S.T.", panggilan_pria: "Dimas", anakke_pria: "Putra pertama", ayah_pria: "Bapak Joko Susilo", ibu_pria: "Ibu Ani Lestari",
   kota_pria: "Bandung", nama_wanita: "Rani Puspita, S.Psi.", panggilan_wanita: "Rani", anakke_wanita: "Putri kedua", ayah_wanita: "Bapak Hadi Santoso",
   ibu_wanita: "Ibu Sri Wahyuni", kota_wanita: "Bandung", salam: "Islam", nama_akad: "Akad Nikah", tanggal_akad: "2027-02-14", mulai_akad: "08:00", selesai_akad: "10:00",
   tempat_akad: "Masjid Al-Ikhlas", alamat_akad: "Jl. Melati No. 12, Bandung", nama_resepsi: "Resepsi", tanggal_resepsi: "2027-02-14", mulai_resepsi: "11:00",
   selesai_resepsi: "14:00", tempat_resepsi: "Gedung Serbaguna Sejahtera", alamat_resepsi: "Jl. Melati No. 20, Bandung", hashtag: "#RaniDimasBahagia", maks_tamu: "2",
-  foto: "https://drive.google.com/drive/folders/rani-dimas", bank1: "BCA", norek1: "1234567890", atasnama1: "Rani Puspita" };
+  foto: "https://drive.google.com/drive/folders/rani-dimas", bank1: "BCA", norek1: "1234567890", atasnama1: "Rani Puspita", ...CATATAN };
 const ORDERS_LAMA = [{ id: "o-sari", couple: "Sari & Bima", paket: "Desain Kencana · Premium", createdAt: new Date(SEKARANG - 6 * 864e5).toISOString(), usedAt: new Date(SEKARANG - 5 * 864e5).toISOString() }];
-const ORDER_RANI = { id: "o-rani", couple: "Rani & Dimas", paket: "Desain Kenang Krisan · Basic", createdAt: new Date(SEKARANG - 2 * 6e4).toISOString(), usedAt: null };
+const ORDER_RANI = { id: "o-rani", couple: "Rani & Dimas", paket: "Desain Kenang Krisan · Basic", foto: ISIAN.foto, video: CATATAN.link_video, catatan: CATATAN.catatan,
+  warna: CATATAN.warna, font: CATATAN.font, createdAt: new Date(SEKARANG - 2 * 6e4).toISOString(), usedAt: null };
 const LINK_FORM = "https://nikahin.id/order?k=rinawo27";
 
 // ---- Bilah atas Chrome per urutan tab (gambar panduan) ----

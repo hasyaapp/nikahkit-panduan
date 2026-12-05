@@ -1,0 +1,86 @@
+{
+ "panggung": [
+  284,
+  124,
+  1352,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Cek",
+   "judul": [
+    "Cek dulu sebelum mengirim"
+   ],
+   "detik": 19.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 208,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-1-9828227849.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Bagikan",
+   "judul": [
+    "Buka Bagikan",
+    "Kelola PIN dashboard"
+   ],
+   "detik": 15.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 789,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-2-c422660d83.webp"
+  },
+  {
+   "n": 3,
+   "nama": "PIN",
+   "judul": [
+    "Lihat PIN",
+    "Belum punya PIN?"
+   ],
+   "detik": 11.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 609,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-3-a19a28d29b.webp"
+  },
+  {
+   "n": 4,
+   "nama": "WhatsApp",
+   "judul": [
+    "Kirim lewat WhatsApp",
+    "Isi pesannya",
+    "Kirim ke pengantin"
+   ],
+   "detik": 16.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 885,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-4-b6921fc663.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Masuk",
+   "judul": [
+    "Pengantin masuk Dashboard",
+    "Yang bisa dilakukan pengantin",
+    "PIN itu rahasia"
+   ],
+   "detik": 20.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 403,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-5-04c18d38d0.webp"
+  }
+ ]
+}

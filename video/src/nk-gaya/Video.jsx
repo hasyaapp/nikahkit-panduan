@@ -252,8 +252,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Minta kursi ----
-const LANGKAH = ["Palet", "Warna Custom", "Huruf", "Google Fonts", "Bentuk"];
-const JUDUL = [
+export const LANGKAH = ["Palet", "Warna Custom", "Huruf", "Google Fonts", "Bentuk"];
+export const JUDUL = [
   [0, 0, "Atur warna, huruf, dan bentuk"],
   [t("syarat"), 0, "Siapkan dulu"],
   [t("gaya"), 1, "Buka menu Gaya"],

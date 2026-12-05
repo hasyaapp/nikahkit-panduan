@@ -1,0 +1,67 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Klik Bantuan"
+   ],
+   "detik": 3.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 336,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-menu-bantuan-1-470627c127.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Cek",
+   "judul": [
+    "Baca status",
+    "Cari tanda !"
+   ],
+   "detik": 7.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 407,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-menu-bantuan-2-ef27a42b1d.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Salin",
+   "judul": [
+    "Salin laporan"
+   ],
+   "detik": 4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 259,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-menu-bantuan-3-870812e376.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Kirim",
+   "judul": [
+    "Kirim lewat WhatsApp"
+   ],
+   "detik": 4.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 361,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-menu-bantuan-4-e33cfa8cc1.webp"
+  }
+ ]
+}

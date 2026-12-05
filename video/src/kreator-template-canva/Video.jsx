@@ -310,8 +310,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara ----
-const LANGKAH = ["Desain", "Bagikan", "Kirim", "Tunggu", "Bonus"];
-const JUDUL = [
+export const LANGKAH = ["Desain", "Bagikan", "Kirim", "Tunggu", "Bonus"];
+export const JUDUL = [
   [0, 0, "Template dari Canva"],
   [t("apa"), 0, "Template khusus untukmu"],
   [t("untung"), 0, "Ada bonusnya"],

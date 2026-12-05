@@ -286,8 +286,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan nk-dashboard-pengantin ----
-const LANGKAH = ["Buka Kirim", "Tambah tamu", "Simpan", "Cek pesan", "Kirim", "Ulangi"];
-const JUDUL = [
+export const LANGKAH = ["Buka Kirim", "Tambah tamu", "Simpan", "Cek pesan", "Kirim", "Ulangi"];
+export const JUDUL = [
   [0, 0, "Kirim undangan lewat WhatsApp"],
   [t("kenapa"), 0, "Kenapa link pribadi?"],
   [t("masuk"), 0, "Sudah masuk dengan PIN"],

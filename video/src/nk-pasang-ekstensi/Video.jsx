@@ -238,8 +238,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara ----
-const LANGKAH = ["Unduh", "Ekstrak", "Pindahkan", "Pasang", "Cek"];
-const JUDUL = [
+export const LANGKAH = ["Unduh", "Ekstrak", "Pindahkan", "Pasang", "Cek"];
+export const JUDUL = [
   [0, 0, "Pasang NikahKit"],
   [t("apa"), 0, "Apa itu NikahKit?"],
   [t("halaman"), 1, "Buka halaman Cara pasang NikahKit"],

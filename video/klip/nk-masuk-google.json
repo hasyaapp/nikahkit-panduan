@@ -1,0 +1,68 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka editor",
+   "judul": [
+    "Buka editor dan tab NikahKit"
+   ],
+   "detik": 9.9,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 240,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-1-08f5a98d94.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Masuk",
+   "judul": [
+    "Klik Masuk dengan Google"
+   ],
+   "detik": 10.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 215,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-2-d560129a32.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Pilih akun",
+   "judul": [
+    "Pilih akun Google"
+   ],
+   "detik": 15.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 366,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-3-7b8f1f337d.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Cek",
+   "judul": [
+    "Sudah masuk",
+    "Paket aktif dan sesi masuk",
+    "Berikutnya: Pilih paket"
+   ],
+   "detik": 41.9,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 541,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-4-7812b5ee45.webp"
+  }
+ ]
+}

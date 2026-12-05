@@ -1,0 +1,85 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Beli",
+   "judul": [
+    "Beli domain",
+    "Domain saja, tanpa hosting"
+   ],
+   "detik": 12.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 313,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-1-e217c78dea.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Cloudflare",
+   "judul": [
+    "Pindah ke Cloudflare",
+    "Daftar Cloudflare",
+    "Ganti nameserver"
+   ],
+   "detik": 24.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 602,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-2-49107f45a6.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Scalev",
+   "judul": [
+    "Tambah domain di Scalev",
+    "Kode DNS dari Scalev"
+   ],
+   "detik": 20.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 480,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-3-252a1b4284.webp"
+  },
+  {
+   "n": 4,
+   "nama": "DNS",
+   "judul": [
+    "Add record di Cloudflare"
+   ],
+   "detik": 18.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 535,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-4-997e0c580a.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Verifikasi",
+   "judul": [
+    "Verifikasi di Scalev",
+    "Pakai domain baru"
+   ],
+   "detik": 21.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 341,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-5-f2da2f7e07.webp"
+  }
+ ]
+}

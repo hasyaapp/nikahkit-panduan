@@ -1,0 +1,110 @@
+{
+ "panggung": [
+  464,
+  120,
+  992,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka Kirim",
+   "judul": [
+    "Buka tab Kirim"
+   ],
+   "detik": 3.6,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 119,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-1-4b63ec447b.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Tambah tamu",
+   "judul": [
+    "Tambah tamu",
+    "Tempel daftar tamu",
+    "Isi tiap baris",
+    "Kenapa perlu nomor?",
+    "Kotak kuning",
+    "Nama sama, link sama"
+   ],
+   "detik": 32.1,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 584,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-2-e96c95b8fd.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan daftar",
+    "Daftar tamu",
+    "Cari tamu"
+   ],
+   "detik": 9.9,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 317,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-3-9dfe269b6d.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Cek pesan",
+   "judul": [
+    "Pratinjau pesan",
+    "Kartu tautan",
+    "Teks pengantar",
+    "Status pesan",
+    "Daftar periksa",
+    "Penanda terhapus"
+   ],
+   "detik": 53.1,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 1351,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-4-22dedd5bd7.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Kirim",
+   "judul": [
+    "Kirim lewat WhatsApp",
+    "Tercatat Terkirim",
+    "Batal mengirim?"
+   ],
+   "detik": 16.5,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 631,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-5-7c00a6597b.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Ulangi",
+   "judul": [
+    "Saringan Belum dikirim",
+    "Tamu tanpa nomor",
+    "Kirim dari satu HP"
+   ],
+   "detik": 29.2,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 861,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-6-f9d8f87205.webp"
+  }
+ ]
+}

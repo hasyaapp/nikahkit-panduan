@@ -1,0 +1,82 @@
+{
+ "panggung": [
+  732,
+  120,
+  456,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Buka menu akun",
+    "Pilih Pelacakan"
+   ],
+   "detik": 6,
+   "ukuran": [
+    390,
+    760
+   ],
+   "kb": 368,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-1-cad87d7d85.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Saring",
+   "judul": [
+    "Saring Belum dibuka",
+    "Saring Perangkat penuh"
+   ],
+   "detik": 6.5,
+   "ukuran": [
+    390,
+    760
+   ],
+   "kb": 424,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-2-d38175f6d3.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Detail",
+   "judul": [
+    "Buka detail tamu"
+   ],
+   "detik": 4.3,
+   "ukuran": [
+    390,
+    760
+   ],
+   "kb": 264,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-3-0030a42a29.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Buka kunci",
+   "judul": [
+    "Buka kunci perangkat"
+   ],
+   "detik": 4.6,
+   "ukuran": [
+    390,
+    760
+   ],
+   "kb": 248,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-4-51d4034cc2.webp"
+  },
+  {
+   "n": 5,
+   "nama": "PIN tamu",
+   "judul": [
+    "PIN tamu untuk HP baru"
+   ],
+   "detik": 5.4,
+   "ukuran": [
+    390,
+    760
+   ],
+   "kb": 392,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-5-1a8c7e2e61.webp"
+  }
+ ]
+}

@@ -234,8 +234,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Minta kursi ----
-const LANGKAH = ["Buka", "Isi", "Desain", "Rapikan"];
-const JUDUL = [
+export const LANGKAH = ["Buka", "Isi", "Desain", "Rapikan"];
+export const JUDUL = [
   [0, 0, "Isi undangan dari Pesanan masuk"],
   [t("asal"), 0, "Dari mana datanya?"],
   [t("syarat"), 1, "Siapkan halaman klien"],

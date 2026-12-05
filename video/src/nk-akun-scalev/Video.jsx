@@ -333,8 +333,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Kirim undangan ----
-const LANGKAH = ["Daftar", "Bisnis", "Paket", "WhatsApp", "MFA"];
-const JUDUL = [
+export const LANGKAH = ["Daftar", "Bisnis", "Paket", "WhatsApp", "MFA"];
+export const JUDUL = [
   [0, 0, "Daftar akun dan bisnis Scalev"],
   [t("kenapa"), 0, "Kenapa perlu Scalev?"],
   [t("siapkan"), 0, "Siapkan dulu"],

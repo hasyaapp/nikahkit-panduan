@@ -1,0 +1,97 @@
+{
+ "panggung": [
+  464,
+  120,
+  992,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Masuk",
+   "judul": [
+    "Pesan dari WO",
+    "Buka Kelola undangan",
+    "Ketik PIN",
+    "Masuk"
+   ],
+   "detik": 21.4,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 602,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-1-9c03576cea.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Beranda",
+   "judul": [
+    "Beranda",
+    "Estimasi tamu hadir",
+    "Kartu angka",
+    "Tab di bawah"
+   ],
+   "detik": 22.9,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 426,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-2-ad0df2df44.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Kirim",
+   "judul": [
+    "Kirim undangan",
+    "Tempel daftar tamu",
+    "Simpan daftar",
+    "Kenapa link pribadi?",
+    "Pilih tamu",
+    "Kirim lewat WhatsApp",
+    "Tercatat Terkirim"
+   ],
+   "detik": 37,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 1296,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-3-95fc5ca85c.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Tamu",
+   "judul": [
+    "Lihat daftar tamu",
+    "Saring: Hadir",
+    "Cari tamu",
+    "Detail tamu"
+   ],
+   "detik": 14.7,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 557,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-4-60ecd6a46b.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Ucapan",
+   "judul": [
+    "Balas ucapan",
+    "Simpan balasan",
+    "Hari-H"
+   ],
+   "detik": 20.3,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 579,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-5-c89260619b.webp"
+  }
+ ]
+}

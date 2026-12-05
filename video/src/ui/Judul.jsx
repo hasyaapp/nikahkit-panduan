@@ -4,11 +4,12 @@
 // bercentang. Selama layar WhatsApp (`wa`), ikon aplikasinya tampil di depan judul.
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { Check } from "lucide-react";
-import { antara, detik, halus, HURUF, JUDUL, lepas, useTata, WARNA } from "./dasar";
+import { antara, detik, halus, HURUF, JUDUL, KLIP, lepas, useTata, WARNA } from "./dasar";
 
 const Y = 20;
 
 export const Judul = ({ daftar, langkah, wa }) => {
+  if (KLIP) return null;
   const f = useCurrentFrame(), { langkah: g, judul: jd } = useTata();
   const LEBAR = g.x1 - g.x0, JARAK = LEBAR / langkah.length, cx = (k) => JARAK * (k - 0.5);
   const i = daftar.findLastIndex(([t]) => detik(t) <= f);

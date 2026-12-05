@@ -1,0 +1,86 @@
+{
+ "panggung": [
+  288,
+  120,
+  1348,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Buka nikahin.id/dashboard?kreator",
+    "Atau dari papan Kursi Kreator"
+   ],
+   "detik": 14.8,
+   "ukuran": [
+    1000,
+    662
+   ],
+   "kb": 182,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-1-1ebbae67c3.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Masuk",
+   "judul": [
+    "Masuk sebagai Kreator"
+   ],
+   "detik": 13.9,
+   "ukuran": [
+    1000,
+    662
+   ],
+   "kb": 191,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-2-bd1e716f8d.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Daftar",
+   "judul": [
+    "Daftar Undangan",
+    "Isi tiap baris",
+    "Buka undanganmu",
+    "Tab di bawah"
+   ],
+   "detik": 39.3,
+   "ukuran": [
+    1000,
+    662
+   ],
+   "kb": 505,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-3-bafa171e43.webp"
+  },
+  {
+   "n": 4,
+   "nama": "PIN",
+   "judul": [
+    "Ambil PIN pasangan",
+    "Lihat PIN pasangan"
+   ],
+   "detik": 26.9,
+   "ukuran": [
+    1000,
+    662
+   ],
+   "kb": 500,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-4-a61967831c.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Kirim",
+   "judul": [
+    "Kirim PIN ke pengantin",
+    "Di laptop"
+   ],
+   "detik": 22.8,
+   "ukuran": [
+    1000,
+    662
+   ],
+   "kb": 376,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-5-be5c74aa8a.webp"
+  }
+ ]
+}

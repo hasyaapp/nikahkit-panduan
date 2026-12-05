@@ -1,0 +1,80 @@
+{
+ "panggung": [
+  284,
+  124,
+  1352,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Tautan personal",
+   "judul": [
+    "Klik Tautan personal"
+   ],
+   "detik": 4.2,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 362,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-1-e4b6e3a7f4.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Pilih file",
+   "judul": [
+    "Impor daftar tamu (CSV)"
+   ],
+   "detik": 2.8,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 289,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-2-1e29aa014a.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Cek pratinjau",
+   "judul": [
+    "Cek pratinjau"
+   ],
+   "detik": 4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 374,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-3-d4dbd6d48a.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Impor",
+   "judul": [
+    "Klik Impor"
+   ],
+   "detik": 2.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 299,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-4-ded0cc9f48.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Hasil",
+   "judul": [
+    "Tamu baru masuk"
+   ],
+   "detik": 4.8,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 379,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-5-21a5fb558f.webp"
+  }
+ ]
+}

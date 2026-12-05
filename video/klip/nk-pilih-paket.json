@@ -1,0 +1,71 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka panel",
+   "judul": [
+    "Buka tab NikahKit"
+   ],
+   "detik": 12.8,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 225,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-1-cd283fed18.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Pilih paket",
+   "judul": [
+    "Klik Pilih paket"
+   ],
+   "detik": 9.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 309,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-2-c4847cd594.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Baca tabel",
+   "judul": [
+    "Tiga paket, tiga harga",
+    "Yang sama di semua paket",
+    "Tanda silang",
+    "Request desain custom",
+    "Saat masa aktif habis",
+    "Catatan di bawah tabel"
+   ],
+   "detik": 55.9,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 770,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-3-406f56c4f5.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Pilih",
+   "judul": [
+    "Klik Pilih"
+   ],
+   "detik": 10.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 380,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-4-1b01399434.webp"
+  }
+ ]
+}

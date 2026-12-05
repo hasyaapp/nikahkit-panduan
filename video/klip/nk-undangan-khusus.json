@@ -1,0 +1,118 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Nyalakan",
+   "judul": [
+    "Buka Bagikan",
+    "Nyalakan Undangan khusus"
+   ],
+   "detik": 13.3,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 813,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-1-9751add7b0.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Keamanan",
+   "judul": [
+    "Tautan pribadi",
+    "+ Kunci perangkat",
+    "+ PIN untuk HP baru",
+    "Perangkat per tamu"
+   ],
+   "detik": 26.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1281,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-2-24e5358b0f.webp"
+  },
+  {
+   "n": 3,
+   "nama": "QR masuk",
+   "judul": [
+    "QR masuk untuk check-in",
+    "Yang dilihat tamu"
+   ],
+   "detik": 15.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 937,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-3-693c3ca851.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan di Scalev"
+   ],
+   "detik": 2.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 296,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-4-6655404521.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Tautan tamu",
+   "judul": [
+    "Buka Kirim undangan",
+    "Tautan tiap tamu",
+    "Tautan Bagikan tanpa token"
+   ],
+   "detik": 19.9,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1458,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-5-bb089b2fcb.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Uji",
+   "judul": [
+    "Uji tanpa tautan",
+    "Uji dengan tautan tamu"
+   ],
+   "detik": 12.4,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 548,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-6-7e44baa66a.webp"
+  },
+  {
+   "n": 7,
+   "nama": "Dashboard",
+   "judul": [
+    "Buka kunci perangkat",
+    "Buka untuk semua",
+    "Selesai!"
+   ],
+   "detik": 27.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 903,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-7-bff7ee706a.webp"
+  }
+ ]
+}

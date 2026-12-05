@@ -1,0 +1,91 @@
+{
+ "panggung": [
+  288,
+  124,
+  1408,
+  896
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Tombol",
+   "judul": [
+    "Dua tombol di editor",
+    "Simpan",
+    "Simpan & Terbitkan",
+    "Kapan diterbitkan?"
+   ],
+   "detik": 28.5,
+   "ukuran": [
+    1000,
+    636
+   ],
+   "kb": 968,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-1-2fb5585db2.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Terbitkan",
+   "judul": [
+    "Tunggu Tersimpan",
+    "Cek di Bagikan",
+    "Klik Simpan & Terbitkan"
+   ],
+   "detik": 21.9,
+   "ukuran": [
+    1000,
+    636
+   ],
+   "kb": 1079,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-2-6cb38abf5c.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Salin",
+   "judul": [
+    "Tulisan kuning hilang",
+    "Salin tautan umum"
+   ],
+   "detik": 11.7,
+   "ukuran": [
+    1000,
+    636
+   ],
+   "kb": 766,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-3-307ace3196.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Cek di HP",
+   "judul": [
+    "Kirim ke WhatsApp-mu",
+    "Buka di HP",
+    "Coba video, ucapan, dan RSVP",
+    "Pratinjau editor",
+    "Masih versi lama?",
+    "Mengubah setelah terbit"
+   ],
+   "detik": 36.8,
+   "ukuran": [
+    1000,
+    636
+   ],
+   "kb": 1563,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-4-2e6a4c13ee.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Serahkan",
+   "judul": [
+    "Berikutnya: serahkan ke pengantin"
+   ],
+   "detik": 8.2,
+   "ukuran": [
+    1000,
+    636
+   ],
+   "kb": 265,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-5-da02d59289.webp"
+  }
+ ]
+}

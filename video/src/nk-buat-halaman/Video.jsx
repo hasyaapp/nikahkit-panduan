@@ -244,8 +244,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan video Kreator ----
-const LANGKAH = ["Landing Pages", "HTML Sales Page", "Isi slug", "Simpan"];
-const JUDUL = [
+export const LANGKAH = ["Landing Pages", "HTML Sales Page", "Isi slug", "Simpan"];
+export const JUDUL = [
   [0, 0, "Buat halaman undangan"],
   [t("sebelum"), 0, "Sebelum mulai"],
   [t("menu"), 1, "Buka Landing Pages"],

@@ -1,0 +1,102 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  896
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Siapkan",
+   "judul": [
+    "Siapkan dua hal",
+    "1. Profil merek lengkap",
+    "2. Halaman HTML baru",
+    "Bukan halaman undangan klien"
+   ],
+   "detik": 23.5,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 505,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-1-7de36d55e7.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Buka",
+   "judul": [
+    "Tab NikahKit, lalu Template",
+    "Kategori Marketing"
+   ],
+   "detik": 10.2,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 458,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-2-ff35426532.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Pilih",
+   "judul": [
+    "Pilih template Landing page"
+   ],
+   "detik": 7.8,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 314,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-3-f5bcf8444f.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Pasang",
+   "judul": [
+    "Pasang Landing Klasik",
+    "Landing page terpasang"
+   ],
+   "detik": 21.6,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 801,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-4-7fb3594465.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Terbitkan",
+   "judul": [
+    "Simpan & Terbitkan"
+   ],
+   "detik": 7.2,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 415,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-5-1d0aceec05.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Coba",
+   "judul": [
+    "Coba dari HP",
+    "Pilih desain undangan",
+    "Paket dan harga",
+    "Isi data pesanan"
+   ],
+   "detik": 31.3,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 764,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-6-ba934b006a.webp"
+  }
+ ]
+}

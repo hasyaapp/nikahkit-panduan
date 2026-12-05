@@ -190,8 +190,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara ----
-const LANGKAH = ["Pilih paket", "Bayar", "Cek pembayaran", "Periksa lagi"];
-const JUDUL = [
+export const LANGKAH = ["Pilih paket", "Bayar", "Cek pembayaran", "Periksa lagi"];
+export const JUDUL = [
   [0, 0, "Bayar membership"],
   [t("tabel"), 1, "Buka tabel Pilih paket"],
   [t("pilih"), 1, "Klik Pilih"],

@@ -1,0 +1,103 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Cek versi",
+   "judul": [
+    "Banner versi baru",
+    "Cek sendiri lewat Bantuan"
+   ],
+   "detik": 17.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1357,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-1-18ae2dfebb.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Unduh",
+   "judul": [
+    "Klik Update",
+    "Petunjuk singkat"
+   ],
+   "detik": 15.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 640,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-2-62258b5299.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Ekstrak",
+   "judul": [
+    "Buka folder Unduhan",
+    "Windows: Extract All",
+    "Mac: klik dua kali"
+   ],
+   "detik": 9.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 590,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-3-dbce9ab988.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Timpa",
+   "judul": [
+    "Salin isi folder baru",
+    "Tempel di folder lama",
+    "Cukup timpa, jangan pindah folder"
+   ],
+   "detik": 24,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 568,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-4-6ee4b81d1f.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Muat ulang",
+   "judul": [
+    "Buka chrome://extensions",
+    "Muat ulang NikahKit"
+   ],
+   "detik": 14,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 370,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-5-3449cc2fab.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Cek",
+   "judul": [
+    "Cek di editor Scalev",
+    "Sudah versi terbaru",
+    "Khusus member aktif?"
+   ],
+   "detik": 21,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 2297,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-6-639ec6f0df.webp"
+  }
+ ]
+}

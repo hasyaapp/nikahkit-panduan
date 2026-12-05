@@ -1,0 +1,92 @@
+{
+ "panggung": [
+  288,
+  120,
+  1500,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Dashboard pasangan sudah terpasang",
+    "Buka Buku Tamu",
+    "Pilih undangan"
+   ],
+   "detik": 14.3,
+   "ukuran": [
+    1000,
+    594
+   ],
+   "kb": 443,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-1-b1287d318b.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Buat kode",
+   "judul": [
+    "Staff penerima tamu",
+    "+ Tambah staff",
+    "Ketik nama, klik Buat kode",
+    "Kode 8 karakter",
+    "Hanya tampil sekali"
+   ],
+   "detik": 24.2,
+   "ukuran": [
+    1000,
+    594
+   ],
+   "kb": 704,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-2-e52a138c25.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Kirim",
+   "judul": [
+    "Salin atau kirim",
+    "Kirim lewat WA"
+   ],
+   "detik": 17.3,
+   "ukuran": [
+    1000,
+    594
+   ],
+   "kb": 650,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-3-e94660c713.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Check-in",
+   "judul": [
+    "Staff membuka tautan di HP",
+    "Masuk dengan kode staff",
+    "Langsung ke Hari-H",
+    "Scan QR tamu"
+   ],
+   "detik": 21.6,
+   "ukuran": [
+    1000,
+    594
+   ],
+   "kb": 315,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-4-b04cc0a686.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Cabut",
+   "judul": [
+    "Cabut setelah acara",
+    "Klik Oke",
+    "Kode hilang?"
+   ],
+   "detik": 17.8,
+   "ukuran": [
+    1000,
+    594
+   ],
+   "kb": 568,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-5-cf86145f4e.webp"
+  }
+ ]
+}

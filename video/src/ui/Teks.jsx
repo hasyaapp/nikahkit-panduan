@@ -2,7 +2,7 @@
 // potongan, kata yang sudah diucapkan coklat, kata yang sedang diucapkan oranye merek, sisanya samar. Potongan pindah tepat
 // saat kata pertamanya diucapkan.
 import { useCurrentFrame } from "remotion";
-import { FPS, HURUF, useTata, WARNA } from "./dasar";
+import { FPS, HURUF, KLIP, useTata, WARNA } from "./dasar";
 
 const MAKS = 66, BELAH = 32;
 export function potong(kalimat) {
@@ -21,6 +21,7 @@ export function potong(kalimat) {
 }
 
 export const Teks = ({ potongan }) => {
+  if (KLIP) return null;
   const t = useCurrentFrame() / FPS, { teks: g } = useTata();
   const p = potongan.find((c) => t >= c.mulai - 0.12 && t < c.sampai);
   return (

@@ -1,0 +1,88 @@
+{
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Hitungan",
+   "judul": [
+    "Cara komisi dihitung",
+    "Yang tidak dihitung",
+    "Tercatat di Penjualan katalog"
+   ],
+   "detik": 25.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 689,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-1-b0e47142f4.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Buka",
+   "judul": [
+    "Buka panel NikahKit",
+    "Buka Pesanan masuk"
+   ],
+   "detik": 10,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 769,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-2-e2ad0bf8d4.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Baca",
+   "judul": [
+    "Kotak Penjualan katalog",
+    "Isi tiap baris",
+    "Status data klien",
+    "Cek daftar pesanan"
+   ],
+   "detik": 48.7,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1348,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-3-b1c8696f04.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Tindak lanjut",
+   "judul": [
+    "Salin link form",
+    "Kirim ke klien",
+    "Buka Landing-mu"
+   ],
+   "detik": 18.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1000,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-4-bf99aa5576.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Transfer",
+   "judul": [
+    "Kapan komisi ditransfer?"
+   ],
+   "detik": 6.5,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 125,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-5-41cccb75b3.webp"
+  }
+ ]
+}

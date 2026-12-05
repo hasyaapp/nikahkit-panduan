@@ -1,0 +1,102 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Siapkan",
+   "judul": [
+    "Halaman undangan klien",
+    "Buka halaman yang benar"
+   ],
+   "detik": 12.6,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 559,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-1-b7c6e465e8.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Pesanan masuk",
+   "judul": [
+    "Tab NikahKit",
+    "Ikon kotak masuk",
+    "Pesanan masuk",
+    "Baru dan Sudah diisi"
+   ],
+   "detik": 22,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 1050,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-2-a7b3a2f9a3.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Klik nama",
+   "judul": [
+    "Klik nama pasangan",
+    "Undangan terisi",
+    "Bisa diurungkan"
+   ],
+   "detik": 20.2,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 626,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-3-37acf7080f.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Rapikan",
+   "judul": [
+    "Ganti foto"
+   ],
+   "detik": 6.2,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 296,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-4-a50570cd21.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Terbitkan",
+   "judul": [
+    "Simpan & Terbitkan"
+   ],
+   "detik": 4.3,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 323,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-5-278b7d4b6a.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Dari WhatsApp",
+   "judul": [
+    "Pesanan dari WhatsApp",
+    "Tempel data pesanan",
+    "Isi undangan"
+   ],
+   "detik": 20.7,
+   "ukuran": [
+    1000,
+    664
+   ],
+   "kb": 1250,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-6-845abbc570.webp"
+  }
+ ]
+}

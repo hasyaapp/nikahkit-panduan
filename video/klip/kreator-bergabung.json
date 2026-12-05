@@ -1,0 +1,85 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Kotak bisnis",
+   "judul": [
+    "Klik kotak bisnis",
+    "Choose Business"
+   ],
+   "detik": 11.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 158,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-1-6b0661bfeb.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Nikahin",
+   "judul": [
+    "Pilih Nikahin",
+    "Tawaran Bergabung ke Bisnis"
+   ],
+   "detik": 15.8,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 307,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-2-b8b5b96a83.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Nomor HP",
+   "judul": [
+    "Isi nomor HP-mu",
+    "Kenapa nomor HP?"
+   ],
+   "detik": 15.9,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 361,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-3-45e7e0df85.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Bergabung",
+   "judul": [
+    "Klik Bergabung ke Bisnis",
+    "Jangan klik Lewati"
+   ],
+   "detik": 9,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 167,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-4-84b2113197.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Verifikasi",
+   "judul": [
+    "Verifikasi lewat WhatsApp",
+    "Atau kode OTP"
+   ],
+   "detik": 11.8,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 350,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-5-130fbab1b3.webp"
+  }
+ ]
+}

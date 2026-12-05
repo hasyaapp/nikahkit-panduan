@@ -421,8 +421,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu tahap, judul bab, dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan ringkasan Kreator ----
-const LANGKAH = ["Profil merek", "Landing page", "Form klien", "Pesanan masuk", "Alur kerja"];
-const JUDUL = [
+export const LANGKAH = ["Profil merek", "Landing page", "Form klien", "Pesanan masuk", "Alur kerja"];
+export const JUDUL = [
   [0, 0, "Ringkasan jualan Member NikahKit"],
   [t("profil"), 1, "Untuk apa Profil merek?"],
   [t("buka-profil"), 1, "Template, lalu Marketing"],

@@ -1,0 +1,85 @@
+{
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Bantuan",
+   "judul": [
+    "Buka Bantuan",
+    "Bagian Izin domain",
+    "Arti status"
+   ],
+   "detik": 30.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1007,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-1-75038137a3.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Salin",
+   "judul": [
+    "Salin domain kurang",
+    "Hasil salinan"
+   ],
+   "detik": 14.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 357,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-2-c26e0cc0d4.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Security",
+   "judul": [
+    "Buka tab Security",
+    "Tempel dan centang"
+   ],
+   "detik": 12.5,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 619,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-3-0d300dd9fc.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Terbitkan",
+   "judul": [
+    "Simpan & Terbitkan"
+   ],
+   "detik": 7.8,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 319,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-4-94e3abc6b1.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Periksa",
+   "judul": [
+    "Periksa ulang",
+    "Sudah diizinkan"
+   ],
+   "detik": 11.3,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 867,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-5-7892a095b1.webp"
+  }
+ ]
+}

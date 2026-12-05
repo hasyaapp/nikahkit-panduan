@@ -1,0 +1,72 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Siapkan",
+   "judul": [
+    "Siapkan halaman klien",
+    "Buka tab NikahKit"
+   ],
+   "detik": 17.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 455,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-1-cf11befdf5.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Template",
+   "judul": [
+    "Panel Template",
+    "Kenapa template dulu?",
+    "Pasang template",
+    "Desain bisa diganti nanti"
+   ],
+   "detik": 32.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 769,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-2-6ae3266aaa.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Foto",
+   "judul": [
+    "Buka Media",
+    "Unggah foto klien"
+   ],
+   "detik": 27.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1105,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-3-a35f54a91a.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan",
+    "Terbitkan nanti saja"
+   ],
+   "detik": 15,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 381,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-4-46d68bc509.webp"
+  }
+ ]
+}

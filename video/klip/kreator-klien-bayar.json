@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Pilih",
+   "judul": [
+    "Klien membuka Landing-mu",
+    "Pilih desain",
+    "Pilih paket"
+   ],
+   "detik": 26.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1056,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-1-a6bc79d419.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Isi",
+   "judul": [
+    "Isi kontak",
+    "Cara bayar"
+   ],
+   "detik": 8.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 266,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-2-30c2c79c11.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Bayar",
+   "judul": [
+    "Tekan bayar",
+    "Bayar dengan QRIS",
+    "Atau virtual account",
+    "Halaman tertutup?"
+   ],
+   "detik": 36.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1203,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-3-bbfbfad988.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Lunas",
+   "judul": [
+    "Lunas: form Data undangan"
+   ],
+   "detik": 10.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 381,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-4-05f6509c0e.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Pesanan",
+   "judul": [
+    "Masuk ke Pesanan masuk",
+    "Komisimu"
+   ],
+   "detik": 12.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 484,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-5-7b4aaf6db5.webp"
+  }
+ ]
+}

@@ -241,8 +241,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan video Kreator ----
-const LANGKAH = ["Tab NikahKit", "Jendela NikahKit", "Izin Scalev", "Periksa lagi"];
-const JUDUL = [
+export const LANGKAH = ["Tab NikahKit", "Jendela NikahKit", "Izin Scalev", "Periksa lagi"];
+export const JUDUL = [
   [0, 0, "Hubungkan bisnis Scalev"],
   [t("kenapa"), 0, "Kenapa perlu?"],
   [t("sebelum"), 0, "Sebelum mulai"],

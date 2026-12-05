@@ -559,8 +559,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Kirim undangan ----
-const LANGKAH = ["Verifikasi", "Harga", "Produk", "Add-on", "Order Bump", "Paket hemat", "Toko", "Halaman", "Coba beli"];
-const JUDUL = [
+export const LANGKAH = ["Verifikasi", "Harga", "Produk", "Add-on", "Order Bump", "Paket hemat", "Toko", "Halaman", "Coba beli"];
+export const JUDUL = [
   [0, 0, "Siapkan produk, paket, dan harga"],
   [t("untuk"), 0, "Untuk member dengan bisnis sendiri"],
   [t("kerangka"), 0, "Kerangka toko"],

@@ -1,0 +1,83 @@
+{
+ "panggung": [
+  12,
+  16,
+  1016,
+  1064
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Masuk",
+   "judul": [
+    "Masuk dashboard"
+   ],
+   "detik": 7.1,
+   "ukuran": [
+    726,
+    760
+   ],
+   "kb": 565,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-1-7b84ff2785.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Tab Kirim",
+   "judul": [
+    "Buka tab Kirim"
+   ],
+   "detik": 11.6,
+   "ukuran": [
+    726,
+    760
+   ],
+   "kb": 588,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-2-b76832ccd0.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Tempel",
+   "judul": [
+    "Tempel daftar tamu",
+    "Gunanya tiap bagian",
+    "Tempel lalu simpan",
+    "Penting"
+   ],
+   "detik": 97,
+   "ukuran": [
+    726,
+    760
+   ],
+   "kb": 2968,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-3-a28aaf4b42.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Kirim",
+   "judul": [
+    "Kirim ke tamu"
+   ],
+   "detik": 40.7,
+   "ukuran": [
+    726,
+    760
+   ],
+   "kb": 3184,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-4-8625d7ce81.webp"
+  },
+  {
+   "n": 5,
+   "nama": "WhatsApp",
+   "judul": [
+    "Di WhatsApp"
+   ],
+   "detik": 20.5,
+   "ukuran": [
+    726,
+    760
+   ],
+   "kb": 791,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-5-5fb9173e56.webp"
+  }
+ ]
+}

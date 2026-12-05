@@ -1,0 +1,72 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Tersimpan",
+   "judul": [
+    "NikahKit menulis ke editor",
+    "Status Tersimpan",
+    "Belum tersimpan di Scalev"
+   ],
+   "detik": 19,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 503,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-1-d8507b5cd9.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Cek Bagikan",
+   "judul": [
+    "Cek di Bagikan"
+   ],
+   "detik": 9.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 436,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-2-2a71a3a5c6.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Simpan & Terbitkan",
+   "judul": [
+    "Dua tombol Scalev",
+    "Klik Simpan & Terbitkan",
+    "Bagikan lagi"
+   ],
+   "detik": 30.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1159,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-3-3c5110897f.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Cek di HP",
+   "judul": [
+    "Pratinjau editor",
+    "Cek di alamat publik",
+    "Masih versi lama?"
+   ],
+   "detik": 22.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 824,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-4-386f8348e3.webp"
+  }
+ ]
+}

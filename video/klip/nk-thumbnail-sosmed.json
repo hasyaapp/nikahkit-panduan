@@ -1,0 +1,70 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Tab Settings",
+   "judul": [
+    "Buka tab Settings",
+    "Buka SEO & PAGE IDENTITY"
+   ],
+   "detik": 3.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 461,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-1-a76b8d8c27.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Judul dan deskripsi",
+   "judul": [
+    "Isi Judul Tag",
+    "Isi Meta Description"
+   ],
+   "detik": 8.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 408,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-2-f3c3621c83.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Gambar",
+   "judul": [
+    "Pratinjau di Sosial Media",
+    "Buat thumbnail di Canva",
+    "Upload Meta Gambar"
+   ],
+   "detik": 9.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 855,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-3-94f64f78d7.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Simpan & Terbitkan",
+   "judul": [
+    "Simpan & Terbitkan"
+   ],
+   "detik": 3.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 372,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-4-db6b674c7b.webp"
+  }
+ ]
+}

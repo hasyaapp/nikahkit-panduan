@@ -1,0 +1,80 @@
+{
+ "panggung": [
+  732,
+  124,
+  456,
+  884
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Menu akun",
+   "judul": [
+    "Buka menu akun"
+   ],
+   "detik": 3.6,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 213,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pengaturan-1-0a6d445472.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Pengaturan",
+   "judul": [
+    "Pilih Pengaturan undangan"
+   ],
+   "detik": 4.3,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 259,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pengaturan-2-70c0f23666.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Buka untuk semua",
+   "judul": [
+    "Ketuk Buka untuk semua"
+   ],
+   "detik": 4.6,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 187,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pengaturan-3-9c6346967e.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Kembalikan",
+   "judul": [
+    "Ketuk lagi"
+   ],
+   "detik": 4,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 186,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pengaturan-4-ccdb5a7e41.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Keluar",
+   "judul": [
+    "Keluar"
+   ],
+   "detik": 5.2,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 253,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pengaturan-5-640228f089.webp"
+  }
+ ]
+}

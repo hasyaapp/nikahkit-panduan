@@ -1,0 +1,82 @@
+{
+ "panggung": [
+  284,
+  124,
+  1352,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Konten",
+   "judul": [
+    "Klik Konten",
+    "Buka Bingkai Story"
+   ],
+   "detik": 5.2,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 731,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-1-3d4b6fdf3c.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Canva",
+   "judul": [
+    "Buka template di Canva"
+   ],
+   "detik": 2.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 251,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-2-20b9a79914.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Tempel tautan",
+   "judul": [
+    "Tempel tautan Story"
+   ],
+   "detik": 4.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 494,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-3-a7475dbb1e.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Cek pratinjau",
+   "judul": [
+    "Keterangan dan gambar",
+    "Cek di pratinjau"
+   ],
+   "detik": 4.8,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 489,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-4-bda9a775a7.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Klik Simpan"
+   ],
+   "detik": 4.2,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 422,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-5-950e1f2782.webp"
+  }
+ ]
+}

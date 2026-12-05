@@ -1,6 +1,8 @@
-// node src/nk-kenali-editor/rekam-layar.mjs [kenali-editor|pilih-template|izin-domain] [--uji]  →  public/nk-<video>/layar/*.png
-// (3x, tajam di render 4K) dan src/nk-<video>/layar.json: kotak elemen per layar dalam px CSS jendela Chrome 1280 x 800 (y 0 =
-// atas bilah tab, isi halaman mulai di y 85). Tanpa argumen: ketiga video.
+// node src/nk-kenali-editor/rekam-layar.mjs [kenali-editor|pilih-template|izin-domain|edit-manual-dijeda|klik-di-pratinjau|urungkan-kosongkan]
+// [--uji]  →  public/nk-<video>/layar/*.png (3x, tajam di render 4K) dan src/nk-<video>/layar.json: kotak elemen per layar dalam
+// px CSS jendela Chrome 1280 x 800 (y 0 = atas bilah tab, isi halaman mulai di y 85). Tanpa argumen: tiga video pertama.
+// Tiga video terakhir = klip panduan tanpa narasi (Dijeda dan Lihat di kode, klik dan toolbar di pratinjau lewat
+// nk-canvas.js, Urungkan/Ulangi dan Kosongkan); edit manual di tab Code ditiru lewat window.ubahManual (studio.mjs).
 // Yang asli: panel NikahKit (nikahkit/dist/nk-main.js) di editor Scalev tiruan (studio.mjs), katalog template dengan gambar
 // kartunya (nikahkit/templates/<id>/thumb.jpg), desain Kenang Krisan terpasang di pratinjau (nikahkit/build/templates.json,
 // aset dari nikahkit/templates/<id>/aset sesuai media.json), Konten, Bantuan dengan Izin domain (CSP). Replika dengan data
@@ -242,7 +244,7 @@ const REL = (label) => `nk .nk-rail__tab|${label}`;
 const MENU6 = ["Template", "Gaya", "Audio", "Media", "Lapisan", "Konten"];
 const relKotak = (...labels) => Object.fromEntries(labels.map((l) => ["rel-" + l.toLowerCase(), REL(l)]));
 const ALAT = { menu: "nk .nk-rail [role=tablist]", alat: "nk .nk-rail__tools", bagikan: "nk .nk-rail__tool[title=Bagikan]", urung: "nk .nk-rail__pair", ukuran: "nk .nk-rail__tool[data-device]",
-  klik: "nk .nk-rail__tool|Klik aktif", kosongkan: "nk .nk-rail__tool[title='Kosongkan halaman']", bantuan: "nk .nk-rail__tool[title=Bantuan]", foot: "nk .nk-rail__foot" };
+  klik: "nk .nk-rail__tool[aria-pressed]", kosongkan: "nk .nk-rail__tool[title='Kosongkan halaman']", bantuan: "nk .nk-rail__tool[title=Bantuan]", foot: "nk .nk-rail__foot" };
 const ED = { simpan: "#simpan", terbitkan: "#terbitkan", pv: "#pv", tabNk: "#nk-tab-button" };
 // Pasang Kenang Krisan lewat panel (halaman kosong), kembalikan kode halaman dan izin domain yang tercatat.
 async function pasangKenang(cfg = {}) {
@@ -439,11 +441,197 @@ async function videoIzin() {
   simpanManifest("nk-izin-domain");
 }
 
+// ---- Klip tanpa narasi: Edit manual dan Dijeda, Klik di pratinjau, Urungkan dan Kosongkan ----
+// Penunjuk sungguhan (CDP Input) di koordinat isi jendela; layar.json menambah CHROME_TOP.
+const tikus = (type, x, y) => send("Input.dispatchMouseEvent", { type, x, y, button: type === "mouseMoved" ? "none" : "left", clickCount: type === "mouseMoved" ? 0 : 1 });
+const tunjuk = (x, y) => tikus("mouseMoved", x, y);
+const klikXY = async (x, y) => { await tunjuk(x, y); await tikus("mousePressed", x, y); await tikus("mouseReleased", x, y); };
+// Titik tengah elemen pratinjau (pemilih CSS di dokumen iframe), koordinat isi jendela.
+const pvTitik = (sel) => js(`(() => { const pv = document.getElementById("pv"), b = pv.getBoundingClientRect(), el = pv.contentDocument.querySelector(${JSON.stringify(sel)});
+  if (!el) throw new Error("pratinjau tidak ada: " + ${JSON.stringify(sel)}); const r = el.getBoundingClientRect(); return [b.left + r.left + r.width / 2, b.top + r.top + r.height / 2]; })()`);
+const pvKe = async (sel, jarak = 40) => { await js(`(() => { const w = document.getElementById("pv").contentWindow, el = w.document.querySelector(${JSON.stringify(sel)});
+  w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - ${jarak}); return true; })()`); await sleep(700); };
+const kanvasSiap = () => until(`window.__app.store.canvasStatus.value === "on"`, "kanvas pratinjau", 20000);
+const PV_KANVAS = { hover: "pv [data-nk-canvas] > div:nth-child(1)", pilih: "pv [data-nk-canvas] > div:nth-child(2)", label: "pv [data-nk-canvas] > div:nth-child(3)",
+  toolbar: "pv [data-nk-canvas] [role=toolbar]", isi: "pv [data-nk-canvas] button[title='Isi bagian ini']", naik: "pv [data-nk-canvas] button[title='Pindahkan bagian ini ke atas']",
+  turun: "pv [data-nk-canvas] button[title='Pindahkan bagian ini ke bawah']", sembunyi: "pv [data-nk-canvas] button[title='Sembunyikan bagian ini']" };
+// Kotak yang tidak selalu ada (lapisan kanvas tersembunyi) tidak membuat foto gagal: hanya yang ada yang dicatat.
+const ada = async (spec) => { const k = await js(`(${KOTAK})(${JSON.stringify(spec)})`); return Object.fromEntries(Object.entries(spec).filter(([n]) => k[n])); };
+// Kenang Krisan terpasang, data contoh templatenya (mempelai, hashtag) diganti Rani & Dimas (persiapan, tidak direkam).
+const RANI = { nickname: "Rani", fullName: "Rani Puspita", childOrder: "Putri kedua", father: "Hadi Santoso", mother: "Sri Wahyuni", city: "Bandung", social: "@rani.puspita" };
+const DIMAS = { nickname: "Dimas", fullName: "Dimas Pratama, S.T.", childOrder: "Putra pertama", father: "Joko Susilo", mother: "Ani Lestari", city: "Bandung", social: "@dimas.pratama" };
+async function pasangRani() {
+  await pasangKenang();
+  await js(`(window.__app.store.edit((d) => { Object.assign(d.content.bride, ${JSON.stringify(RANI)}); Object.assign(d.content.groom, ${JSON.stringify(DIMAS)});
+    d.content.cover.hashtag = "#RaniDimas"; }), true)`);
+  await until(`window.__doc().includes(">Dimas<") && window.__doc().includes("#RaniDimas")`, "nama Rani & Dimas", 10000);
+}
+const pvAtas = async () => { await js(`(document.getElementById("pv").contentWindow.scrollTo(0, 0), true)`); await sleep(600); };
+
+async function videoDijeda() {
+  mulai("nk-edit-manual-dijeda");
+  await bilah("studio");
+  await pasangRani();
+  await pvSiap();
+  await tanpaToast();
+  await klikNk(REL("Konten").slice(3));
+  await adaNk("[data-field='bride.fullName']");
+  await pvSiap();
+  // Kode diubah di tab Code (tulisan kecil di sampul), lalu kamu mengetik di NikahKit: NikahKit tidak menulis, kaki rel Dijeda.
+  await js(`window.ubahManual("Undangan Pernikahan", "Pernikahan Kami", 'class="inv-cover__kicker"')`);
+  await adaNk(".nk-note--warn|Kode diubah di tab Code");
+  const st = await js(`({ fase: window.__app.store.phase.value, drift: window.__app.store.drift.value })`);
+  if (st.fase !== "ready" || !st.drift) throw new Error("bukan Dijeda: " + JSON.stringify(st));
+  await ketikNk("[data-field='bride.fullName']", "Rani Puspita, S.Psi.");
+  await adaNk(".nk-rail__foot|Dijeda");
+  await nk(`(r.activeElement && r.activeElement.blur(), r.querySelector(".nk-panel__body").scrollTop = 0, true)`);
+  await railBawah(true);
+  await pvSiap();
+  await pvAtas();
+  const DJ = { catatan: "nk .nk-note--warn|Kode diubah di tab Code", lihat: "nk .nk-note--warn button|Lihat di kode", timpa: "nk .nk-note--warn button|Timpa dengan NikahKit",
+    foot: "nk .nk-rail__foot", kicker: "pv .inv-cover__kicker", ...ED };
+  await dump("dijeda");
+  await foto("dijeda", DJ, { tunggu: 1200 });
+  await klikNk(".nk-note--warn button|Lihat di kode");
+  await until(`!!document.querySelector("#kode mark")`, "tanda di kode");
+  await foto("kode", { tanda: "#kode mark", baris: "#kode div.hl", tabCode: "#tabCode", kode: "#kode", ...ED }, { tunggu: 800 });
+  await js(`document.getElementById("nk-tab-button").click()`);
+  await panelSiap();
+  await railBawah(true);
+  await pvAtas();
+  await foto("kembali", DJ, { tunggu: 1000 });
+  await klikNk(".nk-note--warn button|Timpa dengan NikahKit");
+  await tanpaNk(".nk-note--warn|Kode diubah di tab Code");
+  await until(`window.__doc().includes("Rani Puspita, S.Psi.") && !window.__doc().includes("Pernikahan Kami")`, "ditimpa", 10000);
+  await pvSiap();
+  await adaNk(".nk-rail__foot|Tersimpan");
+  await railBawah(true);
+  await pvAtas();
+  await foto("timpa", { foot: "nk .nk-rail__foot", panel: "nk .nk-panel__body", kicker: "pv .inv-cover__kicker", ...ED }, { tunggu: 1200 });
+  simpanManifest("nk-edit-manual-dijeda");
+}
+
+async function videoKlik() {
+  mulai("nk-klik-di-pratinjau");
+  await bilah("studio");
+  await pasangRani();
+  await pvSiap();
+  await tanpaToast();
+  await kanvasSiap();
+  await sleep(800);
+  console.log("kolom sampul:", await js(`[...document.getElementById("pv").contentDocument.querySelectorAll("[data-nk-section=cover] [data-nk-f]")].map((n) => n.getAttribute("data-nk-f") + "=" + n.textContent.trim().slice(0, 30)).join(" | ")`));
+  await railBawah(true);
+  await foto("awal", { klik: ALAT.klik, panel: "nk .nk-panel", ...ED }, { tunggu: 1000 });
+  // Arahkan ke hashtag di sampul: garis biru dan label Sampul · klik untuk mengisi.
+  const TAG = "[data-nk-section=cover] [data-nk-f='cover.hashtag']";
+  const [hx, hy] = await pvTitik(TAG);
+  await tunjuk(hx - 60, hy - 120);
+  await sleep(200);
+  await tunjuk(hx, hy);
+  await sleep(600);
+  await foto("tunjuk", { ...(await ada(PV_KANVAS)), tag: "pv " + TAG, ...ED }, { tunggu: 400 });
+  await klikXY(hx, hy);
+  await adaNk("[data-field='cover.hashtag']");
+  await sleep(800);
+  const fokus = await nk(`r.activeElement?.getAttribute("data-field") || ""`);
+  if (fokus !== "cover.hashtag") throw new Error("kursor tidak di Hashtag: " + fokus);
+  await foto("form", { kolom: "nk [data-field='cover.hashtag']", grup: "nk .nk-acc__head|Sampul", tag: "pv " + TAG, ...(await ada(PV_KANVAS)), ...ED }, { tunggu: 600 });
+  await nk(`(() => { const el = r.querySelector("[data-field='cover.hashtag']"); el.value = "#RaniDimasBahagia"; el.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
+  await foto("menulis", { kolom: "nk [data-field='cover.hashtag']", foot: "nk .nk-rail__foot", ...ED }, { tunggu: 0, siap: false });
+  await until(`window.__doc().includes("#RaniDimasBahagia")`, "hashtag tertulis", 10000);
+  await pvSiap();
+  await kanvasSiap();
+  await adaNk(".nk-rail__foot|Tersimpan");
+  await foto("ketik", { kolom: "nk [data-field='cover.hashtag']", foot: "nk .nk-rail__foot", tag: "pv " + TAG, ...ED }, { tunggu: 1200 });
+  // Bagian lain: Salam Pembuka. Klik memilihnya, toolbar Isi, panah, Sembunyikan muncul.
+  await nk(`(r.activeElement && r.activeElement.blur(), true)`);
+  const SEK = "[data-nk-section=opening]";
+  await pvKe(SEK, 60);
+  const [sx, sy] = await pvTitik(SEK);
+  await tunjuk(sx, sy);
+  await sleep(500);
+  await foto("tunjuk-2", { ...(await ada(PV_KANVAS)), bagian: "pv " + SEK, ...ED }, { tunggu: 300 });
+  await klikXY(sx, sy);
+  await sleep(1200);
+  await dump("toolbar");
+  await foto("toolbar", { ...(await ada(PV_KANVAS)), toolbar: PV_KANVAS.toolbar, sembunyi: PV_KANVAS.sembunyi, bagian: "pv " + SEK, grup: "nk .nk-acc__head|Salam Pembuka", ...ED }, { tunggu: 500 });
+  const [bx, by] = await pvTitik("[data-nk-canvas] button[title='Sembunyikan bagian ini']");
+  await klikXY(bx, by);
+  await adaNk(".nk-toast|disembunyikan");
+  await pvSiap();
+  await pvKe("[data-nk-section=couple]", 60);
+  await foto("sembunyi", { toast: "nk .nk-toast", urungkan: "nk .nk-toast button|Urungkan", ...ED }, { tunggu: 800 });
+  await klikNk(".nk-toast button|Urungkan");
+  await tanpaNk(".nk-toast");
+  await pvSiap();
+  await kanvasSiap();
+  await pvKe(SEK, 60);
+  await foto("kembali", { bagian: "pv " + SEK, ...ED }, { tunggu: 800 });
+  simpanManifest("nk-klik-di-pratinjau");
+}
+
+async function videoUrungkan() {
+  mulai("nk-urungkan-kosongkan");
+  await bilah("studio");
+  await pasangRani();
+  await pvSiap();
+  await tanpaToast();
+  await klikNk(REL("Konten").slice(3));
+  await adaNk("[data-field='groom.nickname']");
+  await nk(`(r.querySelector("[data-field='groom.nickname']").scrollIntoView({ block: "center" }), true)`);
+  await pvSiap();
+  const NAMA = { kolom: "nk [data-field='groom.nickname']", urung: "nk .nk-rail__pair .nk-iconbtn[title^=Urungkan]", ulang: "nk .nk-rail__pair .nk-iconbtn[title^=Ulangi]",
+    pair: ALAT.urung, pvNama: "pv .inv-cover [data-nk-f='bride.nickname']", ...ED };
+  // Salah ketik: Dimaz.
+  await ketikNk("[data-field='groom.nickname']", "Dimaz");
+  await until(`window.__doc().includes(">Dimaz<")`, "Dimaz tertulis", 10000);
+  await nk(`(r.activeElement && r.activeElement.blur(), true)`);
+  await pvSiap();
+  await pvAtas();
+  await adaNk(".nk-rail__foot|Tersimpan");
+  await foto("salah", NAMA, { tunggu: 1200 });
+  await klikNk(".nk-rail__pair .nk-iconbtn[title^=Urungkan]");
+  await until(`!window.__doc().includes(">Dimaz<")`, "Dimas kembali", 10000);
+  await pvSiap();
+  await pvAtas();
+  await foto("urung", NAMA, { tunggu: 1200 });
+  await klikNk(".nk-rail__pair .nk-iconbtn[title^=Ulangi]");
+  await until(`window.__doc().includes(">Dimaz<")`, "Dimaz lagi", 10000);
+  await pvSiap();
+  await pvAtas();
+  await foto("ulang", NAMA, { tunggu: 1200 });
+  await klikNk(".nk-rail__pair .nk-iconbtn[title^=Urungkan]");
+  await until(`!window.__doc().includes(">Dimaz<")`, "Dimas lagi", 10000);
+  await pvSiap();
+  await pvAtas();
+  // Kosongkan: di bawah rel (digulir), dialog, lalu halaman kosong dengan pesan Urungkan.
+  await railBawah(true);
+  await foto("rel", { kosongkan: ALAT.kosongkan, ...ED }, { tunggu: 1000 });
+  await klikNk(".nk-rail__tool[title='Kosongkan halaman']");
+  await adaNk(".nk-dialog|Kosongkan halaman?");
+  await dump("dialog");
+  await foto("dialog", { dialog: "nk .nk-dialog", pesan: "nk .nk-dialog .nk-note--warn", kosongkan: "nk .nk-dialog .nk-btn--danger", ...ED }, { tunggu: 800 });
+  await klikNk(".nk-dialog .nk-btn--danger");
+  await adaNk(".nk-toast|Halaman dikosongkan");
+  await pvSiap();
+  await railBawah(false);
+  await foto("kosong", { toast: "nk .nk-toast", urungkan: "nk .nk-toast button|Urungkan", panel: "nk .nk-panel", ...relKotak("Template"), ...ED }, { tunggu: 1000 });
+  await klikNk(".nk-toast button|Urungkan");
+  await until(`window.__doc().length > 2000`, "undangan kembali", 10000);
+  await tanpaNk(".nk-toast");
+  await pvSiap();
+  await foto("kembali", { panel: "nk .nk-panel", ...ED }, { tunggu: 1200 });
+  simpanManifest("nk-urungkan-kosongkan");
+}
+
 try {
   await ukuran(VIEW);
   if (VIDEO.includes("nk-kenali-editor")) await videoKenali();
   if (VIDEO.includes("nk-pilih-template")) await videoPilih();
   if (VIDEO.includes("nk-izin-domain")) await videoIzin();
+  if (VIDEO.includes("nk-edit-manual-dijeda")) await videoDijeda();
+  if (VIDEO.includes("nk-klik-di-pratinjau")) await videoKlik();
+  if (VIDEO.includes("nk-urungkan-kosongkan")) await videoUrungkan();
 } finally {
   ws.close();
   tutup();

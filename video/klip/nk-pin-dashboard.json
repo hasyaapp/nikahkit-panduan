@@ -1,0 +1,88 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Bagikan",
+   "judul": [
+    "Buka Bagikan",
+    "Bagian PIN dashboard"
+   ],
+   "detik": 10,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 634,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-1-098b998d91.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Kelola PIN",
+   "judul": [
+    "Kelola PIN dashboard",
+    "Isi jendela NikahKit"
+   ],
+   "detik": 10.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 512,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-2-3073bc581b.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Buat PIN",
+   "judul": [
+    "Status PIN",
+    "Buat PIN"
+   ],
+   "detik": 10.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 492,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-3-d3e90f9ea9.webp"
+  },
+  {
+   "n": 4,
+   "nama": "WhatsApp",
+   "judul": [
+    "Kirim lewat WhatsApp",
+    "Isi pesannya",
+    "Kirim ke pengantin",
+    "Salin PIN saja"
+   ],
+   "detik": 30.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1221,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-4-06b23b33f9.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Lupa PIN",
+   "judul": [
+    "Pengantin lupa PIN?",
+    "PIN bocor?",
+    "PIN itu rahasia"
+   ],
+   "detik": 20.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 740,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-5-48257edd11.webp"
+  }
+ ]
+}

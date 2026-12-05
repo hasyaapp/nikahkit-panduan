@@ -184,8 +184,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara ----
-const LANGKAH = ["Buka editor", "Masuk", "Pilih akun", "Cek"];
-const JUDUL = [
+export const LANGKAH = ["Buka editor", "Masuk", "Pilih akun", "Cek"];
+export const JUDUL = [
   [0, 0, "Masuk dengan Google"],
   [t("kenapa"), 0, "Kenapa harus masuk?"],
   [t("editor"), 1, "Buka editor dan tab NikahKit"],

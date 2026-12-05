@@ -561,8 +561,8 @@ function Selesai() {
 // Narasi -16 LUFS; efek sekitar 8-14 dB di bawah puncak suara supaya terdengar tanpa menutupi narasi.
 const VOLUME = { ketuk: 0.4, ketik: 0.3, tempel: 0.45, langkah: 0.35, layar: 0.3, aplikasi: 0.55, muncul: 0.35, kirim: 0.38, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 // Garis waktu langkah: nama tiap langkah, lalu [detik, tahap (0 belum mulai, 1-5 langkah, 6 semua selesai), judul].
-const LANGKAH = ["Masuk", "Tab Kirim", "Tempel", "Kirim", "WhatsApp"];
-const JUDUL = [
+export const LANGKAH = ["Masuk", "Tab Kirim", "Tempel", "Kirim", "WhatsApp"];
+export const JUDUL = [
   [0, 0, "Cara kirim undangan ke tamu"],
   [t("masuk"), 1, "Masuk dashboard"],
   [t("tab-kirim"), 2, "Buka tab Kirim"],

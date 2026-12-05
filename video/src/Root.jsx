@@ -62,6 +62,17 @@ import { DURASI as DURASI_NK_TARIK_SALDO, NkTarikSaldo } from "./nk-tarik-saldo/
 import { DURASI as DURASI_NK_UPDATE_EKSTENSI, NkUpdateEkstensi } from "./nk-update-ekstensi/Video";
 import { DURASI as DURASI_NK_AKUN_SCALEV, NkAkunScalev } from "./nk-akun-scalev/Video";
 import { DURASI as DURASI_NK_UNDANGAN_KHUSUS, NkUndanganKhusus } from "./nk-undangan-khusus/Video";
+import { DURASI as DURASI_NK_MENU_BANTUAN, NkMenuBantuan } from "./nk-menu-bantuan/Video";
+import { DURASI as DURASI_NK_PELACAKAN, NkPelacakan } from "./nk-pelacakan/Video";
+import { DURASI as DURASI_NK_PENGATURAN, NkPengaturan } from "./nk-pengaturan/Video";
+import { DURASI as DURASI_NK_BERANDA, NkBeranda } from "./nk-beranda/Video";
+import { DURASI as DURASI_NK_BUKU_TAMU, NkBukuTamu } from "./nk-buku-tamu/Video";
+import { DURASI as DURASI_NK_IMPOR_CSV, NkImporCsv } from "./nk-impor-csv/Video";
+import { DURASI as DURASI_NK_BINGKAI_STORY, NkBingkaiStory } from "./nk-bingkai-story/Video";
+import { DURASI as DURASI_NK_EDIT_MANUAL_DIJEDA, NkEditManualDijeda } from "./nk-edit-manual-dijeda/Video";
+import { DURASI as DURASI_NK_KLIK_DI_PRATINJAU, NkKlikDiPratinjau } from "./nk-klik-di-pratinjau/Video";
+import { DURASI as DURASI_NK_URUNGKAN_KOSONGKAN, NkUrungkanKosongkan } from "./nk-urungkan-kosongkan/Video";
+import { DURASI as DURASI_NK_THUMBNAIL_SOSMED, NkThumbnailSosmed } from "./nk-thumbnail-sosmed/Video";
 
 export const Root = () => (
   <>
@@ -127,5 +138,16 @@ export const Root = () => (
     <Composition id="NkUpdateEkstensi" component={NkUpdateEkstensi} durationInFrames={DURASI_NK_UPDATE_EKSTENSI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkAkunScalev" component={NkAkunScalev} durationInFrames={DURASI_NK_AKUN_SCALEV} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkUndanganKhusus" component={NkUndanganKhusus} durationInFrames={DURASI_NK_UNDANGAN_KHUSUS} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkMenuBantuan" component={NkMenuBantuan} durationInFrames={DURASI_NK_MENU_BANTUAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPelacakan" component={NkPelacakan} durationInFrames={DURASI_NK_PELACAKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkPengaturan" component={NkPengaturan} durationInFrames={DURASI_NK_PENGATURAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkBeranda" component={NkBeranda} durationInFrames={DURASI_NK_BERANDA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkBukuTamu" component={NkBukuTamu} durationInFrames={DURASI_NK_BUKU_TAMU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkImporCsv" component={NkImporCsv} durationInFrames={DURASI_NK_IMPOR_CSV} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkBingkaiStory" component={NkBingkaiStory} durationInFrames={DURASI_NK_BINGKAI_STORY} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkEditManualDijeda" component={NkEditManualDijeda} durationInFrames={DURASI_NK_EDIT_MANUAL_DIJEDA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkKlikDiPratinjau" component={NkKlikDiPratinjau} durationInFrames={DURASI_NK_KLIK_DI_PRATINJAU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkUrungkanKosongkan" component={NkUrungkanKosongkan} durationInFrames={DURASI_NK_URUNGKAN_KOSONGKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="NkThumbnailSosmed" component={NkThumbnailSosmed} durationInFrames={DURASI_NK_THUMBNAIL_SOSMED} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );

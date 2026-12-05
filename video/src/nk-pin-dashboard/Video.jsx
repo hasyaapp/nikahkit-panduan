@@ -256,8 +256,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Minta kursi ----
-const LANGKAH = ["Bagikan", "Kelola PIN", "Buat PIN", "WhatsApp", "Lupa PIN"];
-const JUDUL = [
+export const LANGKAH = ["Bagikan", "Kelola PIN", "Buat PIN", "WhatsApp", "Lupa PIN"];
+export const JUDUL = [
   [0, 0, "Buat PIN dashboard"],
   [t("apa"), 0, "Apa itu PIN dashboard?"],
   [t("kenapa"), 0, "Kenapa perlu PIN?"],

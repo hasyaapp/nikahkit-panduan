@@ -2,12 +2,14 @@
 // Reels) dan lanskap 1920x1080 (YouTube, panduan). Layar iPhone digambar dalam pt (= px CSS tangkapan layar, 402x874), lalu
 // diperbesar s kali ke video; kotak dari layar.json memakai pt yang sama.
 import { createContext, useContext } from "react";
-import { Easing, interpolate } from "remotion";
+import { Easing, getInputProps, interpolate } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { loadFont as nunito } from "@remotion/google-fonts/Nunito";
 import mockup from "./mockup.json";
 
 export const FPS = 30;
+// Klip langkah panduan (alat/klip.mjs, --props '{"klip":true}'): tanpa judul, garis langkah, dan teks narasi, hanya panggung.
+export const KLIP = getInputProps().klip === true;
 
 // iPhone: layar 402x874 pt, bilah status 62 (Dynamic Island), bilah Safari bawah 84; isi web 402x728 = tangkapan layar.
 export const HP = { w: 402, h: 874, status: 62, safari: 84 };

@@ -1,0 +1,88 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Daftar",
+   "judul": [
+    "Daftar akun",
+    "Isi data akun"
+   ],
+   "detik": 9.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 505,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-1-2eb0fcf2a4.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Bisnis",
+   "judul": [
+    "Buat bisnis",
+    "Pilih subdomain",
+    "Kontak bisnis",
+    "Lengkapi persiapan tokomu"
+   ],
+   "detik": 50,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1412,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-2-32017197b2.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Paket",
+   "judul": [
+    "Pilih paket Scalev",
+    "Mulai dari mana?"
+   ],
+   "detik": 33.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1372,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-3-e07e195f2c.webp"
+  },
+  {
+   "n": 4,
+   "nama": "WhatsApp",
+   "judul": [
+    "Verifikasi WhatsApp",
+    "Kirim kode OTP",
+    "Cek Verifikasi"
+   ],
+   "detik": 29.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1217,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-4-f7cee77afb.webp"
+  },
+  {
+   "n": 5,
+   "nama": "MFA",
+   "judul": [
+    "Amankan akun dengan MFA",
+    "Setup Authenticator"
+   ],
+   "detik": 21.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 706,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-5-98f8aeac48.webp"
+  }
+ ]
+}

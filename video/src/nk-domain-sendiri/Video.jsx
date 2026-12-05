@@ -244,8 +244,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Kirim undangan ----
-const LANGKAH = ["Beli", "Cloudflare", "Scalev", "DNS", "Verifikasi"];
-const JUDUL = [
+export const LANGKAH = ["Beli", "Cloudflare", "Scalev", "DNS", "Verifikasi"];
+export const JUDUL = [
   [0, 0, "Pakai domain sendiri"],
   [t("bawaan"), 0, "Alamat bawaan"],
   [t("sendiri"), 0, "Alamat dengan domain sendiri"],

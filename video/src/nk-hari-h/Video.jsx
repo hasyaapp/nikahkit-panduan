@@ -244,8 +244,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Kreator dashboard HP ----
-const LANGKAH = ["Siapkan", "Masuk", "Kamera", "Scan QR", "Tempel link", "Keluar", "Hasil"];
-const JUDUL = [
+export const LANGKAH = ["Siapkan", "Masuk", "Kamera", "Scan QR", "Tempel link", "Keluar", "Hasil"];
+export const JUDUL = [
   [0, 0, "Check-in tamu di hari-H"],
   [t("siapkan"), 1, "Siapkan sebelum hari-H"],
   [t("masuk"), 2, "Masuk dengan PIN atau kode staff"],

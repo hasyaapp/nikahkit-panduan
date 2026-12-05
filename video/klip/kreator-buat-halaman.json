@@ -1,0 +1,71 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Landing Pages",
+   "judul": [
+    "Buka Landing Pages"
+   ],
+   "detik": 10.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 277,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buat-halaman-1-dc61998a48.webp"
+  },
+  {
+   "n": 2,
+   "nama": "HTML Sales Page",
+   "judul": [
+    "Create Landing Page",
+    "Pilih HTML Sales Page"
+   ],
+   "detik": 11.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 334,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buat-halaman-2-25c279db49.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Nama & slug",
+   "judul": [
+    "Beri nama halaman",
+    "Tab Settings",
+    "Isi slug"
+   ],
+   "detik": 31.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 490,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buat-halaman-3-0466532d9f.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan",
+    "ID undangan",
+    "Belum terbit, itu wajar"
+   ],
+   "detik": 16.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 296,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buat-halaman-4-6e81ad18f7.webp"
+  }
+ ]
+}

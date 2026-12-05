@@ -1,0 +1,83 @@
+{
+ "panggung": [
+  732,
+  124,
+  456,
+  884
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Ringkasan",
+   "judul": [
+    "Hitung mundur",
+    "Estimasi tamu hadir"
+   ],
+   "detik": 5,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 187,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-beranda-1-e76b922261.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Angka",
+   "judul": [
+    "Kartu angka"
+   ],
+   "detik": 3,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 119,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-beranda-2-b248bc41d4.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Tombol cepat",
+   "judul": [
+    "Tombol cepat"
+   ],
+   "detik": 3.4,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 198,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-beranda-3-aabf1f6f5b.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Kabar terbaru",
+   "judul": [
+    "Grafik RSVP",
+    "Kabar terbaru"
+   ],
+   "detik": 4.6,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 242,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-beranda-4-fad94cb6d3.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Muat ulang",
+   "judul": [
+    "Muat ulang data",
+    "Unduh CSV"
+   ],
+   "detik": 5.7,
+   "ukuran": [
+    392,
+    760
+   ],
+   "kb": 266,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-beranda-5-754d10c7e9.webp"
+  }
+ ]
+}

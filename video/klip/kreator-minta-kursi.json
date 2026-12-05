@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Minta",
+   "judul": [
+    "Buka papan Kursi Kreator",
+    "Minta kursi"
+   ],
+   "detik": 14.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 443,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-1-5711dc5751.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Antre",
+   "judul": [
+    "Penuh? Antre dulu"
+   ],
+   "detik": 8.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 196,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-2-105403202b.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Terima",
+   "judul": [
+    "Undangan terkirim",
+    "Terima di Gmail",
+    "Bergabung ke bisnis Nikahin"
+   ],
+   "detik": 28.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 891,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-3-0515831720.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Pakai",
+   "judul": [
+    "Kursi milikmu",
+    "Buat undangan",
+    "Jangan biarkan kursi diam"
+   ],
+   "detik": 29.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 720,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-4-f369acb36c.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Lepas",
+   "judul": [
+    "Kapan melepas kursi?",
+    "Keluar dari bisnis",
+    "Kursi dilepas"
+   ],
+   "detik": 27.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 781,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-5-3f774cf588.webp"
+  }
+ ]
+}

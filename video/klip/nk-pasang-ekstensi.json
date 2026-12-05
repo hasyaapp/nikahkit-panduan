@@ -1,0 +1,90 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Unduh",
+   "judul": [
+    "Buka halaman Cara pasang NikahKit",
+    "Unduh NikahKit",
+    "Buka folder Unduhan"
+   ],
+   "detik": 26.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 833,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-1-76369bc9fe.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Ekstrak",
+   "judul": [
+    "Ekstrak ZIP",
+    "Mac: klik dua kali",
+    "Windows: Extract All",
+    "Cek isi folder NikahKit"
+   ],
+   "detik": 24.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 566,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-2-f926f8b13f.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Pindahkan",
+   "judul": [
+    "Pindahkan ke Dokumen"
+   ],
+   "detik": 10,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 159,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-3-eae74d0126.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Pasang",
+   "judul": [
+    "Buka chrome://extensions",
+    "Nyalakan Developer mode",
+    "Load unpacked",
+    "Pilih folder NikahKit",
+    "NikahKit terpasang"
+   ],
+   "detik": 37,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 902,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-4-a5b8db9bf5.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Cek",
+   "judul": [
+    "Cek di editor Scalev",
+    "Tab NikahKit"
+   ],
+   "detik": 27.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 601,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-5-55f70c0494.webp"
+  }
+ ]
+}

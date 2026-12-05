@@ -1,0 +1,86 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Gmail",
+   "judul": [
+    "Buka Gmail",
+    "Cari email dari Scalev"
+   ],
+   "detik": 14.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 295,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-1-f6c4dc5d7b.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Terima",
+   "judul": [
+    "Klik Terima Undangan"
+   ],
+   "detik": 4.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 166,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-2-c40b262b0b.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Login",
+   "judul": [
+    "Login ke Scalev",
+    "Login dengan Google",
+    "Izinkan di Google"
+   ],
+   "detik": 20.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 505,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-3-c8392bd667.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Setujui",
+   "judul": [
+    "Ketentuan baru Scalev",
+    "Jangan klik Close"
+   ],
+   "detik": 16.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 715,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-4-8f463b4abe.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Masuk",
+   "judul": [
+    "Sudah masuk Scalev",
+    "Belum bergabung",
+    "Berikutnya: bergabung"
+   ],
+   "detik": 18.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 289,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-5-17fa329fc6.webp"
+  }
+ ]
+}

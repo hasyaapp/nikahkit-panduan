@@ -182,8 +182,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan video Kreator ----
-const LANGKAH = ["Tersimpan", "Cek Bagikan", "Simpan & Terbitkan", "Cek di HP"];
-const JUDUL = [
+export const LANGKAH = ["Tersimpan", "Cek Bagikan", "Simpan & Terbitkan", "Cek di HP"];
+export const JUDUL = [
   [0, 0, "Simpan dan Simpan & Terbitkan"],
   [t("tulis"), 1, "NikahKit menulis ke editor"],
   [t("kaki"), 1, "Status Tersimpan"],

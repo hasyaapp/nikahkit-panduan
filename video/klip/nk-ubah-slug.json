@@ -1,0 +1,67 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Tab Settings",
+   "judul": [
+    "Buka tab Settings"
+   ],
+   "detik": 13.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 668,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-ubah-slug-1-1f042d41eb.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Slug baru",
+   "judul": [
+    "Ketik slug baru"
+   ],
+   "detik": 10.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 270,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-ubah-slug-2-8b36ed95f4.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Simpan & Terbitkan",
+   "judul": [
+    "Simpan & Terbitkan"
+   ],
+   "detik": 9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 485,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-ubah-slug-3-eb879a51b9.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Salin tautan",
+   "judul": [
+    "Bagikan di NikahKit",
+    "Salin tautan umum"
+   ],
+   "detik": 19,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 896,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-ubah-slug-4-e97a9e1f82.webp"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Menu",
+   "judul": [
+    "Pastikan bisnis Nikahin",
+    "Klik Buku Tamu"
+   ],
+   "detik": 9.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 306,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-1-e6d53eaa47.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Daftar",
+   "judul": [
+    "Daftar undanganmu"
+   ],
+   "detik": 9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 230,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-2-0494982fe8.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Kartu",
+   "judul": [
+    "Kartu undanganmu",
+    "Belum terbit",
+    "Ringkasan tanggapan tamu",
+    "Cari undangan"
+   ],
+   "detik": 30.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 559,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-3-fe81770663.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Detail",
+   "judul": [
+    "Ucapan dan konfirmasi hadir",
+    "Pantau menjelang acara",
+    "Hanya undangan buatanmu",
+    "Cek dari HP"
+   ],
+   "detik": 23.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 650,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-4-1ac0df4eae.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Lanjut",
+   "judul": [
+    "Berikutnya: Simpan & Terbitkan"
+   ],
+   "detik": 6.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 284,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-5-59dc97ed90.webp"
+  }
+ ]
+}

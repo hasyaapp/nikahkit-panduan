@@ -172,7 +172,7 @@ const SOROT_HP = [
   [kotak("form-1-isi", "kartu"), "Klien menulis sendiri", t("buka", "tempat") - 0.1, t("kenapa") - 0.25, { radius: 14, pad: 4 }],
   [gabung(kotak("lp/hp-form", "pilihan"), kotak("lp/hp-form", "langkah")), "Form di Landing page", t("dua", "Landing") - 0.1, t("dua", "atau") - 0.1, { radius: 10 }],
   [kotak("form-1", "langkah"), "Lewat link form", t("dua", "link") - 0.1, t("link", "Begini") - 0.25, { radius: 8 }],
-  [kotak("form-1", "langkah"), "Langkah 1 dari 10", t("klien", "form") - 0.1, t("pesanan", "Klien") - 0.15, { radius: 8 }],
+  [kotak("form-1", "langkah"), "Langkah 1 dari 11", t("klien", "form") - 0.1, t("pesanan", "Klien") - 0.15, { radius: 8 }],
   [kotak("form-1", "fitur"), "Fitur undangan", t("pesanan", "Klien") - 0.05, QR_TAP - 0.05, { radius: 10 }],
   [kotak("form-1-isi", "qr"), "QR check-in tamu", QR_TAP, t("pesanan", "lalu") - 0.1, { radius: 10 }],
   [kotak("form-1-isi", "desain"), "Desain pilihannya", t("pesanan", "lalu"), t("wajib") - 0.35, { radius: 8 }],
@@ -180,7 +180,7 @@ const SOROT_HP = [
   [kotak("form-2-wajib", "galat"), "Nama wajib diisi.", t("wajib", "Kalau"), t("isi") - 0.3, { radius: 6, pad: 6 }],
   [gabung(kotak("form-2-isi", "nama"), kotak("form-2-isi", "wa")), "Nama dan WhatsApp", t("isi") - 0.05, LANJUT_TAP - 0.1, { radius: 10 }],
   [kotak("form-2-isi", "lanjut"), "lanjut", LANJUT_TAP, t("simpan") - 0.2, { radius: 20 }],
-  [kotak("form-10", "langkah"), "Langkah 10 dari 10 · Catatan", t("akhir") - 0.05, KIRIMDATA_TAP - 0.15, { radius: 8 }],
+  [kotak("form-10", "langkah"), "Langkah 11 dari 11 · Catatan", t("akhir") - 0.05, KIRIMDATA_TAP - 0.15, { radius: 8 }],
   [kotak("form-10", "kirim"), "kirim data", KIRIMDATA_TAP - 0.1, KIRIMDATA_TAP + 0.25, { radius: 20 }],
   [kotak("form-terkirim", "judul"), "Data terkirim", t("terkirim") - 0.05, t("terkirim", "Di") - 0.35, { radius: 8 }],
 ];
@@ -254,8 +254,8 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Minta kursi ----
-const LANGKAH = ["Buka", "Salin", "Kirim", "Klien isi", "Terkirim"];
-const JUDUL = [
+export const LANGKAH = ["Buka", "Salin", "Kirim", "Klien isi", "Terkirim"];
+export const JUDUL = [
   [0, 0, "Bagikan form data klien"],
   [t("kenapa"), 0, "Kenapa pakai form?"],
   [t("dua"), 0, "Dua cara membuka form"],

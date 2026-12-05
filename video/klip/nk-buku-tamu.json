@@ -1,0 +1,109 @@
+{
+ "panggung": [
+  284,
+  124,
+  1352,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Klik Buku Tamu"
+   ],
+   "detik": 2,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 183,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-1-7d223ce584.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Pilih undangan",
+   "judul": [
+    "Pilih undangan"
+   ],
+   "detik": 5.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 353,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-2-800ff1e037.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Cari dan saring",
+   "judul": [
+    "Cari dan saring"
+   ],
+   "detik": 2.6,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 238,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-3-929479dbe9.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Balas",
+   "judul": [
+    "Tombol tiap ucapan",
+    "Balas"
+   ],
+   "detik": 8.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 750,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-4-5caa90b87a.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Sembunyikan",
+   "judul": [
+    "Sembunyikan"
+   ],
+   "detik": 4.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 419,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-5-c3ebbfa70d.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Pilih banyak",
+   "judul": [
+    "Centang beberapa"
+   ],
+   "detik": 3.2,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 297,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-6-9bdaeedebe.webp"
+  },
+  {
+   "n": 7,
+   "nama": "Unduh CSV",
+   "judul": [
+    "Unduh daftar tamu (CSV)"
+   ],
+   "detik": 2.4,
+   "ukuran": [
+    1000,
+    656
+   ],
+   "kb": 275,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-7-a2c3f38c53.webp"
+  }
+ ]
+}

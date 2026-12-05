@@ -1,0 +1,115 @@
+{
+ "panggung": [
+  464,
+  120,
+  992,
+  892
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Siapkan",
+   "judul": [
+    "Siapkan sebelum hari-H"
+   ],
+   "detik": 23.9,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 157,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-1-ed39d94999.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Masuk",
+   "judul": [
+    "Masuk dengan PIN atau kode staff",
+    "Buka tab Hari-H"
+   ],
+   "detik": 15,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 260,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-2-b44a94cad0.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Kamera",
+   "judul": [
+    "Buka kamera",
+    "Izinkan kamera"
+   ],
+   "detik": 10.7,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 183,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-3-a55316570a.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Scan QR",
+   "judul": [
+    "Arahkan ke QR tamu",
+    "Kartu hijau: Selamat datang",
+    "Kartu kuning: sudah check-in"
+   ],
+   "detik": 29.2,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 463,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-4-0d06cb3ad9.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Tempel link",
+   "judul": [
+    "QR tidak terbaca? Tempel link",
+    "Check-in di perangkat ini"
+   ],
+   "detik": 18,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 435,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-5-94304d4af9.webp"
+  },
+  {
+   "n": 6,
+   "nama": "Keluar",
+   "judul": [
+    "Tutup kamera saat sepi",
+    "Keluar setelah acara"
+   ],
+   "detik": 14.9,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 440,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-6-7d7554768e.webp"
+  },
+  {
+   "n": 7,
+   "nama": "Hasil",
+   "judul": [
+    "Hasil di dashboard pengantin",
+    "Tab Tamu: Sudah datang"
+   ],
+   "detik": 16.4,
+   "ukuran": [
+    846,
+    760
+   ],
+   "kb": 413,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-7-592ea287f3.webp"
+  }
+ ]
+}

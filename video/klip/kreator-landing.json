@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Siapkan",
+   "judul": [
+    "Siapkan tiga hal",
+    "1. Kursi Kreator",
+    "2. Halaman HTML baru",
+    "Bukan halaman undangan klien",
+    "3. Profil merek Terisi"
+   ],
+   "detik": 23.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 545,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-1-a4f5c48037.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Buka",
+   "judul": [
+    "Tab NikahKit, lalu Template",
+    "Kategori Marketing"
+   ],
+   "detik": 9.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 482,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-2-85b0aa5d3b.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Pilih",
+   "judul": [
+    "Pilih tampilan Landing"
+   ],
+   "detik": 13.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 401,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-3-baf69f7c69.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Pasang",
+   "judul": [
+    "Pasang Landing Klasik",
+    "Landing terpasang"
+   ],
+   "detik": 19,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 815,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-4-7eecb24339.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Terbitkan",
+   "judul": [
+    "Simpan di Scalev",
+    "Terbitkan"
+   ],
+   "detik": 11.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 514,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-5-4f47848511.webp"
+  }
+ ]
+}

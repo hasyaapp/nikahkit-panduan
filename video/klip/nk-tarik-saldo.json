@@ -1,0 +1,91 @@
+{
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Saldo",
+   "judul": [
+    "Dari mana saldonya",
+    "Pending dan Active Balance",
+    "Kapan saldo bisa ditarik",
+    "Hanya pemilik bisnis"
+   ],
+   "detik": 37.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 414,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-1-d3b1426a2d.webp"
+  },
+  {
+   "n": 2,
+   "nama": "E-Payment",
+   "judul": [
+    "Buka E-Payment",
+    "Pilih payment gateway",
+    "Cek Active Balance"
+   ],
+   "detik": 16.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 427,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-2-aba23f1f08.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Withdraw",
+   "judul": [
+    "Buka tab Withdraw",
+    "Cek rekening tujuan",
+    "Isi nominal",
+    "Biaya withdraw"
+   ],
+   "detik": 19.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 684,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-3-8b4abcb2df.webp"
+  },
+  {
+   "n": 4,
+   "nama": "OTP",
+   "judul": [
+    "Masukkan kode OTP",
+    "Klik Withdraw",
+    "Dana masuk rekening"
+   ],
+   "detik": 20.2,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 445,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-4-11e0e0b174.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Riwayat",
+   "judul": [
+    "History Withdrawal",
+    "Belum punya NPWP?"
+   ],
+   "detik": 11,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 304,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-5-30b3ef8d0b.webp"
+  }
+ ]
+}

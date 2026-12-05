@@ -72,3 +72,21 @@ masuk git; narasi jangan dihapus). Semua perintah dijalankan di `panduan/video`.
   `npm run render:lanskap` untuk `out/kirim-undangan-lanskap.mp4`; berkas itu yang dicek dan diunggah.
 - Narasi ElevenLabs dibuat di akun yang kuncinya di Keychain `nikahin-elevenlabs-6` (akun `api`). `narasi.mp3` sudah
   dinormalkan ke -16 LUFS (ffmpeg loudnorm); rekaman aslinya `narasi-asli.mp3` di folder yang sama.
+
+## Klip langkah panduan
+
+Animasi di halaman panduan (docs.page) = klip dari video Remotion ini, bukan SVG lagi (keputusan 6 Des). Tiap langkah
+video (tahap 1..n di `JUDUL`, namanya di `LANGKAH`, keduanya diekspor `Video.jsx`) jadi satu WebP animasi tanpa suara yang
+berulang, kira-kira 1000 px, dipotong ke panggung (judul, garis langkah, dan teks narasi disembunyikan lewat
+`--props '{"klip":true}'`, `KLIP` di `src/ui/dasar.js`).
+
+- Layar dulu: jalankan perekam video itu (`node src/<video>/rekam-layar.mjs` atau perekam yang mencakupnya) dari build
+  terbaru (`node tools/build-nikahkit.js`, `cd server/pages && node build.js`), supaya klipnya memakai tampilan terbaru.
+- `node alat/klip.mjs <video...>`: render, potong, unggah ke R2 `brand-assets/panduan/klip/<video>-<n>-<hash>.webp`
+  (dibaca balik lewat `assets.nikahin.workers.dev`), catat di `klip/<video>.json` (nama langkah, judul, durasi, ukuran,
+  alamat), dan ganti alamat klip video itu di `../docs/**/*.mdx` ke hash terbaru. `--kering`: hanya ke `out/klip/`.
+  Paling banyak 2 render sekaligus di mesin ini.
+- `npm run panduan` (dari akar repo) menjalankan `node panduan/video/alat/klip.mjs --cek`: tiap alamat klip di mdx harus
+  terdaftar di `klip/*.json`.
+- Video baru khusus klip (tanpa narasi): `Video.jsx` dengan waktu dalam detik, tanpa `Audio` dan `waktu.json`, ekspor
+  `JUDUL`, `LANGKAH`, `DURASI`, didaftarkan di `src/Root.jsx` dengan ukuran lanskap.
