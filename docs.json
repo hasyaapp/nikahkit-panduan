@@ -25,7 +25,24 @@
         { "title": "Pasang ekstensi NikahKit", "href": "/gabung/pasang-ekstensi" },
         { "title": "Masuk dan bayar membership", "href": "/gabung/masuk-dan-bayar" },
         { "title": "Hubungkan bisnis Scalev", "href": "/gabung/hubungkan-scalev" },
-        { "title": "Gabung sebagai Kreator Nikahin", "href": "/gabung/kreator-nikahin" },
+        {
+          "group": "Gabung sebagai Kreator Nikahin",
+          "href": "/gabung/kreator-nikahin",
+          "pages": [
+            { "title": "Minta kursi Kreator", "href": "/gabung/kreator/kursi" },
+            { "title": "Terima undangan Scalev", "href": "/gabung/kreator/terima-undangan" },
+            { "title": "Bergabung ke bisnis Nikahin", "href": "/gabung/kreator/bergabung" },
+            { "title": "Buat halaman dan masuk NikahKit", "href": "/gabung/kreator/buat-halaman" },
+            { "title": "Isi Profil merek", "href": "/gabung/kreator/profil-merek" },
+            { "title": "Pasang Landing", "href": "/gabung/kreator/landing" },
+            { "title": "Klien memesan dan membayar", "href": "/gabung/kreator/klien-bayar" },
+            { "title": "Pasang template dan isi pesanan", "href": "/gabung/kreator/undangan-klien" },
+            { "title": "Cek Buku Tamu dan terbitkan", "href": "/gabung/kreator/terbitkan" },
+            { "title": "Serahkan undangan ke pengantin", "href": "/gabung/kreator/serahkan" },
+            { "title": "Penjualan dan komisi", "href": "/gabung/kreator/komisi" },
+            { "title": "Kelola undangan dari HP", "href": "/gabung/kreator/kelola-dari-hp" }
+          ]
+        },
         { "title": "Ajukan template dari Canva", "href": "/gabung/ajukan-template-canva" },
         { "title": "Update ekstensi", "href": "/gabung/update-ekstensi" }
       ]

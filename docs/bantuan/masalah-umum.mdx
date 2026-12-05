@@ -1,573 +1,137 @@
 ---
-title: Masalah umum dan cara memperbaikinya
-description: Daftar gejala yang sering dialami member NikahKit, dikelompokkan per bagian (pasang, masuk, bayar, Scalev, editor, terbit, RSVP, musik, foto, undangan khusus, dashboard pasangan, check-in, pesanan), lengkap dengan penyebab dan langkah perbaikan.
+title: Masalah umum dan solusinya
+description: Gejala yang sering muncul, penyebabnya, dan cara memperbaikinya.
 ---
 
-Halaman ini membantu kamu menemukan penyebab masalah dari gejala yang terlihat, lalu memperbaikinya sendiri. Setiap masalah ditulis dengan pola yang sama: **Gejala**, **Penyebab**, lalu **Langkah perbaikan**.
+Cari gejala yang kamu lihat di tabel bagiannya, lalu ikuti kolom **Perbaikan**.
 
 <Info>
-**Yang kamu perlukan**
-- Chrome di komputer Windows atau Mac, tempat NikahKit terpasang. Lihat [Pasang ekstensi](/gabung/pasang-ekstensi).
-- Kalau ada pesan di layar, catat kalimatnya persis. Artinya bisa dicari di [Pesan galat](/bantuan/pesan-galat).
-- Kalau panel NikahKit masih terbuka, buka juga [menu Bantuan](/bantuan/menu-bantuan).
+**Sebelum mulai**
+
+- Ada pesan di layar? Salin kalimatnya, lalu cari juga di [Pesan galat](/bantuan/pesan-galat).
+- Panel NikahKit masih terbuka? Buka [menu Bantuan](/bantuan/menu-bantuan) untuk melihat bagian yang bermasalah.
 </Info>
 
-
-## Langkah
-
-<Image src="/assets/anim/bantuan-cek-gejala.svg" alt="Animasi: panel NikahKit menampilkan pesan Server NikahKit tidak terjangkau. Periksa internet, lalu tekan Periksa lagi. Kalimat pesannya dicatat, lalu dicari dengan Ctrl+F di Masalah umum. Ikuti perbaikannya: cek Wi-Fi atau data seluler. Klik Periksa lagi, panel menulis Memeriksa akses, lalu rel menu NikahKit tampil lagi. Kalau masih gagal, kirim laporan lewat Bantuan." caption="Pola memperbaiki: baca pesan, perbaiki, periksa lagi" />
+## Cara memakai halaman ini
 
 <Steps>
-<Step title="Catat gejalanya">
-Tulis apa yang kamu lihat dan di layar mana (editor Scalev, Dashboard pasangan, halaman tamu, atau halaman check-in). Kalau ada pesan, salin kalimatnya persis.
+<Step title="Cari gejalanya">
+Tekan Ctrl+F (Mac: Cmd+F), lalu ketik beberapa kata dari gejala atau pesannya.
 </Step>
-<Step title="Cari bagiannya di bawah">
-Gejala dikelompokkan per bagian. Tekan Ctrl+F (Mac: Cmd+F) dan ketik beberapa kata dari gejalanya.
-</Step>
-<Step title="Ikuti Langkah perbaikan">
-Kerjakan satu langkah, lalu cek lagi. Jangan lompat ke langkah berikutnya sebelum yang pertama dicoba.
-</Step>
-<Step title="Periksa lagi">
-Di editor, tombol **Periksa lagi** di panel NikahKit memeriksa ulang akses tanpa memuat ulang halaman. Kalau tombolnya tidak ada, muat ulang halaman (F5, di Mac Cmd+R).
+<Step title="Kerjakan perbaikannya">
+Coba satu perbaikan, lalu klik **Periksa lagi** di panel bila tombolnya ada. Tidak ada? Muat ulang editor.
 </Step>
 <Step title="Masih belum beres? Kirim laporan">
-Buka **Bantuan**, klik **Salin laporan**, lalu kirim ke admin. Caranya di [Hubungi tim Nikahin](/bantuan/hubungi).
+Buka **Bantuan**, klik **Salin laporan**, lalu kirim ke admin. Lihat [Hubungi tim Nikahin](/bantuan/hubungi).
 </Step>
 </Steps>
 
 ## Pasang ekstensi
 
-<AccordionGroup>
-<Accordion title="Chrome menulis Manifest file is missing">
-**Gejala:** saat **Load unpacked**, Chrome menolak dengan pesan `Manifest file is missing`.
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| Chrome menolak dengan `Manifest file is missing` | Yang dipilih folder luar atau file ZIP | Ekstrak ZIP, klik **Load unpacked**, lalu pilih folder yang berisi `manifest.json`. Lihat [Pasang ekstensi](/gabung/pasang-ekstensi) |
+| Tab **NikahKit** tidak ada di editor Scalev | Kartu NikahKit mati, atau halaman bukan HTML Mode | Nyalakan kartunya di `chrome://extensions`, pastikan halaman HTML Mode, lalu muat ulang editor |
+| Chrome menyarankan mematikan ekstensi developer | NikahKit dipasang lewat **Load unpacked** | Tutup jendela itu tanpa mematikan NikahKit. Terlanjur mati? Nyalakan lagi di `chrome://extensions` |
+| NikahKit hilang atau kartunya error | Folder hasil ekstrak dipindah atau dihapus | Ekstrak ZIP lagi ke tempat tetap, lalu ulangi **Load unpacked**. Undangan tetap aman di Scalev |
+| "Landing Hero juga aktif. Matikan di chrome://extensions, lalu muat ulang." | Ekstensi Landing Hero menyunting halaman yang sama | Matikan kartu Landing Hero, lalu muat ulang editor |
 
-**Penyebab:** yang kamu pilih adalah folder luar atau file ZIP-nya, bukan folder NikahKit.
+## Masuk dan bayar
 
-**Langkah perbaikan:**
-1. Pastikan ZIP sudah diekstrak.
-2. Klik **Load unpacked** lagi.
-3. Masuk ke folder hasil ekstrak sampai kamu melihat file `manifest.json`, lalu pilih folder itu.
-
-Detail: [Pasang ekstensi](/gabung/pasang-ekstensi).
-</Accordion>
-<Accordion title="Tab NikahKit tidak muncul di editor Scalev">
-**Gejala:** di editor halaman hanya ada tab **Code**, **Media**, **Security**, **Settings**, tanpa **NikahKit**.
-
-**Penyebab:** kartu NikahKit di Chrome mati, atau halaman tidak memakai HTML Mode.
-
-**Langkah perbaikan:**
-1. Buka `chrome://extensions`, pastikan kartu NikahKit menyala.
-2. Pastikan halaman Scalev dibuat dengan HTML Mode. Lihat [Buat halaman undangan](/scalev/buat-halaman-undangan).
-3. Muat ulang editor Scalev.
-</Accordion>
-<Accordion title="Chrome minta mematikan ekstensi mode developer">
-**Gejala:** muncul jendela Chrome yang menyarankan mematikan ekstensi developer.
-
-**Penyebab:** NikahKit dipasang lewat **Load unpacked**, jadi Chrome menganggapnya ekstensi developer.
-
-**Langkah perbaikan (panduan umum Chrome, bukan fitur NikahKit):** tutup jendela itu tanpa memilih mematikan ekstensi, supaya NikahKit tetap jalan. Kalau NikahKit sempat dimatikan, nyalakan lagi kartunya di `chrome://extensions`.
-</Accordion>
-<Accordion title="NikahKit hilang setelah folder dipindah atau dihapus">
-**Gejala:** NikahKit tidak ada lagi di Chrome, atau kartunya error.
-
-**Penyebab:** Chrome menjalankan NikahKit langsung dari folder hasil ekstrak. Kalau folder itu dipindah atau dihapus, NikahKit ikut hilang.
-
-**Langkah perbaikan:** ekstrak ZIP lagi ke tempat tetap, lalu ulangi **Load unpacked**. Undangan kamu tetap aman di Scalev.
-</Accordion>
-<Accordion title="Panel menulis Landing Hero juga aktif">
-**Gejala:** pesan merah **Landing Hero juga aktif. Matikan di chrome://extensions, lalu muat ulang.**
-
-**Penyebab:** ekstensi Landing Hero menyunting halaman yang sama dengan NikahKit.
-
-**Langkah perbaikan:** buka `chrome://extensions`, matikan kartu Landing Hero, lalu muat ulang editor.
-</Accordion>
-</AccordionGroup>
-
-## Masuk (login)
-
-<AccordionGroup>
-<Accordion title="Masuk dengan Google gagal terus">
-**Gejala:** setelah klik **Masuk dengan Google**, muncul pesan seperti **Login Google tidak cocok. Masuk lagi.** atau **Login Google tidak sah. Masuk lagi.**
-
-**Penyebab:** server Nikahin menolak bukti login yang dikirim Google.
-
-**Langkah perbaikan:** klik **Masuk dengan Google** sekali lagi. Kalau pesan yang sama terus muncul, kirim screenshot pesannya ke admin lewat [Hubungi tim Nikahin](/bantuan/hubungi).
-</Accordion>
-<Accordion title="Tiba-tiba diminta masuk lagi">
-**Gejala:** pesan **Sesi berakhir. Masuk lagi.** atau panel kembali ke **Masuk ke NikahKit.**
-
-**Penyebab:** NikahKit tidak dibuka selama 7 hari, sehingga sesinya berakhir. Setiap kali kamu membuka NikahKit, sesi diperpanjang 7 hari lagi.
-
-**Langkah perbaikan:** klik **Masuk dengan Google** lagi dengan akun Google yang sama.
-</Accordion>
-<Accordion title="Login dibatalkan.">
-**Gejala:** muncul **Login dibatalkan.**
-
-**Penyebab:** jendela Google ditutup sebelum selesai memilih akun.
-
-**Langkah perbaikan:** klik **Masuk dengan Google** lagi dan pilih akun sampai jendelanya tertutup sendiri.
-</Accordion>
-<Accordion title="Email Google belum terverifikasi.">
-**Gejala:** muncul **Email Google belum terverifikasi.**
-
-**Penyebab:** akun Google kamu belum memverifikasi emailnya.
-
-**Langkah perbaikan:** verifikasi email di akun Google, atau pakai akun Google lain.
-</Accordion>
-</AccordionGroup>
-
-## Bayar dan paket
-
-<AccordionGroup>
-<Accordion title="Sudah bayar, tapi editor masih menulis Akun belum berlangganan.">
-**Gejala:** pembayaran sudah selesai, tapi panel masih menolak.
-
-**Penyebab:** status pembayaran belum dicek ulang.
-
-**Langkah perbaikan:**
-1. Klik chip akun di kanan atas panel NikahKit untuk membuka jendela akun.
-2. Klik **Cek pembayaran**.
-3. Kalau muncul **Langganan aktif. Tekan Periksa lagi di panel.**, tutup jendela lalu klik **Periksa lagi**.
-4. Kalau muncul **Pembayaran belum tercatat. Cek lagi sebentar.**, tunggu beberapa menit dan ulangi.
-
-Detail: [Masuk dan bayar](/gabung/masuk-dan-bayar).
-</Accordion>
-<Accordion title="Pesanan kedaluwarsa atau batal.">
-**Gejala:** setelah **Cek pembayaran** muncul **Pesanan kedaluwarsa atau batal. Pilih paket lagi.**
-
-**Penyebab:** pesanan di Scalev tidak dibayar sampai lewat batasnya, atau dibatalkan.
-
-**Langkah perbaikan:** klik **Pilih paket**, pilih paket lagi, lalu bayar di tab yang terbuka.
-</Accordion>
-<Accordion title="Panel menulis Langganan berakhir N hari lagi">
-**Gejala:** catatan kuning **Langganan berakhir N hari lagi.** atau merah **Langganan berakhir. N hari lagi ucapan, RSVP, dan Dashboard berhenti.**
-
-**Penyebab:** paket hampir habis atau sedang dalam masa tenggang 7 hari.
-
-**Langkah perbaikan:** klik **Perpanjang** di catatan itu. Sisa masa aktif tetap terhitung.
-</Accordion>
-<Accordion title="Langganan habis.">
-**Gejala:** panel menulis **Langganan habis. Undangan tayang tetap tampil.**
-
-**Penyebab:** masa tenggang 7 hari sudah lewat.
-
-**Langkah perbaikan:** klik **Pilih paket** dan bayar. Selama habis, undangan yang sudah tayang tetap terlihat tamu, tapi RSVP, ucapan, dan dashboard berhenti. Lihat [FAQ](/bantuan/faq).
-</Accordion>
-</AccordionGroup>
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| "Login Google tidak cocok. Masuk lagi." atau "Login Google tidak sah. Masuk lagi." | Server menolak bukti login dari Google | Klik **Masuk dengan Google** lagi. Terus muncul? Kirim screenshot ke admin |
+| "Sesi berakhir. Masuk lagi." | NikahKit tidak dibuka 7 hari | Masuk lagi dengan akun Google yang sama |
+| "Login dibatalkan." | Jendela Google ditutup sebelum selesai | Klik **Masuk dengan Google** dan pilih akun sampai jendelanya tertutup sendiri |
+| "Email Google belum terverifikasi." | Email akun Google belum diverifikasi | Verifikasi email di Google, atau pakai akun lain |
+| Sudah bayar, panel masih "Akun belum berlangganan." | Pembayaran belum dicek ulang | Klik chip akun, klik **Cek pembayaran**, lalu **Periksa lagi** di panel. Lihat [Masuk dan bayar](/gabung/masuk-dan-bayar) |
+| "Pesanan kedaluwarsa atau batal. Pilih paket lagi." | Pesanan Scalev lewat batas bayar atau dibatalkan | Klik **Pilih paket** dan bayar lagi |
+| "Langganan berakhir N hari lagi." | Paket hampir habis atau sedang tenggang 7 hari | Klik **Perpanjang**. Sisa masa aktif tetap dihitung |
+| "Langganan habis. Undangan tayang tetap tampil." | Tenggang 7 hari sudah lewat | Klik **Pilih paket**. Selama habis, RSVP, ucapan, dan Dashboard berhenti |
 
 ## Scalev dan halaman
 
-<AccordionGroup>
-<Accordion title="Hubungkan bisnis Scalev dulu.">
-**Gejala:** panel menulis **Hubungkan bisnis Scalev dulu. Hubungkan lewat Akun, lalu Periksa lagi.**
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| "Hubungkan bisnis Scalev dulu." | Akun belum terhubung ke Scalev | Klik **Hubungkan bisnis Scalev**, lalu **Periksa lagi**. Lihat [Hubungkan Scalev](/gabung/hubungkan-scalev) |
+| "Halaman belum ada di bisnis Scalev yang terhubung." | Halaman baru belum disimpan, atau milik bisnis lain | Klik **Simpan** di Scalev, lalu **Periksa lagi** |
+| "Undangan ini milik akun NikahKit lain." | Halaman dibuat akun Google lain | Klik chip akun, **Keluar**, lalu masuk dengan akun pembuatnya |
+| Scalev tidak mengizinkan halaman aktif baru | Scalev Free maksimal 12 halaman aktif | Nonaktifkan halaman lama, atau pakai Scalev Lite ke atas. Lihat [Akun Scalev](/scalev/akun-scalev) |
+| Kreator: `business_phone: Business phone already exists in this business` | Nomor sudah dipakai anggota lain di bisnis Nikahin | Ganti dengan nomor WhatsApp-mu sendiri, lalu klik **Bergabung ke Bisnis** lagi. Lihat [Kreator Nikahin](/gabung/kreator-nikahin) |
+| Kreator: akun keluar setelah jendela **Changes to Our Terms and Privacy Policy** | **Close** tidak menyetujui ketentuan | Masuk lagi, centang **I accept all of the changes above and continue to use Scalev.**, lalu klik **Accept** |
 
-**Penyebab:** akun NikahKit belum terhubung ke bisnis Scalev.
+## Editor dan pratinjau
 
-**Langkah perbaikan:** klik **Hubungkan bisnis Scalev**, ikuti izin di Scalev, lalu klik **Periksa lagi**. Detail: [Hubungkan Scalev](/gabung/hubungkan-scalev).
-</Accordion>
-<Accordion title="Halaman belum ada di bisnis Scalev yang terhubung.">
-**Gejala:** panel menulis **Halaman belum ada di bisnis Scalev yang terhubung.**
-
-**Penyebab:** halaman baru belum pernah disimpan, atau halaman ini milik bisnis Scalev lain.
-
-**Langkah perbaikan:** klik **Simpan** di Scalev, lalu **Periksa lagi**. Kalau halaman milik bisnis lain, hubungkan bisnis itu di akun NikahKit.
-</Accordion>
-<Accordion title="Undangan ini milik akun NikahKit lain.">
-**Gejala:** panel menolak dengan **Undangan ini milik akun NikahKit lain. Masuk dengan akun pemiliknya.**
-
-**Penyebab:** halaman ini sudah dipakai akun Google lain.
-
-**Langkah perbaikan:** klik chip akun, klik **Keluar**, lalu masuk dengan akun Google yang dulu membuat undangan ini.
-</Accordion>
-<Accordion title="Tidak bisa menambah halaman baru di Scalev">
-**Gejala:** Scalev tidak mengizinkan halaman aktif baru.
-
-**Penyebab:** Scalev Free hanya mengizinkan 12 halaman aktif.
-
-**Langkah perbaikan:** nonaktifkan halaman lama, atau pakai Scalev Lite ke atas (sampai 5.000 halaman aktif). Lihat [Akun Scalev](/scalev/akun-scalev).
-</Accordion>
-<Accordion title="Kreator Nikahin: nomor HP ditolak saat bergabung ke bisnis">
-**Gejala:** setelah klik **Bergabung ke Bisnis** di jendela **Tawaran Bergabung ke Bisnis**, Scalev menulis **business_phone: Business phone already exists in this business**.
-
-**Penyebab:** nomor di **Nomor Telepon Bisnis** sudah dipakai anggota lain di bisnis Nikahin.
-
-**Langkah perbaikan:** ganti dengan nomor HP-mu sendiri yang aktif di WhatsApp, lalu klik **Bergabung ke Bisnis** lagi. Lihat [Gabung sebagai Kreator Nikahin](/gabung/kreator-nikahin).
-</Accordion>
-<Accordion title="Kreator Nikahin: akun keluar dari Scalev setelah jendela ketentuan">
-**Gejala:** setelah masuk Scalev, jendela **Changes to Our Terms and Privacy Policy** muncul. Setelah **Close** diklik, akun keluar dan halaman **Login** tampil lagi.
-
-**Penyebab:** akun Scalev baru harus menyetujui ketentuan ini dulu. **Close** tidak menyetujuinya dan langsung mengeluarkan akun.
-
-**Langkah perbaikan:** masuk lagi dengan **Login dengan Google**, centang **I accept all of the changes above and continue to use Scalev.**, lalu klik **Accept**.
-</Accordion>
-</AccordionGroup>
-
-## Editor
-
-<AccordionGroup>
-<Accordion title="Menu di rel abu-abu dan tidak bisa diklik">
-**Gejala:** **Gaya**, **Audio**, **Lapisan**, dan **Konten** pudar. Saat kursor diarahkan muncul **Pilih template dulu** atau **Simpan halaman di Scalev dulu.**
-
-**Penyebab:** halaman belum berisi undangan, atau halaman baru belum disimpan.
-
-**Langkah perbaikan:** pilih template di **Template** ([Pilih template](/editor/pilih-template)), atau klik **Simpan** di Scalev bila tertulis **Simpan halaman di Scalev dulu.**
-</Accordion>
-<Accordion title="Panel berhenti di Memuat template...">
-**Gejala:** panel lama menulis **Memuat template...**
-
-**Penyebab:** koneksi lambat saat mengambil desain dari server Nikahin.
-
-**Langkah perbaikan:** tunggu. Kalau muncul **Template ... gagal dimuat. Periksa internet, lalu coba lagi.**, cek internet lalu klik **Periksa lagi**.
-</Accordion>
-<Accordion title="Template khusus paket Tahunan dan Sekali Bayar">
-**Gejala:** muncul **Template (nama) khusus paket Tahunan dan Sekali Bayar.**
-
-**Penyebab:** kamu memakai paket Bulanan.
-
-**Langkah perbaikan:** pilih template lain, atau ganti ke paket Tahunan atau Sekali Bayar.
-</Accordion>
-<Accordion title="Kode diubah di tab Code. NikahKit dijeda.">
-**Gejala:** catatan kuning **Kode diubah di tab Code. NikahKit dijeda.** dan kaki rel menulis **Dijeda**.
-
-**Penyebab:** ada perubahan manual di tab **Code**.
-
-**Langkah perbaikan:** klik **Lihat di kode** untuk melihat bagian yang berubah, atau **Timpa dengan NikahKit** untuk membuang perubahan manual (bisa diurungkan). Detail: [Edit manual dan NikahKit dijeda](/editor/edit-manual-dijeda).
-</Accordion>
-<Accordion title="Kaki rel menulis Gagal">
-**Gejala:** status di bawah rel **Gagal**, dan panel menulis **Gagal menulis. Muat ulang halaman.**
-
-**Penyebab:** NikahKit tidak bisa menulis ke editor kode Scalev.
-
-**Langkah perbaikan:** muat ulang halaman editor. Perubahan yang sudah kamu simpan di Scalev tetap aman.
-</Accordion>
-<Accordion title="Urungkan gagal">
-**Gejala:** pesan **Urungkan gagal. Buka tab Code di Scalev, lalu coba lagi.**
-
-**Penyebab:** riwayat urungkan memakai editor kode Scalev yang belum siap.
-
-**Langkah perbaikan:** klik tab **Code** sekali, kembali ke **NikahKit**, lalu coba lagi. Lihat [Urungkan dan Kosongkan](/editor/urungkan-kosongkan).
-</Accordion>
-</AccordionGroup>
-
-## Pratinjau
-
-<AccordionGroup>
-<Accordion title="Klik di pratinjau tidak membuka form">
-**Gejala:** mengklik bagian undangan di pratinjau tidak membuka form di panel.
-
-**Penyebab:** tombol di rel menulis **Klik mati**, atau pratinjau Scalev terkunci (rel menampilkan **Inspect**).
-
-**Langkah perbaikan:** klik tombolnya sampai tertulis **Klik aktif**. Kalau yang ada tombol **Inspect**, klik **Inspect** sampai tertulis **Inspect aktif**, lalu klik bagian di pratinjau. Detail: [Klik di pratinjau](/editor/klik-di-pratinjau).
-</Accordion>
-<Accordion title="Pratinjau tidak berganti ukuran HP">
-**Gejala:** pratinjau tetap lebar komputer.
-
-**Penyebab:** tombol pratinjau di rel masih **Desktop** atau **Tablet**.
-
-**Langkah perbaikan:** klik tombol itu sampai tertulis **Mobile**. Urutannya Desktop, Tablet, Mobile.
-</Accordion>
-</AccordionGroup>
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| Menu rel pudar, tertulis **Pilih template dulu** atau **Simpan halaman di Scalev dulu.** | Halaman belum berisi undangan, atau belum disimpan | Pilih template ([Pilih template](/editor/pilih-template)), atau klik **Simpan** di Scalev |
+| Panel lama menulis **Memuat template...** | Koneksi lambat | Tunggu. Bila muncul "Template ... gagal dimuat. Periksa internet, lalu coba lagi.", cek internet lalu **Periksa lagi** |
+| "Template (nama) khusus paket Tahunan dan Sekali Bayar." | Kamu memakai Bulanan | Pilih template lain, atau ganti paket |
+| "Kode diubah di tab Code. NikahKit dijeda." | Ada ubahan manual di tab **Code** | Klik **Lihat di kode** atau **Timpa dengan NikahKit**. Lihat [Edit manual dan NikahKit dijeda](/editor/edit-manual-dijeda) |
+| Kaki rel **Gagal**, panel "Gagal menulis. Muat ulang halaman." | NikahKit tidak bisa menulis ke editor kode | Muat ulang editor. Yang sudah disimpan di Scalev aman |
+| "Urungkan gagal. Buka tab Code di Scalev, lalu coba lagi." | Editor kode Scalev belum siap | Klik tab **Code** sekali, kembali ke **NikahKit**, lalu coba lagi |
+| Klik di pratinjau tidak membuka isian | Tombol rel **Klik mati**, atau pratinjau terkunci | Klik sampai **Klik aktif**. Ada tombol **Inspect**? Nyalakan dulu. Lihat [Klik di pratinjau](/editor/klik-di-pratinjau) |
+| Pratinjau tetap lebar komputer | Tombol pratinjau masih **Desktop** atau **Tablet** | Klik tombol itu sampai **Mobile** |
 
 ## Simpan dan terbit
 
-<AccordionGroup>
-<Accordion title="Scalev menolak terbit: not finished previewing">
-**Gejala:** **Simpan & Terbitkan** gagal dengan pesan `not finished previewing`.
-
-**Penyebab:** Scalev menganggap pratinjau belum selesai, biasanya tepat setelah halaman baru pertama kali disimpan.
-
-**Langkah perbaikan:** muat ulang editor, tunggu pratinjau tampil, lalu klik **Simpan & Terbitkan** lagi.
-</Accordion>
-<Accordion title="Tamu masih melihat versi lama">
-**Gejala:** perubahan sudah terlihat di pratinjau, tapi halaman publik belum berubah. Di **Bagikan** tertulis **Perubahan belum disimpan di Scalev.**
-
-**Penyebab:** halaman publik selalu menampilkan versi yang terakhir disimpan dan diterbitkan.
-
-**Langkah perbaikan:** klik **Simpan & Terbitkan** di Scalev. Lihat [Simpan dan terbitkan](/scalev/simpan-dan-terbitkan).
-</Accordion>
-<Accordion title="Bagikan menulis Isi slug di tab Settings Scalev, lalu Simpan.">
-**Gejala:** dialog **Bagikan** tidak menampilkan tautan.
-
-**Penyebab:** halaman belum punya alamat (slug), atau belum pernah disimpan.
-
-**Langkah perbaikan:** buka tab **Settings** di editor Scalev, isi slug, lalu klik **Simpan**. Lihat [Alamat dan domain](/scalev/alamat-dan-domain).
-</Accordion>
-<Accordion title="Domain tidak bisa dibuka sama sekali">
-**Gejala:** halaman undangan di domain sendiri tidak terbuka di HP tamu, sementara alamat lain bisa.
-
-**Penyebab:** salah satunya, domain diblokir Komdigi.
-
-**Langkah perbaikan:** cek dengan panduan Scalev [Domain tidak bisa diakses, jangan-jangan blokir Komdigi](https://tutorial.scalev.com/diblokir-negara/). Solusi yang disarankan di sana: pakai domain baru yang tidak diblokir, atau ajukan normalisasi.
-</Accordion>
-</AccordionGroup>
-
-## RSVP dan ucapan tidak muncul
-
-<AccordionGroup>
-<Accordion title="Di pratinjau tertulis Ucapan & RSVP aktif setelah terbit.">
-**Gejala:** form RSVP di pratinjau editor tidak bisa dipakai.
-
-**Penyebab:** normal. Form hanya aktif di halaman yang sudah terbit.
-
-**Langkah perbaikan:** klik **Simpan & Terbitkan**, lalu uji dari tautan publik lewat **Bagikan** > **Lihat sebagai tamu**.
-</Accordion>
-<Accordion title="Form tamu menulis Form belum aktif.">
-**Gejala:** di halaman tamu, bagian ucapan menulis **Form belum aktif.**
-
-**Penyebab:** undangan belum tersambung ke penyimpanan ucapan karena halaman belum punya ID. ID undangan adalah nomor ID halaman Scalev, yang baru ada setelah halaman disimpan. Di **Konten** > **RSVP** tertulis **Isi slug (min. 3 karakter) di tab Settings Scalev.**, dan Bantuan menandai **Penyimpanan ucapan dan RSVP**.
-
-**Langkah perbaikan:** klik **Simpan** di Scalev (isi slug di tab **Settings** dulu bila belum ada), tunggu **Konten** > **RSVP** menulis **Tersambung. ID:** diikuti nomor ID halaman, lalu **Simpan & Terbitkan**.
-</Accordion>
-<Accordion title="Ucapan & RSVP sudah ditutup.">
-**Gejala:** tamu melihat **Ucapan & RSVP sudah ditutup.** atau **Konfirmasi kehadiran sudah ditutup. Terima kasih.**
-
-**Penyebab:** **Ucapan & RSVP sudah ditutup.** berarti langganan kamu sudah habis (lewat masa tenggang). **Konfirmasi kehadiran sudah ditutup. Terima kasih.** berarti **Tenggat konfirmasi** di **Konten** > **RSVP** sudah lewat.
-
-**Langkah perbaikan:** untuk pesan pertama, perpanjang paket. Untuk pesan kedua, ubah atau kosongkan **Tenggat konfirmasi**, lalu **Simpan & Terbitkan**. Detail RSVP: [RSVP dan hadiah](/editor/konten-rsvp-hadiah).
-</Accordion>
-<Accordion title="Ucapan belum bisa dimuat.">
-**Gejala:** daftar ucapan di halaman tamu menulis **Ucapan belum bisa dimuat.**
-
-**Penyebab:** koneksi ke server Nikahin diblokir (izin domain kurang), internet tamu putus, atau server sedang terganggu.
-
-**Langkah perbaikan:** buka **Bantuan** dan cek **Izin domain (CSP)**, terutama baris **Ucapan & RSVP (Nikahin)**. Perbaiki yang **Perlu ditambah manual**, lalu **Simpan & Terbitkan**. Minta tamu menekan **Coba lagi**.
-</Accordion>
-<Accordion title="Tamu menulis jawaban sudah dicatat pengantin">
-**Gejala:** tamu mendapat **Belum terkirim: jawaban sudah dicatat pengantin, hubungi mereka untuk mengubahnya.**
-
-**Penyebab:** pengantin sudah mengoreksi jawaban itu di dashboard, jadi tamu tidak bisa mengubahnya lagi.
-
-**Langkah perbaikan:** tamu menghubungi pengantin, lalu pengantin mengubahnya di [Tamu dan ucapan](/pasangan/tamu-dan-ucapan).
-</Accordion>
-</AccordionGroup>
-
-## Musik dan video
-
-<AccordionGroup>
-<Accordion title="Tautan musik ditolak">
-**Gejala:** kolom musik menulis **Pakai tautan YouTube atau file https .mp3, .m4a, .ogg.** atau **Musik ini tidak bisa dipakai. Pakai tautan YouTube.**
-
-**Penyebab:** tautan bukan YouTube dan bukan file audio `https`.
-
-**Langkah perbaikan:** tempel tautan video YouTube, atau tautan `https` yang berakhiran `.mp3`, `.m4a`, atau `.ogg`. Lihat [Musik](/editor/musik).
-</Accordion>
-<Accordion title="Musik tidak berbunyi saat halaman dibuka">
-**Gejala:** musik diam saat tamu baru membuka halaman.
-
-**Penyebab:** browser HP tidak mengizinkan suara sebelum tamu menyentuh layar. Musik diputar saat tamu menekan tombol buka undangan di sampul.
-
-**Langkah perbaikan:** uji dengan menekan tombol di sampul. Kalau tetap diam, cek **Bantuan** > **Izin domain (CSP)** untuk baris YouTube atau file musik.
-</Accordion>
-<Accordion title="Tautan YouTube tidak dikenali.">
-**Gejala:** kolom video menulis **Tautan YouTube tidak dikenali.**
-
-**Penyebab:** yang ditempel bukan tautan video YouTube.
-
-**Langkah perbaikan:** buka videonya di YouTube, salin alamatnya dari address bar, lalu tempel lagi. Lihat [Cerita dan galeri](/editor/konten-cerita-galeri).
-</Accordion>
-</AccordionGroup>
-
-## Foto
-
-<AccordionGroup>
-<Accordion title="Sebagian foto dilewati saat diunggah">
-**Gejala:** muncul **N dilewati: hanya JPG, PNG, WebP, GIF.** atau **N gagal diunggah.**
-
-**Penyebab:** Media Scalev hanya menerima JPG, PNG, WebP, dan GIF. Format lain (misalnya HEIC dari iPhone) ditolak.
-
-**Langkah perbaikan:** ubah fotonya ke JPG dulu, lalu unggah lagi. Lihat [Foto dan media](/editor/foto-dan-media).
-</Accordion>
-<Accordion title="Tautan foto ditolak">
-**Gejala:** di **Atau tempel tautan https** muncul **Alamat harus diawali https://**, **Bukan alamat yang sah. Contoh: https://domain.com/foto.jpg**, **Gambar ini tidak bisa dipakai. Unggah ke Media Scalev dulu.**, atau **Gambar ini sementara dan akan hilang. Unggah ke Media Scalev dulu.**
-
-**Penyebab:** tautan bukan alamat gambar `https` yang tetap.
-
-**Langkah perbaikan:** paling aman, unggah foto ke Media Scalev lewat **Unggah foto**, lalu pilih dari daftar.
-</Accordion>
-<Accordion title="Foto dari luar tidak tampil di halaman tamu">
-**Gejala:** foto tampil di pratinjau tapi kosong di halaman publik.
-
-**Penyebab:** domain foto belum diizinkan di tab **Security**.
-
-**Langkah perbaikan:** buka **Bantuan** > **Izin domain (CSP)**, salin domain yang **Perlu ditambah manual**, tempel di tab **Security**, lalu **Simpan & Terbitkan**. Lihat [Menu Bantuan](/bantuan/menu-bantuan#izin-domain-csp).
-</Accordion>
-</AccordionGroup>
-
-## Tamu tidak bisa membuka undangan khusus
-
-<AccordionGroup>
-<Accordion title="Tamu melihat Undangan ini bersifat pribadi">
-**Gejala:** tamu melihat **Undangan ini bersifat pribadi** dengan keterangan **Undangan ini hanya terbuka lewat tautan pribadi yang dikirim pengantin kepada Anda.**
-
-**Penyebab:** tamu membuka tautan umum atau tautan tanpa kode tamu. Tautan dari **Bagikan** di editor juga tanpa kode (panel menulis **Tautan di atas tanpa token. Buat tautan tamu di Dashboard > Kirim.**).
-
-**Langkah perbaikan:** buat tautan per tamu di Dashboard pasangan, tab **Kirim**, lalu kirim ulang. Lihat [Kirim undangan](/pasangan/kirim-undangan).
-</Accordion>
-<Accordion title="Tamu melihat Sudah dibuka di perangkat lain">
-**Gejala:** tamu melihat **Sudah dibuka di perangkat lain**.
-
-**Penyebab:** **Kunci perangkat** aktif dan tautan tamu itu sudah dipakai di semua perangkat yang diizinkan (**Perangkat per tamu**).
-
-**Langkah perbaikan:** pengantin membuka detail tamu di Dashboard pasangan lalu memilih **Buka kunci perangkat**. Kalau mode **+ PIN untuk HP baru** aktif, tamu cukup mengetik PIN tamu di kolom **PIN undangan**. Lihat [Undangan khusus](/tamu/undangan-khusus).
-</Accordion>
-<Accordion title="Tamu menulis PIN salah">
-**Gejala:** di layar PIN tamu muncul **PIN salah. Periksa lagi, atau minta PIN kepada pengantin.** atau **Terlalu banyak percobaan. Coba lagi dalam N menit.**
-
-**Penyebab:** PIN tamu keliru atau sudah diganti.
-
-**Langkah perbaikan:** pengantin melihat PIN tamu yang berlaku di Dashboard pasangan (baris **PIN tamu untuk HP baru**, hanya tampil bila undangan khusus sudah terbit dengan mode **+ PIN untuk HP baru**) dan mengirimkannya ke tamu. Lihat [Pelacakan](/pasangan/pelacakan).
-</Accordion>
-<Accordion title="Undangan belum bisa dimuat">
-**Gejala:** tamu melihat **Undangan belum bisa dimuat** dan tombol **Coba lagi**.
-
-**Penyebab:** internet tamu terputus atau server sedang tidak terjangkau.
-
-**Langkah perbaikan:** minta tamu mengecek internet lalu menekan **Coba lagi**.
-</Accordion>
-</AccordionGroup>
-
-## Dashboard pasangan
-
-<AccordionGroup>
-<Accordion title="Pengantin tidak bisa masuk">
-**Gejala:** di halaman masuk dashboard muncul **PIN salah.**, **PIN dashboard belum dibuat.**, atau **Link undangan belum valid.**
-
-**Penyebab:** PIN keliru, PIN belum dibuat, atau link undangan yang diisi bukan link undangan.
-
-**Langkah perbaikan:** buat atau lihat PIN di editor lewat **Bagikan** > **Kelola PIN dashboard** ([PIN dashboard](/tamu/pin-dashboard)). Kirim ulang pesan serah terima ke pengantin. Lihat [Masuk dashboard](/pasangan/masuk-dashboard).
-</Accordion>
-<Accordion title="Masa aktif undangan berakhir.">
-**Gejala:** dashboard menolak dengan **Masa aktif undangan berakhir.**
-
-**Penyebab:** langganan NikahKit kamu sudah habis.
-
-**Langkah perbaikan:** perpanjang paket. Dashboard jalan lagi setelah paket aktif.
-</Accordion>
-<Accordion title="Tombol Kirim undangan dan Buka Dashboard tidak ada di Bagikan">
-**Gejala:** di **Bagikan** tertulis **Pasang Dashboard pasangan dulu (Template > Marketing).**
-
-**Penyebab:** kamu belum memasang halaman Dashboard pasangan milikmu sendiri.
-
-**Langkah perbaikan:** ikuti [Pasang Dashboard pasangan](/jualan/pasang-dashboard-pasangan).
-</Accordion>
-<Accordion title="Pengantin harus memasukkan PIN lagi setiap kali">
-**Gejala:** setiap buka dashboard, pengantin diminta PIN.
-
-**Penyebab:** normal. Halaman menulis **PIN hanya diingat selama tab ini terbuka.**
-
-**Langkah perbaikan:** simpan PIN di tempat aman. PIN bisa dilihat lagi oleh member lewat **Lihat PIN**.
-</Accordion>
-</AccordionGroup>
-
-## Check-in hari-H
-
-<AccordionGroup>
-<Accordion title="Kamera tidak bisa memindai QR">
-**Gejala:** muncul **Scan QR tidak didukung. Tempel link.** atau **Kamera tak bisa dibuka. Tempel link.**
-
-**Penyebab:** browser HP tidak mendukung pemindai QR, atau izin kamera ditolak.
-
-**Langkah perbaikan:** izinkan kamera di pengaturan browser, atau tempel link undangan tamu di kolom yang tersedia. Lihat [Hari-H check-in](/pasangan/hari-h-check-in).
-</Accordion>
-<Accordion title="Staff tidak bisa masuk">
-**Gejala:** **Kode staff salah atau sudah dicabut.** atau **Kode staff khusus paket Tahunan dan Sekali Bayar.**
-
-**Penyebab:** kode salah ketik, sudah dicabut, atau paket kamu Bulanan.
-
-**Langkah perbaikan:** buat kode baru di **Buku Tamu** > **Staff penerima tamu**. Lihat [Staff penerima tamu](/tamu/staff-penerima-tamu).
-</Accordion>
-<Accordion title="Hasil pindai Link tanpa nama dan kode tamu.">
-**Gejala:** setelah memindai, muncul **Link tanpa nama dan kode tamu.**
-
-**Penyebab:** yang dipindai bukan QR masuk tamu undangan khusus, atau tautan umum tanpa kode tamu.
-
-**Langkah perbaikan:** minta tamu menunjukkan QR masuk dari tautan pribadinya. QR hanya tampil bila **Undangan khusus** aktif dan **Tampilkan QR masuk untuk tamu undangan khusus** dinyalakan di **Konten** > **RSVP**.
-</Accordion>
-<Accordion title="Hasil pindai Sudah check-in pukul ...">
-**Gejala:** layar menulis **Sudah check-in pukul** dan jamnya.
-
-**Penyebab:** tamu itu sudah tercatat datang sebelumnya.
-
-**Langkah perbaikan:** tidak perlu apa-apa. Ini penanda agar satu tautan tidak dipakai dua kali.
-</Accordion>
-</AccordionGroup>
-
-## Pesanan masuk dan landing page
-
-<AccordionGroup>
-<Accordion title="Landing page tidak bisa dipasang">
-**Gejala:** muncul **Isi Profil merek dulu untuk memasang Landing Klasik.** (atau nama template lain yang kamu klik).
-
-**Penyebab:** Profil merek belum lengkap.
-
-**Langkah perbaikan:** isi [Profil merek](/jualan/profil-merek), klik **Simpan profil**, lalu pasang lagi.
-</Accordion>
-<Accordion title="Klien melapor form tidak aktif">
-**Gejala:** klien melihat **Link form ini sudah tidak aktif. Hubungi vendor undangan kalian.**
-
-**Penyebab:** langganan NikahKit kamu habis, jadi form pesanan ikut nonaktif. Bisa juga link form yang dipakai klien salah atau sudah tidak berlaku.
-
-**Langkah perbaikan:** perpanjang paket, lalu kirim ulang link dari **Pesanan masuk** > **Salin link form**. Kalau klien melihat **Form sedang penuh. Hubungi vendor undangan kalian.**, hapus pesanan lama yang sudah diisi di **Pesanan masuk**.
-</Accordion>
-<Accordion title="Tempel data pesanan ditolak">
-**Gejala:** **Data tidak terbaca. Tempel pesan lengkap, termasuk baris #data-undangan.**
-
-**Penyebab:** pesan yang ditempel terpotong atau bukan pesan dari form.
-
-**Langkah perbaikan:** salin seluruh pesan WhatsApp dari klien, termasuk baris paling bawah yang diawali `#data-undangan`. Lihat [Pesanan masuk](/jualan/pesanan-masuk).
-</Accordion>
-<Accordion title="Klien sudah mengisi form, tetapi datanya tidak ketemu">
-**Gejala:** klien bilang sudah mengisi form data undangan, tetapi kamu tidak menemukan datanya.
-
-**Penyebab:** daftar **Pesanan masuk** memakai nama pasangan, bukan nama orang yang membayar, jadi namanya terlewat. Bisa juga klien menutup form sebelum mengirim, atau membayar tanpa sampai ke form.
-
-**Langkah perbaikan:**
-
-1. Buka panel NikahKit di halaman mana pun di editor. Landing page atau halaman baru juga boleh.
-2. Klik ikon kotak masuk **Pesanan masuk** di kepala panel.
-3. Cari klien dari nama pasangannya, misalnya **Rani & Dimas**, bukan nama pembayar.
-4. Kreator Nikahin: lihat label baris klien di kotak **Penjualan katalog**. **Data masuk** berarti datanya ada di daftar. **Belum isi data** bisa muncul walau datanya sudah masuk, bila klien mengetik nomor WhatsApp atau email lain di form, jadi tetap cek daftarnya.
-5. Kalau labelnya **Belum isi data** dan nama pasangannya tidak ada di daftar, klik ikon **Salin link form** di baris itu. Muncul **Link form (nama) tersalin. Kirim ke klien lewat WhatsApp.** Kirim linknya ke klien. Member lain memakai **Link form klien** > **Salin link form**.
-</Accordion>
-<Accordion title="Klik nama di Pesanan masuk, undangan tidak terisi">
-**Gejala:** muncul **Pasang template dulu di halaman undangan klien, lalu klik namanya lagi.** Di atas daftar tertulis **Untuk mengisi undangan, pasang template di halaman undangan klien, lalu klik namanya.**
-
-**Penyebab:** halaman yang terbuka belum berisi undangan, misalnya Landing page atau halaman baru.
-
-**Langkah perbaikan:** buka halaman undangan klien, pasang template di **Template**, lalu buka **Pesanan masuk** dan klik nama pasangannya lagi. Muncul **Undangan terisi. Ganti foto contohnya.** dan labelnya menjadi **Sudah diisi**.
-</Accordion>
-</AccordionGroup>
-
-## Tanda berhasil
-
-- Pesan masalah hilang dan rel menu NikahKit tampil lagi.
-- **Bantuan** menulis **Semua berjalan normal.**
-- Dari HP, tautan tamu terbuka dan form ucapan bisa dikirim.
-
-## Kalau ada masalah
-
-<AccordionGroup>
-<Accordion title="Gejala saya tidak ada di halaman ini">
-Cari kalimat pesannya di [Pesan galat](/bantuan/pesan-galat). Kalau tidak ada juga, kirim laporan dari **Bantuan** ke admin lewat [Hubungi tim Nikahin](/bantuan/hubungi).
-</Accordion>
-<Accordion title="Sudah mengikuti langkah, tetap gagal">
-Muat ulang halaman editor sekali, lalu buka **Bantuan** dan klik **Salin laporan**. Kirim laporan beserta screenshot ke admin.
-</Accordion>
-</AccordionGroup>
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| Terbit gagal dengan `not finished previewing` | Scalev menganggap pratinjau belum selesai | Muat ulang editor, tunggu pratinjau tampil, lalu **Simpan & Terbitkan** lagi |
+| Tamu masih melihat versi lama, **Bagikan** menulis "Perubahan belum disimpan di Scalev." | Halaman publik memakai versi terakhir yang diterbitkan | Klik **Simpan & Terbitkan**. Lihat [Simpan dan terbitkan](/scalev/simpan-dan-terbitkan) |
+| **Bagikan** menulis "Isi slug (min. 3 karakter) di tab Settings Scalev." | Halaman belum punya slug atau belum disimpan | Isi slug di tab **Settings**, lalu **Simpan**. Lihat [Alamat dan domain](/scalev/alamat-dan-domain) |
+| Domain sendiri tidak terbuka, alamat lain bisa | Bisa jadi domain diblokir Komdigi | Cek di [panduan Scalev soal blokir Komdigi](https://tutorial.scalev.com/diblokir-negara/) |
+
+## RSVP, ucapan, musik, dan foto
+
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| Pratinjau menulis "Ucapan & RSVP aktif setelah terbit." | Normal: form hanya aktif di halaman terbit | **Simpan & Terbitkan**, lalu uji lewat **Bagikan** > **Lihat sebagai tamu** |
+| Tamu melihat "Form belum aktif." | Halaman belum disimpan, jadi belum punya ID | Isi slug, klik **Simpan**, tunggu **Konten** > **RSVP** menulis **Tersambung. ID:**, lalu terbitkan |
+| "Ucapan & RSVP sudah ditutup." | Langganan habis (lewat tenggang) | Perpanjang paket |
+| "Konfirmasi kehadiran sudah ditutup. Terima kasih." | **Tenggat konfirmasi** sudah lewat | Ubah atau kosongkan tenggatnya, lalu terbitkan. Lihat [RSVP dan hadiah](/editor/konten-rsvp-hadiah) |
+| "Ucapan belum bisa dimuat." | Izin domain kurang, internet tamu putus, atau server terganggu | Cek **Bantuan** > **Izin domain (CSP)** baris **Ucapan & RSVP (Nikahin)**, lalu minta tamu menekan **Coba lagi** |
+| "Belum terkirim: jawaban sudah dicatat pengantin, hubungi mereka untuk mengubahnya." | Pengantin sudah mengoreksi jawaban itu | Pengantin mengubahnya di [Tamu dan ucapan](/pasangan/tamu-dan-ucapan) |
+| "Pakai tautan YouTube atau file https .mp3, .m4a, .ogg." | Tautan musik bukan YouTube atau file audio `https` | Tempel tautan YouTube atau file `.mp3`, `.m4a`, `.ogg`. Lihat [Musik](/editor/musik) |
+| Musik diam saat halaman dibuka | Browser HP menunggu sentuhan tamu | Uji dengan tombol di sampul. Tetap diam? Cek izin domain YouTube atau file musik di **Bantuan** |
+| "Tautan YouTube tidak dikenali." | Bukan tautan video YouTube | Salin alamat video dari address bar YouTube |
+| "N dilewati: hanya JPG, PNG, WebP, GIF." | Format lain, misalnya HEIC | Ubah ke JPG dulu. Lihat [Foto dan media](/editor/foto-dan-media) |
+| Tautan foto ditolak ("Alamat harus diawali https://" dan sejenisnya) | Bukan alamat gambar `https` yang tetap | Unggah lewat **Unggah foto**, lalu pilih dari daftar |
+| Foto dari luar kosong di halaman tamu | Domain foto belum diizinkan | Lihat [Izin domain di menu Bantuan](/bantuan/menu-bantuan#izin-domain-csp) |
+
+## Undangan khusus, Dashboard, dan check-in
+
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| Tamu melihat **Undangan ini bersifat pribadi** | Tamu memakai tautan tanpa kode tamu (tautan dari **Bagikan** juga tanpa kode) | Buat tautan per tamu di Dashboard > **Kirim**. Lihat [Kirim undangan](/pasangan/kirim-undangan) |
+| Tamu melihat **Sudah dibuka di perangkat lain** | Kunci perangkat aktif dan jatah perangkat habis | Pengantin memilih **Buka kunci perangkat** di detail tamu. Lihat [Undangan khusus](/tamu/undangan-khusus) |
+| "PIN salah. Periksa lagi, atau minta PIN kepada pengantin." | PIN tamu keliru atau diganti | Pengantin mengirim PIN yang berlaku. Lihat [Pelacakan](/pasangan/pelacakan) |
+| Tamu melihat **Undangan belum bisa dimuat** | Internet tamu putus | Cek internet, lalu **Coba lagi** |
+| Pengantin tidak bisa masuk ("PIN salah.", "PIN dashboard belum dibuat.") | PIN keliru atau belum dibuat | Buat atau lihat PIN lewat **Bagikan**. Lihat [PIN dashboard](/tamu/pin-dashboard) |
+| "Masa aktif undangan berakhir." | Langgananmu habis | Perpanjang paket |
+| **Bagikan** menulis "Pasang Dashboard pasangan dulu (Template > Marketing)." | Dashboard pasangan belum dipasang | Lihat [Pasang Dashboard pasangan](/jualan/pasang-dashboard-pasangan) |
+| Pengantin diminta PIN setiap buka | Normal: "PIN hanya diingat selama tab ini terbuka." | Simpan PIN di tempat aman |
+| "Scan QR tidak didukung. Tempel link." atau "Kamera tak bisa dibuka. Tempel link." | Browser tidak mendukung pemindai, atau izin kamera ditolak | Izinkan kamera, atau tempel link tamu. Lihat [Hari-H check-in](/pasangan/hari-h-check-in) |
+| "Kode staff salah atau sudah dicabut." | Kode salah ketik atau dicabut | Buat kode baru. Lihat [Staff penerima tamu](/tamu/staff-penerima-tamu) |
+| "Link tanpa nama dan kode tamu." | Yang dipindai bukan QR masuk tamu undangan khusus | Minta QR dari tautan pribadi tamu. QR tampil bila Undangan khusus dan QR masuk menyala |
+| "Sudah check-in pukul ..." | Tamu sudah tercatat datang | Tidak perlu apa-apa |
+
+## Pesanan masuk dan Landing page
+
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| "Isi Profil merek dulu untuk memasang Landing Klasik." | Profil merek belum lengkap | Lengkapi [Profil merek](/jualan/profil-merek), lalu pasang lagi |
+| Klien melihat "Link form ini sudah tidak aktif. Hubungi vendor undangan kalian." | Langgananmu habis, atau link salah | Perpanjang, lalu kirim ulang dari **Link form klien** > **Salin link form** |
+| Klien melihat "Form sedang penuh. Hubungi vendor undangan kalian." | Pesanan masuk berisi 300 kiriman | Hapus pesanan lama yang sudah diisi |
+| "Data tidak terbaca. Tempel pesan lengkap, termasuk baris #data-undangan." | Pesan terpotong atau bukan dari form | Salin seluruh pesan sampai baris `#data-undangan` |
+| Klien sudah mengisi, tapi tidak ketemu | Daftar memakai nama pasangan, bukan nama pembayar | Cari nama pasangan, misalnya **Rani & Dimas**. Lihat [Pesanan masuk](/jualan/pesanan-masuk) |
+| "Pasang template dulu di halaman undangan klien, lalu klik namanya lagi." | Halaman yang terbuka belum berisi undangan | Buka halaman undangan klien, pasang template, lalu klik namanya lagi |
 
 ## Lanjut
 
 <CardGroup cols={2}>
-<Card title="Pesan galat" icon="triangle-exclamation" href="/bantuan/pesan-galat">
-Arti setiap pesan yang muncul di layar.
-</Card>
-<Card title="Menu Bantuan" icon="circle-question" href="/bantuan/menu-bantuan">
-Daftar cek dan laporan teknis.
-</Card>
-<Card title="FAQ" icon="comments" href="/bantuan/faq">
-Pertanyaan yang sering ditanyakan member.
-</Card>
-<Card title="Hubungi tim Nikahin" icon="whatsapp" href="/bantuan/hubungi">
-Kirim laporan lewat WhatsApp.
-</Card>
+<Card title="Pesan galat" icon="triangle-exclamation" href="/bantuan/pesan-galat">Arti setiap pesan di layar.</Card>
+<Card title="Menu Bantuan" icon="circle-question" href="/bantuan/menu-bantuan">Daftar cek dan laporan teknis.</Card>
+<Card title="FAQ" icon="comments" href="/bantuan/faq">Pertanyaan yang sering muncul.</Card>
+<Card title="Hubungi tim Nikahin" icon="whatsapp" href="/bantuan/hubungi">Kirim laporan lewat WhatsApp.</Card>
 </CardGroup>

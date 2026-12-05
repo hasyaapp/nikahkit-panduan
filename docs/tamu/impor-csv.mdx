@@ -1,30 +1,58 @@
 ---
 title: Impor daftar tamu (CSV)
-description: Cara menyiapkan file CSV daftar tamu dan mengimpornya di Buku Tamu supaya setiap tamu langsung punya tautan personal.
+description: Impor daftar tamu dari CSV supaya tiap tamu punya tautan personal.
 ---
 
-Punya daftar tamu di Excel? Simpan sebagai CSV, lalu impor di Buku Tamu. Setiap tamu langsung mendapat tautan personal.
+Punya daftar tamu di Excel atau Google Sheets? Simpan sebagai CSV, lalu impor di Buku Tamu. Setiap tamu langsung mendapat tautan personal.
 
 <Info>
-**Yang kamu perlukan**
+**Sebelum mulai**
 
-- Paket **Tahunan** atau **Sekali Bayar**. Paket Bulanan tidak bisa impor. Lihat [Pilih paket](/gabung/pilih-paket).
-- Menu **Buku Tamu** di Scalev sudah bisa dibuka. Lihat [Buku Tamu](/tamu/buku-tamu).
-- Daftar tamu di Excel, Google Sheets, atau Numbers.
+- Paket **Tahunan** atau **Sekali Bayar**. Lihat [Pilih paket](/gabung/pilih-paket).
+- Menu **Buku Tamu** bisa dibuka. Lihat [Buku Tamu](/tamu/buku-tamu).
+- File CSV dengan baris judul `nama;whatsapp;kategori;pax`. Lihat **Format file** di bawah.
 </Info>
+
+## Impor file CSV
+
+<Steps>
+<Step title="Klik Tautan personal">
+Di **Buku Tamu**, klik kartu undangan, lalu tab **Tautan personal**.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-1-e4b6e3a7f4.webp" alt="Di detail undangan, tab Tautan personal diklik; daftar tamu bertautan personal tampil." zoom />
+</Step>
+<Step title="Pilih file CSV">
+Klik **Impor daftar tamu (CSV)**, lalu pilih file dari komputermu.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-2-1e29aa014a.webp" alt="Petunjuk Kolom: nama, whatsapp, kategori, pax disorot, lalu Impor daftar tamu (CSV) diklik." zoom />
+</Step>
+<Step title="Cek pratinjau">
+Baca ringkasan seperti **3 tamu siap diimpor, 1 baris dilewati.** dan alasan tiap baris yang dilewati. Perlu memperbaiki file? Klik **Batal**.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-3-d4dbd6d48a.webp" alt="Pratinjau 3 tamu siap diimpor, 1 baris dilewati: contoh tamu pertama dan Baris 5: nomor WhatsApp tidak sah." zoom />
+</Step>
+<Step title="Klik Impor">
+Klik **Impor 3 tamu** (angkanya sesuai jumlah tamu). Nama yang sudah ada diperbarui, tautannya tetap.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-4-ded0cc9f48.webp" alt="Catatan Nama yang sudah ada diperbarui disorot, lalu tombol Impor 3 tamu diklik." zoom />
+</Step>
+<Step title="Cek hasilnya">
+Muncul pesan seperti **3 tamu baru, 0 diperbarui.** Tamu baru tampil berlabel **Belum dibuka**.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-5-21a5fb558f.webp" alt="Pesan 3 tamu baru, 0 diperbarui. di atas, lalu Budi Santoso tampil di Tautan personal berlabel Belum dibuka." zoom />
+</Step>
+</Steps>
 
 ## Format file
 
-Baris pertama **wajib** berisi judul kolom. Urutan kolom bebas. Hanya **nama** yang wajib.
+Baris pertama wajib berisi judul kolom, urutan bebas. Hanya `nama` yang wajib.
 
-| Kolom | Wajib | Aturan |
-|---|---|---|
-| `nama` | Ya | Nama tamu. Lebih dari 120 huruf dipotong. Nama yang sama (huruf besar kecil dan spasi ganda diabaikan) dianggap tamu yang sama. |
-| `whatsapp` | Tidak | Nomor WhatsApp, minimal 8 angka. Selain angka diabaikan. `0812...` otomatis jadi `62812...`. |
-| `kategori` | Tidak | Bebas, misalnya Keluarga, Kantor, Teman. Lebih dari 40 huruf dipotong. |
-| `pax` | Tidak | Jumlah orang, angka bulat 1 sampai 10. Kosong = 1. |
-
-Contoh isi file `daftar-tamu.csv`:
+| Kolom | Aturan |
+|---|---|
+| `nama` | Wajib. Lebih dari 120 huruf dipotong. Nama sama (huruf besar kecil diabaikan) = tamu yang sama. |
+| `whatsapp` | Minimal 8 angka. |
+| `kategori` | Bebas, misalnya Keluarga atau Kantor. Lebih dari 40 huruf dipotong. |
+| `pax` | Jumlah orang, angka bulat 1 sampai 10. Kosong = 1. |
 
 ```csv
 nama;whatsapp;kategori;pax
@@ -33,89 +61,41 @@ Siti Aminah;6285711112222;Kantor;1
 Pak RT Joko;;Tetangga;
 ```
 
-Pemisah boleh titik koma (`;`) atau koma (`,`). NikahKit memilihnya dari baris judul: yang lebih banyak di baris itu dipakai. Huruf besar kecil di judul kolom tidak berpengaruh.
+<Accordion title="Pemisah dan judul kolom lain">
+Pemisah boleh titik koma (`;`) atau koma (`,`); yang lebih banyak di baris judul dipakai. Judul lain yang dikenali: `name`, `nama tamu`; `wa`, `phone`, `telepon`, `no wa`, `nomor wa`, `hp`, `no hp`; `category`; `jumlah`, `jumlah orang`.
+</Accordion>
 
-<Info>
-Judul kolom lain yang juga dikenali: `name` atau `nama tamu` untuk nama; `wa`, `phone`, `telepon`, `no wa`, `nomor wa`, `hp`, `no hp` untuk WhatsApp; `category` untuk kategori; `jumlah` atau `jumlah orang` untuk pax.
-</Info>
+<Accordion title="Menyimpan sebagai CSV">
+Panduan umum, bukan menu NikahKit; nama menu bisa berbeda per versi. Excel: **File > Save As**, pilih **CSV UTF-8**. Google Sheets: **File > Download**, pilih CSV.
+</Accordion>
 
-## Langkah
-
-<Image src="/assets/anim/tamu-impor-csv-file.svg" alt="1. Baris 1 berisi judul kolom nama, whatsapp, kategori, pax. 2. Tamu diisi mulai baris 2. 3. File disimpan sebagai daftar-tamu.csv dengan format CSV." caption="Menyiapkan file CSV di program spreadsheet" />
-
-<Image src="/assets/anim/tamu-impor-csv.svg" alt="1. Di Buku Tamu, klik kartu undangan. 2. Klik tab Tautan personal. 3. Klik Impor daftar tamu (CSV), jendela pilih file terbuka. 4. Klik dua kali file CSV. 5. Pratinjau menunjukkan 3 tamu siap diimpor dan 1 baris dilewati beserta alasannya. 6. Klik Impor 3 tamu, tamu baru tampil berlabel Belum dibuka. 7. Di atas muncul 3 tamu baru, 0 diperbarui." caption="Mengimpor daftar tamu dari CSV" />
-
-<Steps>
-<Step title="Siapkan file">
-Isi baris 1 dengan `nama`, `whatsapp`, `kategori`, `pax`. Isi tamu mulai baris 2. Lalu simpan atau unduh sebagai file `.csv`.
-
-Langkah di bawah adalah panduan umum program spreadsheet, bukan menu NikahKit. Nama menu bisa berbeda menurut versi dan bahasa programmu.
-
-<Tabs>
-<TabItem label="Excel (Windows/Mac)" value="excel">
-Umumnya lewat **File > Save As** (Simpan Sebagai), lalu pilih jenis file CSV, misalnya **CSV UTF-8**.
-</TabItem>
-<TabItem label="Google Sheets" value="sheets">
-Umumnya lewat **File > Download**, lalu pilih format CSV.
-</TabItem>
-</Tabs>
-</Step>
-<Step title="Buka Buku Tamu">
-Di Scalev, klik **Buku Tamu** di sidebar, lalu klik kartu undangan.
-</Step>
-<Step title="Klik tab Tautan personal">
-Klik tab **Tautan personal**. Kamu melihat tombol **Impor daftar tamu (CSV)** dan petunjuk **Kolom: nama, whatsapp, kategori, pax**.
-</Step>
-<Step title="Klik Impor daftar tamu (CSV)">
-Jendela pilih file dari komputermu terbuka. Pilih file CSV-mu, lalu konfirmasi di jendela itu.
-</Step>
-<Step title="Cek pratinjau">
-Muncul ringkasan seperti **3 tamu siap diimpor, 1 baris dilewati.**, contoh 5 tamu pertama, dan daftar **Baris yang dilewati:** dengan alasannya (paling banyak 20 baris ditampilkan). Klik **Batal** kalau ingin memperbaiki file dulu.
-</Step>
-<Step title="Klik Impor">
-Klik **Impor 3 tamu** (angkanya sesuai jumlah tamu). Daftar besar diimpor bertahap, dengan pesan seperti **Mengimpor 1–50 dari 120 tamu…**
-</Step>
-<Step title="Lihat hasil">
-Muncul pesan seperti **3 tamu baru, 0 diperbarui.** Tamu tampil di tab **Tautan personal** dengan label **Belum dibuka**. Kalau server menolak beberapa baris, muncul juga **N baris ditolak server:** dengan alasannya.
-</Step>
-</Steps>
-
-<Info>
-Di pratinjau tertulis **Nama yang sudah ada diperbarui, tautannya tetap.** Kategori, pax, dan nomornya mengikuti isi file (kolom kosong ikut mengosongkan). Jadi aman mengimpor ulang file yang sama setelah memperbaiki baris yang salah.
-</Info>
-
-## Tanda berhasil
-
-<Success>
-Muncul **N tamu baru, N diperbarui.** dan jumlah di **Dibuka ... dari ... tautan personal.** bertambah.
-</Success>
+<Accordion title="Impor ulang dan daftar besar">
+Daftar besar diimpor bertahap per 50 tamu, dengan pesan seperti **Mengimpor 1–50 dari 120 tamu…** Mengimpor ulang file yang sama aman: tamu yang sudah ada hanya diperbarui, kolom kosong ikut mengosongkan.
+</Accordion>
 
 ## Kalau ada masalah
 
 <AccordionGroup>
-<Accordion title="Kolom nama tidak ada. Baris pertama harus judul, mis. nama;whatsapp;kategori;pax.">
-Baris pertama file bukan judul kolom, atau ejaannya salah. Tambahkan baris judul `nama;whatsapp;kategori;pax` di paling atas, simpan, lalu impor lagi.
+<Accordion title="&quot;Kolom nama tidak ada. Baris pertama harus judul, mis. nama;whatsapp;kategori;pax.&quot;">
+Baris pertama bukan judul kolom. Tambahkan `nama;whatsapp;kategori;pax` di paling atas, simpan, lalu impor lagi.
 </Accordion>
-<Accordion title="Baris N: nama kosong">
+<Accordion title="&quot;Baris N: nama kosong&quot;">
 Kolom nama di baris itu kosong. Isi atau hapus barisnya.
 </Accordion>
-<Accordion title="Baris N: pax harus 1 sampai 10">
+<Accordion title="&quot;Baris N: pax harus 1 sampai 10&quot;">
 Isi pax dengan angka bulat 1 sampai 10, tanpa tulisan seperti "2 orang".
 </Accordion>
-<Accordion title="Baris N: nomor WhatsApp tidak sah">
-Nomor kurang dari 8 angka. Perbaiki, atau kosongkan kalau tidak tahu.
+<Accordion title="&quot;Baris N: nomor WhatsApp tidak sah&quot;">
+Nomor kurang dari 8 angka. Perbaiki, atau kosongkan.
 </Accordion>
-<Accordion title="Baris N: nama sudah ada di baris sebelumnya">
-Nama sama muncul dua kali di file. Bedakan namanya, misalnya `Budi (Kantor)` dan `Budi (Tetangga)`.
+<Accordion title="&quot;Baris N: nama sudah ada di baris sebelumnya&quot;">
+Nama sama muncul dua kali. Bedakan, misalnya `Budi (Kantor)` dan `Budi (Tetangga)`.
 </Accordion>
-<Accordion title="Khusus paket Tahunan dan Sekali Bayar.">
-Muncul saat kamu klik **Impor ... tamu** dengan paket Bulanan. Ganti paket di [Pilih paket](/gabung/pilih-paket), atau buat tautan satu per satu lewat Dashboard > Kirim.
+<Accordion title="&quot;Khusus paket Tahunan dan Sekali Bayar.&quot;">
+Paketmu Bulanan. Ganti paket di [Pilih paket](/gabung/pilih-paket), atau buat tautan lewat Dashboard > Kirim.
 </Accordion>
-<Accordion title="... tamu pertama tersimpan. Impor ulang file yang sama.">
-Impor terputus di tengah. Impor ulang file yang sama. Tamu yang sudah masuk hanya diperbarui, tidak dobel.
-</Accordion>
-<Accordion title="Semua isi masuk ke satu kolom saat file dibuka di program spreadsheet">
-Ini bukan masalah NikahKit; programmu memakai pemisah berbeda. Sebagai panduan umum, pakai fitur pemisah teks di programmu (di Excel biasanya **Data > Text to Columns**) dan pilih titik koma. Untuk impor ke NikahKit, file tetap bisa dipakai apa adanya selama baris pertamanya judul kolom.
+<Accordion title="&quot;... tamu pertama tersimpan. Impor ulang file yang sama.&quot;">
+Impor terputus di tengah. Impor ulang file yang sama; tamu yang sudah masuk tidak dobel.
 </Accordion>
 </AccordionGroup>
 

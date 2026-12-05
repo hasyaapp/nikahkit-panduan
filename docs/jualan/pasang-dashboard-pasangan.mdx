@@ -1,107 +1,95 @@
 ---
-title: Pasang Dashboard pasangan
-description: Pasang halaman Kelola undangan milikmu sendiri di Scalev, supaya pengantin bisa kirim undangan, lihat RSVP, dan check-in.
+title: Pasang Dashboard pasangan milikmu
+description: Pasang halaman Kelola undangan sekali untuk semua klienmu.
 ---
 
-Dashboard pasangan adalah halaman tempat pengantin (klienmu) mengelola undangannya. Kamu memasangnya sekali di bisnis Scalev milikmu, lalu semua undangan yang kamu buat memakai halaman yang sama.
+Pasang Dashboard pasangan sekali di bisnis Scalev milikmu. Semua pengantin klienmu memakai halaman ini untuk mengelola undangannya.
 
 <Info>
-**Yang kamu perlukan**
+**Sebelum mulai**
 
-- Ekstensi NikahKit terpasang dan kamu sudah masuk. Lihat [Masuk dan bayar](/gabung/masuk-dan-bayar).
-- Bisnis Scalev terhubung. Lihat [Hubungkan Scalev](/gabung/hubungkan-scalev).
-- Satu halaman HTML Mode **baru dan kosong** di Scalev, khusus untuk dashboard. Lihat [Buat halaman undangan](/scalev/buat-halaman-undangan) (caranya sama).
+- Sudah masuk dan bisnis Scalev terhubung. Lihat [Hubungkan Scalev](/gabung/hubungkan-scalev).
+- Satu halaman HTML Mode **baru dan kosong**, khusus dashboard. Lihat [Buat halaman undangan](/scalev/buat-halaman-undangan).
 </Info>
 
-<Image src="/assets/anim/jualan-pasang-dashboard.svg" alt="Di halaman HTML Mode kosong, tab NikahKit menampilkan Template. Klik Marketing di Kategori, lalu klik kartu Dashboard pasangan. Layar meredup karena dialog konfirmasi muncul." caption="Pilih kartu Dashboard pasangan" />
+## Pasang Dashboard pasangan
 
-<Image src="/assets/anim/jualan-pasang-dashboard-dialog.svg" alt="Dialog Pasang Dashboard pasangan di halaman ini? dengan tulisan Seluruh isi halaman diganti. Bisa diurungkan. Klik Pasang, pratinjau berubah menjadi Kelola undangan." caption="Klik Pasang di dialog konfirmasi" />
+<Steps>
+<Step title="Buat halaman HTML baru">
+Di Scalev, klik **+ Create Landing Page**, lalu **HTML Sales Page**. Isi slug, misalnya `kelola`.
 
-<Image src="/assets/anim/jualan-pasang-dashboard-hasil.svg" alt="Di panel muncul pesan Dashboard pasangan dipasang. Tekan Simpan di Scalev. dengan tombol Urungkan, dan kartu Dashboard pasangan berlabel Dipakai." caption="Dashboard pasangan dipasang" />
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-1-f08c70c60a.webp" alt="Di Landing Pages Scalev, klik + Create Landing Page. Halaman baru Dashboard Rina WO dengan slug kelola muncul di daftar, dengan peringatan bukan di halaman undangan klien." zoom />
+</Step>
+<Step title="Klik Template, lalu Marketing">
+Buka halaman itu, klik tab **NikahKit**, lalu kategori **Marketing**. Dashboard pasangan tidak butuh Profil merek.
 
-<Image src="/assets/anim/jualan-pasang-dashboard-terbit.svg" alt="Pratinjau sudah menampilkan Kelola undangan. Klik Simpan dan Terbitkan di kanan atas editor Scalev." caption="Terbitkan halaman Dashboard pasangan" />
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-2-8b32c5c99d.webp" alt="Buka halaman Dashboard Rina WO, klik tab NikahKit, lalu Marketing: muncul Profil merek dan empat kartu." zoom />
+</Step>
+<Step title="Klik Dashboard pasangan, lalu Pasang">
+Pratinjau menjadi **Kelola undangan**. Salah halaman? Klik **Urungkan** di pesan yang muncul.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-3-c2debcc4de.webp" alt="Klik kartu Dashboard pasangan, lalu Pasang di dialog. Pratinjau menjadi Kelola undangan dan muncul pesan dengan tombol Urungkan." zoom />
+</Step>
+<Step title="Klik Simpan & Terbitkan">
+Setelah tersimpan, alamat halaman ini menjadi alamat Dashboard-mu.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-4-446785db1d.webp" alt="Tombol Simpan & Terbitkan disorot lalu diklik; keterangan Alamat halaman ini jadi alamat Dashboard-mu." zoom />
+</Step>
+<Step title="Cek di Bagikan">
+Buka halaman undangan klien, klik **Bagikan**. Di **Untuk pengantin** kini ada **Kirim undangan** dan **Buka Dashboard**.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-5-49083cf5d0.webp" alt="Di undangan Rani dan Dimas, klik Bagikan: bagian Untuk pengantin menampilkan Kirim undangan dan Buka Dashboard. Buka Dashboard membuka Kelola undangan untuk masuk dengan PIN." zoom />
+</Step>
+</Steps>
 
 <Warning>
-**Pasang** mengganti **seluruh isi halaman**. Jangan memasangnya di halaman undangan klien. Kalau terlanjur, klik **Urungkan** di pesan yang muncul, atau tombol Urungkan di rel kiri.
+**Pasang** mengganti seluruh isi halaman. Jangan pasang di halaman undangan klien.
 </Warning>
 
-## Langkah
+<Accordion title="Yang terjadi saat dipasang">
+- NikahKit menambah izin domain (CSP) yang dibutuhkan, dan mengisi judul halaman dengan **Kelola undangan** bila masih kosong.
+- Muncul pesan **Dashboard pasangan dipasang. Tekan Simpan di Scalev.** dan kartunya berlabel **Dipakai**.
+- Anggota tim (bukan pemilik) bisnis Scalev tidak melihat kartu ini; tertulis "Dashboard tidak perlu dipasang. Bisnis ini sudah punya."
+- **Buka Check-in** di **Bagikan** hanya muncul bila Undangan khusus dan QR masuk menyala. Lihat [Undangan khusus](/tamu/undangan-khusus).
+</Accordion>
 
-<YouTube id="doo_42bf6N8" />
-
-<Steps>
-<Step title="Buat halaman HTML Mode baru di Scalev">
-Di Scalev, klik **+ Create Landing Page**, lalu **HTML Sales Page**. Isi slug di tab **Settings**, misalnya `kelola` (contoh).
-</Step>
-<Step title="Klik tab NikahKit">
-Panel NikahKit terbuka. Karena halaman masih kosong, panel menampilkan pustaka **Template**.
-</Step>
-<Step title="Klik Marketing di Kategori">
-Muncul kotak **Profil merek** dan empat kartu: **Dashboard pasangan**, **Landing Klasik**, **Landing Etalase**, dan **Landing Langit**. Dashboard pasangan tidak butuh Profil merek. Bila kamu anggota tim (bukan pemilik) bisnis Scalev itu, kartu Dashboard pasangan tidak ada dan tertulis "Dashboard tidak perlu dipasang. Bisnis ini sudah punya."
-</Step>
-<Step title="Klik kartu Dashboard pasangan">
-Muncul dialog **Pasang Dashboard pasangan di halaman ini?** dengan tulisan "Seluruh isi halaman diganti. Bisa diurungkan."
-</Step>
-<Step title="Klik Pasang">
-Pratinjau berubah menjadi halaman **Kelola undangan**. Di bawah muncul pesan **Dashboard pasangan dipasang. Tekan Simpan di Scalev.** NikahKit juga menambah izin domain (CSP) yang dibutuhkan halaman ini, dan mengisi judul halaman dengan **Kelola undangan** bila judulnya masih kosong.
-</Step>
-<Step title="Klik Simpan & Terbitkan">
-Klik **Simpan & Terbitkan** di kanan atas. Setelah tersimpan, NikahKit mencatat alamat publik halaman ini sebagai alamat Dashboard kamu.
-</Step>
-<Step title="Cek di undangan: buka Bagikan">
-Buka salah satu halaman undangan, klik **Bagikan** di rel kiri. Di bagian **Untuk pengantin** kini ada **Kirim undangan** dan **Buka Dashboard**, plus tulisan "Masuk dengan PIN dashboard."
-</Step>
-</Steps>
-
-<Image src="/assets/anim/jualan-bagikan-pengantin.svg" alt="Di undangan, klik Bagikan. Bagian Untuk pengantin menampilkan Kirim undangan dan Buka Dashboard; Buka Check-in hanya muncul bila Undangan khusus dan QR masuk menyala. Klik Buka Dashboard dan halaman Kelola undangan terbuka di tab baru." caption="Tombol Untuk pengantin di Bagikan" />
-
-<Info>
-**Buka Check-in** hanya muncul bila undangan memakai **Undangan khusus** dan pilihan **Tampilkan QR masuk untuk tamu undangan khusus** di Konten > RSVP menyala. Lihat [Undangan khusus](/tamu/undangan-khusus).
-</Info>
-
-## Memperbarui ke versi baru
-
-<Image src="/assets/anim/jualan-perbarui-dashboard.svg" alt="Di halaman Dashboard pasangan, Template > Marketing menampilkan Versi baru halaman tersedia. dengan tombol Perbarui halaman ini. Klik tombol itu, muncul pesan Dashboard pasangan dipasang. Tekan Simpan di Scalev." caption="Perbarui Dashboard pasangan" />
-
-<Image src="/assets/anim/jualan-pasang-dashboard-terbit.svg" alt="Pratinjau menampilkan Kelola undangan. Klik Simpan dan Terbitkan di kanan atas editor Scalev." caption="Terbitkan versi baru" />
+## Perbarui ke versi baru
 
 <Steps>
-<Step title="Buka halaman dashboard di editor">
-Buka halaman Scalev tempat Dashboard pasangan terpasang, lalu tab **NikahKit** > **Template** > **Marketing**.
+<Step title="Buka Template > Marketing">
+Buka halaman dashboard di editor, lalu tab **NikahKit** > **Template** > **Marketing**.
 </Step>
 <Step title="Klik Perbarui halaman ini">
-Bila NikahKit membawa versi dashboard yang lebih baru dari yang terpasang, muncul **Versi baru halaman tersedia.** dengan tombol **Perbarui halaman ini**. Halaman yang dipasang sebelum ada penanda versi juga dianggap lama. Klik tombolnya. Tanpa dialog, halaman langsung dipasang ulang, lalu muncul **Dashboard pasangan dipasang. Tekan Simpan di Scalev.** dengan tombol **Urungkan**.
+Muncul bersama **Versi baru halaman tersedia.** Halaman langsung dipasang ulang.
 </Step>
 <Step title="Klik Simpan & Terbitkan">
-Halaman dan alamatnya tetap sama, jadi tautan Dashboard yang sudah dikirim ke pengantin tetap berlaku.
+Alamatnya tetap, jadi tautan Dashboard yang sudah dikirim ke pengantin tetap berlaku.
 </Step>
 </Steps>
-
-## Tanda berhasil
-
-- Kartu **Dashboard pasangan** berlabel **Dipakai** saat kamu membuka halaman itu.
-- Di **Bagikan** undangan mana pun, muncul **Kirim undangan** dan **Buka Dashboard**.
-- Pesan dari ikon WhatsApp di jendela PIN memuat baris "Kelola undangan (kirim ke tamu, RSVP, ucapan, check-in): ...".
 
 ## Kalau ada masalah
 
 <AccordionGroup>
 <Accordion title="Bagikan masih menulis &quot;Pasang Dashboard pasangan dulu (Template > Marketing).&quot;">
-Alamat dashboard belum tercatat. NikahKit mencatatnya setelah halaman dashboard tersimpan di Scalev. Buka lagi halaman dashboard di editor, klik **Simpan & Terbitkan**, lalu buka ulang undangan dan **Bagikan**.
+Alamat dashboard belum tercatat. Buka halaman dashboard, klik **Simpan & Terbitkan**, lalu buka ulang undangan dan **Bagikan**.
 </Accordion>
 <Accordion title="&quot;Dashboard pasangan gagal dimuat. Muat ulang, lalu coba lagi.&quot;">
-Ekstensi belum menyerahkan isi halaman. Muat ulang editor Scalev, lalu ulangi dari Template > Marketing.
+Muat ulang editor Scalev, lalu ulangi dari **Template** > **Marketing**.
 </Accordion>
 <Accordion title="Pengantin membuka Dashboard tapi data tidak muncul">
-Izin domain (CSP) halaman dashboard mungkin belum tersimpan. Cek tab **Security** di Scalev. Lihat [Izin domain](/scalev/izin-domain).
+Izin domain halaman dashboard mungkin belum tersimpan. Cek tab **Security**. Lihat [Izin domain](/scalev/izin-domain).
 </Accordion>
-<Accordion title="Pesan untuk pengantin tidak memuat tautan Dashboard">
-Jendela PIN menulis "Tanpa tautan Dashboard: pasang dulu di Template > Marketing." Ikuti langkah di atas, lalu salin pesannya lagi.
+<Accordion title="&quot;Tanpa tautan Dashboard: pasang dulu di Template > Marketing.&quot;">
+Jendela PIN belum menemukan dashboard. Pasang dan simpan dashboard, lalu salin pesannya lagi.
 </Accordion>
 <Accordion title="Terlanjur memasang di halaman undangan">
-Klik **Urungkan** pada pesan di bawah, atau tombol Urungkan di rel kiri, sebelum menyimpan. Lihat [Urungkan dan Kosongkan](/editor/urungkan-kosongkan).
+Klik **Urungkan** sebelum menyimpan. Lihat [Urungkan dan Kosongkan](/editor/urungkan-kosongkan).
 </Accordion>
 </AccordionGroup>
+
+## Video lengkap
+
+<YouTube id="doo_42bf6N8" />
 
 ## Lanjut
 

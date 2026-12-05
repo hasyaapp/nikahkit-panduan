@@ -1,131 +1,104 @@
 ---
-title: Izin domain (CSP) di tab Security
-description: Pahami tab Security Scalev, apa yang ditambahkan NikahKit otomatis, cara membaca Bantuan > Izin domain (CSP), dan cara menempel domain manual.
+title: Izin domain (tab Security)
+description: Cek izin domain di Bantuan dan tambahkan yang kurang.
 ---
 
-Scalev memblokir gambar, font, video, dan koneksi dari luar Scalev kecuali domainnya diizinkan di tab **Security**. NikahKit mengurus sebagian besar izin ini sendiri. Di sini kamu belajar mengecek dan menambah yang kurang.
+Scalev memblokir foto, musik, dan koneksi dari luar Scalev kecuali domainnya diizinkan di tab **Security**. NikahKit mengurus sebagian besar izin ini; di sini kamu mengecek dan menambah yang kurang.
 
 <Info>
-**Yang kamu perlukan**
-- Halaman undangan yang sudah berisi undangan NikahKit. Lihat [Buat halaman undangan](/scalev/buat-halaman-undangan).
-- Tab NikahKit terbuka di editor Scalev.
+**Sebelum mulai**
+
+- Halaman sudah berisi undangan NikahKit. Lihat [Buat halaman undangan](/scalev/buat-halaman-undangan).
+- Tab **NikahKit** terbuka di editor Scalev.
 </Info>
 
-## Apa itu tab Security
-
-Tab **Security** di editor HTML Mode berisi daftar domain yang boleh dimuat halaman. Domain di luar Scalev diblokir browser. Kolomnya dikelompokkan menurut jenis:
-
-| Kolom di Security | Untuk | Kode di NikahKit |
-| --- | --- | --- |
-| **Connect Sources** | Koneksi data ke server lain (misalnya ucapan dan RSVP Nikahin) | `connect_src` |
-| **Image Sources** | Gambar dari luar Scalev | `img_src` |
-| **Media Sources** | File audio atau video dari hosting sendiri | `media_src` |
-| **Font Sources** | File font dari luar | `font_src` |
-| **Style Sources** | Stylesheet atau CSS dari luar | `style_src` |
-| **Script Sources** | Skrip dari luar | `script_src` |
-| **Frame Sources** | Embed seperti YouTube atau Google Maps | `frame_src` |
-
-Ada juga **Worker Sources**, tetapi NikahKit tidak memakainya. Sumber: [Cara Membuat HTML Sales Page di Scalev, poin 2](https://tutorial.scalev.com/html-sales-page/).
-
-## Yang ditambahkan NikahKit otomatis
-
-Setiap kali undangan ditulis, NikahKit menambahkan izin yang dipakai undangan, bila Scalev mengizinkan:
-
-- Ucapan dan RSVP Nikahin (`connect_src https://wedding-guestbook.nikahin.workers.dev`).
-- Musik YouTube (`script_src` dan `frame_src https://www.youtube.com`) dan video YouTube (`frame_src https://www.youtube-nocookie.com`, plus gambar thumbnail `img_src https://i.ytimg.com`).
-- Peta Google Maps (`frame_src https://www.google.com`).
-- Foto dari luar Media Scalev (`img_src`, domain foto itu) dan file musik dari luar Media Scalev (`media_src`, domain file itu).
-
-Google Fonts sudah diizinkan Scalev di semua halaman, jadi tidak perlu ditambah. Di daftar Bantuan, barisnya tampil sebagai **Sudah diizinkan**.
-
-## Arti status di Bantuan
-
-| Status | Arti | Yang perlu kamu lakukan |
-| --- | --- | --- |
-| **Sudah diizinkan** | Domain sudah diizinkan untuk halaman ini | Tidak ada |
-| **Ditambahkan otomatis** | NikahKit baru saja menambahkannya | Klik **Simpan & Terbitkan** |
-| **Perlu ditambah manual** | NikahKit tidak bisa menambahkannya | Ikuti langkah di bawah |
-
-## Langkah
-
-<YouTube id="ETbr0pzL8O4" />
-
-<Image src="/assets/anim/scalev-security-csp.svg" alt="Animasi: klik Bantuan di rel NikahKit, lihat daftar Izin domain (CSP) dengan status Sudah diizinkan, Ditambahkan otomatis, dan Perlu ditambah manual, klik Salin domain kurang, buka tab Security, klik kolom Image Sources, tempel domain di kotak Add image domain, lalu centang domain yang muncul." caption="Mengecek dan menambah izin domain" />
-
-<Image src="/assets/anim/scalev-terbitkan.svg" alt="Animasi: klik Simpan & Terbitkan di kanan atas editor Scalev." caption="Klik Simpan & Terbitkan" />
-
-<Image src="/assets/anim/scalev-periksa-ulang.svg" alt="Animasi: buka Bantuan lagi, klik Periksa ulang, dan status foto.contoh.com menjadi Sudah diizinkan." caption="Periksa ulang izin domain" />
+## Cek dan tambah izin domain
 
 <Steps>
-<Step title="Klik Bantuan">
-Di tab NikahKit, klik **Bantuan** di bagian bawah rel kiri. Bantuan langsung memeriksa izin domain dan mengizinkan yang bisa.
-</Step>
-<Step title="Cari bagian Izin domain (CSP)">
-Gulir ke bagian **Izin domain (CSP)**. Setiap baris berisi domain, status, kegunaan (misalnya "Musik atau video YouTube"), dan jenis izin.
+<Step title="Buka Bantuan">
+Klik **Bantuan** di bawah rel kiri NikahKit, lalu gulir ke **Izin domain (CSP)**. Bila semua **Sudah diizinkan** atau **Ditambahkan otomatis**, lompat ke langkah 4.
 
-- Bila tertulis **Tidak butuh izin tambahan.**, kamu selesai.
-- Bila tertulis **Belum ada undangan di halaman ini.**, pilih template dulu.
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-1-75038137a3.webp" alt="Klik Bantuan di bawah rel kiri; Bantuan memeriksa sendiri, lalu daftar Izin domain (CSP) menampilkan tiap domain dengan kegunaan dan statusnya." zoom />
 </Step>
 <Step title="Salin domain yang kurang">
-Bila ada **Perlu ditambah manual**, klik **Salin domain kurang**. Muncul **Tersalin. Tempel di tab Security.** Bila tidak ada yang kurang, tombolnya bernama **Salin daftar domain**.
-</Step>
-<Step title="Lihat hasil salinan">
-Hasil salinan berbentuk satu baris per jenis, misalnya:
+Ada **Perlu ditambah manual**? Klik **Salin domain kurang**. Muncul **Tersalin. Tempel di tab Security.**
 
-```
-img_src: https://foto.contoh.com
-frame_src: https://www.youtube.com
-```
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-2-c26e0cc0d4.webp" alt="Klik Salin domain kurang di bawah daftar, muncul Tersalin. Tempel di tab Security. Hasil salinannya img_src: https://foto.contoh.com untuk kolom Image Sources." zoom />
+</Step>
+<Step title="Tempel di tab Security">
+Klik tab **Security**, buka kolom yang sesuai (misalnya **Image Sources**), tempel domainnya saja, lalu centang domain yang muncul.
 
-Kata sebelum titik dua menunjukkan kolom tujuan (lihat tabel di atas). `img_src` masuk ke **Image Sources**, `frame_src` ke **Frame Sources**, dan seterusnya. Bila satu baris berisi beberapa domain, domainnya dipisah spasi.
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-3-0d300dd9fc.webp" alt="Klik tab Security, buka Image Sources, tempel https://foto.contoh.com di kotak domain, lalu centang domain yang muncul." zoom />
 </Step>
-<Step title="Buka tab Security">
-Klik tab **Security** di strip editor Scalev.
-</Step>
-<Step title="Tempel domain di kolom yang sesuai">
-Klik kolom yang cocok (misalnya **Image Sources**), tempel domainnya saja di kotak **Add image domain**, misalnya `https://foto.contoh.com`, lalu centang domain yang muncul. Jangan tempel kata `img_src:`.
-</Step>
-<Step title="Simpan & Terbitkan">
-Klik **Simpan & Terbitkan**.
+<Step title="Klik Simpan & Terbitkan">
+Izin baru berlaku setelah halaman terbit. Lihat [Simpan dan terbitkan](/scalev/simpan-dan-terbitkan).
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-4-94e3abc6b1.webp" alt="Klik Simpan & Terbitkan di kanan atas editor; izin berlaku untuk tamu setelah halaman terbit." zoom />
 </Step>
 <Step title="Periksa ulang">
-Kembali ke tab **NikahKit**, buka **Bantuan**, lalu klik **Periksa ulang**. Status berubah menjadi **Sudah diizinkan**.
+Kembali ke tab **NikahKit**, buka **Bantuan**, lalu klik **Periksa ulang**. Statusnya jadi **Sudah diizinkan**.
+
+<Image src="https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-izin-domain-5-7892a095b1.webp" alt="Klik tab NikahKit, buka Bantuan, klik Periksa ulang. Muncul Diperiksa ulang dan baris foto.contoh.com berstatus Sudah diizinkan." zoom />
 </Step>
 </Steps>
 
-## Tanda berhasil
+<Accordion title="Arti status di Bantuan">
+| Status | Arti | Yang kamu lakukan |
+| --- | --- | --- |
+| **Sudah diizinkan** | Domain sudah diizinkan untuk halaman ini | Tidak ada |
+| **Ditambahkan otomatis** | NikahKit baru saja menambahkannya | Klik **Simpan & Terbitkan** |
+| **Perlu ditambah manual** | NikahKit tidak bisa menambahkannya | Ikuti langkah di atas |
 
-<Success>
-Semua baris di **Izin domain (CSP)** berstatus **Sudah diizinkan** atau **Ditambahkan otomatis**, dan foto, musik, serta ucapan muncul di alamat publik.
-</Success>
+**Tidak butuh izin tambahan.** berarti kamu selesai. **Belum ada undangan di halaman ini.** berarti pilih template dulu. Bila tidak ada yang kurang, tombolnya bernama **Salin daftar domain**.
+</Accordion>
+
+<Accordion title="Membaca hasil salinan">
+Satu baris per jenis izin, misalnya `img_src: https://foto.contoh.com`. Kata sebelum titik dua menunjukkan kolom tujuan; tempel domainnya saja, tanpa `img_src:`. Beberapa domain dalam satu baris dipisah spasi.
+
+| Di salinan | Kolom di Security | Untuk |
+| --- | --- | --- |
+| `connect_src` | **Connect Sources** | Ucapan dan RSVP Nikahin |
+| `img_src` | **Image Sources** | Foto dari luar Media Scalev |
+| `media_src` | **Media Sources** | File musik dari luar Media Scalev |
+| `font_src` | **Font Sources** | File font dari luar |
+| `style_src` | **Style Sources** | Stylesheet dari luar |
+| `script_src` | **Script Sources** | Skrip, misalnya musik YouTube |
+| `frame_src` | **Frame Sources** | YouTube dan Google Maps |
+
+Sumber: [Cara Membuat HTML Sales Page di Scalev](https://tutorial.scalev.com/html-sales-page/).
+</Accordion>
+
+<Accordion title="Yang ditambahkan NikahKit otomatis">
+Setiap kali undangan ditulis, NikahKit menambahkan izin yang dipakai undangan bila Scalev mengizinkan: ucapan dan RSVP Nikahin, musik dan video YouTube, peta Google Maps, serta foto dan file musik dari luar Media Scalev. Google Fonts sudah diizinkan Scalev di semua halaman.
+</Accordion>
 
 ## Kalau ada masalah
 
 <AccordionGroup>
-<Accordion title="Izin otomatis tidak tersedia. Tambahkan di tab Security.">
-Versi editor Scalev yang terbuka tidak bisa diisi otomatis oleh NikahKit, jadi domain yang belum ada berstatus **Perlu ditambah manual**. Klik **Salin domain kurang**, lalu tempel domainnya di tab **Security** seperti langkah di atas.
+<Accordion title="&quot;Izin otomatis tidak tersedia. Tambahkan di tab Security.&quot;">
+NikahKit tidak bisa mengisi izin di editor ini, jadi domain yang kurang berstatus **Perlu ditambah manual**. Ikuti langkah di atas.
 </Accordion>
-<Accordion title="Izinkan di tab Security: ... (pesan kuning di panel)">
-Ada domain yang belum diizinkan. Ikuti langkah di halaman ini mulai dari **Bantuan**.
+<Accordion title="&quot;Izinkan di tab Security: ...&quot; (pesan kuning di panel)">
+Ada domain yang belum diizinkan. Mulai dari langkah **Buka Bantuan**.
 </Accordion>
-<Accordion title="Gagal menyalin. Salin manual.">
-Browser memblokir salin otomatis. Ketik domain dari daftar di Bantuan langsung ke tab **Security**.
+<Accordion title="&quot;Gagal menyalin. Salin manual.&quot;">
+Browser memblokir salin otomatis. Ketik domain dari daftar Bantuan langsung di tab **Security**.
 </Accordion>
-<Accordion title="Di pratinjau editor ucapan dan YouTube tidak jalan">
-Ini normal. Pratinjau Scalev memblokir koneksi ke Nikahin dan iframe YouTube walau izinnya ada. Cek di alamat publik. Lihat [Simpan dan terbitkan](/scalev/simpan-dan-terbitkan).
+<Accordion title="Ucapan dan YouTube tidak jalan di pratinjau editor">
+Normal. Pratinjau Scalev memblokir keduanya walau izinnya ada. Cek di alamat publik.
 </Accordion>
 <Accordion title="Foto dari luar tetap tidak muncul">
-Foto harus memakai alamat `https`. Alamat `http`, `blob:`, dan gambar base64 ditolak NikahKit. Lebih aman unggah foto ke Media Scalev. Lihat [Foto dan media](/editor/foto-dan-media).
+Foto harus beralamat `https`. Alamat `http`, `blob:`, dan gambar base64 ditolak NikahKit. Lebih aman unggah ke Media Scalev. Lihat [Foto dan media](/editor/foto-dan-media).
 </Accordion>
 </AccordionGroup>
+
+## Video lengkap
+
+<YouTube id="ETbr0pzL8O4" />
 
 ## Lanjut
 
 <CardGroup cols={2}>
-<Card title="Menu Bantuan" icon="life-buoy" href="/bantuan/menu-bantuan">
-Semua isi Bantuan NikahKit.
-</Card>
-<Card title="Musik" icon="music" href="/editor/musik">
-Pasang musik YouTube di undangan.
-</Card>
+<Card title="Menu Bantuan" icon="life-buoy" href="/bantuan/menu-bantuan">Semua isi Bantuan NikahKit.</Card>
+<Card title="Musik" icon="music" href="/editor/musik">Pasang musik YouTube di undangan.</Card>
 </CardGroup>
