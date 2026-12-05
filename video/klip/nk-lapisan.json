@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Lapisan",
+   "judul": [
+    "Buka menu Lapisan",
+    "Isi tiap baris",
+    "Sampul dan Kaki Halaman",
+    "Bagian kosong tidak tampil"
+   ],
+   "detik": 33,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1236,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-lapisan-1-fd1fd85f84.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Pindahkan",
+   "judul": [
+    "Naikkan bagian",
+    "Turunkan bagian"
+   ],
+   "detik": 20.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 761,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-lapisan-2-086981ab49.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Sembunyikan",
+   "judul": [
+    "Sembunyikan bagian",
+    "Tampilkan lagi",
+    "Kembalikan urutan template"
+   ],
+   "detik": 32.6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1195,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-lapisan-3-599d548dd0.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Menu bawah",
+   "judul": [
+    "Menu bawah",
+    "Salah klik? Urungkan"
+   ],
+   "detik": 19.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 705,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-lapisan-4-cb0856dc50.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan"
+   ],
+   "detik": 5.5,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 274,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-lapisan-5-c7c27c0f11.webp"
+  }
+ ]
+}

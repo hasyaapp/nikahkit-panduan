@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Buka tab NikahKit"
+   ],
+   "detik": 3.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 202,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-1-57e06e8255.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Template",
+   "judul": [
+    "Panel Template",
+    "Template, bukan Marketing",
+    "Cari dan kategori",
+    "Lihat gambar contoh"
+   ],
+   "detik": 26.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 804,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-2-60846c2872.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Pilih",
+   "judul": [
+    "Klik kartu template",
+    "Halaman berisi kode lain?",
+    "Tanda Dipakai",
+    "Bisa diganti nanti"
+   ],
+   "detik": 38.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1045,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-3-5ec1ff99a8.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Konten",
+   "judul": [
+    "Ganti data contoh"
+   ],
+   "detik": 11.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 491,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-4-32315ebcbe.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Tunggu Tersimpan",
+    "Simpan di Scalev"
+   ],
+   "detik": 12.1,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 425,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-5-5a4ddceb4b.webp"
+  }
+ ]
+}

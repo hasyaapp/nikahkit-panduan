@@ -1,0 +1,52 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Dijeda",
+   "judul": [
+    "NikahKit dijeda"
+   ],
+   "detik": 6.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 450,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-1-d3def832e0.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Lihat di kode",
+   "judul": [
+    "Lihat di kode"
+   ],
+   "detik": 6,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 547,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-2-f2814c58bb.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Timpa",
+   "judul": [
+    "Timpa dengan NikahKit"
+   ],
+   "detik": 9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 760,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-3-d2c45a9ee9.webp"
+  }
+ ]
+}

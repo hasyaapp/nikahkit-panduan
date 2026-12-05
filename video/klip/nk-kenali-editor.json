@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Buka",
+   "judul": [
+    "Buka halaman undangan",
+    "Deretan tab editor"
+   ],
+   "detik": 15.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 308,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-1-62a0c82bbd.webp"
+  },
+  {
+   "n": 2,
+   "nama": "NikahKit",
+   "judul": [
+    "Klik tab NikahKit"
+   ],
+   "detik": 11.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 258,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-2-f84045505d.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Menu",
+   "judul": [
+    "Enam menu",
+    "Pilih template dulu",
+    "Menu dan pratinjau",
+    "Alat di bawah menu",
+    "Kepala panel"
+   ],
+   "detik": 43.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1638,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-3-88b7421f5f.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Konten",
+   "judul": [
+    "Isi data di Konten",
+    "Lihat pratinjau"
+   ],
+   "detik": 19.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 896,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-4-afa4b7d8e2.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Tunggu Tersimpan",
+    "Simpan di Scalev"
+   ],
+   "detik": 23.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 703,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-5-6549ac09d8.webp"
+  }
+ ]
+}

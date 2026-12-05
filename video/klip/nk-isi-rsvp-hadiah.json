@@ -1,0 +1,85 @@
+{
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Konten",
+   "judul": [
+    "Buka Konten"
+   ],
+   "detik": 5.4,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 434,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-rsvp-hadiah-1-05256cb978.webp"
+  },
+  {
+   "n": 2,
+   "nama": "RSVP",
+   "judul": [
+    "RSVP & Ucapan",
+    "Isi form dan jumlah tamu",
+    "Tanyakan juga"
+   ],
+   "detik": 44.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 920,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-rsvp-hadiah-2-9f9bf945aa.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Amplop",
+   "judul": [
+    "Amplop Digital",
+    "WhatsApp konfirmasi"
+   ],
+   "detik": 32.4,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 930,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-rsvp-hadiah-3-b2ebb81143.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Penutup",
+   "judul": [
+    "Turut Mengundang",
+    "Salam Penutup",
+    "Kaki Halaman"
+   ],
+   "detik": 24.3,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1213,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-rsvp-hadiah-4-6f25e248be.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan"
+   ],
+   "detik": 5.5,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 442,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-rsvp-hadiah-5-5481c97588.webp"
+  }
+ ]
+}

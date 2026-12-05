@@ -1,0 +1,80 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Klik aktif",
+   "judul": [
+    "Pastikan Klik aktif"
+   ],
+   "detik": 4.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 245,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-1-d653862ba1.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Klik tulisan",
+   "judul": [
+    "Klik tulisan di pratinjau"
+   ],
+   "detik": 7.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 459,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-2-b8b15f9ed2.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Ketik",
+   "judul": [
+    "Ketik perubahan"
+   ],
+   "detik": 5.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 506,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-3-9c83100a23.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Toolbar",
+   "judul": [
+    "Toolbar bagian"
+   ],
+   "detik": 7.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 445,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-4-fd470e7265.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Sembunyikan",
+   "judul": [
+    "Sembunyikan dan Urungkan"
+   ],
+   "detik": 8.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 745,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-5-d44949b1a5.webp"
+  }
+ ]
+}

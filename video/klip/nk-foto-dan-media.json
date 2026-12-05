@@ -1,0 +1,83 @@
+{
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Media",
+   "judul": [
+    "Buka Media"
+   ],
+   "detik": 5.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 264,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-1-281bedeedd.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Unggah",
+   "judul": [
+    "Pilih banyak foto",
+    "Tunggu proses unggah"
+   ],
+   "detik": 29,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 715,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-2-8212d4a1fd.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Konten",
+   "judul": [
+    "Buka Konten"
+   ],
+   "detik": 5.7,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 302,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-3-9b315620b7.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Pasang",
+   "judul": [
+    "Ganti foto contoh",
+    "Deskripsi foto",
+    "Titik fokus"
+   ],
+   "detik": 43.7,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1231,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-4-248d5dfc19.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan"
+   ],
+   "detik": 5.6,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 470,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-5-52ceff18ad.webp"
+  }
+ ]
+}

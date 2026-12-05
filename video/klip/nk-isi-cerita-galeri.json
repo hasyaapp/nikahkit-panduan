@@ -1,0 +1,83 @@
+{
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Konten",
+   "judul": [
+    "Buka Konten"
+   ],
+   "detik": 7.3,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 418,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-cerita-galeri-1-1c7943dcd4.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Galeri",
+   "judul": [
+    "Galeri Foto",
+    "Pilih foto",
+    "Deskripsi dan urutan"
+   ],
+   "detik": 46.1,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 1607,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-cerita-galeri-2-deb113b503.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Kisah",
+   "judul": [
+    "Kisah Cinta"
+   ],
+   "detik": 18,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 625,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-cerita-galeri-3-2ff825d584.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Video",
+   "judul": [
+    "Video",
+    "Dress Code dan Susunan Acara"
+   ],
+   "detik": 16.3,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 681,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-cerita-galeri-4-c60cbaf3d2.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Periksa dan simpan"
+   ],
+   "detik": 10.3,
+   "ukuran": [
+    1000,
+    658
+   ],
+   "kb": 579,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-cerita-galeri-5-99a4f4d9df.webp"
+  }
+ ]
+}

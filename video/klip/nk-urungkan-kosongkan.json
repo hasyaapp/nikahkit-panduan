@@ -1,0 +1,66 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "Urungkan",
+   "judul": [
+    "Klik Urungkan"
+   ],
+   "detik": 7.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 471,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-urungkan-kosongkan-1-32925c5a2a.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Ulangi",
+   "judul": [
+    "Klik Ulangi"
+   ],
+   "detik": 5.4,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 309,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-urungkan-kosongkan-2-e0adddfa6e.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Kosongkan",
+   "judul": [
+    "Kosongkan halaman"
+   ],
+   "detik": 8.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 553,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-urungkan-kosongkan-3-0010a87c56.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Batalkan",
+   "judul": [
+    "Urungkan dari pesan"
+   ],
+   "detik": 5.9,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 357,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-urungkan-kosongkan-4-09b7128279.webp"
+  }
+ ]
+}

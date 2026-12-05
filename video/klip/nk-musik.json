@@ -1,0 +1,87 @@
+{
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
+ "langkah": [
+  {
+   "n": 1,
+   "nama": "YouTube",
+   "judul": [
+    "Buka lagu di YouTube",
+    "Bagikan",
+    "Salin tautan"
+   ],
+   "detik": 15.7,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 521,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-1-c7ae6a2be8.webp"
+  },
+  {
+   "n": 2,
+   "nama": "Audio",
+   "judul": [
+    "Buka menu Audio"
+   ],
+   "detik": 6.2,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 559,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-2-eed3395902.webp"
+  },
+  {
+   "n": 3,
+   "nama": "Tautan lagu",
+   "judul": [
+    "Ganti lagu contoh",
+    "Tempel tautan lagu",
+    "Tautannya benar"
+   ],
+   "detik": 18.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 630,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-3-080268b499.webp"
+  },
+  {
+   "n": 4,
+   "nama": "Mulai dari",
+   "judul": [
+    "Mulai dari detik tertentu",
+    "Coba dengarkan",
+    "Cara lagu diputar",
+    "Pratinjau belum berbunyi"
+   ],
+   "detik": 47.8,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 1818,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-4-ff4f4c2c6d.webp"
+  },
+  {
+   "n": 5,
+   "nama": "Simpan",
+   "judul": [
+    "Simpan"
+   ],
+   "detik": 5.3,
+   "ukuran": [
+    1000,
+    660
+   ],
+   "kb": 287,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-5-949a10bf44.webp"
+  }
+ ]
+}
