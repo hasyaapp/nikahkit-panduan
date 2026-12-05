@@ -29,6 +29,13 @@ const ordersTop = nkDialogHead(0, 0, "Pesanan masuk") + nkHint(16, 181 - LEAD_UP
 // The dialog with two orders (Baru, Sudah diisi) and both boxes closed.
 export const ordersDlg = ordersTop + rect(16.5, LIST_Y + 0.5, 365, 113, { r: 4, fill: C.white, stroke: C.line }) + line(17, ROW2 - 0.5, 381, ROW2 - 0.5) +
   orderRow(ROW1, ...ROW_A, badgeAt(331, ROW1 + 19, "Baru", "todo")) + orderRow(ROW2, ...ROW_B, badgeAt(331, ROW2 + 19, "Sudah diisi", "ok")) + boxRow(PASTE_Y, "Tempel data pesanan") + boxRow(LINK_Y, "Link form klien");
+// ordersDlg for the steps that read a row (jualan-pesanan-masuk): the client's Catatan untuk tim under the first order
+// (orders.jsx .nk-order__notes, styles.js: 12 px text on a 16 px line, 4 px below the row's first line and 4 px above its
+// bottom padding), so that row is NOTE_H higher and the second row and both boxes sit NOTE_H lower.
+export const NOTE_H = 24, NOTE_Y = ROW1 + 56, ROW2N = ROW2 + NOTE_H;
+export const ordersNoted = ordersTop + rect(16.5, LIST_Y + 0.5, 365, 113 + NOTE_H, { r: 4, fill: C.white, stroke: C.line }) + line(17, ROW2N - 0.5, 381, ROW2N - 0.5) +
+  orderRow(ROW1, ...ROW_A, badgeAt(331, ROW1 + 19, "Baru", "todo")) + text(28, NOTE_Y + 12, "Catatan: Nama ayah pakai gelar H.", { size: 12, fill: C.text }) +
+  orderRow(ROW2N, ...ROW_B, badgeAt(331, ROW2N + 19, "Sudah diisi", "ok")) + boxRow(PASTE_Y + NOTE_H, "Tempel data pesanan") + boxRow(LINK_Y + NOTE_H, "Link form klien");
 
 // Over ordersDlg: Tempel data pesanan open (OrderPaste), empty or with a pasted message (PASTE_AREA); Isi undangan at (28, ISI_Y).
 export const PASTE_AREA = [28, PASTE_Y + 62, 341, 95];

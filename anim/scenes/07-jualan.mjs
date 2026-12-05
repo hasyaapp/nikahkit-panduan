@@ -11,7 +11,7 @@
 import { C, PHONE, icon, iconX, rect, text, para, line, circle, group, clipped, shadow, skeleton, tw, textWidth, wrap, mid } from "../lib.mjs";
 import { ED, chrome, favScalev, scalevEditor, nkRail, nkHead, nkBtn, nkBtnBox, nkInput, nkLabel, nkH3, nkHint, nkBadgeBox, nkToast, nkToastBoxes, phoneDesk, onPhone } from "../ui/kit.mjs";
 import { badgeAt, inboxCount, ordersDlg, ROW1, ROW2, LIST_Y, PASTE_Y, LINK_Y, ISI_Y, PASTE_AREA, pasteOpen, linkOpen, salinBtn, SALIN_BOX, HAPUS_BOX, hapusRow, hapusBtn, afterDelete,
-  kreatorOrders, SALES_AT, SALES_COPY } from "../ui/pesanan.mjs";
+  kreatorOrders, SALES_AT, SALES_COPY, ordersNoted, NOTE_H, NOTE_Y, ROW2N } from "../ui/pesanan.mjs";
 import { kreatorHead, KR_INBOX } from "../ui/gate.mjs";
 import { BAGIKAN_TOOL, ACC_Y, COUPLE_Y, shareAll, dashboardBtn, dashboardBox } from "../ui/bagikan.mjs";
 import { SEG, MARKETING_BOX, BOX, brandClosed, brandOpen, MK, MKY, cardXY, mkCards, dipakaiBox, TAMBAH_Y, SIMPAN_Y, PKG_F, LOGO_BTN } from "../ui/marketing.mjs";
@@ -950,7 +950,7 @@ export const scenes = {
     title: "Mengisi undangan dari Pesanan masuk",
     base: [...kontenEd("Undangan Rani & Dimas", SAMPLE), inboxCount("1")],
     els: {
-      inbox: { svg: ordersDlg, enter: "fade" },
+      inbox: { svg: ordersNoted, enter: "fade" },
       memuat: { svg: rect(270, ROW1 + 16, 64, 24, { fill: C.white }) + badgeAt(331, ROW1 + 19, "Memuat…", "off"), enter: "fade" },
       ...filled()
     },
@@ -959,8 +959,10 @@ export const scenes = {
       { caption: "Angka merah di ikon kotak masuk: ada pesanan yang belum diisi.", focus: F.left, mark: INBOX, lens: { src: [150, 96, 240, 52] }, dur: 3 },
       { caption: "Klik ikonnya. Layar Pesanan masuk terbuka, terbaru di atas.", at: ED.inbox, click: true, show: ["inbox"], mark: INBOX, lens: { src: [12, 160, 374, 150] }, dur: 3.2 },
       { caption: "Baru: belum dipakai. Sudah diisi: sudah pernah kamu klik.", mark: [M(...nkBadgeBox(331, ROW1 + 19, "Baru", { end: true }), 9),
-        M(...nkBadgeBox(331, ROW2 + 19, "Sudah diisi", { end: true }), 9)], lens: { src: [12, LIST_Y - 3, 374, 120] }, dur: 3.2 },
-      { caption: "Klik nama pasangan berlabel Baru.", at: [150, ROW1 + 20], click: true, show: ["memuat"], mark: M(17, ROW1, 364, 57), lens: { src: [12, LIST_Y - 7, 374, 70] }, dur: 3 },
+        M(...nkBadgeBox(331, ROW2N + 19, "Sudah diisi", { end: true }), 9)], lens: { src: [12, LIST_Y - 3, 374, 120 + NOTE_H] }, dur: 3.2 },
+      { caption: "Catatan, warna, dan font dari klien tampil di bawah barisnya.", mark: M(24, NOTE_Y - 2, 350, 20), lens: { src: [12, LIST_Y - 7, 374, 70 + NOTE_H] }, dur: 3.2 },
+      { caption: "Klik nama pasangan berlabel Baru.", at: [150, ROW1 + 20], click: true, show: ["memuat"], mark: M(17, ROW1, 364, 57 + NOTE_H),
+        lens: { src: [12, LIST_Y - 7, 374, 70 + NOTE_H] }, dur: 3 },
       { caption: "Undangan terisi. Salah halaman? Klik Urungkan.", hide: ["inbox", "memuat"], show: ["konten", "t1"], focus: [F.left, F.preview],
         mark: M(...nkToastBoxes(DATA_TOAST).undo), lens: toastLens(DATA_TOAST), dur: 4 }
     ]
