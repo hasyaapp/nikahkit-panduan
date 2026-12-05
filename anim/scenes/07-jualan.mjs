@@ -215,7 +215,7 @@ function formCard(x0, top, st) {
         pos.picks.push([ix, y, hh]); y += hh + 8;
       });
       y += 6;
-      s += lpField(ix, y, iw, "Desain", st.desain || "nama desain pilihan kalian", { ph: !st.desain }); pos.desain = y + 28; y += 76;
+      s += lpField(ix, y, iw, "Desain *", st.desain || "nama desain pilihan kalian", { ph: !st.desain }); pos.desain = y + 28; y += 76;
     } else if (st.kind === "pemesan") {
       pos.fields = [];
       [["Nama *", ""], ["WhatsApp *", "08xxxxxxxxxx"], ["Email", ""]].forEach(([l, ph]) => { s += lpField(ix, y, iw, l, ph, { ph: true, bad: st.bad && l === "Nama *" }); pos.fields.push(y + 28); y += 76 + 14; });
