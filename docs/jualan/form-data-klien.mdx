@@ -76,8 +76,24 @@ Isian yang belum terkirim tersimpan di browser HP klien. Bila klien menutup hala
 
 ## Yang diterima klien dan kamu
 
-- Klien melihat **Data terkirim** dan "Terima kasih. Vendor undangan kalian sudah menerima data ini dan akan mengabari kalian."
+- Klien melihat **Data terkirim**. Bila **Profil merek** kamu berisi **Nomor WhatsApp**, tertulis "Terima kasih, datanya sudah diterima. Lanjutkan di WhatsApp: kirim pesan konfirmasinya, lalu bahas di sana kalau ada yang kurang atau perlu revisi." dan WhatsApp klien langsung terbuka ke nomormu dengan pesan konfirmasi yang sudah terisi. Tombol **Buka WhatsApp** ada di bawahnya bila WhatsApp tidak terbuka sendiri.
+- Tanpa nomor WhatsApp di Profil merek, klien hanya melihat "Terima kasih. Vendor undangan kalian sudah menerima data ini dan akan mengabari kalian."
 - Kamu menerima pesanan baru di **Pesanan masuk**, berlabel **Baru**.
+
+Pesan konfirmasi yang dikirim klien ke WhatsApp-mu, misalnya:
+
+```
+Halo Rina WO, saya Rani sudah mengisi data undangan Dimas & Rani.
+
+Pesanan: Basic + QR check-in tamu
+Desain: Arunika
+Folder foto: https://drive.google.com/drive/folders/...
+Lagu: https://youtu.be/...
+
+Mohon dicek ya. Kalau ada yang kurang atau perlu revisi, kita bahas di chat ini.
+```
+
+Bila klien belum mengisi link folder foto, barisnya menjadi "Foto: menyusul, saya kirim di chat ini." Balas di chat itu untuk minta kekurangan atau membahas revisi. Data lengkapnya tetap di **Pesanan masuk**.
 
 Isi kiriman berupa pesan teks yang sama formatnya dengan pesan WhatsApp. Contoh bagian awalnya:
 
@@ -102,7 +118,7 @@ Isi di atas hanya contoh. Baris `#data-undangan` adalah data yang dibaca NikahKi
 
 ## Tanda berhasil
 
-- Klien melihat **Data terkirim**.
+- Klien melihat **Data terkirim**, lalu WhatsApp-nya terbuka ke nomor di Profil merek kamu (bila ada).
 - Nama pasangan muncul di Pesanan masuk kamu dengan label **Baru**.
 
 ## Kalau ada masalah

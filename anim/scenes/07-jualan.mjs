@@ -190,8 +190,11 @@ function formCard(x0, top, st) {
   let y = top + 21.5, s = "";
   if (st.done) {
     s += h(ix, y + 30, "Data terkirim", 32);
-    s += para(ix, y + 64, ["Terima kasih. Vendor undangan kalian", "sudah menerima data ini dan akan", "mengabari kalian."], { size: 16, fill: LP.muted, lh: 24.8 });
-    y += 35 + 10 + 3 * 24.8;
+    // Profil merek berisi Nomor WhatsApp (contoh Rina WO): teks ajakan ke WhatsApp dan tombol cadangan, seperti shared/order-form.js.
+    const done = ["Terima kasih, datanya sudah diterima.", "Lanjutkan di WhatsApp: kirim pesan", "konfirmasinya, lalu bahas di sana", "kalau ada yang kurang atau perlu", "revisi."];
+    s += para(ix, y + 64, done, { size: 16, fill: LP.muted, lh: 24.8 });
+    y += 35 + 10 + done.length * 24.8 + 16;
+    pos.wa = y; s += lpBtn(ix, y, "Buka WhatsApp", { solid: true }); y += 52;
   } else {
     if (st.picked) { const ph = 20 + st.picked.length * 23.25 + 2; s += rect(ix + 0.5, y + 0.5, iw - 1, ph - 1, { r: 8, fill: LP.paper, stroke: LP.line }) + para(ix + 14, y + 27, st.picked, { size: 15, weight: 700, fill: LP.cocoa, lh: 23.25 }); pos.picked = y; y += ph + 18; }
     const n = 10, k = st.step, bw = (iw - 4 * (n - 1)) / n;
@@ -917,8 +920,8 @@ export const scenes = {
         type: [{ id: "waT", n: 14, box: QR(55, fy(waY) + 4, 120, 40) }], mark: QM(...fieldBox(waY), 8), lens: lensBy(QR(36, fy(waY) - 34, 318, 90), "l", 1.4), dur: 3.4 },
       { caption: "Langkah 10, Catatan: hal lain untuk undangan.", hide: ["err", "nameBg", "nameT", "nameOff", "waBg", "waT", "s2", "pgc"], show: ["s10", "sub"],
         mark: QM(41.5, fy(K10.pos.head) - 64, 307, 42), lens: lensBy(QR(36, fy(K10.pos.head) - 70, 320, 156), "l", 1.4), dur: 2.8 },
-      { caption: "Tekan kirim data: Data terkirim ke Pesanan masuk.", at: Q(195, fy(K10.pos.next) + 26), click: true, press: "sub", show: ["done"],
-        mark: QM(...btnBox(K10.pos.next), 20), lens: lensBy(QR(36, fy(FK.card) + 20, 320, 144), "l", 1.4), dur: 3.4 }
+      { caption: "Tekan kirim data: Data terkirim, lalu WhatsApp klien terbuka ke nomormu.", at: Q(195, fy(K10.pos.next) + 26), click: true, press: "sub", show: ["done"],
+        mark: QM(...btnBox(K10.pos.next), 20), lens: lensBy(QR(36, fy(FK.card) + 20, 320, 260), "l", 1.4), dur: 3.8 }
     ]
   },
 
