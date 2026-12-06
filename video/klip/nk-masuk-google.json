@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 9.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 112,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-1-d0def6e3d1.avif"
+   "kb": 240,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-1-08f5a98d94.webp"
   },
   {
    "n": 2,
@@ -31,11 +28,11 @@
    ],
    "detik": 10.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 115,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-2-412af00964.avif"
+   "kb": 215,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-2-d560129a32.webp"
   },
   {
    "n": 3,
@@ -45,11 +42,11 @@
    ],
    "detik": 15.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 220,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-3-38941cfc04.avif"
+   "kb": 366,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-3-7b8f1f337d.webp"
   },
   {
    "n": 4,
@@ -61,11 +58,11 @@
    ],
    "detik": 41.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 442,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-4-a865557285.avif"
+   "kb": 541,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-masuk-google-4-7812b5ee45.webp"
   }
  ]
 }

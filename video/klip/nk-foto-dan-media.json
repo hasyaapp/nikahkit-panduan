@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 5.1,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 126,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-1-a39cc89190.avif"
+   "kb": 264,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-1-281bedeedd.webp"
   },
   {
    "n": 2,
@@ -32,11 +29,11 @@
    ],
    "detik": 29,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 523,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-2-e94190f12d.avif"
+   "kb": 715,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-2-8212d4a1fd.webp"
   },
   {
    "n": 3,
@@ -46,11 +43,11 @@
    ],
    "detik": 5.7,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 192,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-3-bbcb7a6897.avif"
+   "kb": 302,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-3-9b315620b7.webp"
   },
   {
    "n": 4,
@@ -62,11 +59,11 @@
    ],
    "detik": 43.7,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 894,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-4-f4796a4b96.avif"
+   "kb": 1231,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-4-248d5dfc19.webp"
   },
   {
    "n": 5,
@@ -76,11 +73,11 @@
    ],
    "detik": 5.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 176,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-5-5a77b8d9d0.avif"
+   "kb": 470,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-5-52ceff18ad.webp"
   }
  ]
 }

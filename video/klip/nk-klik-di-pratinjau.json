@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 4.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 86,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-1-1b808a11e7.avif"
+   "kb": 245,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-1-d653862ba1.webp"
   },
   {
    "n": 2,
@@ -31,11 +28,11 @@
    ],
    "detik": 7.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 224,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-2-152c72a668.avif"
+   "kb": 459,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-2-b8b15f9ed2.webp"
   },
   {
    "n": 3,
@@ -45,11 +42,11 @@
    ],
    "detik": 5.8,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 144,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-3-40bd1be5b9.avif"
+   "kb": 506,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-3-9c83100a23.webp"
   },
   {
    "n": 4,
@@ -59,11 +56,11 @@
    ],
    "detik": 7.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 225,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-4-b4a73186eb.avif"
+   "kb": 445,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-4-fd470e7265.webp"
   },
   {
    "n": 5,
@@ -73,11 +70,11 @@
    ],
    "detik": 8.8,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 220,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-5-c58ba57b47.avif"
+   "kb": 745,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-klik-di-pratinjau-5-d44949b1a5.webp"
   }
  ]
 }

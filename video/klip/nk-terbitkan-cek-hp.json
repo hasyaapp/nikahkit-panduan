@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   244,
-   72,
-   1480,
-   986
-  ]
- },
+ "panggung": [
+  284,
+  124,
+  1412,
+  892
+ ],
  "langkah": [
   {
    "n": 1,
@@ -20,11 +17,11 @@
    ],
    "detik": 26.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    632
    ],
-   "kb": 776,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-1-961b663975.avif"
+   "kb": 927,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-1-892bfed6e5.webp"
   },
   {
    "n": 2,
@@ -36,11 +33,11 @@
    ],
    "detik": 23.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    632
    ],
-   "kb": 699,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-2-43c8e2f1f4.avif"
+   "kb": 1319,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-2-854204fd0c.webp"
   },
   {
    "n": 3,
@@ -51,11 +48,11 @@
    ],
    "detik": 15.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    632
    ],
-   "kb": 420,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-3-e88e05708c.avif"
+   "kb": 757,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-3-6f82706bfc.webp"
   },
   {
    "n": 4,
@@ -70,11 +67,11 @@
    ],
    "detik": 38.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    632
    ],
-   "kb": 1266,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-4-629c1447ee.avif"
+   "kb": 1653,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-4-d6c465c5c6.webp"
   },
   {
    "n": 5,
@@ -84,11 +81,11 @@
    ],
    "detik": 9.5,
    "ukuran": [
-    1200,
-    800
+    1000,
+    632
    ],
-   "kb": 269,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-5-445a012f84.avif"
+   "kb": 339,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-terbitkan-cek-hp-5-0f954545e8.webp"
   }
  ]
 }

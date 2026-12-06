@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -19,11 +16,11 @@
    ],
    "detik": 26.3,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 500,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-1-53fb0bb331.avif"
+   "kb": 833,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-1-76369bc9fe.webp"
   },
   {
    "n": 2,
@@ -36,11 +33,11 @@
    ],
    "detik": 24.3,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 317,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-2-c3ed9ef9cf.avif"
+   "kb": 566,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-2-f926f8b13f.webp"
   },
   {
    "n": 3,
@@ -50,11 +47,11 @@
    ],
    "detik": 10,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 109,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-3-b33d3b92f8.avif"
+   "kb": 159,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-3-eae74d0126.webp"
   },
   {
    "n": 4,
@@ -68,11 +65,11 @@
    ],
    "detik": 37,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 534,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-4-4325533179.avif"
+   "kb": 902,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-4-a5b8db9bf5.webp"
   },
   {
    "n": 5,
@@ -83,11 +80,11 @@
    ],
    "detik": 27.5,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 414,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-5-2a8ba54a0b.avif"
+   "kb": 601,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-ekstensi-5-55f70c0494.webp"
   }
  ]
 }

@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -18,11 +15,11 @@
    ],
    "detik": 9.5,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 116,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-1-97adfde669.avif"
+   "kb": 306,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-1-e6d53eaa47.webp"
   },
   {
    "n": 2,
@@ -32,11 +29,11 @@
    ],
    "detik": 9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 91,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-2-7eee231724.avif"
+   "kb": 230,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-2-0494982fe8.webp"
   },
   {
    "n": 3,
@@ -49,11 +46,11 @@
    ],
    "detik": 30.3,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 311,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-3-8c64860355.avif"
+   "kb": 559,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-3-fe81770663.webp"
   },
   {
    "n": 4,
@@ -66,11 +63,11 @@
    ],
    "detik": 23.7,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 374,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-4-ec069647a6.avif"
+   "kb": 650,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-4-1ac0df4eae.webp"
   },
   {
    "n": 5,
@@ -80,11 +77,11 @@
    ],
    "detik": 6.5,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 247,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-5-bf00e3dbb8.avif"
+   "kb": 284,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-buku-tamu-5-59dc97ed90.webp"
   }
  ]
 }

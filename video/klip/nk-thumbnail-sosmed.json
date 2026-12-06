@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -18,11 +15,11 @@
    ],
    "detik": 3.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 224,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-1-f4cb51b16f.avif"
+   "kb": 461,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-1-a76b8d8c27.webp"
   },
   {
    "n": 2,
@@ -33,11 +30,11 @@
    ],
    "detik": 8.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 228,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-2-76a137b679.avif"
+   "kb": 408,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-2-f3c3621c83.webp"
   },
   {
    "n": 3,
@@ -49,11 +46,11 @@
    ],
    "detik": 9.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 327,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-3-c987a9f9fc.avif"
+   "kb": 855,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-3-94f64f78d7.webp"
   },
   {
    "n": 4,
@@ -63,11 +60,11 @@
    ],
    "detik": 3.8,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 122,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-4-1e782fda94.avif"
+   "kb": 372,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-thumbnail-sosmed-4-db6b674c7b.webp"
   }
  ]
 }

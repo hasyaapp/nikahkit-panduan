@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 137,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-1-3a0e2d8acb.avif"
+   "kb": 248,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-1-e6d6446f53.webp"
   },
   {
    "n": 2,
@@ -35,11 +32,11 @@
    ],
    "detik": 31.1,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 421,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-2-3cbb008b93.avif"
+   "kb": 683,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-2-2e5ed13eb9.webp"
   },
   {
    "n": 3,
@@ -50,11 +47,11 @@
    ],
    "detik": 26.5,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 327,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-3-bb426585a0.avif"
+   "kb": 510,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-3-ccbc99153d.webp"
   },
   {
    "n": 4,
@@ -67,11 +64,11 @@
    ],
    "detik": 31.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 528,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-4-1ff763aadb.avif"
+   "kb": 756,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buat-halaman-4-561f748645.webp"
   }
  ]
 }

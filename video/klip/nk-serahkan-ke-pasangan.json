@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  284,
+  124,
+  1352,
+  892
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 19.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 327,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-1-59fc1d05f1.avif"
+   "kb": 208,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-1-9828227849.webp"
   },
   {
    "n": 2,
@@ -32,11 +29,11 @@
    ],
    "detik": 15.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 510,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-2-238e9e5a1c.avif"
+   "kb": 789,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-2-c422660d83.webp"
   },
   {
    "n": 3,
@@ -47,11 +44,11 @@
    ],
    "detik": 11.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 299,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-3-39a569d3ea.avif"
+   "kb": 609,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-3-a19a28d29b.webp"
   },
   {
    "n": 4,
@@ -63,11 +60,11 @@
    ],
    "detik": 16.8,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 631,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-4-3f1a6ab866.avif"
+   "kb": 885,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-4-b6921fc663.webp"
   },
   {
    "n": 5,
@@ -79,11 +76,11 @@
    ],
    "detik": 20.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 335,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-5-cb4ba65bae.avif"
+   "kb": 403,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-5-04c18d38d0.webp"
   }
  ]
 }

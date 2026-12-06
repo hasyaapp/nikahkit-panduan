@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   244,
-   72,
-   1480,
-   986
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1408,
+  896
+ ],
  "langkah": [
   {
    "n": 1,
@@ -20,11 +17,11 @@
    ],
    "detik": 28.5,
    "ukuran": [
-    1200,
-    800
+    1000,
+    636
    ],
-   "kb": 795,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-1-9193f84571.avif"
+   "kb": 968,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-1-2fb5585db2.webp"
   },
   {
    "n": 2,
@@ -36,11 +33,11 @@
    ],
    "detik": 21.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    636
    ],
-   "kb": 641,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-2-c9cb656633.avif"
+   "kb": 1079,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-2-6cb38abf5c.webp"
   },
   {
    "n": 3,
@@ -51,11 +48,11 @@
    ],
    "detik": 11.7,
    "ukuran": [
-    1200,
-    800
+    1000,
+    636
    ],
-   "kb": 392,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-3-ea2b854965.avif"
+   "kb": 766,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-3-307ace3196.webp"
   },
   {
    "n": 4,
@@ -70,11 +67,11 @@
    ],
    "detik": 36.8,
    "ukuran": [
-    1200,
-    800
+    1000,
+    636
    ],
-   "kb": 1173,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-4-c57d778c52.avif"
+   "kb": 1563,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-4-2e6a4c13ee.webp"
   },
   {
    "n": 5,
@@ -84,11 +81,11 @@
    ],
    "detik": 8.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    636
    ],
-   "kb": 277,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-5-bef2912a1e.avif"
+   "kb": 265,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terbitkan-5-da02d59289.webp"
   }
  ]
 }

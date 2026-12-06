@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "persegi",
-  "kotak": [
-   -40,
-   -18,
-   1152,
-   1152
-  ]
- },
+ "panggung": [
+  12,
+  16,
+  1016,
+  1064
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 7.1,
    "ukuran": [
-    1000,
-    1000
+    726,
+    760
    ],
-   "kb": 419,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-1-6dddb545ea.avif"
+   "kb": 565,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-1-7b84ff2785.webp"
   },
   {
    "n": 2,
@@ -31,11 +28,11 @@
    ],
    "detik": 11.6,
    "ukuran": [
-    1000,
-    1000
+    726,
+    760
    ],
-   "kb": 507,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-2-b58d147259.avif"
+   "kb": 588,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-2-b76832ccd0.webp"
   },
   {
    "n": 3,
@@ -48,11 +45,11 @@
    ],
    "detik": 97,
    "ukuran": [
-    1000,
-    1000
+    726,
+    760
    ],
-   "kb": 2183,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-3-120eba4a54.avif"
+   "kb": 2968,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-3-a28aaf4b42.webp"
   },
   {
    "n": 4,
@@ -62,11 +59,11 @@
    ],
    "detik": 40.7,
    "ukuran": [
-    1000,
-    1000
+    726,
+    760
    ],
-   "kb": 2497,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-4-3dbd38e36a.avif"
+   "kb": 3184,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-4-8625d7ce81.webp"
   },
   {
    "n": 5,
@@ -76,11 +73,11 @@
    ],
    "detik": 20.5,
    "ukuran": [
-    1000,
-    1000
+    726,
+    760
    ],
-   "kb": 733,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-5-0ad0006798.avif"
+   "kb": 791,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kirim-undangan-5-5fb9173e56.webp"
   }
  ]
 }

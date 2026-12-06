@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -19,11 +16,11 @@
    ],
    "detik": 26.7,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 687,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-1-fc68c0c85e.avif"
+   "kb": 1056,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-1-a6bc79d419.webp"
   },
   {
    "n": 2,
@@ -34,11 +31,11 @@
    ],
    "detik": 8.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 119,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-2-3963919951.avif"
+   "kb": 266,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-2-30c2c79c11.webp"
   },
   {
    "n": 3,
@@ -51,11 +48,11 @@
    ],
    "detik": 36.3,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 656,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-3-a906761471.avif"
+   "kb": 1203,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-3-bbfbfad988.webp"
   },
   {
    "n": 4,
@@ -65,11 +62,11 @@
    ],
    "detik": 10.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 266,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-4-9223001a0c.avif"
+   "kb": 381,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-4-05f6509c0e.webp"
   },
   {
    "n": 5,
@@ -80,11 +77,11 @@
    ],
    "detik": 12.3,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 258,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-5-df4276472c.avif"
+   "kb": 484,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-klien-bayar-5-7b4aaf6db5.webp"
   }
  ]
 }

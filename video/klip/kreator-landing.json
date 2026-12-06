@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -21,11 +18,11 @@
    ],
    "detik": 23.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 429,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-1-0fcf29c920.avif"
+   "kb": 545,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-1-a4f5c48037.webp"
   },
   {
    "n": 2,
@@ -36,11 +33,11 @@
    ],
    "detik": 9.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 190,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-2-9417ea7b34.avif"
+   "kb": 482,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-2-85b0aa5d3b.webp"
   },
   {
    "n": 3,
@@ -50,11 +47,11 @@
    ],
    "detik": 13.7,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 192,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-3-939943f840.avif"
+   "kb": 401,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-3-baf69f7c69.webp"
   },
   {
    "n": 4,
@@ -65,11 +62,11 @@
    ],
    "detik": 19,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 440,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-4-d00a75f6b1.avif"
+   "kb": 815,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-4-7eecb24339.webp"
   },
   {
    "n": 5,
@@ -80,11 +77,11 @@
    ],
    "detik": 11.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 325,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-5-6533818794.avif"
+   "kb": 514,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-landing-5-4f47848511.webp"
   }
  ]
 }

@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  284,
+  124,
+  1348,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -20,11 +17,11 @@
    ],
    "detik": 37.1,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 506,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-1-5f4f3df9cc.avif"
+   "kb": 414,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-1-d3b1426a2d.webp"
   },
   {
    "n": 2,
@@ -36,11 +33,11 @@
    ],
    "detik": 16.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 240,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-2-fb969e50bc.avif"
+   "kb": 427,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-2-aba23f1f08.webp"
   },
   {
    "n": 3,
@@ -53,11 +50,11 @@
    ],
    "detik": 19.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 343,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-3-264efc6aae.avif"
+   "kb": 684,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-3-8b4abcb2df.webp"
   },
   {
    "n": 4,
@@ -69,11 +66,11 @@
    ],
    "detik": 20.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 345,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-4-603ffe05dd.avif"
+   "kb": 445,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-4-11e0e0b174.webp"
   },
   {
    "n": 5,
@@ -84,11 +81,11 @@
    ],
    "detik": 11,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 209,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-5-7da5182b21.avif"
+   "kb": 304,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-5-30b3ef8d0b.webp"
   }
  ]
 }

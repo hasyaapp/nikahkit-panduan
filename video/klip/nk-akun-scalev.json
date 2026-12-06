@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -18,11 +15,11 @@
    ],
    "detik": 9.6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 209,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-1-53302891b6.avif"
+   "kb": 505,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-1-2eb0fcf2a4.webp"
   },
   {
    "n": 2,
@@ -35,11 +32,11 @@
    ],
    "detik": 50,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 774,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-2-9d755a8dc7.avif"
+   "kb": 1412,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-2-32017197b2.webp"
   },
   {
    "n": 3,
@@ -50,11 +47,11 @@
    ],
    "detik": 33.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 869,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-3-2262089215.avif"
+   "kb": 1372,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-3-e07e195f2c.webp"
   },
   {
    "n": 4,
@@ -66,11 +63,11 @@
    ],
    "detik": 29.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 629,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-4-3d697f5526.avif"
+   "kb": 1217,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-4-f7cee77afb.webp"
   },
   {
    "n": 5,
@@ -81,11 +78,11 @@
    ],
    "detik": 21.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 423,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-5-bc81552e98.avif"
+   "kb": 706,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-5-98f8aeac48.webp"
   }
  ]
 }

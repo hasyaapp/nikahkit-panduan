@@ -152,10 +152,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), kering = args.includes("--kering"), videos = args.filter((a) => !a.startsWith("--"));
   const tanpaRender = args.includes("--tanpa-render");
   if (args.includes("--cek")) {
-    // url klip → lebar tampil yang diharapkan di <Image> (undefined = tanpa width).
+    // url klip → lebar tampil yang diharapkan di <Image> (undefined = tanpa width; manifest tanpa bingkai = tanpa width).
     const ada = new Map(fs.readdirSync(DAFTAR).filter((f) => f.endsWith(".json")).flatMap((f) => {
       const m = JSON.parse(fs.readFileSync(path.join(DAFTAR, f), "utf8"));
-      return m.langkah.map((l) => [l.url, BENTUK[m.bingkai.bentuk].tampil]);
+      return m.langkah.map((l) => [l.url, BENTUK[m.bingkai?.bentuk]?.tampil]);
     }));
     // Komponen bawaan docs.page (use.docs.page, Components); komponen di luar daftar ini gagal dirender.
     const KOMPONEN = new Set(["Accordion", "AccordionGroup", "Card", "CardGroup", "CodeGroup", "Error", "Heading", "Icon", "Image", "Info", "Property",

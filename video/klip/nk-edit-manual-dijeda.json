@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1344,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -17,11 +14,11 @@
    ],
    "detik": 6.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 148,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-1-0e37fb3fc3.avif"
+   "kb": 450,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-1-d3def832e0.webp"
   },
   {
    "n": 2,
@@ -31,11 +28,11 @@
    ],
    "detik": 6,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 260,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-2-8c8f8c10dd.avif"
+   "kb": 547,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-2-f2814c58bb.webp"
   },
   {
    "n": 3,
@@ -45,11 +42,11 @@
    ],
    "detik": 9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    660
    ],
-   "kb": 289,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-3-098b0f8cb0.avif"
+   "kb": 760,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-edit-manual-dijeda-3-d2c45a9ee9.webp"
   }
  ]
 }

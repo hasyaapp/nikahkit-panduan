@@ -1,13 +1,10 @@
 {
- "bingkai": {
-  "bentuk": "jendela",
-  "kotak": [
-   238,
-   84,
-   1446,
-   964
-  ]
- },
+ "panggung": [
+  288,
+  124,
+  1348,
+  888
+ ],
  "langkah": [
   {
    "n": 1,
@@ -18,11 +15,11 @@
    ],
    "detik": 13.3,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 449,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-1-83b9b6c52c.avif"
+   "kb": 813,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-1-9751add7b0.webp"
   },
   {
    "n": 2,
@@ -35,11 +32,11 @@
    ],
    "detik": 26.1,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 710,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-2-db4a952fb0.avif"
+   "kb": 1281,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-2-24e5358b0f.webp"
   },
   {
    "n": 3,
@@ -50,11 +47,11 @@
    ],
    "detik": 15.1,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 771,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-3-e3a17f91dd.avif"
+   "kb": 937,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-3-693c3ca851.webp"
   },
   {
    "n": 4,
@@ -64,11 +61,11 @@
    ],
    "detik": 2.1,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 119,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-4-f3aafa70a3.avif"
+   "kb": 296,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-4-6655404521.webp"
   },
   {
    "n": 5,
@@ -80,11 +77,11 @@
    ],
    "detik": 19.9,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 770,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-5-27371bfe82.avif"
+   "kb": 1458,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-5-bb089b2fcb.webp"
   },
   {
    "n": 6,
@@ -95,11 +92,11 @@
    ],
    "detik": 12.4,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 666,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-6-b41e90d8b2.avif"
+   "kb": 548,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-6-7e44baa66a.webp"
   },
   {
    "n": 7,
@@ -111,11 +108,11 @@
    ],
    "detik": 27.2,
    "ukuran": [
-    1200,
-    800
+    1000,
+    658
    ],
-   "kb": 481,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-7-4ac085a5f7.avif"
+   "kb": 903,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-undangan-khusus-7-bff7ee706a.webp"
   }
  ]
 }
