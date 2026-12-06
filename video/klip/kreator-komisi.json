@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 25.6,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 689,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-1-b0e47142f4.webp"
+   "kb": 960,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-1-e300e6a42e.webp"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 10,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 769,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-2-e2ad0bf8d4.webp"
+   "kb": 624,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-2-668e7242bb.webp"
   },
   {
    "n": 3,
@@ -48,11 +51,11 @@
    ],
    "detik": 48.7,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 1348,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-3-b1c8696f04.webp"
+   "kb": 513,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-3-cd2bf87795.webp"
   },
   {
    "n": 4,
@@ -64,11 +67,11 @@
    ],
    "detik": 18.6,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 1000,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-4-bf99aa5576.webp"
+   "kb": 1152,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-4-4ee2f9d813.webp"
   },
   {
    "n": 5,
@@ -78,11 +81,11 @@
    ],
    "detik": 6.5,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 125,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-5-41cccb75b3.webp"
+   "kb": 245,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-5-6ae50f3c30.webp"
   }
  ]
 }

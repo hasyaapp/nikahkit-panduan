@@ -1,10 +1,13 @@
 {
- "panggung": [
-  464,
-  120,
-  992,
-  892
- ],
+ "bingkai": {
+  "bentuk": "persegi",
+  "kotak": [
+   416,
+   18,
+   1088,
+   1088
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 3.6,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 119,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-1-4b63ec447b.webp"
+   "kb": 164,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-1-017a17982e.webp"
   },
   {
    "n": 2,
@@ -33,11 +36,11 @@
    ],
    "detik": 32.1,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 584,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-2-e96c95b8fd.webp"
+   "kb": 677,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-2-fd50ae8489.webp"
   },
   {
    "n": 3,
@@ -49,11 +52,11 @@
    ],
    "detik": 9.9,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 317,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-3-9dfe269b6d.webp"
+   "kb": 293,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-3-202cac7c65.webp"
   },
   {
    "n": 4,
@@ -68,11 +71,11 @@
    ],
    "detik": 53.1,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 1351,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-4-22dedd5bd7.webp"
+   "kb": 1415,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-4-afc337b5ba.webp"
   },
   {
    "n": 5,
@@ -84,11 +87,11 @@
    ],
    "detik": 16.5,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 631,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-5-7c00a6597b.webp"
+   "kb": 713,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-5-920c6d210d.webp"
   },
   {
    "n": 6,
@@ -100,11 +103,11 @@
    ],
    "detik": 29.2,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 861,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-6-f9d8f87205.webp"
+   "kb": 995,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kirim-undangan-6-b50f608e74.webp"
   }
  ]
 }

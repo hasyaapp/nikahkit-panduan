@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -19,11 +22,11 @@
    ],
    "detik": 67.7,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 2354,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-1-4c68a679c4.webp"
+   "kb": 1665,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-1-9132561b15.webp"
   },
   {
    "n": 2,
@@ -33,11 +36,11 @@
    ],
    "detik": 14.1,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 792,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-2-ac169907a1.webp"
+   "kb": 431,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-2-19f5724f65.webp"
   },
   {
    "n": 3,
@@ -47,11 +50,11 @@
    ],
    "detik": 12.1,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 510,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-3-6fc35851d7.webp"
+   "kb": 466,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-3-a786b40362.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 13.4,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 171,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-4-2343edf60e.webp"
+   "kb": 321,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-4-0a152a811a.webp"
   },
   {
    "n": 5,
@@ -77,11 +80,11 @@
    ],
    "detik": 27.2,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 253,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-5-0f4ba22b8e.webp"
+   "kb": 449,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-template-canva-5-09a2c43adf.webp"
   }
  ]
 }

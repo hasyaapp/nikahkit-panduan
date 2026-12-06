@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  120,
-  1348,
-  892
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 14.8,
    "ukuran": [
-    1000,
-    662
+    990,
+    660
    ],
-   "kb": 182,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-1-1ebbae67c3.webp"
+   "kb": 237,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-1-95219cac60.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 13.9,
    "ukuran": [
-    1000,
-    662
+    990,
+    660
    ],
-   "kb": 191,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-2-bd1e716f8d.webp"
+   "kb": 265,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-2-3c7919b108.webp"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 39.3,
    "ukuran": [
-    1000,
-    662
+    990,
+    660
    ],
-   "kb": 505,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-3-bafa171e43.webp"
+   "kb": 519,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-3-b2b23ba38f.webp"
   },
   {
    "n": 4,
@@ -61,11 +64,11 @@
    ],
    "detik": 26.9,
    "ukuran": [
-    1000,
-    662
+    990,
+    660
    ],
-   "kb": 500,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-4-a61967831c.webp"
+   "kb": 458,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-4-973cb7b30f.webp"
   },
   {
    "n": 5,
@@ -76,11 +79,11 @@
    ],
    "detik": 22.8,
    "ukuran": [
-    1000,
-    662
+    990,
+    660
    ],
-   "kb": 376,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-5-be5c74aa8a.webp"
+   "kb": 493,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-dashboard-hp-5-8e47386387.webp"
   }
  ]
 }

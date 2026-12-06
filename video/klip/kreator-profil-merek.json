@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 20,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 489,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-1-6d76121ad1.webp"
+   "kb": 410,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-1-159042ec19.webp"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 15.4,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 384,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-2-52a33a49a3.webp"
+   "kb": 264,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-2-089455b214.webp"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 10.2,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 408,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-3-070ef1d994.webp"
+   "kb": 401,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-3-7bf6367897.webp"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 20.4,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 497,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-4-f767e80560.webp"
+   "kb": 359,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-4-78ae5a93c5.webp"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 14.4,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 894,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-5-8297062ed8.webp"
+   "kb": 725,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-profil-merek-5-d6b7cf208f.webp"
   }
  ]
 }

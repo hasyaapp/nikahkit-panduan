@@ -1,14 +1,15 @@
 // Klip langkah panduan (docs.page) dari video Remotion. Tiap langkah video (tahap 1..n di JUDUL, namanya di LANGKAH) jadi
-// AVIF animasi 30 fps yang berulang, tanpa suara, tanpa judul, garis langkah, teks narasi, dan peredupan sorotan (inputProps
+// WebP animasi (FPS_KLIP) yang berulang, tanpa suara, tanpa judul, garis langkah, teks narasi, dan peredupan sorotan (inputProps
 // klip, KLIP di src/ui/dasar.js). Bingkai klip sama untuk semua langkah satu video: kotak isi termasuk ekor bayangan yang samar
 // (bingkai yang pojoknya bukan warna latar, misalnya saat kamera memperbesar, tidak ikut), diberi tepi lega yang sama, lalu
 // dilebarkan ke bentuk tetap: jendela 3:2, ponsel 9:16 (tegak), ponsel yang diperbesar kamera 1:1 (persegi). docs.page
 // menampilkan gambar seukuran aslinya (paling lebar selebar kolom): jendela dan persegi lebih lebar dari kolom, jadi tampil
 // selebar kolom; tegak diberi width={400} di <Image> (ponsel tidak setinggi layar di desktop, di HP tetap selebar kolom). Semua
 // tajam di layar retina, dan ponsel di HP tetap besar. Ujung klip berbaur ke bingkai pertamanya, jadi ulangannya tidak
-// berkedip. AVIF (AV1 10-bit) karena WebP lossy merusak gradien bayangan dan WebP lossless 6x lebih berat; AVIF animasi
-// didukung Chrome, Edge, Firefox, dan Safari iOS/macOS 16.4.1+.
-// Hasil di out/klip/; tanpa --kering diunggah ke R2 brand-assets panduan/klip/<video>-<n>-<hash>.avif, dibaca balik lewat
+// berkedip. WebP lossy q85 tanpa -mixed: gradien bayangan utuh (-mixed dan q70 dulu membuat pita bayangan bergeser tiap
+// bingkai). Bukan AVIF: halaman berisi AVIF animasi gagal dibuka di iPhone founder (6 Des, Chrome iOS: ERR_FAILED), sedangkan
+// di laptop normal; WebP animasi didukung Safari sejak iOS 14.
+// Hasil di out/klip/; tanpa --kering diunggah ke R2 brand-assets panduan/klip/<video>-<n>-<hash>.webp, dibaca balik lewat
 // assets.nikahin.workers.dev, dicatat di klip/<video>.json (satu berkas per video, aman dijalankan beberapa sekaligus), dan
 // alamat klip video itu di ../docs/**/*.mdx diganti ke hash terbaru. --cek: tiap alamat klip di mdx ada di klip/*.json, dan
 // tiap komponen MDX ada di daftar komponen docs.page (cek docs.page sendiri tidak menangkapnya; komponen lain, misalnya
@@ -33,9 +34,13 @@ export const R2 = "https://assets.nikahin.workers.dev/brand-assets/", KUNCI = "p
 const LATAR = [0xfb, 0xf7, 0xf2]; // WARNA.latar
 // AMBANG: rata-rata selisih dari latar per baris/kolom kanvas yang masih dihitung isi; TEPI: jarak isi ke tepi klip (px kanvas);
 // BAUR: lama ujung klip berbaur ke bingkai pertamanya (dtk).
-const FPS = 30, SAMPEL = 4, AMBANG = 0.1, TEPI = 40, BAUR = 0.5;
-// Bentuk klip (px keluaran); tampil = atribut width di <Image> (px CSS), tanpa tampil = selebar kolom docs.page.
-const BENTUK = { jendela: { w: 1200, h: 800 }, persegi: { w: 1000, h: 1000 }, tegak: { w: 800, h: 1422, tampil: 400 } };
+// FPS: fps komposisi Remotion; FPS_KLIP: fps klip (durasi bingkai WebP dalam ms bulat: 15 fps = 67 ms).
+const FPS = 30, FPS_KLIP = 15, SAMPEL = 4, AMBANG = 0.1, TEPI = 40, BAUR = 0.5;
+// Bentuk klip (px keluaran); tampil = atribut width di <Image> (px CSS), tanpa tampil = selebar kolom docs.page. Tiap bentuk
+// sekitar 0,65 MP per bingkai, sama dengan klip jendela WebP sebelum AVIF: browser menyimpan bingkai animasi yang sudah
+// didekode, jadi bingkai lebih besar atau fps lebih tinggi menambah memori (WebKit Mac, 4 klip, 16 dtk: lama 1000x660 15 fps
+// 1,45 GB; 1200x800 25 fps 2,5 GB).
+const BENTUK = { jendela: { w: 990, h: 660 }, persegi: { w: 800, h: 800 }, tegak: { w: 600, h: 1066, tampil: 400 } };
 
 // Langkah video dari JUDUL ([detik, tahap, judul]): langkah n mulai di judul pertama bertahap n, berakhir di judul pertama
 // bertahap lebih tinggi sesudahnya (atau akhir video). Tahap 0 (pembuka) dan n + 1 (penutup) bukan langkah.
@@ -100,21 +105,23 @@ function bingkai(mp4) {
   return { bentuk, kotak: [genap(cx - w / 2), genap(cy - h / 2), genap(w), genap(h)] };
 }
 
-// Langkah [dari, sampai] jadi AVIF. Bagian kotak di luar kanvas diisi lanjutan piksel tepi kanvas (fillborders smear), bukan
-// warna tetap: konversi warna tiap jalur ffmpeg beda pembulatan 1 nilai, warna tetap meninggalkan garis samar di tepi kanvas.
-// Ujung klip berbaur ke bingkai pertama lalu menahannya sebentar, jadi ulangan kembali ke bingkai yang sama.
-function avif(mp4, { bentuk, kotak: [x, y, w, h] }, { dari, sampai }) {
+// Langkah [dari, sampai] jadi WebP animasi. Bagian kotak di luar kanvas diisi lanjutan piksel tepi kanvas (fillborders smear),
+// bukan warna tetap: konversi warna tiap jalur ffmpeg beda pembulatan 1 nilai, warna tetap meninggalkan garis samar di tepi
+// kanvas. Ujung klip berbaur ke bingkai pertama lalu menahannya sebentar, jadi ulangan kembali ke bingkai yang sama. Bingkai
+// sama berturut-turut digabung img2webp (durasinya dijumlah), jadi bagian diam tidak menambah ukuran.
+function webp(mp4, { bentuk, kotak: [x, y, w, h] }, { dari, sampai }) {
   const { w: ow, h: oh } = BENTUK[bentuk], M = Math.max(0, -x, -y, x + w - 1920, y + h - 1080), dur = sampai - dari, baur = Math.min(BAUR, dur / 4);
   const isi = M ? `pad=${1920 + 2 * M}:${1080 + 2 * M}:${M}:${M},fillborders=left=${M}:right=${M}:top=${M}:bottom=${M}:mode=smear,` : "";
-  const siap = `format=gbrp,${isi}crop=${w}:${h}:${x + M}:${y + M},scale=${ow}:${oh}:flags=lanczos,fps=${FPS},settb=AVTB`;
-  const tmp = path.join(os.tmpdir(), `klip-${process.pid}-${crypto.randomUUID()}.avif`);
+  const siap = `format=gbrp,${isi}crop=${w}:${h}:${x + M}:${y + M},scale=${ow}:${oh}:flags=lanczos,fps=${FPS_KLIP},settb=AVTB`;
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "klip-"));
   try {
     execFileSync("ffmpeg", ["-v", "error", "-ss", dari.toFixed(3), "-t", dur.toFixed(3), "-i", mp4, "-ss", dari.toFixed(3), "-t", "0.2", "-i", mp4, "-filter_complex",
-      `[0:v]${siap},setpts=PTS-STARTPTS[a];[1:v]${siap},trim=end_frame=1,loop=loop=${Math.round((baur + 0.2) * FPS)}:size=1,setpts=N/${FPS}/TB[b];` +
-      `[a][b]xfade=transition=fade:duration=${baur.toFixed(3)}:offset=${(dur - baur).toFixed(3)},format=yuv420p10le`,
-      "-c:v", "libsvtav1", "-preset", "6", "-crf", "34", "-svtav1-params", "tune=0", "-f", "avif", "-loop", "0", tmp], { env: { ...process.env, SVT_LOG: "1" } });
-    return { buf: fs.readFileSync(tmp), ukuran: [ow, oh] };
-  } finally { fs.rmSync(tmp, { force: true }); }
+      `[0:v]${siap},setpts=PTS-STARTPTS[a];[1:v]${siap},trim=end_frame=1,loop=loop=${Math.round((baur + 0.2) * FPS_KLIP)}:size=1,setpts=N/${FPS_KLIP}/TB[b];` +
+      `[a][b]xfade=transition=fade:duration=${baur.toFixed(3)}:offset=${(dur - baur).toFixed(3)},format=rgb24`, path.join(tmp, "%05d.png")]);
+    const frames = fs.readdirSync(tmp).sort().map((f) => path.join(tmp, f)), out = path.join(tmp, "klip.webp");
+    execFileSync("img2webp", ["-loop", "0", "-d", String(Math.round(1000 / FPS_KLIP)), "-lossy", "-q", "85", "-m", "4", "-sharp_yuv", ...frames, "-o", out], { stdio: "ignore" });
+    return { buf: fs.readFileSync(out), ukuran: [ow, oh] };
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 let cf;
@@ -125,10 +132,10 @@ async function unggah(kunci, buf) {
     if (!cf.acc || !cf.tok) throw new Error("Account ID / API token tidak ditemukan di KONFIGURASI-CLOUDFLARE.md");
   }
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cf.acc}/r2/buckets/brand-assets/objects/${kunci}`,
-    { method: "PUT", headers: { Authorization: "Bearer " + cf.tok, "content-type": "image/avif" }, body: buf });
+    { method: "PUT", headers: { Authorization: "Bearer " + cf.tok, "content-type": "image/webp" }, body: buf });
   if (!r.ok) throw new Error(`R2 ${kunci}: HTTP ${r.status}`);
   const live = await fetch(R2 + kunci), got = Buffer.from(await live.arrayBuffer());
-  if (live.status !== 200 || live.headers.get("content-type") !== "image/avif" || !got.equals(buf)) throw new Error(`${R2 + kunci} menjawab ${live.status} (${got.length} byte)`);
+  if (live.status !== 200 || live.headers.get("content-type") !== "image/webp" || !got.equals(buf)) throw new Error(`${R2 + kunci} menjawab ${live.status} (${got.length} byte)`);
 }
 
 // Paling banyak 2 render sekaligus di mesin ini (beberapa agen bisa menjalankan alat ini bersamaan): slot = berkas kunci
@@ -188,7 +195,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const bk = bingkai(mp4), hasil = [];
     console.log(`${video}: bingkai ${bk.bentuk} ${bk.kotak.join(",")} (x,y,w,h kanvas)`);
     for (const s of langkahnya) {
-      const { buf, ukuran } = avif(mp4, bk, s), nama = `${video}-${s.n}-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 10)}.avif`;
+      const { buf, ukuran } = webp(mp4, bk, s), nama = `${video}-${s.n}-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 10)}.webp`;
       fs.writeFileSync(path.join(OUT, nama), buf);
       if (!kering) await unggah(KUNCI + nama, buf);
       hasil.push({ n: s.n, nama: s.nama, judul: s.judul, detik: +(s.sampai - s.dari).toFixed(1), ukuran, kb: Math.ceil(buf.length / 1024), url: R2 + KUNCI + nama });

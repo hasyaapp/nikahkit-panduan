@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 15.7,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 216,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-1-f08c70c60a.webp"
+   "kb": 405,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-1-760f046b78.webp"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 16.8,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 643,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-2-8b32c5c99d.webp"
+   "kb": 678,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-2-c6b61be49e.webp"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 21.6,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 720,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-3-c2debcc4de.webp"
+   "kb": 571,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-3-15dc89db61.webp"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 8.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 314,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-4-446785db1d.webp"
+   "kb": 236,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-4-a9677fe48a.webp"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 19.6,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 800,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-5-49083cf5d0.webp"
+   "kb": 764,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-5-185d500ae3.webp"
   }
  ]
 }

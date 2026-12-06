@@ -76,18 +76,22 @@ masuk git; narasi jangan dihapus). Semua perintah dijalankan di `panduan/video`.
 ## Klip langkah panduan
 
 Animasi di halaman panduan (docs.page) = klip dari video Remotion ini, bukan SVG lagi (keputusan 6 Des). Tiap langkah
-video (tahap 1..n di `JUDUL`, namanya di `LANGKAH`, keduanya diekspor `Video.jsx`) jadi satu AVIF animasi 30 fps tanpa
+video (tahap 1..n di `JUDUL`, namanya di `LANGKAH`, keduanya diekspor `Video.jsx`) jadi satu WebP animasi 15 fps tanpa
 suara yang berulang mulus (ujungnya berbaur ke bingkai pertama). Judul, garis langkah, teks narasi, dan peredupan sorotan
 disembunyikan lewat `--props '{"klip":true}'` (`KLIP` di `src/ui/dasar.js`). Bingkai klip seragam: isi dan bayangannya
-utuh, tepi lega yang sama, bentuk tetap: jendela 3:2 (1200x800), ponsel 9:16 (800x1422, ditampilkan `<Image width={400}>`),
-ponsel yang diperbesar kamera 1:1 (1000x1000). docs.page menampilkan gambar seukuran aslinya, paling lebar selebar kolom;
+utuh, tepi lega yang sama, bentuk tetap: jendela 3:2 (990x660), ponsel 9:16 (600x1066, ditampilkan `<Image width={400}>`),
+ponsel yang diperbesar kamera 1:1 (800x800). docs.page menampilkan gambar seukuran aslinya, paling lebar selebar kolom;
 `klip.mjs` menulis `width` itu sendiri saat mengganti alamat, dan `--cek` menolak `width` yang tidak cocok dengan bentuknya.
 Bayangan perangkat satu gaya: bingkai jendela di semua video memakai string bayangan berlapis yang sama (salin ke video
 baru), ponsel di `src/ui/Ponsel.jsx`.
 
+Batas klip (keputusan founder 6 Des): sekitar 0,65 MP per bingkai dan 15 fps, seberat klip WebP sebelumnya. Browser
+menyimpan bingkai animasi yang sudah didekode, jadi gambar lebih besar atau fps lebih tinggi memperberat HP; klip AVIF
+30 fps membuat halaman panduan gagal dibuka di iPhone (Safari dan Brave), WebP yang sama beratnya terbuka.
+
 - Layar dulu: jalankan perekam video itu (`node src/<video>/rekam-layar.mjs` atau perekam yang mencakupnya) dari build
   terbaru (`node tools/build-nikahkit.js`, `cd server/pages && node build.js`), supaya klipnya memakai tampilan terbaru.
-- `node alat/klip.mjs <video...>`: render, potong, unggah ke R2 `brand-assets/panduan/klip/<video>-<n>-<hash>.avif`
+- `node alat/klip.mjs <video...>`: render, potong, unggah ke R2 `brand-assets/panduan/klip/<video>-<n>-<hash>.webp`
   (dibaca balik lewat `assets.nikahin.workers.dev`), catat di `klip/<video>.json` (nama langkah, judul, durasi, ukuran,
   alamat), dan ganti alamat klip video itu di `../docs/**/*.mdx` ke hash terbaru. `--kering`: hanya ke `out/klip/`.
   Paling banyak 2 render sekaligus di mesin ini.

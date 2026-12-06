@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1352,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 5.2,
    "ukuran": [
-    1000,
-    656
+    990,
+    660
    ],
-   "kb": 731,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-1-3d4b6fdf3c.webp"
+   "kb": 640,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-1-82f3370f6e.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 2.4,
    "ukuran": [
-    1000,
-    656
+    990,
+    660
    ],
-   "kb": 251,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-2-20b9a79914.webp"
+   "kb": 132,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-2-e9cb316a31.webp"
   },
   {
    "n": 3,
@@ -43,11 +46,11 @@
    ],
    "detik": 4.4,
    "ukuran": [
-    1000,
-    656
+    990,
+    660
    ],
-   "kb": 494,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-3-a7475dbb1e.webp"
+   "kb": 228,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-3-b26a514421.webp"
   },
   {
    "n": 4,
@@ -58,11 +61,11 @@
    ],
    "detik": 4.8,
    "ukuran": [
-    1000,
-    656
+    990,
+    660
    ],
-   "kb": 489,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-4-bda9a775a7.webp"
+   "kb": 187,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-4-501540056f.webp"
   },
   {
    "n": 5,
@@ -72,11 +75,11 @@
    ],
    "detik": 4.2,
    "ukuran": [
-    1000,
-    656
+    990,
+    660
    ],
-   "kb": 422,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-5-950e1f2782.webp"
+   "kb": 220,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bingkai-story-5-0df194c212.webp"
   }
  ]
 }

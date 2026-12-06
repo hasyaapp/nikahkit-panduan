@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 21,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 539,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-1-6aa02336c3.webp"
+   "kb": 462,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-1-5cdd5de427.webp"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 15.3,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 183,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-2-3bb52a97d7.webp"
+   "kb": 139,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-2-7536651045.webp"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 11.5,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 464,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-3-a15c600450.webp"
+   "kb": 376,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-3-1aa830f90e.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 31.3,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 941,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-4-523897903f.webp"
+   "kb": 596,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-4-96976c5d2f.webp"
   },
   {
    "n": 5,
@@ -76,11 +79,11 @@
    ],
    "detik": 15.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 421,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-5-d0f128dea7.webp"
+   "kb": 358,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-5-208176817d.webp"
   },
   {
    "n": 6,
@@ -91,11 +94,11 @@
    ],
    "detik": 18.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 955,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-6-98d8c76da4.webp"
+   "kb": 740,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-profil-merek-6-b624a44a13.webp"
   }
  ]
 }

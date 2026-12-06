@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  892
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 12.6,
    "ukuran": [
-    1000,
-    664
+    990,
+    660
    ],
-   "kb": 559,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-1-b7c6e465e8.webp"
+   "kb": 752,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-1-d9a33e7a8b.webp"
   },
   {
    "n": 2,
@@ -32,11 +35,11 @@
    ],
    "detik": 22,
    "ukuran": [
-    1000,
-    664
+    990,
+    660
    ],
-   "kb": 1050,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-2-a7b3a2f9a3.webp"
+   "kb": 787,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-2-f69bc62e44.webp"
   },
   {
    "n": 3,
@@ -48,11 +51,11 @@
    ],
    "detik": 20.2,
    "ukuran": [
-    1000,
-    664
+    990,
+    660
    ],
-   "kb": 626,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-3-37acf7080f.webp"
+   "kb": 442,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-3-14dbbfac1b.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 6.2,
    "ukuran": [
-    1000,
-    664
+    990,
+    660
    ],
-   "kb": 296,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-4-a50570cd21.webp"
+   "kb": 180,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-4-8391495682.webp"
   },
   {
    "n": 5,
@@ -76,11 +79,11 @@
    ],
    "detik": 4.3,
    "ukuran": [
-    1000,
-    664
+    990,
+    660
    ],
-   "kb": 323,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-5-278b7d4b6a.webp"
+   "kb": 268,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-5-1bbf3f1813.webp"
   },
   {
    "n": 6,
@@ -92,11 +95,11 @@
    ],
    "detik": 20.7,
    "ukuran": [
-    1000,
-    664
+    990,
+    660
    ],
-   "kb": 1250,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-6-845abbc570.webp"
+   "kb": 1111,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pesanan-masuk-6-6fdada2d50.webp"
   }
  ]
 }

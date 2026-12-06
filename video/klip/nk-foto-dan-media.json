@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 5.1,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 264,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-1-281bedeedd.webp"
+   "kb": 277,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-1-5e5e6f10fe.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 29,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 715,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-2-8212d4a1fd.webp"
+   "kb": 701,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-2-42198a5bd0.webp"
   },
   {
    "n": 3,
@@ -43,11 +46,11 @@
    ],
    "detik": 5.7,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 302,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-3-9b315620b7.webp"
+   "kb": 372,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-3-495794845d.webp"
   },
   {
    "n": 4,
@@ -59,11 +62,11 @@
    ],
    "detik": 43.7,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 1231,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-4-248d5dfc19.webp"
+   "kb": 919,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-4-7ee1d1126c.webp"
   },
   {
    "n": 5,
@@ -73,11 +76,11 @@
    ],
    "detik": 5.6,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 470,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-5-52ceff18ad.webp"
+   "kb": 221,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-foto-dan-media-5-f3b3c2072c.webp"
   }
  ]
 }

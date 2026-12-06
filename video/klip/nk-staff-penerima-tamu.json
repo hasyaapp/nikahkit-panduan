@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  120,
-  1500,
-  892
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   244,
+   42,
+   1572,
+   1048
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 14.3,
    "ukuran": [
-    1000,
-    594
+    990,
+    660
    ],
-   "kb": 443,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-1-b1287d318b.webp"
+   "kb": 442,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-1-c2125f9080.webp"
   },
   {
    "n": 2,
@@ -34,11 +37,11 @@
    ],
    "detik": 24.2,
    "ukuran": [
-    1000,
-    594
+    990,
+    660
    ],
-   "kb": 704,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-2-e52a138c25.webp"
+   "kb": 433,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-2-fcd0a64a2e.webp"
   },
   {
    "n": 3,
@@ -49,11 +52,11 @@
    ],
    "detik": 17.3,
    "ukuran": [
-    1000,
-    594
+    990,
+    660
    ],
-   "kb": 650,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-3-e94660c713.webp"
+   "kb": 571,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-3-481afc4e98.webp"
   },
   {
    "n": 4,
@@ -66,11 +69,11 @@
    ],
    "detik": 21.6,
    "ukuran": [
-    1000,
-    594
+    990,
+    660
    ],
-   "kb": 315,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-4-b04cc0a686.webp"
+   "kb": 441,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-4-1cc555df1f.webp"
   },
   {
    "n": 5,
@@ -82,11 +85,11 @@
    ],
    "detik": 17.8,
    "ukuran": [
-    1000,
-    594
+    990,
+    660
    ],
-   "kb": 568,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-5-cf86145f4e.webp"
+   "kb": 572,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-staff-penerima-tamu-5-f5fc315f8a.webp"
   }
  ]
 }

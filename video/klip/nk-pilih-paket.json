@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 12.8,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 225,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-1-cd283fed18.webp"
+   "kb": 177,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-1-78c3e37818.webp"
   },
   {
    "n": 2,
@@ -28,11 +31,11 @@
    ],
    "detik": 9.6,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 309,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-2-c4847cd594.webp"
+   "kb": 400,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-2-2c9b7df586.webp"
   },
   {
    "n": 3,
@@ -47,11 +50,11 @@
    ],
    "detik": 55.9,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 770,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-3-406f56c4f5.webp"
+   "kb": 716,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-3-5514db2800.webp"
   },
   {
    "n": 4,
@@ -61,11 +64,11 @@
    ],
    "detik": 10.6,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 380,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-4-1b01399434.webp"
+   "kb": 542,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-paket-4-54964ae6ee.webp"
   }
  ]
 }

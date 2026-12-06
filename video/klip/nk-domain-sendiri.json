@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 12.1,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 313,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-1-e217c78dea.webp"
+   "kb": 231,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-1-853fb783c2.webp"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 24.9,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 602,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-2-49107f45a6.webp"
+   "kb": 599,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-2-39a06bc344.webp"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 20.3,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 480,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-3-252a1b4284.webp"
+   "kb": 567,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-3-f25bd4cf47.webp"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 18.7,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 535,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-4-997e0c580a.webp"
+   "kb": 499,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-4-fd8d81d27b.webp"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 21.1,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 341,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-5-f2da2f7e07.webp"
+   "kb": 309,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-5-df196f6b29.webp"
   }
  ]
 }

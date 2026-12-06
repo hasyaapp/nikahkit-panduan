@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1392,
-  892
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   244,
+   78,
+   1464,
+   976
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 9.7,
    "ukuran": [
-    1000,
-    640
+    990,
+    660
    ],
-   "kb": 764,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-1-c70eb4d13d.webp"
+   "kb": 638,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-1-c9705dc331.webp"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 8.5,
    "ukuran": [
-    1000,
-    640
+    990,
+    660
    ],
-   "kb": 534,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-2-35d32bdc29.webp"
+   "kb": 343,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-2-8b10fd9dd4.webp"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 8.7,
    "ukuran": [
-    1000,
-    640
+    990,
+    660
    ],
-   "kb": 314,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-3-aca0dc8f3b.webp"
+   "kb": 367,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-3-9dc3210a8a.webp"
   },
   {
    "n": 4,
@@ -63,11 +66,11 @@
    ],
    "detik": 31.6,
    "ukuran": [
-    1000,
-    640
+    990,
+    660
    ],
-   "kb": 411,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-4-3b0325f4cf.webp"
+   "kb": 450,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-4-5cb51f1cb6.webp"
   },
   {
    "n": 5,
@@ -78,11 +81,11 @@
    ],
    "detik": 9.4,
    "ukuran": [
-    1000,
-    640
+    990,
+    660
    ],
-   "kb": 455,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-5-dd2c5a36f1.webp"
+   "kb": 622,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-form-data-klien-5-c3e7194a74.webp"
   }
  ]
 }

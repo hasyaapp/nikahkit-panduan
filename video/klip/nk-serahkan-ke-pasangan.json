@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1352,
-  892
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 19.9,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 208,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-1-9828227849.webp"
+   "kb": 448,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-1-7a6a4ffdbe.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 15.4,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 789,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-2-c422660d83.webp"
+   "kb": 963,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-2-bf963ff089.webp"
   },
   {
    "n": 3,
@@ -44,11 +47,11 @@
    ],
    "detik": 11.4,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 609,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-3-a19a28d29b.webp"
+   "kb": 356,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-3-a64641bf59.webp"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 16.8,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 885,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-4-b6921fc663.webp"
+   "kb": 1045,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-4-02cb1ae947.webp"
   },
   {
    "n": 5,
@@ -76,11 +79,11 @@
    ],
    "detik": 20.4,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 403,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-5-04c18d38d0.webp"
+   "kb": 609,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-serahkan-ke-pasangan-5-3edd9ff58a.webp"
   }
  ]
 }

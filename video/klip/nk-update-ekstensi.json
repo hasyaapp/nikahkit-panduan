@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 17.8,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 1357,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-1-18ae2dfebb.webp"
+   "kb": 712,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-1-484c0ee165.webp"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 15.6,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 640,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-2-62258b5299.webp"
+   "kb": 653,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-2-3b064a91a3.webp"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 9.5,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 590,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-3-dbce9ab988.webp"
+   "kb": 832,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-3-f66ca957a4.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 24,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 568,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-4-6ee4b81d1f.webp"
+   "kb": 790,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-4-2ed739b108.webp"
   },
   {
    "n": 5,
@@ -77,11 +80,11 @@
    ],
    "detik": 14,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 370,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-5-3449cc2fab.webp"
+   "kb": 552,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-5-1718280bd7.webp"
   },
   {
    "n": 6,
@@ -93,11 +96,11 @@
    ],
    "detik": 21,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 2297,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-6-639ec6f0df.webp"
+   "kb": 1617,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-update-ekstensi-6-f389b5b95e.webp"
   }
  ]
 }

@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 20.3,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 992,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-1-3d566f8c44.webp"
+   "kb": 727,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-1-2950873057.webp"
   },
   {
    "n": 2,
@@ -33,11 +36,11 @@
    ],
    "detik": 37.7,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 1253,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-2-0aa9deee77.webp"
+   "kb": 901,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-2-9448d004e8.webp"
   },
   {
    "n": 3,
@@ -48,11 +51,11 @@
    ],
    "detik": 24,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 1220,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-3-56f76ad2d6.webp"
+   "kb": 935,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-3-ee35dee0bd.webp"
   },
   {
    "n": 4,
@@ -64,11 +67,11 @@
    ],
    "detik": 20.6,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 1058,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-4-30192be665.webp"
+   "kb": 548,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-isi-pesanan-4-61f58d847f.webp"
   }
  ]
 }

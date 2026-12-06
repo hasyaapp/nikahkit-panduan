@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 11.1,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 158,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-1-6b0661bfeb.webp"
+   "kb": 135,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-1-be247d862d.webp"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 15.8,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 307,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-2-b8b5b96a83.webp"
+   "kb": 339,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-2-77a6cb63df.webp"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 15.9,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 361,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-3-45e7e0df85.webp"
+   "kb": 292,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-3-2a48971601.webp"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 9,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 167,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-4-84b2113197.webp"
+   "kb": 103,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-4-59b1ff6179.webp"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 11.8,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 350,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-5-130fbab1b3.webp"
+   "kb": 300,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-5-12a1e49895.webp"
   }
  ]
 }

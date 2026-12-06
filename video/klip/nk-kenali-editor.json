@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 15.8,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 308,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-1-62a0c82bbd.webp"
+   "kb": 390,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-1-ce6bf5e1a2.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 11.7,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 258,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-2-f84045505d.webp"
+   "kb": 317,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-2-1b91847ea0.webp"
   },
   {
    "n": 3,
@@ -47,11 +50,11 @@
    ],
    "detik": 43.9,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 1638,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-3-88b7421f5f.webp"
+   "kb": 767,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-3-400ae204aa.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 19.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 896,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-4-afa4b7d8e2.webp"
+   "kb": 663,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-4-e8b8d87431.webp"
   },
   {
    "n": 5,
@@ -77,11 +80,11 @@
    ],
    "detik": 23.9,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 703,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-5-6549ac09d8.webp"
+   "kb": 459,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-kenali-editor-5-9e9698efa5.webp"
   }
  ]
 }

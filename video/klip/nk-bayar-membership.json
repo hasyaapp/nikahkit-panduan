@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 13,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 409,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-1-0936b5720f.webp"
+   "kb": 499,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-1-21d6a752a0.webp"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 25.6,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 410,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-2-9030b5a438.webp"
+   "kb": 304,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-2-34dff3acf0.webp"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 28.2,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 519,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-3-cef1e9e925.webp"
+   "kb": 570,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-3-0ae45428e6.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 36.7,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 602,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-4-a9c361f99c.webp"
+   "kb": 646,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bayar-membership-4-49b85cce65.webp"
   }
  ]
 }

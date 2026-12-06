@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -17,11 +20,11 @@
    ],
    "detik": 37.1,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 414,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-1-d3b1426a2d.webp"
+   "kb": 654,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-1-34c2f9c5cb.webp"
   },
   {
    "n": 2,
@@ -33,11 +36,11 @@
    ],
    "detik": 16.2,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 427,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-2-aba23f1f08.webp"
+   "kb": 405,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-2-5d7dde8d36.webp"
   },
   {
    "n": 3,
@@ -50,11 +53,11 @@
    ],
    "detik": 19.2,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 684,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-3-8b4abcb2df.webp"
+   "kb": 461,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-3-66aebdee74.webp"
   },
   {
    "n": 4,
@@ -66,11 +69,11 @@
    ],
    "detik": 20.2,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 445,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-4-11e0e0b174.webp"
+   "kb": 412,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-4-e50c355fd6.webp"
   },
   {
    "n": 5,
@@ -81,11 +84,11 @@
    ],
    "detik": 11,
    "ukuran": [
-    1000,
-    658
+    990,
+    660
    ],
-   "kb": 304,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-5-30b3ef8d0b.webp"
+   "kb": 187,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-tarik-saldo-5-7cd87924f8.webp"
   }
  ]
 }

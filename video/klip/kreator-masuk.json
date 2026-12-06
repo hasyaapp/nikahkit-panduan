@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 9.7,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 153,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-1-f218f7f401.webp"
+   "kb": 112,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-1-a63631a621.webp"
   },
   {
    "n": 2,
@@ -28,11 +31,11 @@
    ],
    "detik": 6.1,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 181,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-2-73db3feb1a.webp"
+   "kb": 139,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-2-7213dae66c.webp"
   },
   {
    "n": 3,
@@ -44,11 +47,11 @@
    ],
    "detik": 31.5,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 650,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-3-0d4d942089.webp"
+   "kb": 717,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-3-be4542620b.webp"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 46,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 1027,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-4-01b19f200d.webp"
+   "kb": 673,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-masuk-4-9b5224e012.webp"
   }
  ]
 }

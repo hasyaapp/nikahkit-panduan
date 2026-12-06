@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 14.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 295,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-1-f6c4dc5d7b.webp"
+   "kb": 514,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-1-876bf90e6e.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 4.8,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 166,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-2-c40b262b0b.webp"
+   "kb": 300,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-2-e1b557fd59.webp"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 20.9,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 505,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-3-c8392bd667.webp"
+   "kb": 479,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-3-6f0e828d14.webp"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 16.1,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 715,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-4-8f463b4abe.webp"
+   "kb": 282,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-4-43ebb74bb8.webp"
   },
   {
    "n": 5,
@@ -76,11 +79,11 @@
    ],
    "detik": 18.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 289,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-5-17fa329fc6.webp"
+   "kb": 491,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-5-183f631ad6.webp"
   }
  ]
 }

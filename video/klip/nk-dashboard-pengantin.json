@@ -1,10 +1,13 @@
 {
- "panggung": [
-  464,
-  120,
-  992,
-  892
- ],
+ "bingkai": {
+  "bentuk": "persegi",
+  "kotak": [
+   416,
+   18,
+   1088,
+   1088
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -17,11 +20,11 @@
    ],
    "detik": 21.4,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 602,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-1-9c03576cea.webp"
+   "kb": 716,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-1-2ba6854360.webp"
   },
   {
    "n": 2,
@@ -34,11 +37,11 @@
    ],
    "detik": 22.9,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 426,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-2-ad0df2df44.webp"
+   "kb": 224,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-2-9365998f43.webp"
   },
   {
    "n": 3,
@@ -54,11 +57,11 @@
    ],
    "detik": 37,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 1296,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-3-95fc5ca85c.webp"
+   "kb": 1203,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-3-ff0412c18c.webp"
   },
   {
    "n": 4,
@@ -71,11 +74,11 @@
    ],
    "detik": 14.7,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 557,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-4-60ecd6a46b.webp"
+   "kb": 470,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-4-294941c7a3.webp"
   },
   {
    "n": 5,
@@ -87,11 +90,11 @@
    ],
    "detik": 20.3,
    "ukuran": [
-    846,
-    760
+    800,
+    800
    ],
-   "kb": 579,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-5-c89260619b.webp"
+   "kb": 589,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-dashboard-pengantin-5-0885f6af3d.webp"
   }
  ]
 }

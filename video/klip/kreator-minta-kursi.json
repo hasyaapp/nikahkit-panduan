@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 14.6,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 443,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-1-5711dc5751.webp"
+   "kb": 652,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-1-e1e42acde4.webp"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 8.2,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 196,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-2-105403202b.webp"
+   "kb": 111,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-2-6d8cc82119.webp"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 28.6,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 891,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-3-0515831720.webp"
+   "kb": 970,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-3-4e383852ec.webp"
   },
   {
    "n": 4,
@@ -61,11 +64,11 @@
    ],
    "detik": 29.1,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 720,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-4-f369acb36c.webp"
+   "kb": 791,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-4-ed5261ba7f.webp"
   },
   {
    "n": 5,
@@ -77,11 +80,11 @@
    ],
    "detik": 27.4,
    "ukuran": [
-    1000,
+    990,
     660
    ],
-   "kb": 781,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-5-3f774cf588.webp"
+   "kb": 891,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-minta-kursi-5-7ff995d98e.webp"
   }
  ]
 }
