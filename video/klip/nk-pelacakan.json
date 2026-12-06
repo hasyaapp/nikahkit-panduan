@@ -1,10 +1,10 @@
 {
  "bingkai": {
-  "bentuk": "ponsel",
+  "bentuk": "tegak",
   "kotak": [
-   486,
+   694,
    88,
-   952,
+   536,
    952
   ]
  },
@@ -18,11 +18,11 @@
    ],
    "detik": 6,
    "ukuran": [
-    1000,
-    1000
+    800,
+    1422
    ],
-   "kb": 205,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-1-d516356212.avif"
+   "kb": 298,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-1-d81e6b34ba.avif"
   },
   {
    "n": 2,
@@ -33,11 +33,11 @@
    ],
    "detik": 6.5,
    "ukuran": [
-    1000,
-    1000
+    800,
+    1422
    ],
-   "kb": 197,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-2-e01c50fd58.avif"
+   "kb": 294,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-2-7982ac6a6a.avif"
   },
   {
    "n": 3,
@@ -47,11 +47,11 @@
    ],
    "detik": 4.3,
    "ukuran": [
-    1000,
-    1000
+    800,
+    1422
    ],
-   "kb": 106,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-3-ba7d2602a4.avif"
+   "kb": 164,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-3-d95c3e0d84.avif"
   },
   {
    "n": 4,
@@ -61,11 +61,11 @@
    ],
    "detik": 4.6,
    "ukuran": [
-    1000,
-    1000
+    800,
+    1422
    ],
-   "kb": 98,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-4-3e4a357c06.avif"
+   "kb": 140,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-4-1eb6b24610.avif"
   },
   {
    "n": 5,
@@ -75,11 +75,11 @@
    ],
    "detik": 5.4,
    "ukuran": [
-    1000,
-    1000
+    800,
+    1422
    ],
-   "kb": 197,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-5-0cc321f535.avif"
+   "kb": 277,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pelacakan-5-fbc40cb641.avif"
   }
  ]
 }

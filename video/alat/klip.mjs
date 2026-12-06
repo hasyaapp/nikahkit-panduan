@@ -2,10 +2,12 @@
 // AVIF animasi 30 fps yang berulang, tanpa suara, tanpa judul, garis langkah, teks narasi, dan peredupan sorotan (inputProps
 // klip, KLIP di src/ui/dasar.js). Bingkai klip sama untuk semua langkah satu video: kotak isi termasuk ekor bayangan yang samar
 // (bingkai yang pojoknya bukan warna latar, misalnya saat kamera memperbesar, tidak ikut), diberi tepi lega yang sama, lalu
-// dilebarkan ke bentuk tetap: 3:2 untuk jendela, 1:1 untuk ponsel. docs.page menampilkan gambar seukuran aslinya (paling lebar
-// selebar kolom), jadi semua klip lebih lebar dari kolom: tampil sama lebar dan tajam di layar retina. Ujung klip berbaur ke
-// bingkai pertamanya, jadi ulangannya tidak berkedip. AVIF (AV1 10-bit) karena WebP lossy merusak gradien bayangan dan WebP
-// lossless 6x lebih berat; AVIF animasi didukung Chrome, Edge, Firefox, dan Safari iOS/macOS 16.4.1+.
+// dilebarkan ke bentuk tetap: jendela 3:2, ponsel 9:16 (tegak), ponsel yang diperbesar kamera 1:1 (persegi). docs.page
+// menampilkan gambar seukuran aslinya (paling lebar selebar kolom): jendela dan persegi lebih lebar dari kolom, jadi tampil
+// selebar kolom; tegak diberi width={400} di <Image> (ponsel tidak setinggi layar di desktop, di HP tetap selebar kolom). Semua
+// tajam di layar retina, dan ponsel di HP tetap besar. Ujung klip berbaur ke bingkai pertamanya, jadi ulangannya tidak
+// berkedip. AVIF (AV1 10-bit) karena WebP lossy merusak gradien bayangan dan WebP lossless 6x lebih berat; AVIF animasi
+// didukung Chrome, Edge, Firefox, dan Safari iOS/macOS 16.4.1+.
 // Hasil di out/klip/; tanpa --kering diunggah ke R2 brand-assets panduan/klip/<video>-<n>-<hash>.avif, dibaca balik lewat
 // assets.nikahin.workers.dev, dicatat di klip/<video>.json (satu berkas per video, aman dijalankan beberapa sekaligus), dan
 // alamat klip video itu di ../docs/**/*.mdx diganti ke hash terbaru. --cek: tiap alamat klip di mdx ada di klip/*.json, dan
@@ -32,7 +34,8 @@ const LATAR = [0xfb, 0xf7, 0xf2]; // WARNA.latar
 // AMBANG: rata-rata selisih dari latar per baris/kolom kanvas yang masih dihitung isi; TEPI: jarak isi ke tepi klip (px kanvas);
 // BAUR: lama ujung klip berbaur ke bingkai pertamanya (dtk).
 const FPS = 30, SAMPEL = 4, AMBANG = 0.1, TEPI = 40, BAUR = 0.5;
-const BENTUK = { jendela: { w: 1200, h: 800 }, ponsel: { w: 1000, h: 1000 } };
+// Bentuk klip (px keluaran); tampil = atribut width di <Image> (px CSS), tanpa tampil = selebar kolom docs.page.
+const BENTUK = { jendela: { w: 1200, h: 800 }, persegi: { w: 1000, h: 1000 }, tegak: { w: 800, h: 1422, tampil: 400 } };
 
 // Langkah video dari JUDUL ([detik, tahap, judul]): langkah n mulai di judul pertama bertahap n, berakhir di judul pertama
 // bertahap lebih tinggi sesudahnya (atau akhir video). Tahap 0 (pembuka) dan n + 1 (penutup) bukan langkah.
@@ -91,7 +94,7 @@ function bingkai(mp4) {
   const x0 = kolom.findIndex((v) => v > AMBANG), x1 = kolom.findLastIndex((v) => v > AMBANG) + 1;
   if (x0 < 0 || y0 < 0) throw new Error(mp4 + ": isi tidak ditemukan");
   let w = (x1 - x0) * SAMPEL + 2 * TEPI, h = (y1 - y0) * SAMPEL + 2 * TEPI;
-  const bentuk = w / h > 1.2 ? "jendela" : "ponsel", r = BENTUK[bentuk].w / BENTUK[bentuk].h;
+  const bentuk = w / h > 1.2 ? "jendela" : w / h < 0.75 ? "tegak" : "persegi", r = BENTUK[bentuk].w / BENTUK[bentuk].h;
   if (w / h > r) h = w / r; else w = h * r;
   const genap = (v) => Math.round(v / 2) * 2, cx = ((x0 + x1) / 2) * SAMPEL, cy = ((y0 + y1) / 2) * SAMPEL;
   return { bentuk, kotak: [genap(cx - w / 2), genap(cy - h / 2), genap(w), genap(h)] };
@@ -149,7 +152,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), kering = args.includes("--kering"), videos = args.filter((a) => !a.startsWith("--"));
   const tanpaRender = args.includes("--tanpa-render");
   if (args.includes("--cek")) {
-    const ada = new Set(fs.readdirSync(DAFTAR).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(fs.readFileSync(path.join(DAFTAR, f), "utf8")).langkah.map((l) => l.url)));
+    // url klip → lebar tampil yang diharapkan di <Image> (undefined = tanpa width).
+    const ada = new Map(fs.readdirSync(DAFTAR).filter((f) => f.endsWith(".json")).flatMap((f) => {
+      const m = JSON.parse(fs.readFileSync(path.join(DAFTAR, f), "utf8"));
+      return m.langkah.map((l) => [l.url, BENTUK[m.bingkai.bentuk].tampil]);
+    }));
     // Komponen bawaan docs.page (use.docs.page, Components); komponen di luar daftar ini gagal dirender.
     const KOMPONEN = new Set(["Accordion", "AccordionGroup", "Card", "CardGroup", "CodeGroup", "Error", "Heading", "Icon", "Image", "Info", "Property",
       "Step", "Steps", "Success", "TabItem", "Tabs", "Tweet", "Video", "Vimeo", "Warning", "X", "YouTube"]);
@@ -158,11 +165,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const tanpaKode = isi.replace(/```[\s\S]*?```|`[^`\n]*`/g, (k) => k.replace(/[^\n]/g, " "));
       return [
         ...[...isi.matchAll(/https:\/\/[^\s"')]*\/panduan\/klip\/[^\s"')]+/g)].filter(([u]) => !ada.has(u)).map((m) => `${rel}:${baris(m.index)}: klip tidak ada di panduan/video/klip/*.json: ${m[0]}`),
+        ...[...isi.matchAll(/<Image (?:width=\{(\d+)\} )?src="([^"]+)"/g)].filter((m) => ada.has(m[2]) && +(m[1] ?? 0) !== (ada.get(m[2]) ?? 0))
+          .map((m) => `${rel}:${baris(m.index)}: <Image> klip ini harus ${ada.get(m[2]) ? `width={${ada.get(m[2])}}` : "tanpa width"} (bentuknya di klip/*.json): ${m[2]}`),
         ...[...tanpaKode.matchAll(/<\/?([A-Z][A-Za-z]*)/g)].filter((m) => !KOMPONEN.has(m[1])).map((m) => `${rel}:${baris(m.index)}: komponen <${m[1]}> tidak dikenal docs.page`),
       ];
     });
     if (salah.length) { console.error(salah.join("\n")); process.exit(1); }
-    console.log(`klip: ${ada.size} terdaftar, semua alamat klip di docs ada; semua komponen dikenal docs.page`);
+    console.log(`klip: ${ada.size} terdaftar, semua alamat klip di docs ada dengan width sesuai bentuknya; semua komponen dikenal docs.page`);
     process.exit(0);
   }
   if (!videos.length) { console.error("pakai: node alat/klip.mjs <video...> [--kering] [--tanpa-render] | --cek"); process.exit(2); }
@@ -187,9 +196,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     }
     if (kering) continue;
     fs.writeFileSync(path.join(DAFTAR, `${video}.json`), JSON.stringify({ bingkai: { bentuk: bk.bentuk, kotak: bk.kotak }, langkah: hasil }, null, 1) + "\n");
-    const ganti = new RegExp(`${KUNCI}${video}-(\\d+)-[0-9a-f]{10}\\.(?:webp|avif)`, "g");
+    const lebar = BENTUK[bk.bentuk].tampil, ganti = new RegExp(`<Image (?:width=\\{\\d+\\} )?src="${R2.replaceAll(".", "\\.")}${KUNCI}${video}-(\\d+)-[0-9a-f]{10}\\.(?:webp|avif)"`, "g");
     for (const f of mdx()) {
-      const lama = fs.readFileSync(f, "utf8"), baru = lama.replace(ganti, (all, n) => hasil.find((h) => h.n === +n)?.url.slice(R2.length) ?? all);
+      const lama = fs.readFileSync(f, "utf8");
+      const baru = lama.replace(ganti, (all, n) => { const h = hasil.find((h) => h.n === +n); return h ? `<Image ${lebar ? `width={${lebar}} ` : ""}src="${h.url}"` : all; });
       if (baru !== lama) fs.writeFileSync(f, baru);
     }
   }

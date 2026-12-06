@@ -79,10 +79,11 @@ Animasi di halaman panduan (docs.page) = klip dari video Remotion ini, bukan SVG
 video (tahap 1..n di `JUDUL`, namanya di `LANGKAH`, keduanya diekspor `Video.jsx`) jadi satu AVIF animasi 30 fps tanpa
 suara yang berulang mulus (ujungnya berbaur ke bingkai pertama). Judul, garis langkah, teks narasi, dan peredupan sorotan
 disembunyikan lewat `--props '{"klip":true}'` (`KLIP` di `src/ui/dasar.js`). Bingkai klip seragam: isi dan bayangannya
-utuh, tepi lega yang sama, bentuk tetap 3:2 (jendela, 1200x800) atau 1:1 (ponsel, 1000x1000). docs.page menampilkan
-gambar seukuran aslinya, jadi semua klip lebih lebar dari kolom dan tampil sama lebar. Bayangan perangkat satu gaya:
-bingkai jendela di semua video memakai string bayangan berlapis yang sama (salin ke video baru), ponsel di
-`src/ui/Ponsel.jsx`.
+utuh, tepi lega yang sama, bentuk tetap: jendela 3:2 (1200x800), ponsel 9:16 (800x1422, ditampilkan `<Image width={400}>`),
+ponsel yang diperbesar kamera 1:1 (1000x1000). docs.page menampilkan gambar seukuran aslinya, paling lebar selebar kolom;
+`klip.mjs` menulis `width` itu sendiri saat mengganti alamat, dan `--cek` menolak `width` yang tidak cocok dengan bentuknya.
+Bayangan perangkat satu gaya: bingkai jendela di semua video memakai string bayangan berlapis yang sama (salin ke video
+baru), ponsel di `src/ui/Ponsel.jsx`.
 
 - Layar dulu: jalankan perekam video itu (`node src/<video>/rekam-layar.mjs` atau perekam yang mencakupnya) dari build
   terbaru (`node tools/build-nikahkit.js`, `cd server/pages && node build.js`), supaya klipnya memakai tampilan terbaru.
