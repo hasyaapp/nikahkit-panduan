@@ -1,10 +1,13 @@
 {
- "panggung": [
-  464,
-  120,
-  992,
-  892
- ],
+ "bingkai": {
+  "bentuk": "ponsel",
+  "kotak": [
+   416,
+   20,
+   1088,
+   1088
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 23.9,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 157,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-1-ed39d94999.webp"
+   "kb": 278,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-1-349a16eb7e.avif"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 15,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 260,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-2-b44a94cad0.webp"
+   "kb": 175,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-2-5a9a70f81f.avif"
   },
   {
    "n": 3,
@@ -44,11 +47,11 @@
    ],
    "detik": 10.7,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 183,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-3-a55316570a.webp"
+   "kb": 133,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-3-047280ae17.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 29.2,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 463,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-4-0d06cb3ad9.webp"
+   "kb": 312,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-4-2c6ab112d7.avif"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 18,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 435,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-5-94304d4af9.webp"
+   "kb": 258,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-5-0bab301e94.avif"
   },
   {
    "n": 6,
@@ -90,11 +93,11 @@
    ],
    "detik": 14.9,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 440,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-6-7d7554768e.webp"
+   "kb": 256,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-6-d1d9e0ea45.avif"
   },
   {
    "n": 7,
@@ -105,11 +108,11 @@
    ],
    "detik": 16.4,
    "ukuran": [
-    846,
-    760
+    1000,
+    1000
    ],
-   "kb": 413,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-7-592ea287f3.webp"
+   "kb": 268,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-hari-h-7-aca3d3d2f6.avif"
   }
  ]
 }

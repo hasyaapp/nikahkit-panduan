@@ -8,7 +8,7 @@ export const Ponsel = ({ children }) => {
   return (
     <div style={{ position: "absolute", left: ponsel.x, top: ponsel.y, width: HP.w, height: HP.h, transform: `scale(${s})`, transformOrigin: "0 0" }}>
       <div style={{ position: "absolute", left: -BINGKAI.x + 4, top: -BINGKAI.y + 4, width: BINGKAI.w - 8, height: BINGKAI.h - 8, borderRadius: BINGKAI.r + BINGKAI.y,
-        boxShadow: "0 34px 70px rgba(43,26,7,.22), 0 10px 22px rgba(43,26,7,.14)" }} />
+        boxShadow: "0 2px 6px rgba(43,26,7,.12), 0 14px 32px rgba(43,26,7,.12), 0 40px 80px rgba(43,26,7,.14)" }} />
       <div style={{ position: "absolute", inset: -4, borderRadius: BINGKAI.r + 4, background: "#000" }} />
       <div style={{ position: "absolute", inset: 0, borderRadius: BINGKAI.r, overflow: "hidden", background: "#fff" }}>{children}</div>
       <Img src={staticFile("mockup/iphone.png")} style={{ position: "absolute", left: -BINGKAI.x, top: -BINGKAI.y, width: BINGKAI.w, height: BINGKAI.h, pointerEvents: "none", zIndex: 8 }} />

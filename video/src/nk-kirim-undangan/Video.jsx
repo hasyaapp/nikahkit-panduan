@@ -204,7 +204,7 @@ const TAP = [[TAB_TAP, kotak("beranda", "kirim")], [FAB_TAP, kotak("kirim-kosong
 
 const Hp = () => (
   <div style={{ position: "absolute", left: PX, top: PY, width: HP.w, height: HP.h, transform: `scale(${SP})`, transformOrigin: "0 0", borderRadius: SUDUT, overflow: "hidden",
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.2), 0 0 0 1px rgba(43,26,7,.12)" }}>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)" }}>
     <Kamera.Provider value={{ s: SP, lihat: [0, 0, HP.w, HP.h], ukuran: [HP.w, HP.h] }}>
       <LayarHpBerganti />
       {SOROT.map(([k, label, a, b, o], i) => <Sorot key={i} kotak={k} label={label} dari={fr(a)} sampai={fr(b)} {...o} />)}

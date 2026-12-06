@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  896
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 6.2,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 295,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-1-221f6140c5.webp"
+   "kb": 231,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-1-f4346bf268.avif"
   },
   {
    "n": 2,
@@ -28,11 +31,11 @@
    ],
    "detik": 5.7,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 128,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-2-4fd4b36a05.webp"
+   "kb": 98,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-2-be7b0357ee.avif"
   },
   {
    "n": 3,
@@ -42,11 +45,11 @@
    ],
    "detik": 6.6,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 238,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-3-9f7cb466d8.webp"
+   "kb": 131,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-3-5396a3e278.avif"
   },
   {
    "n": 4,
@@ -56,11 +59,11 @@
    ],
    "detik": 4.8,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 415,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-4-b8bf2ea8bc.webp"
+   "kb": 156,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-4-bb4937c16d.avif"
   },
   {
    "n": 5,
@@ -70,11 +73,11 @@
    ],
    "detik": 8.4,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 315,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-5-1f4b60640e.webp"
+   "kb": 176,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-5-7a5b79d3ab.avif"
   },
   {
    "n": 6,
@@ -84,11 +87,11 @@
    ],
    "detik": 5.7,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 167,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-6-04d10f30c6.webp"
+   "kb": 104,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-6-e27bed0844.avif"
   },
   {
    "n": 7,
@@ -98,11 +101,11 @@
    ],
    "detik": 4.8,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 309,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-7-c683369e7c.webp"
+   "kb": 80,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-7-b92a9bbd39.avif"
   },
   {
    "n": 8,
@@ -112,11 +115,11 @@
    ],
    "detik": 6,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 268,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-8-da6476a81b.webp"
+   "kb": 253,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-8-9f962d831b.avif"
   },
   {
    "n": 9,
@@ -126,11 +129,11 @@
    ],
    "detik": 5.6,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 114,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-9-2ac5ab8807.webp"
+   "kb": 88,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-9-66ea97606c.avif"
   },
   {
    "n": 10,
@@ -140,11 +143,11 @@
    ],
    "detik": 5.3,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 95,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-10-f1d3876ed9.webp"
+   "kb": 92,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-10-fd4e5de548.avif"
   },
   {
    "n": 11,
@@ -154,11 +157,11 @@
    ],
    "detik": 7,
    "ukuran": [
-    1000,
-    666
+    1200,
+    800
    ],
-   "kb": 94,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-11-60d53b4131.webp"
+   "kb": 117,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-alur-kerja-klien-11-42caf51c76.avif"
   }
  ]
 }

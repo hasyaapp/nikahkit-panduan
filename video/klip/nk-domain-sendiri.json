@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 12.1,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 313,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-1-e217c78dea.webp"
+   "kb": 146,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-1-2f78d8c637.avif"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 24.9,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 602,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-2-49107f45a6.webp"
+   "kb": 369,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-2-4c8a5bdad3.avif"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 20.3,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 480,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-3-252a1b4284.webp"
+   "kb": 308,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-3-9d24510535.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 18.7,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 535,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-4-997e0c580a.webp"
+   "kb": 271,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-4-48012d353b.avif"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 21.1,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 341,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-5-f2da2f7e07.webp"
+   "kb": 247,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-domain-sendiri-5-fdc7eec4d7.avif"
   }
  ]
 }

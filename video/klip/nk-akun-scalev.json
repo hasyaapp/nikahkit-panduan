@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 9.6,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 505,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-1-2eb0fcf2a4.webp"
+   "kb": 209,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-1-53302891b6.avif"
   },
   {
    "n": 2,
@@ -32,11 +35,11 @@
    ],
    "detik": 50,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1412,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-2-32017197b2.webp"
+   "kb": 774,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-2-9d755a8dc7.avif"
   },
   {
    "n": 3,
@@ -47,11 +50,11 @@
    ],
    "detik": 33.9,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1372,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-3-e07e195f2c.webp"
+   "kb": 869,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-3-2262089215.avif"
   },
   {
    "n": 4,
@@ -63,11 +66,11 @@
    ],
    "detik": 29.2,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1217,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-4-f7cee77afb.webp"
+   "kb": 629,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-4-3d697f5526.avif"
   },
   {
    "n": 5,
@@ -78,11 +81,11 @@
    ],
    "detik": 21.4,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 706,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-5-98f8aeac48.webp"
+   "kb": 423,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-akun-scalev-5-bc81552e98.avif"
   }
  ]
 }

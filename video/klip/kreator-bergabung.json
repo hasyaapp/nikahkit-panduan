@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 11.1,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 158,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-1-6b0661bfeb.webp"
+   "kb": 113,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-1-dc244e4263.avif"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 15.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 307,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-2-b8b5b96a83.webp"
+   "kb": 199,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-2-ef90b4fda1.avif"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 15.9,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 361,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-3-45e7e0df85.webp"
+   "kb": 219,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-3-17faa0fa57.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 9,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 167,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-4-84b2113197.webp"
+   "kb": 110,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-4-a010aec132.avif"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 11.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 350,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-5-130fbab1b3.webp"
+   "kb": 194,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-bergabung-5-31af3e10c0.avif"
   }
  ]
 }

@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 38.1,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 806,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-1-0704680c5a.webp"
+   "kb": 581,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-1-b7ea03c483.avif"
   },
   {
    "n": 2,
@@ -35,11 +38,11 @@
    ],
    "detik": 85.2,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1056,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-2-c1b5384ae1.webp"
+   "kb": 1348,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-2-84c4d71568.avif"
   },
   {
    "n": 3,
@@ -52,11 +55,11 @@
    ],
    "detik": 56.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1881,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-3-af1c4483cd.webp"
+   "kb": 931,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-3-467c1ada87.avif"
   },
   {
    "n": 4,
@@ -67,11 +70,11 @@
    ],
    "detik": 26.3,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 772,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-4-7c4ebf16f7.webp"
+   "kb": 521,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-4-7b69d1e23c.avif"
   },
   {
    "n": 5,
@@ -82,11 +85,11 @@
    ],
    "detik": 37.6,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1876,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-5-3435d5fef5.webp"
+   "kb": 946,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-5-d5d3aca7d3.avif"
   },
   {
    "n": 6,
@@ -97,11 +100,11 @@
    ],
    "detik": 30.4,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1592,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-6-0620d2760e.webp"
+   "kb": 632,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-6-19637adf6e.avif"
   },
   {
    "n": 7,
@@ -112,11 +115,11 @@
    ],
    "detik": 23.2,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1246,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-7-d23b45de45.webp"
+   "kb": 634,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-7-636aa6c9d0.avif"
   },
   {
    "n": 8,
@@ -126,11 +129,11 @@
    ],
    "detik": 29.9,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1382,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-8-4850e2e75c.webp"
+   "kb": 649,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-8-c01bbccc77.avif"
   },
   {
    "n": 9,
@@ -142,11 +145,11 @@
    ],
    "detik": 28.4,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1023,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-9-80cc0e3470.webp"
+   "kb": 500,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-produk-harga-9-fe9a504d6c.avif"
   }
  ]
 }

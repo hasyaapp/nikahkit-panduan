@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 6.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 295,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-1-ad250b7338.webp"
+   "kb": 247,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-1-674f7f2fe1.avif"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 14.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 735,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-2-3ea2cd7384.webp"
+   "kb": 427,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-2-1c59605532.avif"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 14.1,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 400,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-3-9372699bd7.webp"
+   "kb": 351,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-3-0bd460edbd.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 12.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 787,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-4-a814ea2e09.webp"
+   "kb": 824,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-4-f9d75a071f.avif"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 13,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 660,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-5-842ec89fe7.webp"
+   "kb": 402,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-5-a919dde6c3.avif"
   },
   {
    "n": 6,
@@ -91,11 +94,11 @@
    ],
    "detik": 25.7,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 689,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-6-cef067be76.webp"
+   "kb": 671,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-bagikan-undangan-6-6df173e6e6.avif"
   }
  ]
 }

@@ -1,14 +1,19 @@
 // Klip langkah panduan (docs.page) dari video Remotion. Tiap langkah video (tahap 1..n di JUDUL, namanya di LANGKAH) jadi
-// WebP animasi yang berulang, tanpa suara, tanpa judul, garis langkah, dan teks narasi (inputProps klip, KLIP di
-// src/ui/dasar.js), dipotong ke panggung: kotak semua isi selain latar, sama untuk semua langkah satu video. Bingkai yang
-// diredupkan sorotan (pojoknya bukan warna latar) tidak ikut menentukan kotak itu.
-// Hasil di out/klip/; tanpa --kering diunggah ke R2 brand-assets panduan/klip/<video>-<n>-<hash>.webp, dibaca balik lewat
+// AVIF animasi 30 fps yang berulang, tanpa suara, tanpa judul, garis langkah, teks narasi, dan peredupan sorotan (inputProps
+// klip, KLIP di src/ui/dasar.js). Bingkai klip sama untuk semua langkah satu video: kotak isi termasuk ekor bayangan yang samar
+// (bingkai yang pojoknya bukan warna latar, misalnya saat kamera memperbesar, tidak ikut), diberi tepi lega yang sama, lalu
+// dilebarkan ke bentuk tetap: 3:2 untuk jendela, 1:1 untuk ponsel. docs.page menampilkan gambar seukuran aslinya (paling lebar
+// selebar kolom), jadi semua klip lebih lebar dari kolom: tampil sama lebar dan tajam di layar retina. Ujung klip berbaur ke
+// bingkai pertamanya, jadi ulangannya tidak berkedip. AVIF (AV1 10-bit) karena WebP lossy merusak gradien bayangan dan WebP
+// lossless 6x lebih berat; AVIF animasi didukung Chrome, Edge, Firefox, dan Safari iOS/macOS 16.4.1+.
+// Hasil di out/klip/; tanpa --kering diunggah ke R2 brand-assets panduan/klip/<video>-<n>-<hash>.avif, dibaca balik lewat
 // assets.nikahin.workers.dev, dicatat di klip/<video>.json (satu berkas per video, aman dijalankan beberapa sekaligus), dan
 // alamat klip video itu di ../docs/**/*.mdx diganti ke hash terbaru. --cek: tiap alamat klip di mdx ada di klip/*.json, dan
 // tiap komponen MDX ada di daftar komponen docs.page (cek docs.page sendiri tidak menangkapnya; komponen lain, misalnya
 // <Note> atau <Tip>, tampil sebagai kotak merah "unknown component" di halaman yang tayang).
 //
-//   node alat/klip.mjs <video...> [--kering]      (dari panduan/video; video = nama folder di src/)
+//   node alat/klip.mjs <video...> [--kering] [--tanpa-render]   (dari panduan/video; video = nama folder di src/;
+//                                                                --tanpa-render memakai out/klip/<video>.mp4 yang ada)
 //   node panduan/video/alat/klip.mjs --cek          (npm run panduan)
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -24,7 +29,10 @@ const OUT = path.join(DIR, "out", "klip");
 const DAFTAR = path.join(DIR, "klip");
 export const R2 = "https://assets.nikahin.workers.dev/brand-assets/", KUNCI = "panduan/klip/";
 const LATAR = [0xfb, 0xf7, 0xf2]; // WARNA.latar
-const FPS = 30, FPS_KLIP = 15, MAKS_W = 1000, MAKS_H = 760, TEPI = 24, SAMPEL = 4;
+// AMBANG: rata-rata selisih dari latar per baris/kolom kanvas yang masih dihitung isi; TEPI: jarak isi ke tepi klip (px kanvas);
+// BAUR: lama ujung klip berbaur ke bingkai pertamanya (dtk).
+const FPS = 30, SAMPEL = 4, AMBANG = 0.1, TEPI = 40, BAUR = 0.5;
+const BENTUK = { jendela: { w: 1200, h: 800 }, ponsel: { w: 1000, h: 1000 } };
 
 // Langkah video dari JUDUL ([detik, tahap, judul]): langkah n mulai di judul pertama bertahap n, berakhir di judul pertama
 // bertahap lebih tinggi sesudahnya (atau akhir video). Tahap 0 (pembuka) dan n + 1 (penutup) bukan langkah.
@@ -56,38 +64,54 @@ function komposisi(video) {
   throw new Error(`${video}: komposisi lanskap tidak ditemukan di src/Root.jsx`);
 }
 
-// Kotak panggung [x, y, w, h] di kanvas 1920x1080: gabungan semua piksel bukan latar, disampel 2 bingkai per detik.
-function panggung(mp4) {
+// Bingkai klip satu video, dari bingkai yang disampel 2 per detik. Latar = warna pojok kiri atas yang paling sering (hasil
+// dekode, bukan WARNA.latar persis: H.264 menggesernya 1-2 nilai; latar di luar isi rata sempurna). Bingkai yang pojoknya
+// bukan latar atau tidak seragam tidak ikut: kamera memperbesar, atau pudar seluruh kanvas di ujung video. Selisih diukur dari
+// pojok bingkai itu sendiri (di beberapa adegan seluruh latar bergeser 1 nilai), dirata-rata per baris dan per kolom (nilai
+// terbesar dari semua bingkai): ekor bayangan cuma beda 1-2 nilai per piksel, ambang per piksel memotongnya.
+// kotak = [x, y, w, h] di kanvas 1920x1080, boleh lewat tepi kanvas (diisi lanjutan piksel tepi kanvas).
+function bingkai(mp4) {
   const W = 1920 / SAMPEL, H = 1080 / SAMPEL, n = W * H * 3;
   const raw = execFileSync("ffmpeg", ["-v", "error", "-i", mp4, "-vf", `fps=2,scale=${W}:${H}:flags=area`, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 30 });
-  const latar = (i) => Math.abs(raw[i] - LATAR[0]) <= 10 && Math.abs(raw[i + 1] - LATAR[1]) <= 10 && Math.abs(raw[i + 2] - LATAR[2]) <= 10;
-  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  const beda = (i, c) => Math.max(Math.abs(raw[i] - c[0]), Math.abs(raw[i + 1] - c[1]), Math.abs(raw[i + 2] - c[2]));
+  const hitung = new Map();
+  for (let f = 0; f + n <= raw.length; f += n) hitung.set(raw.readUIntBE(f, 3), (hitung.get(raw.readUIntBE(f, 3)) || 0) + 1);
+  const sering = [...hitung].sort((a, b) => b[1] - a[1])[0][0], latar = [sering >> 16, (sering >> 8) & 255, sering & 255];
+  if (latar.some((v, i) => Math.abs(v - LATAR[i]) > 10)) throw new Error(`${mp4}: pojok paling sering ${latar} bukan warna latar`);
+  const baris = new Float64Array(H), kolom = new Float64Array(W);
   for (let f = 0; f + n <= raw.length; f += n) {
-    if (!latar(f) || !latar(f + (W - 1) * 3) || !latar(f + (H - 1) * W * 3) || !latar(f + n - 3)) continue;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (latar(f + (y * W + x) * 3)) continue;
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-    }
+    const c = [raw[f], raw[f + 1], raw[f + 2]];
+    if (beda(f, latar) > 2 || [f + (W - 1) * 3, f + (H - 1) * W * 3, f + n - 3].some((i) => beda(i, c) > 1)) continue;
+    const b = new Float64Array(H), k = new Float64Array(W);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = beda(f + (y * W + x) * 3, c); b[y] += d / W; k[x] += d / H; }
+    for (let y = 0; y < H; y++) baris[y] = Math.max(baris[y], b[y]);
+    for (let x = 0; x < W; x++) kolom[x] = Math.max(kolom[x], k[x]);
   }
-  if (x1 < 0) throw new Error(mp4 + ": panggung tidak ditemukan");
-  const a = Math.max(0, x0 * SAMPEL - TEPI), b = Math.max(0, y0 * SAMPEL - TEPI);
-  const c = Math.min(1920, (x1 + 1) * SAMPEL + TEPI), d = Math.min(1080, (y1 + 1) * SAMPEL + TEPI);
-  const genap = (v) => v - (v % 2);
-  return [genap(a), genap(b), genap(c - a), genap(d - b)];
+  const y0 = baris.findIndex((v) => v > AMBANG), y1 = baris.findLastIndex((v) => v > AMBANG) + 1;
+  const x0 = kolom.findIndex((v) => v > AMBANG), x1 = kolom.findLastIndex((v) => v > AMBANG) + 1;
+  if (x0 < 0 || y0 < 0) throw new Error(mp4 + ": isi tidak ditemukan");
+  let w = (x1 - x0) * SAMPEL + 2 * TEPI, h = (y1 - y0) * SAMPEL + 2 * TEPI;
+  const bentuk = w / h > 1.2 ? "jendela" : "ponsel", r = BENTUK[bentuk].w / BENTUK[bentuk].h;
+  if (w / h > r) h = w / r; else w = h * r;
+  const genap = (v) => Math.round(v / 2) * 2, cx = ((x0 + x1) / 2) * SAMPEL, cy = ((y0 + y1) / 2) * SAMPEL;
+  return { bentuk, kotak: [genap(cx - w / 2), genap(cy - h / 2), genap(w), genap(h)] };
 }
 
-function webp(mp4, [x, y, w, h], { dari, sampai }) {
-  const k = Math.min(1, MAKS_W / w, MAKS_H / h), ow = Math.round((w * k) / 2) * 2, oh = Math.round((h * k) / 2) * 2, dur = sampai - dari;
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "klip-"));
+// Langkah [dari, sampai] jadi AVIF. Bagian kotak di luar kanvas diisi lanjutan piksel tepi kanvas (fillborders smear), bukan
+// warna tetap: konversi warna tiap jalur ffmpeg beda pembulatan 1 nilai, warna tetap meninggalkan garis samar di tepi kanvas.
+// Ujung klip berbaur ke bingkai pertama lalu menahannya sebentar, jadi ulangan kembali ke bingkai yang sama.
+function avif(mp4, { bentuk, kotak: [x, y, w, h] }, { dari, sampai }) {
+  const { w: ow, h: oh } = BENTUK[bentuk], M = Math.max(0, -x, -y, x + w - 1920, y + h - 1080), dur = sampai - dari, baur = Math.min(BAUR, dur / 4);
+  const isi = M ? `pad=${1920 + 2 * M}:${1080 + 2 * M}:${M}:${M},fillborders=left=${M}:right=${M}:top=${M}:bottom=${M}:mode=smear,` : "";
+  const siap = `format=gbrp,${isi}crop=${w}:${h}:${x + M}:${y + M},scale=${ow}:${oh}:flags=lanczos,fps=${FPS},settb=AVTB`;
+  const tmp = path.join(os.tmpdir(), `klip-${process.pid}-${crypto.randomUUID()}.avif`);
   try {
-    const warna = "0xfbf7f2";
-    execFileSync("ffmpeg", ["-v", "error", "-ss", dari.toFixed(3), "-t", dur.toFixed(3), "-i", mp4, "-vf",
-      `crop=${w}:${h}:${x}:${y},scale=${ow}:${oh}:flags=lanczos,fps=${FPS_KLIP},fade=t=in:st=0:d=0.3:color=${warna},fade=t=out:st=${(dur - 0.4).toFixed(3)}:d=0.4:color=${warna}`,
-      path.join(tmp, "%04d.png")]);
-    const frames = fs.readdirSync(tmp).sort().map((f) => path.join(tmp, f)), out = path.join(tmp, "klip.webp");
-    execFileSync("img2webp", ["-loop", "0", "-mixed", "-d", String(Math.round(1000 / FPS_KLIP)), "-lossy", "-q", "70", "-m", "4", ...frames, "-o", out], { stdio: "ignore" });
-    return { buf: fs.readFileSync(out), ukuran: [ow, oh] };
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+    execFileSync("ffmpeg", ["-v", "error", "-ss", dari.toFixed(3), "-t", dur.toFixed(3), "-i", mp4, "-ss", dari.toFixed(3), "-t", "0.2", "-i", mp4, "-filter_complex",
+      `[0:v]${siap},setpts=PTS-STARTPTS[a];[1:v]${siap},trim=end_frame=1,loop=loop=${Math.round((baur + 0.2) * FPS)}:size=1,setpts=N/${FPS}/TB[b];` +
+      `[a][b]xfade=transition=fade:duration=${baur.toFixed(3)}:offset=${(dur - baur).toFixed(3)},format=yuv420p10le`,
+      "-c:v", "libsvtav1", "-preset", "6", "-crf", "34", "-svtav1-params", "tune=0", "-f", "avif", "-loop", "0", tmp], { env: { ...process.env, SVT_LOG: "1" } });
+    return { buf: fs.readFileSync(tmp), ukuran: [ow, oh] };
+  } finally { fs.rmSync(tmp, { force: true }); }
 }
 
 let cf;
@@ -98,10 +122,10 @@ async function unggah(kunci, buf) {
     if (!cf.acc || !cf.tok) throw new Error("Account ID / API token tidak ditemukan di KONFIGURASI-CLOUDFLARE.md");
   }
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cf.acc}/r2/buckets/brand-assets/objects/${kunci}`,
-    { method: "PUT", headers: { Authorization: "Bearer " + cf.tok, "content-type": "image/webp" }, body: buf });
+    { method: "PUT", headers: { Authorization: "Bearer " + cf.tok, "content-type": "image/avif" }, body: buf });
   if (!r.ok) throw new Error(`R2 ${kunci}: HTTP ${r.status}`);
   const live = await fetch(R2 + kunci), got = Buffer.from(await live.arrayBuffer());
-  if (live.status !== 200 || live.headers.get("content-type") !== "image/webp" || !got.equals(buf)) throw new Error(`${R2 + kunci} menjawab ${live.status} (${got.length} byte)`);
+  if (live.status !== 200 || live.headers.get("content-type") !== "image/avif" || !got.equals(buf)) throw new Error(`${R2 + kunci} menjawab ${live.status} (${got.length} byte)`);
 }
 
 // Paling banyak 2 render sekaligus di mesin ini (beberapa agen bisa menjalankan alat ini bersamaan): slot = berkas kunci
@@ -123,6 +147,7 @@ function mdx(dir = path.join(PANDUAN, "docs")) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), kering = args.includes("--kering"), videos = args.filter((a) => !a.startsWith("--"));
+  const tanpaRender = args.includes("--tanpa-render");
   if (args.includes("--cek")) {
     const ada = new Set(fs.readdirSync(DAFTAR).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(fs.readFileSync(path.join(DAFTAR, f), "utf8")).langkah.map((l) => l.url)));
     // Komponen bawaan docs.page (use.docs.page, Components); komponen di luar daftar ini gagal dirender.
@@ -140,26 +165,29 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log(`klip: ${ada.size} terdaftar, semua alamat klip di docs ada; semua komponen dikenal docs.page`);
     process.exit(0);
   }
-  if (!videos.length) { console.error("pakai: node alat/klip.mjs <video...> [--kering] | --cek"); process.exit(2); }
+  if (!videos.length) { console.error("pakai: node alat/klip.mjs <video...> [--kering] [--tanpa-render] | --cek"); process.exit(2); }
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(DAFTAR, { recursive: true });
   for (const video of videos) {
     const id = komposisi(video), langkahnya = await langkah(video), mp4 = path.join(OUT, `${video}.mp4`);
-    const lepas = await slot();
-    try {
-      execFileSync("npx", ["remotion", "render", "src/index.jsx", id, mp4, "--props", JSON.stringify({ klip: true }), "--muted", "--crf=12", "--concurrency=4", "--log=warn"], { cwd: DIR, stdio: "inherit" });
-    } finally { lepas(); }
-    const kotak = panggung(mp4), hasil = [];
+    if (!tanpaRender || !fs.existsSync(mp4)) {
+      const lepas = await slot();
+      try {
+        execFileSync("npx", ["remotion", "render", "src/index.jsx", id, mp4, "--props", JSON.stringify({ klip: true }), "--muted", "--crf=12", "--concurrency=4", "--log=warn"], { cwd: DIR, stdio: "inherit" });
+      } finally { lepas(); }
+    }
+    const bk = bingkai(mp4), hasil = [];
+    console.log(`${video}: bingkai ${bk.bentuk} ${bk.kotak.join(",")} (x,y,w,h kanvas)`);
     for (const s of langkahnya) {
-      const { buf, ukuran } = webp(mp4, kotak, s), nama = `${video}-${s.n}-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 10)}.webp`;
+      const { buf, ukuran } = avif(mp4, bk, s), nama = `${video}-${s.n}-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 10)}.avif`;
       fs.writeFileSync(path.join(OUT, nama), buf);
       if (!kering) await unggah(KUNCI + nama, buf);
       hasil.push({ n: s.n, nama: s.nama, judul: s.judul, detik: +(s.sampai - s.dari).toFixed(1), ukuran, kb: Math.ceil(buf.length / 1024), url: R2 + KUNCI + nama });
       console.log(`${video} ${s.n} ${s.nama}: ${ukuran.join("x")}, ${(s.sampai - s.dari).toFixed(1)} dtk, ${Math.ceil(buf.length / 1024)} KB${kering ? " (out/klip/" + nama + ")" : ""}`);
     }
     if (kering) continue;
-    fs.writeFileSync(path.join(DAFTAR, `${video}.json`), JSON.stringify({ panggung: kotak, langkah: hasil }, null, 1) + "\n");
-    const ganti = new RegExp(`${KUNCI}${video}-(\\d+)-[0-9a-f]{10}\\.webp`, "g");
+    fs.writeFileSync(path.join(DAFTAR, `${video}.json`), JSON.stringify({ bingkai: { bentuk: bk.bentuk, kotak: bk.kotak }, langkah: hasil }, null, 1) + "\n");
+    const ganti = new RegExp(`${KUNCI}${video}-(\\d+)-[0-9a-f]{10}\\.(?:webp|avif)`, "g");
     for (const f of mdx()) {
       const lama = fs.readFileSync(f, "utf8"), baru = lama.replace(ganti, (all, n) => hasil.find((h) => h.n === +n)?.url.slice(R2.length) ?? all);
       if (baru !== lama) fs.writeFileSync(f, baru);

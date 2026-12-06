@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 15.7,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 521,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-1-c7ae6a2be8.webp"
+   "kb": 316,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-1-8fe12ba2cf.avif"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 6.2,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 559,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-2-eed3395902.webp"
+   "kb": 293,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-2-10e08dc37d.avif"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 18.3,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 630,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-3-080268b499.webp"
+   "kb": 464,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-3-a3a03f4f55.avif"
   },
   {
    "n": 4,
@@ -63,11 +66,11 @@
    ],
    "detik": 47.8,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1818,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-4-ff4f4c2c6d.webp"
+   "kb": 1021,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-4-3975818d00.avif"
   },
   {
    "n": 5,
@@ -77,11 +80,11 @@
    ],
    "detik": 5.3,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 287,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-5-949a10bf44.webp"
+   "kb": 166,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-musik-5-9ddc7cbb50.avif"
   }
  ]
 }

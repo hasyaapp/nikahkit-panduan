@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 14.2,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 295,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-1-f6c4dc5d7b.webp"
+   "kb": 262,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-1-eb480b19df.avif"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 4.8,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 166,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-2-c40b262b0b.webp"
+   "kb": 109,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-2-ba6dfca64f.avif"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 20.9,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 505,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-3-c8392bd667.webp"
+   "kb": 281,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-3-f156fe03c2.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 16.1,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 715,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-4-8f463b4abe.webp"
+   "kb": 326,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-4-d5f0314b4a.avif"
   },
   {
    "n": 5,
@@ -76,11 +79,11 @@
    ],
    "detik": 18.2,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 289,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-5-17fa329fc6.webp"
+   "kb": 262,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-terima-undangan-5-ff80e1eb09.avif"
   }
  ]
 }

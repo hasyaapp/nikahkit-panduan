@@ -95,7 +95,7 @@ export function videoDiam({ aset, layar, langkah, adegan, url = "tokomu.myscalev
       <TataLetak.Provider value={L}>
         <AbsoluteFill style={{ background: WARNA.latar, fontFamily: HURUF }}>
           <div style={{ position: "absolute", left: X0, top: Y0, width: JW, height: JH, transform: `scale(${S})`, transformOrigin: "0 0", overflow: "hidden",
-            borderRadius: hp ? 56 : 12, background: "#fff", opacity: awal, boxShadow: "0 30px 70px rgba(43,26,7,.18), 0 0 0 1px rgba(43,26,7,.12)" }}>
+            borderRadius: hp ? 56 : 12, background: "#fff", opacity: awal, boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)" }}>
             <Kamera.Provider value={{ s: S, lihat: [0, 0, JW, JH], ukuran: [JW, JH] }}>
               <LayarBerganti />
               {A.flatMap((a, i) => a.sorot.map((o, j) => <Sorot key={`${i}-${j}`} kotak={o.kotak} label={o.label} dari={fr(o.dari)} sampai={fr(o.sampai)} radius={10} {...o.gaya} />))}

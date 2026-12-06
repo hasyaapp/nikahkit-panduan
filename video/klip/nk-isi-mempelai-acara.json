@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 12.1,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 329,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-1-54f28c1c3c.webp"
+   "kb": 320,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-1-cf8b76432b.avif"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 32.2,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 992,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-2-67a2031900.webp"
+   "kb": 642,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-2-f9708618fe.avif"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 57.8,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1654,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-3-c7140b0ec0.webp"
+   "kb": 1021,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-3-d7c157512c.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 13,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 533,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-4-202a254876.webp"
+   "kb": 328,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-4-5110c0516e.avif"
   },
   {
    "n": 5,
@@ -74,11 +77,11 @@
    ],
    "detik": 16.4,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 575,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-5-7a2cfa0786.webp"
+   "kb": 319,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-isi-mempelai-acara-5-3e21eee50b.avif"
   }
  ]
 }

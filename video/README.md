@@ -76,13 +76,17 @@ masuk git; narasi jangan dihapus). Semua perintah dijalankan di `panduan/video`.
 ## Klip langkah panduan
 
 Animasi di halaman panduan (docs.page) = klip dari video Remotion ini, bukan SVG lagi (keputusan 6 Des). Tiap langkah
-video (tahap 1..n di `JUDUL`, namanya di `LANGKAH`, keduanya diekspor `Video.jsx`) jadi satu WebP animasi tanpa suara yang
-berulang, kira-kira 1000 px, dipotong ke panggung (judul, garis langkah, dan teks narasi disembunyikan lewat
-`--props '{"klip":true}'`, `KLIP` di `src/ui/dasar.js`).
+video (tahap 1..n di `JUDUL`, namanya di `LANGKAH`, keduanya diekspor `Video.jsx`) jadi satu AVIF animasi 30 fps tanpa
+suara yang berulang mulus (ujungnya berbaur ke bingkai pertama). Judul, garis langkah, teks narasi, dan peredupan sorotan
+disembunyikan lewat `--props '{"klip":true}'` (`KLIP` di `src/ui/dasar.js`). Bingkai klip seragam: isi dan bayangannya
+utuh, tepi lega yang sama, bentuk tetap 3:2 (jendela, 1200x800) atau 1:1 (ponsel, 1000x1000). docs.page menampilkan
+gambar seukuran aslinya, jadi semua klip lebih lebar dari kolom dan tampil sama lebar. Bayangan perangkat satu gaya:
+bingkai jendela di semua video memakai string bayangan berlapis yang sama (salin ke video baru), ponsel di
+`src/ui/Ponsel.jsx`.
 
 - Layar dulu: jalankan perekam video itu (`node src/<video>/rekam-layar.mjs` atau perekam yang mencakupnya) dari build
   terbaru (`node tools/build-nikahkit.js`, `cd server/pages && node build.js`), supaya klipnya memakai tampilan terbaru.
-- `node alat/klip.mjs <video...>`: render, potong, unggah ke R2 `brand-assets/panduan/klip/<video>-<n>-<hash>.webp`
+- `node alat/klip.mjs <video...>`: render, potong, unggah ke R2 `brand-assets/panduan/klip/<video>-<n>-<hash>.avif`
   (dibaca balik lewat `assets.nikahin.workers.dev`), catat di `klip/<video>.json` (nama langkah, judul, durasi, ukuran,
   alamat), dan ganti alamat klip video itu di `../docs/**/*.mdx` ke hash terbaru. `--kering`: hanya ke `out/klip/`.
   Paling banyak 2 render sekaligus di mesin ini.

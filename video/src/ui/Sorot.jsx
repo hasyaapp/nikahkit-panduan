@@ -2,7 +2,7 @@
 // coklat dengan panah. Ukuran garis, huruf, dan jarak tetap di kanvas walau kamera memperbesar; label dijaga tetap di
 // bagian layar yang tampak. Muncul sekali di bingkai `dari` (tanpa denyut berulang), hilang di `sampai`.
 import { useCurrentFrame } from "remotion";
-import { antara, HP, HURUF, lepas, WARNA } from "./dasar";
+import { antara, HP, HURUF, KLIP, lepas, WARNA } from "./dasar";
 import { useKamera } from "./kamera";
 
 let ctx;
@@ -41,7 +41,7 @@ export const Sorot = ({ kotak, label, dari, sampai, sisi, pad = 9, radius = 14, 
   }
   return (
     <div style={{ position: "absolute", inset: 0, zIndex: 6, pointerEvents: "none", opacity: a }}>
-      <div style={{ position: "absolute", ...box, borderRadius: radius, boxShadow: redup ? "0 0 0 4000px rgba(43,26,7,.46)" : "none" }} />
+      <div style={{ position: "absolute", ...box, borderRadius: radius, boxShadow: redup && !KLIP ? "0 0 0 4000px rgba(43,26,7,.46)" : "none" }} />
       <div style={{ position: "absolute", ...box, borderRadius: radius, border: `${3 * u}px solid ${WARNA.oranye}`, transform: `scale(${1.06 - 0.06 * masuk})` }} />
       <div style={{ position: "absolute", left: box.left - 9 * u * masuk, top: box.top - 9 * u * masuk, width: box.width + 18 * u * masuk, height: box.height + 18 * u * masuk,
         borderRadius: radius + 9 * u * masuk, border: `${2 * u}px solid ${WARNA.oranye}`, opacity: 0.55 * (1 - masuk) }} />

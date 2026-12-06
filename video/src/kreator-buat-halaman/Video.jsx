@@ -54,7 +54,7 @@ const [JW, JH] = layar.jendela, BILAH = layar.bilah;
 const S = (L.panggung.y1 - L.panggung.y0) / JH, LX = L.pusat.x - (JW * S) / 2, LY = L.panggung.y0;
 const Bingkai = ({ children }) => (
   <div style={{ position: "absolute", left: LX, top: LY, width: JW, height: JH, transform: `scale(${S})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 12,
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.16), 0 0 0 1px rgba(43,26,7,.12)" }}>{children}</div>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)" }}>{children}</div>
 );
 
 // ---- Klik ----

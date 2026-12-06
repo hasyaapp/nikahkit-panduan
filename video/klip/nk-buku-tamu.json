@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1352,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 2,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 183,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-1-7d223ce584.webp"
+   "kb": 55,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-1-3b26d8c81b.avif"
   },
   {
    "n": 2,
@@ -28,11 +31,11 @@
    ],
    "detik": 5.4,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 353,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-2-800ff1e037.webp"
+   "kb": 181,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-2-6a857cc971.avif"
   },
   {
    "n": 3,
@@ -42,11 +45,11 @@
    ],
    "detik": 2.6,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 238,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-3-929479dbe9.webp"
+   "kb": 64,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-3-2a6e8b49b2.avif"
   },
   {
    "n": 4,
@@ -57,11 +60,11 @@
    ],
    "detik": 8.4,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 750,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-4-5caa90b87a.webp"
+   "kb": 252,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-4-7df74d41ce.avif"
   },
   {
    "n": 5,
@@ -71,11 +74,11 @@
    ],
    "detik": 4.4,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 419,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-5-c3ebbfa70d.webp"
+   "kb": 138,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-5-8a058b459e.avif"
   },
   {
    "n": 6,
@@ -85,11 +88,11 @@
    ],
    "detik": 3.2,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 297,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-6-9bdaeedebe.webp"
+   "kb": 97,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-6-a2301b4635.avif"
   },
   {
    "n": 7,
@@ -99,11 +102,11 @@
    ],
    "detik": 2.4,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 275,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-7-a2c3f38c53.webp"
+   "kb": 106,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-buku-tamu-7-520b0e1772.avif"
   }
  ]
 }

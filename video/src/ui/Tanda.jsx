@@ -1,8 +1,9 @@
 // Sorotan untuk layar yang digambar sendiri (WhatsApp iOS): membungkus elemennya langsung, jadi tidak perlu koordinat.
 // Gaya sama dengan Sorot (bingkai oranye berjarak lega, label coklat, ukuran tetap di kanvas, tanpa denyut). Sekeliling
-// diredupkan lewat bayangan raksasa; leluhurnya tidak boleh punya transform/opacity/z-index (konteks tumpuk).
+// diredupkan lewat bayangan raksasa; leluhurnya tidak boleh punya transform/opacity/z-index (konteks tumpuk). Di klip panduan
+// tanpa peredupan: bayangan raksasa ikut menggelapkan latar dan tepi kartu klip, jadi cukup bingkai oranye dan label.
 import { useCurrentFrame } from "remotion";
-import { antara, HURUF, lepas, WARNA } from "./dasar";
+import { antara, HURUF, KLIP, lepas, WARNA } from "./dasar";
 import { useKamera } from "./kamera";
 import { Ketuk } from "./Ketuk";
 import { LABEL } from "./Sorot";
@@ -18,7 +19,7 @@ export const Tanda = ({ dari, sampai, label, di = "atas", rata = "tengah", ketuk
     <span style={{ position: "relative", display: block ? "block" : "inline-block", zIndex: a ? 6 : undefined }}>
       {a ? (
         <span style={{ position: "absolute", inset: -pad, borderRadius: radius, pointerEvents: "none", opacity: a,
-          boxShadow: `0 0 0 2000px rgba(43,26,7,.46), inset 0 0 0 ${3 * u}px ${WARNA.oranye}`, transform: `scale(${1.06 - 0.06 * masuk})` }} />
+          boxShadow: `${KLIP ? "" : "0 0 0 2000px rgba(43,26,7,.46), "}inset 0 0 0 ${3 * u}px ${WARNA.oranye}`, transform: `scale(${1.06 - 0.06 * masuk})` }} />
       ) : null}
       {children}
       {label && a ? (

@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1348,
-  896
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -17,11 +20,11 @@
    ],
    "detik": 23.5,
    "ukuran": [
-    1000,
-    664
+    1200,
+    800
    ],
-   "kb": 505,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-1-7de36d55e7.webp"
+   "kb": 489,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-1-4758305c02.avif"
   },
   {
    "n": 2,
@@ -32,11 +35,11 @@
    ],
    "detik": 10.2,
    "ukuran": [
-    1000,
-    664
+    1200,
+    800
    ],
-   "kb": 458,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-2-ff35426532.webp"
+   "kb": 203,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-2-20496c35c7.avif"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 7.8,
    "ukuran": [
-    1000,
-    664
+    1200,
+    800
    ],
-   "kb": 314,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-3-f5bcf8444f.webp"
+   "kb": 130,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-3-85b87f648e.avif"
   },
   {
    "n": 4,
@@ -61,11 +64,11 @@
    ],
    "detik": 21.6,
    "ukuran": [
-    1000,
-    664
+    1200,
+    800
    ],
-   "kb": 801,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-4-7fb3594465.webp"
+   "kb": 444,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-4-142fa108e8.avif"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 7.2,
    "ukuran": [
-    1000,
-    664
+    1200,
+    800
    ],
-   "kb": 415,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-5-1d0aceec05.webp"
+   "kb": 211,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-5-ffbf4ee757.avif"
   },
   {
    "n": 6,
@@ -92,11 +95,11 @@
    ],
    "detik": 31.3,
    "ukuran": [
-    1000,
-    664
+    1200,
+    800
    ],
-   "kb": 764,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-6-ba934b006a.webp"
+   "kb": 538,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-landing-page-6-42c39cdf4e.avif"
   }
  ]
 }

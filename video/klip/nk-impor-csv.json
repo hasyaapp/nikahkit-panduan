@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1352,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 4.2,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 362,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-1-e4b6e3a7f4.webp"
+   "kb": 116,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-1-2e66dc388f.avif"
   },
   {
    "n": 2,
@@ -28,11 +31,11 @@
    ],
    "detik": 2.8,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 289,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-2-1e29aa014a.webp"
+   "kb": 84,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-2-6c24cd75fb.avif"
   },
   {
    "n": 3,
@@ -42,11 +45,11 @@
    ],
    "detik": 4,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 374,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-3-d4dbd6d48a.webp"
+   "kb": 142,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-3-10261ae8cc.avif"
   },
   {
    "n": 4,
@@ -56,11 +59,11 @@
    ],
    "detik": 2.4,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 299,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-4-ded0cc9f48.webp"
+   "kb": 80,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-4-40fde101c0.avif"
   },
   {
    "n": 5,
@@ -70,11 +73,11 @@
    ],
    "detik": 4.8,
    "ukuran": [
-    1000,
-    656
+    1200,
+    800
    ],
-   "kb": 379,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-5-21a5fb558f.webp"
+   "kb": 170,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-impor-csv-5-a9f2858d38.avif"
   }
  ]
 }

@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 19,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 503,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-1-d8507b5cd9.webp"
+   "kb": 535,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-1-163d1db2f0.avif"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 9.1,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 436,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-2-2a71a3a5c6.webp"
+   "kb": 296,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-2-dfd61d280e.avif"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 30.5,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1159,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-3-3c5110897f.webp"
+   "kb": 843,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-3-cbbf2657d7.avif"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 22.2,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 824,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-4-386f8348e3.webp"
+   "kb": 677,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-simpan-terbitkan-4-755a8acaf8.avif"
   }
  ]
 }

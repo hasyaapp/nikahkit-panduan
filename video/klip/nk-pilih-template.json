@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 3.7,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 202,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-1-57e06e8255.webp"
+   "kb": 66,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-1-1e489bbdac.avif"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 26.9,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 804,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-2-60846c2872.webp"
+   "kb": 491,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-2-d7837ee1d0.avif"
   },
   {
    "n": 3,
@@ -48,11 +51,11 @@
    ],
    "detik": 38.1,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1045,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-3-5ec1ff99a8.webp"
+   "kb": 744,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-3-3c4db310dd.avif"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 11.8,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 491,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-4-32315ebcbe.webp"
+   "kb": 307,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-4-fb08e3f0da.avif"
   },
   {
    "n": 5,
@@ -77,11 +80,11 @@
    ],
    "detik": 12.1,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 425,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-5-5a4ddceb4b.webp"
+   "kb": 216,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pilih-template-5-f228404fa1.avif"
   }
  ]
 }

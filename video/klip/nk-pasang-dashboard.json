@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 15.7,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 216,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-1-f08c70c60a.webp"
+   "kb": 228,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-1-1818254ee8.avif"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 16.8,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 643,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-2-8b32c5c99d.webp"
+   "kb": 366,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-2-c1c822e325.avif"
   },
   {
    "n": 3,
@@ -46,11 +49,11 @@
    ],
    "detik": 21.6,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 720,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-3-c2debcc4de.webp"
+   "kb": 373,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-3-26909bc0e0.avif"
   },
   {
    "n": 4,
@@ -60,11 +63,11 @@
    ],
    "detik": 8.2,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 314,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-4-446785db1d.webp"
+   "kb": 150,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-4-221d02b314.avif"
   },
   {
    "n": 5,
@@ -75,11 +78,11 @@
    ],
    "detik": 19.6,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 800,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-5-49083cf5d0.webp"
+   "kb": 526,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pasang-dashboard-5-83736a1c5c.avif"
   }
  ]
 }

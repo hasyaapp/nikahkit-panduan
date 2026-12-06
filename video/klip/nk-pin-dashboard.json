@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1344,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -15,11 +18,11 @@
    ],
    "detik": 10,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 634,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-1-098b998d91.webp"
+   "kb": 332,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-1-c35c9d1cf8.avif"
   },
   {
    "n": 2,
@@ -30,11 +33,11 @@
    ],
    "detik": 10.7,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 512,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-2-3073bc581b.webp"
+   "kb": 381,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-2-1f6160c4c2.avif"
   },
   {
    "n": 3,
@@ -45,11 +48,11 @@
    ],
    "detik": 10.3,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 492,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-3-d3e90f9ea9.webp"
+   "kb": 226,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-3-7f762e96df.avif"
   },
   {
    "n": 4,
@@ -62,11 +65,11 @@
    ],
    "detik": 30.8,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 1221,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-4-06b23b33f9.webp"
+   "kb": 838,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-4-fb81f8ba4e.avif"
   },
   {
    "n": 5,
@@ -78,11 +81,11 @@
    ],
    "detik": 20.4,
    "ukuran": [
-    1000,
-    660
+    1200,
+    800
    ],
-   "kb": 740,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-5-48257edd11.webp"
+   "kb": 542,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/nk-pin-dashboard-5-56e2dec0a2.avif"
   }
  ]
 }

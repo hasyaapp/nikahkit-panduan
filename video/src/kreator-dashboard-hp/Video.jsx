@@ -212,7 +212,7 @@ const SOROT_LAPTOP = [
 
 const Hp = () => (
   <div style={{ position: "absolute", left: PX, top: PY, width: HP.w, height: HP.h, transform: `scale(${SP})`, transformOrigin: "0 0", borderRadius: SUDUT, overflow: "hidden",
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.2), 0 0 0 1px rgba(43,26,7,.12)" }}>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)" }}>
     <Kamera.Provider value={{ s: SP, lihat: [0, 0, HP.w, HP.h], ukuran: [HP.w, HP.h] }}>
       <LayarHpBerganti />
       {SOROT_HP.map(([k, label, a, b, o], i) => <Sorot key={i} kotak={k} label={label} dari={fr(a)} sampai={fr(b)} {...o} />)}
@@ -222,7 +222,7 @@ const Hp = () => (
 );
 const Laptop_ = () => (
   <div style={{ position: "absolute", left: LX, top: PY, width: JW, height: JH, transform: `scale(${SL})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 12,
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.16), 0 0 0 1px rgba(43,26,7,.12)" }}>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)" }}>
     <Kamera.Provider value={{ s: SL, lihat: [0, 0, JW, JH], ukuran: [JW, JH] }}>
       <div style={{ position: "absolute", left: 0, top: BILAH, width: JW, height: JH - BILAH, overflow: "hidden" }}>
         <Img src={staticFile(`${ASET}/layar/laptop.png`)} style={{ position: "absolute", left: 0, top: 0, width: JW, height: VIEW }} />

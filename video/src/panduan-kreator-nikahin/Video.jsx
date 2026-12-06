@@ -85,11 +85,11 @@ const [HW, HH] = lTB.hp, HB = 56, HS = (L.panggung.y1 - L.panggung.y0) / (HH + H
 const URL_HP = { TB: "nikahin.id/rani-dimas", SR: "nikahin.id/dashboard" };
 const Bingkai = ({ children, o }) => (
   <div style={{ position: "absolute", left: LX, top: LY, width: JW, height: JH, transform: `scale(${S})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 12,
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.16), 0 0 0 1px rgba(43,26,7,.12)", opacity: o }}>{children}</div>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)", opacity: o }}>{children}</div>
 );
 const Ponsel = ({ children, o, url }) => (
   <div style={{ position: "absolute", left: HX, top: LY, width: HW, height: HH + HB, transform: `scale(${HS})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 28,
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.2), 0 0 0 1px rgba(43,26,7,.12)", opacity: o }}>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)", opacity: o }}>
     <div style={{ position: "absolute", left: 0, top: 0, width: HW, height: HB, background: "#fff", borderBottom: "1px solid #e3e3e3", display: "flex", alignItems: "center", gap: 10, padding: "0 12px" }}>
       <div style={{ flex: 1, height: 38, borderRadius: 19, background: "#f1f3f4", display: "flex", alignItems: "center", gap: 8, padding: "0 14px", font: `400 15px ${IOS}`, color: "#1f1f1f" }}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#444746" strokeWidth="2.2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>{url}

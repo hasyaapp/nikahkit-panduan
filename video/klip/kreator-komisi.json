@@ -1,10 +1,13 @@
 {
- "panggung": [
-  284,
-  124,
-  1348,
-  888
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   238,
+   84,
+   1446,
+   964
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -16,11 +19,11 @@
    ],
    "detik": 25.6,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 689,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-1-b0e47142f4.webp"
+   "kb": 587,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-1-e506b2d1d6.avif"
   },
   {
    "n": 2,
@@ -31,11 +34,11 @@
    ],
    "detik": 10,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 769,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-2-e2ad0bf8d4.webp"
+   "kb": 386,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-2-4730cbc5ca.avif"
   },
   {
    "n": 3,
@@ -48,11 +51,11 @@
    ],
    "detik": 48.7,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1348,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-3-b1c8696f04.webp"
+   "kb": 950,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-3-692f778879.avif"
   },
   {
    "n": 4,
@@ -64,11 +67,11 @@
    ],
    "detik": 18.6,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 1000,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-4-bf99aa5576.webp"
+   "kb": 586,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-4-698599c50a.avif"
   },
   {
    "n": 5,
@@ -78,11 +81,11 @@
    ],
    "detik": 6.5,
    "ukuran": [
-    1000,
-    658
+    1200,
+    800
    ],
-   "kb": 125,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-5-41cccb75b3.webp"
+   "kb": 135,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-komisi-5-d8d48e25bd.avif"
   }
  ]
 }

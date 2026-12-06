@@ -85,11 +85,11 @@ const S = (L.panggung.y1 - L.panggung.y0) / JH, LX = L.pusat.x - (JW * S) / 2, L
 const SP = (L.panggung.y1 - L.panggung.y0) / HP.h, PX = L.pusat.x - (HP.w * SP) / 2, SUDUT = 56;
 const Bingkai = ({ children, o }) => (
   <div style={{ position: "absolute", left: LX, top: LY, width: JW, height: JH, transform: `scale(${S})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 12,
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.16), 0 0 0 1px rgba(43,26,7,.12)", opacity: o }}>{children}</div>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)", opacity: o }}>{children}</div>
 );
 const Ponsel = ({ children, o }) => (
   <div style={{ position: "absolute", left: PX, top: LY, width: HP.w, height: HP.h, transform: `scale(${SP})`, transformOrigin: "0 0", borderRadius: SUDUT, overflow: "hidden",
-    background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.2), 0 0 0 1px rgba(43,26,7,.12)", opacity: o }}>{children}</div>
+    background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)", opacity: o }}>{children}</div>
 );
 
 // ---- Klik (detik) ----

@@ -1,10 +1,13 @@
 {
- "panggung": [
-  288,
-  124,
-  1536,
-  892
- ],
+ "bingkai": {
+  "bentuk": "jendela",
+  "kotak": [
+   244,
+   30,
+   1608,
+   1072
+  ]
+ },
  "langkah": [
   {
    "n": 1,
@@ -14,11 +17,11 @@
    ],
    "detik": 6.7,
    "ukuran": [
-    1000,
-    580
+    1200,
+    800
    ],
-   "kb": 300,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-1-631bf8d0ca.webp"
+   "kb": 257,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-1-ce34e5528f.avif"
   },
   {
    "n": 2,
@@ -29,11 +32,11 @@
    ],
    "detik": 10.4,
    "ukuran": [
-    1000,
-    580
+    1200,
+    800
    ],
-   "kb": 575,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-2-71d323d537.webp"
+   "kb": 291,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-2-1f2b57fc07.avif"
   },
   {
    "n": 3,
@@ -47,11 +50,11 @@
    ],
    "detik": 30.3,
    "ukuran": [
-    1000,
-    580
+    1200,
+    800
    ],
-   "kb": 1101,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-3-28a25fe548.webp"
+   "kb": 657,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-3-4e90b96409.avif"
   },
   {
    "n": 4,
@@ -63,11 +66,11 @@
    ],
    "detik": 21.8,
    "ukuran": [
-    1000,
-    580
+    1200,
+    800
    ],
-   "kb": 734,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-4-491fc87d4c.webp"
+   "kb": 606,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-4-b8d9dfa7e4.avif"
   },
   {
    "n": 5,
@@ -78,11 +81,11 @@
    ],
    "detik": 10.6,
    "ukuran": [
-    1000,
-    580
+    1200,
+    800
    ],
-   "kb": 349,
-   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-5-47e1a6b39e.webp"
+   "kb": 259,
+   "url": "https://assets.nikahin.workers.dev/brand-assets/panduan/klip/kreator-serahkan-5-a546467b00.avif"
   }
  ]
 }

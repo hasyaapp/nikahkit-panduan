@@ -408,7 +408,7 @@ export const NkStaffPenerimaTamu = () => {
         <div style={{ position: "absolute", inset: 0, opacity: awal, transform: `translateY(${(1 - awal) * 40}px)` }}>
           {h < 1 ? (
             <div style={{ position: "absolute", left: LX, top: LY, width: JW, height: JH, transform: `scale(${S})`, transformOrigin: "0 0", overflow: "hidden", borderRadius: 12,
-              background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.16), 0 0 0 1px rgba(43,26,7,.12)", opacity: 1 - h }}>
+              background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)", opacity: 1 - h }}>
               <Kamera.Provider value={{ s: S, lihat: [0, 0, JW, JH], ukuran: [JW, JH] }}>
                 <LayarJendela />
                 <Konfirmasi />
@@ -420,7 +420,7 @@ export const NkStaffPenerimaTamu = () => {
           ) : null}
           {h > 0 ? (
             <div id="nkstaff-hp" style={{ position: "absolute", left: PX, top: LY, width: HP.w, height: HP.h, transform: `scale(${SP})`, transformOrigin: "0 0", borderRadius: SUDUT, overflow: "hidden",
-              background: "#fff", boxShadow: "0 30px 70px rgba(43,26,7,.2), 0 0 0 1px rgba(43,26,7,.12)", opacity: h }}>
+              background: "#fff", boxShadow: "0 0 0 1px rgba(43,26,7,.10), 0 1px 3px rgba(43,26,7,.08), 0 8px 20px rgba(43,26,7,.08), 0 24px 60px rgba(43,26,7,.12)", opacity: h }}>
               <Kamera.Provider value={{ s: SP, lihat: [0, 0, HP.w, HP.h], ukuran: [HP.w, HP.h] }}>
                 <LayarHpBerganti />
                 {SOROT_HP.map(([k, label, a, b, o], i) => <Sorot key={i} kotak={k} label={label} dari={fr(a)} sampai={fr(b)} {...o} />)}
