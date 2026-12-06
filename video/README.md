@@ -87,6 +87,7 @@ berulang, kira-kira 1000 px, dipotong ke panggung (judul, garis langkah, dan tek
   alamat), dan ganti alamat klip video itu di `../docs/**/*.mdx` ke hash terbaru. `--kering`: hanya ke `out/klip/`.
   Paling banyak 2 render sekaligus di mesin ini.
 - `npm run panduan` (dari akar repo) menjalankan `node panduan/video/alat/klip.mjs --cek`: tiap alamat klip di mdx harus
-  terdaftar di `klip/*.json`.
+  terdaftar di `klip/*.json`, dan tiap komponen MDX harus komponen bawaan docs.page (callout hanya `Info`, `Warning`,
+  `Error`, `Success`; `<Note>` atau `<Tip>` tampil sebagai kotak merah "unknown component" di halaman yang tayang).
 - Video baru khusus klip (tanpa narasi): `Video.jsx` dengan waktu dalam detik, tanpa `Audio` dan `waktu.json`, ekspor
   `JUDUL`, `LANGKAH`, `DURASI`, didaftarkan di `src/Root.jsx` dengan ukuran lanskap.

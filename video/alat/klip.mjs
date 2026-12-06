@@ -4,7 +4,9 @@
 // diredupkan sorotan (pojoknya bukan warna latar) tidak ikut menentukan kotak itu.
 // Hasil di out/klip/; tanpa --kering diunggah ke R2 brand-assets panduan/klip/<video>-<n>-<hash>.webp, dibaca balik lewat
 // assets.nikahin.workers.dev, dicatat di klip/<video>.json (satu berkas per video, aman dijalankan beberapa sekaligus), dan
-// alamat klip video itu di ../docs/**/*.mdx diganti ke hash terbaru. --cek: tiap alamat klip di mdx ada di klip/*.json.
+// alamat klip video itu di ../docs/**/*.mdx diganti ke hash terbaru. --cek: tiap alamat klip di mdx ada di klip/*.json, dan
+// tiap komponen MDX ada di daftar komponen docs.page (cek docs.page sendiri tidak menangkapnya; komponen lain, misalnya
+// <Note> atau <Tip>, tampil sebagai kotak merah "unknown component" di halaman yang tayang).
 //
 //   node alat/klip.mjs <video...> [--kering]      (dari panduan/video; video = nama folder di src/)
 //   node panduan/video/alat/klip.mjs --cek          (npm run panduan)
@@ -123,9 +125,19 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), kering = args.includes("--kering"), videos = args.filter((a) => !a.startsWith("--"));
   if (args.includes("--cek")) {
     const ada = new Set(fs.readdirSync(DAFTAR).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(fs.readFileSync(path.join(DAFTAR, f), "utf8")).langkah.map((l) => l.url)));
-    const salah = mdx().flatMap((f) => [...fs.readFileSync(f, "utf8").matchAll(/https:\/\/[^\s"')]*\/panduan\/klip\/[^\s"')]+/g)].filter(([u]) => !ada.has(u)).map(([u]) => `${path.relative(PANDUAN, f)}: ${u}`));
-    if (salah.length) { console.error("klip tidak ada di panduan/video/klip/*.json:\n  " + salah.join("\n  ")); process.exit(1); }
-    console.log(`klip: ${ada.size} terdaftar, semua alamat klip di docs ada`);
+    // Komponen bawaan docs.page (use.docs.page, Components); komponen di luar daftar ini gagal dirender.
+    const KOMPONEN = new Set(["Accordion", "AccordionGroup", "Card", "CardGroup", "CodeGroup", "Error", "Heading", "Icon", "Image", "Info", "Property",
+      "Step", "Steps", "Success", "TabItem", "Tabs", "Tweet", "Video", "Vimeo", "Warning", "X", "YouTube"]);
+    const salah = mdx().flatMap((f) => {
+      const isi = fs.readFileSync(f, "utf8"), rel = path.relative(PANDUAN, f), baris = (i) => isi.slice(0, i).split("\n").length;
+      const tanpaKode = isi.replace(/```[\s\S]*?```|`[^`\n]*`/g, (k) => k.replace(/[^\n]/g, " "));
+      return [
+        ...[...isi.matchAll(/https:\/\/[^\s"')]*\/panduan\/klip\/[^\s"')]+/g)].filter(([u]) => !ada.has(u)).map((m) => `${rel}:${baris(m.index)}: klip tidak ada di panduan/video/klip/*.json: ${m[0]}`),
+        ...[...tanpaKode.matchAll(/<\/?([A-Z][A-Za-z]*)/g)].filter((m) => !KOMPONEN.has(m[1])).map((m) => `${rel}:${baris(m.index)}: komponen <${m[1]}> tidak dikenal docs.page`),
+      ];
+    });
+    if (salah.length) { console.error(salah.join("\n")); process.exit(1); }
+    console.log(`klip: ${ada.size} terdaftar, semua alamat klip di docs ada; semua komponen dikenal docs.page`);
     process.exit(0);
   }
   if (!videos.length) { console.error("pakai: node alat/klip.mjs <video...> [--kering] | --cek"); process.exit(2); }
