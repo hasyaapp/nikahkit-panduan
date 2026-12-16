@@ -39,9 +39,12 @@ const papanDari = (holders, queue, others = 1) => ({ capacity: 4, others, free: 
 const DIUNDANG_SAMPAI = SEKARANG + 5 * 6e4;
 const KEADAAN = {
   keluar: { papan: papanDari(LAIN.map(pemegang), []) },
-  antre: { papan: papanDari(LAIN.map(pemegang), [{ ...saya({}), position: 1, queuedAt: iso(0), estimate: iso(5) }]), kreator: { state: "queued", position: 1 } },
-  // Kursi Sari (diam 30 menit) pindah ke Rina: undangan Scalev terkirim, 5 menit untuk diterima.
-  diundang: { papan: papanDari([pemegang(LAIN[0]), pemegang(LAIN[2]), saya({ state: "invited", lastActive: null, replaceableAt: new Date(DIUNDANG_SAMPAI).toISOString() })], []), kreator: { state: "invited" } },
+  antre: { papan: papanDari(LAIN.map(pemegang), [{ ...saya({}), position: 1, queuedAt: iso(0), ready: false }]), kreator: { state: "queued", position: 1 } },
+  // Kursi Sari (diam 30 menit) kosong dan tim Nikahin mengundang Rina di Scalev (keputusan founder 16 Des, undangan manual):
+  // kursinya dipegang anggota baru "Rina WO" (email tersembunyi Scalev, belum tersambung, 5 menit untuk diterima), Rina
+  // sendiri masih antre nomor 1 dengan Kursimu siap sampai membuka NikahKit di halaman buatannya.
+  diundang: { papan: papanDari([pemegang(LAIN[0]), pemegang(LAIN[2]), { name: SAYA.name, email: "#120777", you: false, state: "invited", since: iso(0), lastActive: null,
+    replaceableAt: new Date(DIUNDANG_SAMPAI).toISOString() }], [{ ...saya({}), position: 1, queuedAt: iso(0), ready: true }]), kreator: { state: "queued", position: 1 } },
   aktif: { papan: papanDari([pemegang(LAIN[0]), pemegang(LAIN[2]), saya({ state: "active", lastActive: iso(0), replaceableAt: iso(30) })], []), kreator: { state: "active" } },
   lepas: { papan: papanDari([pemegang(LAIN[0]), pemegang(LAIN[2])], []), kreator: { state: "none" } },
 };
@@ -233,15 +236,15 @@ const STAT = { terpakai: ".stat|kursi terpakai", antre: ".stat|orang antre", kos
 await papan("papan", "keluar", { ...KARTU, ...STAT, judul: "h1", intro: "isi:.intro", minta: "#googleBtn", pemegang: "h2|Sedang memegang kursi", tabel: ".holders",
   "tim": "#others" }, { penuh: true });
 await papan("antre", "antre", { ...KARTU, ...STAT, nomor: "#meText b", baris: ".queue tr.you" });
-// Undangan terkirim: hitung mundur 4:52 lalu turun satu detik per gambar (diundang-1 sampai -6).
+// Kursimu siap: hitung mundur undangan anggota baru di tabel 4:52 lalu turun satu detik per gambar (diundang-1 sampai -14).
 for (let i = 1; i <= 14; i++) {
-  if (i === 1) await papan("diundang-1", "diundang", { ...KARTU, terkirim: "#meText b|Undangan terkirim", sisa: "#meText .count", gmail: "#me .actions .btn|Buka Gmail", baris: ".holders tr.you" },
+  if (i === 1) await papan("diundang-1", "diundang", { ...KARTU, siap: "#meText", gmail: "#me .actions .btn|Buka Gmail", baris: ".queue tr.you" },
     { sesudah: `globalThis.__jam = ${DIUNDANG_SAMPAI - 292e3}; new Promise((r) => setTimeout(r, 1200))` });
   else {
     await js(`globalThis.__jam += 1000; new Promise((r) => setTimeout(r, 1100))`);
     await foto("diundang-" + i, ISI, manifest.layar["diundang-1"].kotak);
   }
-  console.log("  sisa waktu", await js(`document.querySelector("#meText .count").textContent`));
+  console.log("  sisa waktu", await js(`document.querySelector(".holders .count").textContent`));
 }
 const LINK = { kelola: "#me .more a|Kelola undangan", pasang: "#me .more a|Pasang NikahKit", keluar: "#me .more button|Keluar dari bisnis" };
 await papan("milikmu", "aktif", { ...KARTU, milikmu: "#meText b|Kursi milikmu", landing: "#me .actions .btn|Buka Landing Pages", ...LINK, baris: ".holders tr.you",

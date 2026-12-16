@@ -70,7 +70,7 @@ const URL_K = kotak("bilah-kursi", "url"), OMNI = [URL_K[0] - 34, URL_K[1] + URL
 // Kotak konfirmasi Chrome (confirm() halaman; teks Chrome bahasa Indonesia: "<situs> menyatakan", Batal, Oke).
 const CF = { x: (JW - 450) / 2, y: BILAH + 8, w: 450, h: 212 };
 const OKE = [CF.x + CF.w - 24 - 76, CF.y + CF.h - 56, 76, 36], BATAL = [OKE[0] - 84, OKE[1], 76, 36];
-const PESAN_KELUAR = "Keluar dari bisnis Nikahin? Undangan Scalev dibatalkan atau kamu dikeluarkan dari tim, dan kursimu diberikan ke antrean berikutnya. Undangan pernikahan yang sudah kamu buat tetap tayang.";
+const PESAN_KELUAR = "Keluar dari bisnis Nikahin? Undangan Scalev dibatalkan atau kamu dikeluarkan dari tim, dan kursimu kosong untuk antrean berikutnya. Undangan pernikahan yang sudah kamu buat tetap tayang.";
 
 // ---- Urutan layar: [detik, gambar, bilah Chrome, efek masuk, gulir (px)] ----
 const N_DIUNDANG = Object.keys(layar.layar).filter((k) => k.startsWith("diundang-")).length;
@@ -129,9 +129,8 @@ const SOROT = [
   [kotak("papan", "minta"), "Minta kursi dengan Google", t("minta") - 0.05, MINTA_KLIK + 0.2, { radius: 20 }],
   [kotak("google", "akun"), "Akun yang didaftarkan tim Nikahin", t("akun") - 0.1, AKUN_KLIK + 0.2, { radius: 10 }],
   [kotak("antre", "terpakai"), "Kursi penuh", t("antre") + 0.2, t("antre", "Nomor") - 0.15, { radius: 18 }],
-  [kotak("antre", "teks"), "Nomor antrean dan jam masuk", t("antre", "Nomor"), DIUNDANG - 0.35, { radius: 8 }],
-  [kotak("diundang-1", "terkirim"), "Undangan terkirim", t("undangan", "papan") - 0.1, t("sisa") - 0.1, { radius: 8 }],
-  [kotak("diundang-1", "sisa"), "Sisa waktu 5 menit", t("sisa") - 0.05, t("gmail") - 0.15, { radius: 8 }],
+  [kotak("antre", "teks"), "Nomor antrean", t("antre", "Nomor"), DIUNDANG - 0.35, { radius: 8 }],
+  [kotak("diundang-1", "siap"), "Kursimu siap", t("undangan", "papan") - 0.1, t("gmail") - 0.15, { radius: 8 }],
   [kotak("diundang-1", "gmail"), "Buka Gmail", t("gmail") - 0.05, GMAIL_KLIK + 0.2, { radius: 20 }],
   [kotak("gmail-daftar", "email"), "Email dari Scalev", t("gmail", "Buka", true) + 0.2, EMAIL_KLIK + 0.2, { radius: 4 }],
   [kotak("gmail-email", "terima"), "Terima Undangan", t("gmail", "lalu"), TERIMA_KLIK + 0.2, { radius: 8 }],
@@ -276,7 +275,7 @@ export const JUDUL = [
   [t("papan"), 1, "Buka papan Kursi Kreator"],
   [t("minta"), 1, "Minta kursi"],
   [t("antre"), 2, "Penuh? Antre dulu"],
-  [t("undangan"), 3, "Undangan terkirim"],
+  [t("undangan"), 3, "Kursimu siap"],
   [t("gmail"), 3, "Terima di Gmail"],
   [t("scalev"), 3, "Bergabung ke bisnis Nikahin"],
   [t("milikmu"), 4, "Kursi milikmu"],
