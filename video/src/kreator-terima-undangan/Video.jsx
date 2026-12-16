@@ -96,7 +96,8 @@ function Layar() {
 
 // ---- Sorotan: [kotak, label, dari, sampai, gaya] ----
 const SOROT = [
-  [kotak("papan-1", "siap"), "Kursimu siap", t("sebelum", "dikirim") - 0.1, t("segera", "Jadi") - 0.15, { radius: 8 }],
+  [kotak("papan-1", "terkirim"), "Undangan terkirim", t("sebelum", "dikirim") - 0.1, t("segera") - 0.2, { radius: 8 }],
+  [kotak("papan-1", "sisa"), "Sisa waktu 5 menit", t("segera", "undangan") - 0.1, t("segera", "Jadi") - 0.15, { radius: 8 }],
   [kotak("papan-1", "gmail"), "Buka Gmail", t("segera", "Jadi"), GMAIL_KLIK + 0.2, { radius: 20 }],
   [kotak("gmail-daftar", "foto"), "rina.wo@gmail.com", t("gmail", "dengan") - 0.1, t("email") - 0.15, { radius: 20, pad: 6 }],
   [kotak("gmail-daftar", "email"), "You are invited to join Scalev", t("email") - 0.05, EMAIL_KLIK + 0.2, { radius: 4 }],
