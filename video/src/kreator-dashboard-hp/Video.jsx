@@ -2,7 +2,7 @@
 // --scale=2), gaya kreator-minta-kursi (revisi founder 30 Nov): tanpa bingkai perangkat dan tanpa zoom, garis langkah dan
 // judul di atas, teks narasi di bawah. Layar HP = layar Safari iPhone 402 x 874 pt di tengah (sudut membulat dan bayangan,
 // tanpa bingkai ponsel): bilah status dan bilah Safari digambar (ui/ios.jsx), isi webnya tangkapan layar asli
-// /dashboard?kreator dan papan Kursi Kreator (rekam-layar.mjs, layar.json); Pilih akun Google = replika (replika.mjs);
+// konsol.nikahin.id/?kreator dan papan Kursi Kreator (rekam-layar.mjs, layar.json); Pilih akun Google = replika (replika.mjs);
 // WhatsApp = ui/wa. Bagian laptop: jendela Chrome 1280 x 800 penuh di tengah seperti video Kreator lain. Waktu dijangkarkan
 // ke kata narasi (waktu.json dari naskah.js); kata jangkar yang hilang langsung jadi galat.
 // ponytail: t/kotak/muncul/Pil/Kartu/Butir/Selesai/Bunyi disalin dari kreator-minta-kursi/Video.jsx; pindahkan ke ui/ saat
@@ -78,11 +78,11 @@ const LAYAR = [
   [PIN_TAP + 0.08, "pin"],
   [t("kirim") - 0.3, "wa", "pudar"],
 ];
-const HOST = { google: "accounts.google.com" };
+const HOST = { google: "accounts.google.com", papan: "nikahin.id" };
 const LAMA = { pudar: 8 };
 
 // Safari sedang mengetik alamat: halaman kosong, kapsul alamat di atas papan ketik (iOS 26), huruf muncul saat diucapkan.
-const DIKETIK = [["nikahin.id/dashboard", t("alamat", "nikahin"), 1.2], ["?", t("alamat", "tanya"), 0.1], ["kreator", t("alamat", "kreator"), 0.6]];
+const DIKETIK = [["konsol.nikahin.id", t("alamat", "konsol"), 1.2], ["/", t("alamat", "garis"), 0.1], ["?", t("alamat", "tanya"), 0.1], ["kreator", t("alamat", "kreator"), 0.6]];
 const ALAMAT = DIKETIK.map((d) => d[0]).join("");
 const PAPAN_KETIK = 291, KAPSUL = { x: 14, y: HP.h - PAPAN_KETIK - 60, w: HP.w - 28, h: 48 };
 const BARIS_KETIK = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
@@ -151,7 +151,7 @@ const LayarHp = ({ gambar }) => {
         <>
           <div style={{ position: "absolute", inset: 0, background: "#fff" }} />
           <Img src={staticFile(`${ASET}/layar/${gambar}.png`)} style={{ position: "absolute", left: 0, top: WEB_Y, width: HP.w, height: HP.h - WEB_Y - HP.safari }} />
-          <Safari url={HOST[gambar] || "nikahin.id"} />
+          <Safari url={HOST[gambar] || "konsol.nikahin.id"} />
         </>
       )}
       <StatusIOS jam="19.42" />
@@ -310,7 +310,7 @@ export const LANGKAH = ["Buka", "Masuk", "Daftar", "PIN", "Kirim"];
 export const JUDUL = [
   [0, 0, "Kelola undangan dari HP"],
   [t("kenapa"), 0, "Kenapa dari HP?"],
-  [t("alamat"), 1, "Buka nikahin.id/dashboard?kreator"],
+  [t("alamat"), 1, "Buka konsol.nikahin.id/?kreator"],
   [t("papan"), 1, "Atau dari papan Kursi Kreator"],
   [t("gerbang"), 2, "Masuk sebagai Kreator"],
   [t("daftar"), 3, "Daftar Undangan"],

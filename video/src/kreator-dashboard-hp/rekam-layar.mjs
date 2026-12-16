@@ -2,9 +2,10 @@
 // elemen per layar dalam px CSS. HP: isi web Safari iPhone 402 x 728 (di antara bilah status 62 dan bilah Safari 84),
 // profil Safari iPhone dengan layar sentuh, seperti kirim-undangan/rekam-layar.mjs. Laptop: jendela Chrome 1280 x 800
 // (isi 1280 x 715 dari y 85, bilah atas = gambar panduan kit.mjs).
-// Yang asli: /dashboard?kreator (server/pages/panel/scalev_panel.html hasil build, berisi Beranda, Tamu, Ucapan) dan papan
-// Kursi Kreator (server/pages/kreator-nikahin/scalev_kreator-nikahin.html), dengan API worker diganti tiruan lokal: kembali
-// dari Google (#id_token contoh, /reseller/session), daftar undangan Kreator (/kreator/undangan, bentuk = server/
+// Yang asli: konsol.nikahin.id/?kreator (server/pages/panel/scalev_panel.html hasil build, berisi Beranda, Tamu, Ucapan;
+// disajikan di / dengan tes hostname KONSOL dianggap benar) dan papan Kursi Kreator (server/pages/kreator-nikahin/
+// scalev_kreator-nikahin.html), dengan API worker diganti tiruan lokal: kembali dari Google ke / (#id_token contoh,
+// /reseller/session), daftar undangan Kreator (/kreator/undangan, bentuk = server/
 // konsol-tim.mjs KREATOR_OVERVIEW_SQL), PIN pasangan (/reseller/pin), isi undangan (/rekap, bentuk = server/tamu-publik.mjs
 // gatherWeddingData). Pilih akun Google = replika (replika.mjs). Data contoh Rina WO dan Rani & Dimas, tanpa menyentuh
 // produksi. Jam beku 25 Nov 2026 19.42 WIB. CHROME=<path> untuk browser lain (bawaan: Chrome dari cache Playwright).
@@ -23,7 +24,7 @@ const REPO = path.join(here, "..", "..", "..", "..");
 const OUT = path.join(here, "..", "..", "public", "kreator-dashboard-hp", "layar");
 const PANEL = path.join(REPO, "server", "pages", "panel", "scalev_panel.html");
 const PAPAN = path.join(REPO, "server", "pages", "kreator-nikahin", "scalev_kreator-nikahin.html");
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = "https://api.nikahin.id";
 const SEKARANG = Date.parse("2026-11-25T19:42:00+07:00");
 const HP = { width: 402, height: 728, deviceScaleFactor: 3, mobile: true };
 const UA_HP = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1";
@@ -90,21 +91,23 @@ function api(jalur) {
 }
 
 // ---- Bilah atas Chrome laptop ----
-const ANIM = { "bilah-laptop": jendela(0, 0, JENDELA.w, JENDELA.h, { tabs: [{ title: "Undangan", active: true }], url: "nikahin.id/dashboard?kreator" }) };
+const ANIM = { "bilah-laptop": jendela(0, 0, JENDELA.w, JENDELA.h, { tabs: [{ title: "Undangan", active: true }], url: "konsol.nikahin.id/?kreator" }) };
 const svgDoc = (markup) => `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}</style>` +
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${JENDELA.w} ${JENDELA.h}" width="${JENDELA.w}" height="${JENDELA.h}" font-family='${HURUF_ANIM}'>${markup}</svg>`;
 
-// ---- Server lokal: halaman asli dengan alamat worker diganti /api server ini ----
+// ---- Server lokal: halaman asli dengan alamat worker diganti /api server ini. Panel: KONSOL benar (pintu Kreator hanya di
+// konsol.nikahin.id) dan API konsol = asal halaman, di sini juga /api. ----
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x"), kirim = (type, body) => { res.writeHead(200, { "Content-Type": type }); res.end(body); };
-  const lokal = (f) => fs.readFileSync(f, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`);
+  const lokal = (f) => fs.readFileSync(f, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`)
+    .replace('location.hostname === "konsol.nikahin.id"', "true").replace("if (KONSOL) API = location.origin;", 'if (KONSOL) API = location.origin + "/api";');
   if (url.pathname.startsWith("/api/")) {
     req.resume();
     res.writeHead(200, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" });
     res.end(JSON.stringify(api(url.pathname.slice(4))));
     return;
   }
-  if (url.pathname === "/dashboard") return kirim("text/html; charset=utf-8", lokal(PANEL));
+  if (url.pathname === "/") return kirim("text/html; charset=utf-8", lokal(PANEL));
   if (url.pathname === "/kreator-nikahin") return kirim("text/html; charset=utf-8", lokal(PAPAN));
   const anim = /^\/anim\/(.+)$/.exec(url.pathname), rep = /^\/replika\/(.+)$/.exec(url.pathname);
   if (anim && ANIM[anim[1]]) return kirim("text/html; charset=utf-8", svgDoc(ANIM[anim[1]]));
@@ -148,7 +151,7 @@ const until = async (expr, what, ms = 20000) => {
 };
 
 // Semua dokumen (juga iframe srcdoc): jam tetap. ?sesi = papan sudah masuk Google (seperti kreator-minta-kursi); #id_token =
-// kembali dari Google lewat pintu Kreator (nonce dan pintu di sessionStorage, seperti sesudah google()).
+// kembali dari Google ke / lewat pintu Kreator (nonce dan pintu di sessionStorage, seperti sesudah google()).
 await send("Page.enable");
 await send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
   const D = Date, shift = ${SEKARANG} - D.now();
@@ -226,15 +229,15 @@ await until(`document.getElementById("sUsed").textContent !== "-" && !!document.
 await js(`(() => { const a = [...document.querySelectorAll("#me .more a")].find((n) => n.textContent.includes("Kelola undangan")); scrollTo(0, Math.max(0, a.getBoundingClientRect().top + scrollY - 420)); return true; })()`);
 await foto("papan", { kelola: "#me .more a|Kelola undangan", milikmu: "#meText b|Kursi milikmu" });
 
-// 2. /dashboard?kreator: gerbang, Pilih akun Google (replika), daftar undangan.
-await send("Page.navigate", { url: `${LOKAL}/dashboard?kreator` });
+// 2. konsol.nikahin.id/?kreator: gerbang, Pilih akun Google (replika), daftar undangan.
+await send("Page.navigate", { url: `${LOKAL}/?kreator` });
 await until(`!document.getElementById("kreatorGate").hidden`, "gerbang Kreator");
 await js(`document.activeElement && document.activeElement.blur(), true`);
 await foto("gerbang", { kartu: "#kreatorGate", judul: "#kreatorTitle", masuk: "#kreatorBtn" });
 await send("Page.navigate", { url: `${LOKAL}/replika/google` });
 await until(`document.readyState === "complete"`, "google");
 await foto("google", KOTAK_REPLIKA.google);
-await send("Page.navigate", { url: `${LOKAL}/dashboard?kreator#id_token=contoh` });
+await send("Page.navigate", { url: `${LOKAL}/#id_token=contoh` });
 await until(`document.querySelectorAll("#chatsList .row").length === ${UNDANGAN.length}`, "daftar undangan");
 await js(`document.activeElement && document.activeElement.blur(), true`);
 const BARIS = (n) => `#chatsList .row|${n}`;
@@ -274,7 +277,7 @@ const bilah = await send("Page.captureScreenshot", { format: "png", clip: { x: 0
 fs.writeFileSync(path.join(OUT, "bilah-laptop.png"), Buffer.from(bilah.data, "base64"));
 await laptop();
 await js("sessionStorage.clear(), true").catch(() => {});
-await send("Page.navigate", { url: `${LOKAL}/dashboard?kreator#id_token=contoh` });
+await send("Page.navigate", { url: `${LOKAL}/#id_token=contoh` });
 await until(`document.querySelectorAll("#chatsList .row").length === ${UNDANGAN.length}`, "daftar undangan laptop");
 await tap(`#chatsList .row[data-wedding="4877"]`);
 await rekapSiap("laptop");

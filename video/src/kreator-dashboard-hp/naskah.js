@@ -5,7 +5,7 @@
 export const NASKAH = [
   ["buka", "Halo, Kreator Nikahin. Di video ini kamu membuka daftar undanganmu dari HP, lalu mengambil PIN pasangan."],
   ["kenapa", "Buku Tamu di Scalev tetap tempat kerja lengkap di laptop. Tapi untuk cek cepat saat di luar, cukup pakai HP."],
-  ["alamat", "Di browser HP, ketik nikahin.id/dashboard, lalu tambahkan tanda tanya dan kata kreator di ujungnya."],
+  ["alamat", "Di browser HP, ketik konsol.nikahin.id, lalu tambahkan garis miring, tanda tanya, dan kata kreator di ujungnya."],
   ["papan", "Atau, selagi memegang kursi, ketuk Kelola undangan di papan Kursi Kreator."],
   ["gerbang", "Halaman menulis Masuk sebagai Kreator. Kreator hanya melihat undangan buatannya sendiri."],
   ["google", "Ketuk Masuk dengan Google."],
