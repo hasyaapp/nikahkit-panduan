@@ -3,10 +3,12 @@
 // Pilih Bisnis, Tawaran Bergabung ke Bisnis, dan Landing Pages bisnis Nikahin. Sumber tampilan: Login Scalev diukur dari
 // app.scalev.com/login 30 Nov (Roboto, gradien, kartu 440, warna); dasbor baru Scalev dari ukuran 8 Nov (panduan/anim/ui/
 // kit.mjs scalevApp); Pilih Bisnis dan Tawaran dari docs/gambar/kreator (15 Okt); isi email Scalev dari animasi panduan
-// (teks yang diterima). Gmail dan Google: tata letak umum versi 2024-2026, bukan diukur. Ukuran isi jendela 1280 x 715.
+// (teks yang diterima). Gmail dan Google: tata letak umum versi 2024-2026, bukan diukur. WhatsApp Web: gaya dan kontak
+// "Admin Nikahin" dari video Ajukan template dari Canva. Ukuran isi jendela 1280 x 715.
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as L from "lucide-react";
+import { WA_CSS } from "../kreator-template-canva/replika.mjs";
 
 const ik = (Ikon, size = 20, color = "currentColor", sw = 2) => renderToStaticMarkup(createElement(Ikon, { size, color, strokeWidth: sw }));
 const G_LOGO = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
@@ -134,8 +136,26 @@ ${[["LayoutGrid", "All Landing Pages", true], ["File", "Ungrouped"], ["Folder", 
 <div style="display:grid;grid-template-columns:40px 1.6fr 1fr 1fr 1fr 1fr 1fr;background:#f6f9fc;height:36px;align-items:center;padding:0 12px;font-size:12px;color:#5b6675"><span></span><span>Nama Landing Page</span><span>Folder</span><span>Slug</span><span>Mode</span><span>Domains</span><span>Tags</span></div>
 <div style="display:grid;place-items:center;height:330px;text-align:center"><div>${ik(L.FileText, 34, "#b3b2b4", 1.5)}<div style="font-size:15px;font-weight:600;margin-top:10px">No Landing Pages Yet</div></div></div></div></div>`;
 
+// ---- WhatsApp Web: Kabari tim Nikahin di WhatsApp (papan, keadaan antre) membuka obrolan dengan pesan permintaan kursi di
+// kolom tulis, sama dengan waRequest papan; lalu terkirim. Format *tebal* WhatsApp: bintangnya tampil di kolom tulis, gelembung tebal. ----
+const PESAN_KURSI = ["*Minta kursi Kreator Nikahin*", "", "Nama: Rina WO", "Email: rina.wo@gmail.com", "Antrean: nomor 1, menunggu kursi kosong", "", "Papan: https://nikahin.id/kreator-nikahin"];
+const baris = (tebal) => PESAN_KURSI.map((b) => `<div>${!b ? "&nbsp;" : b.startsWith("*") ? tebal(b.slice(1, -1))
+  : b.replace(/https:\/\/\S+/, (u) => `<span style="color:#027eb5;text-decoration:underline">${u}</span>`)}</div>`).join("");
+const BINTANG = `<span style="color:#8696a0">*</span>`;
+const OBROLAN_LAIN = [["Rani", "#6b9bd2", "Kak, undangannya cantik sekali 🥰", "Kemarin"], ["Ibu Sari (Klien)", "#c4532d", "Baik, saya transfer sore ini", "Senin"], ["Tim Rina WO", "#1b8755", "Dimas: jadwal fitting Sabtu ya", "Minggu"]];
+const tanggal = (t) => `<div style="align-self:center;background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;color:#54656f;margin:4px 0">${t}</div>`;
+const whatsapp = (terkirim) => halaman(WA_CSS, `<div class="nav">${ik(L.MessageSquareText, 24, "#54656f")}${ik(L.CircleDashed, 24, "#54656f")}${ik(L.Users, 24, "#54656f")}</div>
+<div class="daf"><h1>WhatsApp</h1><div class="cr">${ik(L.Search, 18, "#667781")}Cari atau mulai chat baru</div><div class="fl"><span class="on">Semua</span><span>Belum dibaca</span><span>Favorit</span><span>Grup</span></div>
+<div class="ob on"><div class="av" style="background:#b8460d">N</div><div class="t"><div style="display:flex;justify-content:space-between"><b>Admin Nikahin</b><span class="j">${terkirim ? "19.43" : "Kemarin"}</span></div><small>${terkirim ? "✓✓ Minta kursi Kreator Nikahin" : "Sama-sama, Kak Rina. Semoga lancar!"}</small></div></div>
+${OBROLAN_LAIN.map(([n, c, s, j]) => `<div class="ob"><div class="av" style="background:${c}">${n[0]}</div><div class="t"><div style="display:flex;justify-content:space-between"><b>${n}</b><span class="j">${j}</span></div><small>${s}</small></div></div>`).join("")}</div>
+<div class="chat"><div class="ch"><div class="av" style="width:40px;height:40px;background:#b8460d">N</div><div style="flex:1"><div style="font-size:16px;font-weight:500">Admin Nikahin</div><div style="font-size:13px;color:#667781">Akun bisnis</div></div>${ik(L.Video, 22, "#54656f")}${ik(L.Search, 20, "#54656f")}${ik(L.EllipsisVertical, 20, "#54656f")}</div>
+<div class="ms" style="bottom:${terkirim ? 62 : 212}px">${tanggal("KEMARIN")}<div class="b in">Sama-sama, Kak Rina. Semoga lancar!<span class="w">16.02</span></div>
+${terkirim ? tanggal("HARI INI") + `<div class="b out" id="terkirim">${baris((x) => `<b>${x}</b>`)}<span class="w">19.43 ${ik(L.CheckCheck, 16, "#53bdeb")}</span></div>` : ""}</div>
+<div class="tulis">${ik(L.Plus, 24, "#54656f")}<div class="kol" id="pesan">${terkirim ? `<span style="color:#667781">Ketik pesan</span>` : baris((x) => `<b>${BINTANG}${x}${BINTANG}</b>`)}</div>
+<div id="kirim" style="width:42px;height:42px;border-radius:50%;background:${terkirim ? "transparent" : "#1daa61"};display:grid;place-items:center">${terkirim ? ik(L.Mic, 22, "#54656f") : ik(L.SendHorizontal, 20, "#fff")}</div></div></div>`);
+
 export const REPLIKA = {
-  google, "gmail-daftar": gmailDaftar, "gmail-email": gmailEmail, "scalev-login": scalevLogin,
+  google, "gmail-daftar": gmailDaftar, "gmail-email": gmailEmail, "scalev-login": scalevLogin, "wa-tulis": whatsapp(false), "wa-terkirim": whatsapp(true),
   "scalev-home": halaman(svCss, svRangka({ judul: "Home" }, homeIsi)),
   "scalev-pilih": halaman(svCss, svRangka({ judul: "Home" }, homeIsi) + pilihBisnis),
   "scalev-tawaran": halaman(svCss, svRangka({ judul: "Home" }, homeIsi) + tawaran),
@@ -144,5 +164,6 @@ export const REPLIKA = {
 // Kotak yang diukur di tiap replika (pemilih CSS).
 export const KOTAK_REPLIKA = {
   google: { akun: "#akun" }, "gmail-daftar": { email: "#email" }, "gmail-email": { terima: "#terima" }, "scalev-login": { google: "#google" },
+  "wa-tulis": { pesan: "#pesan", kirim: "#kirim" }, "wa-terkirim": { terkirim: "#terkirim" },
   "scalev-home": { biz: "#biz" }, "scalev-pilih": { nikahin: "#nikahin" }, "scalev-tawaran": { gabung: "#gabung" }, "scalev-lp": { buat: "#buat" },
 };

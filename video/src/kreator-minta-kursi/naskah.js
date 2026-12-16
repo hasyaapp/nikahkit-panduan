@@ -1,5 +1,6 @@
 // Naskah narasi "Kreator Nikahin: Minta kursi", revisi founder 30 Nov: bahasa awam, berurutan, dengan alasan tiap langkah
-// (draf disetujui lewat wawancara). Dicocokkan dengan papan Kursi Kreator (server/pages/src/kreator-nikahin) dan panduan
+// (draf disetujui lewat wawancara); kalimat antre, wa, dan undangan diganti 16 Des (keputusan founder "1A": undangan dari papan,
+// pesan WhatsApp ke tim Nikahin). Dicocokkan dengan papan Kursi Kreator (server/pages/src/kreator-nikahin) dan panduan
 // gabung/kreator-nikahin.mdx. Satu baris = satu kalimat; id dipakai adegan (Video.jsx) dan waktu.json (waktu.mjs).
 // Kalimat diubah? Buat ulang narasinya (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs kreator-minta-kursi`.
 export const NASKAH = [
@@ -9,8 +10,9 @@ export const NASKAH = [
   ["papan", "Pertama, buka nikahin.id/kreator-nikahin di Google Chrome, di laptop atau komputer."],
   ["minta", "Di kotak Kursimu, klik Minta kursi dengan Google."],
   ["akun", "Pilih akun Google yang emailnya didaftarkan tim Nikahin."],
-  ["antre", "Kalau keempat kursi sedang dipakai, kamu otomatis masuk antrean. Nomor antrean dan perkiraan jam masukmu tertulis di kotak Kursimu."],
-  ["undangan", "Begitu ada kursi kosong, Scalev mengirim email undangan ke Gmail-mu, dan papan menulis Undangan terkirim."],
+  ["antre", "Kamu langsung masuk antrean. Nomor antreanmu tertulis di kotak Kursimu. Kalau keempat kursi sedang dipakai, kotak menulis Menunggu kursi kosong."],
+  ["wa", "Lalu klik Kabari tim Nikahin di WhatsApp. WhatsApp terbuka dengan pesan berisi nama, email, dan nomor antreanmu. Tinggal kirim."],
+  ["undangan", "Begitu ada kursi kosong, tim Nikahin mengundangmu. Papan menulis Undangan terkirim, dan email undangan dari Scalev masuk ke Gmail-mu."],
   ["sisa", "Perhatikan sisa waktunya. Kalau ada yang antre, undangan yang tidak diterima dalam lima menit pindah ke orang berikutnya."],
   ["gmail", "Jadi segera klik Buka Gmail. Buka email dari Scalev, lalu klik Terima Undangan."],
   ["scalev", "Scalev terbuka. Masuk dengan akun Google yang sama, klik kotak bisnis di kiri atas, pilih Nikahin, lalu klik Bergabung ke Bisnis."],

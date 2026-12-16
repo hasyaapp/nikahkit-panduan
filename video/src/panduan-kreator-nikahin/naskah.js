@@ -9,7 +9,7 @@ export const NASKAH = [
   ["chrome", "Semua dikerjakan di Google Chrome, di laptop atau komputer. Pasang NikahKit di Chrome sebelum kamu masuk."],
   ["kursi", "Langkah pertama, minta kursi. Kursi Kreator adalah tempat kerja bersama di bisnis Nikahin di Scalev, jumlahnya terbatas dan dipakai bergantian."],
   ["minta", "Buka papan Kursi Kreator di nikahin.id, lalu klik Minta kursi dengan Google, pakai akun yang emailnya didaftarkan tim Nikahin."],
-  ["antre", "Kalau kursi penuh, kamu masuk antrean. Begitu ada kursi kosong, papan menulis Undangan terkirim."],
+  ["antre", "Kamu masuk antrean. Klik Kabari tim Nikahin di WhatsApp dan kirim pesannya. Begitu tim Nikahin mengundangmu, papan menulis Undangan terkirim."],
   ["terima", "Segera buka Gmail, karena undangan yang tidak diterima dalam lima menit bisa pindah ke orang berikutnya."],
   ["email", "Di email dari Scalev, klik Terima Undangan, lalu masuk ke Scalev dengan akun Google yang sama."],
   ["ketentuan", "Akun Scalev-mu baru? Centang persetujuan ketentuannya, lalu klik Accept, jangan Close."],

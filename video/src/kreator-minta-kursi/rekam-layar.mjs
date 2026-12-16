@@ -57,17 +57,21 @@ function api(jalur) {
 
 // ---- Bilah atas Chrome per urutan tab (gambar panduan) ----
 const KURSI_URL = "nikahin.id/kreator-nikahin"; // domain contoh video = nikahin.id (keputusan founder 30 Nov)
-const TAB = { kursi: { title: "Kursi Kreator · Nikahin", fav: favScalev }, gmail: { title: "Gmail" }, scalev: { title: "Scalev", fav: favScalev } };
+const favWa = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="8" fill="#25d366"/><circle cx="${cx}" cy="${cy}" r="4" fill="none" stroke="#fff" stroke-width="1.6"/>`; // = kreator-template-canva
+const TAB = { kursi: { title: "Kursi Kreator · Nikahin", fav: favScalev }, wa: { title: "WhatsApp", fav: favWa }, gmail: { title: "Gmail" }, scalev: { title: "Scalev", fav: favScalev } };
 const aktif = (t) => ({ ...t, active: true });
+// Tab WhatsApp (Kabari tim Nikahin di WhatsApp) tetap terbuka di sebelah papan sampai akhir video.
 const BILAH = {
   kursi: { tabs: [aktif(TAB.kursi)], url: KURSI_URL },
   google: { tabs: [{ title: "accounts.google.com", active: true }], url: "accounts.google.com" },
-  gmail: { tabs: [TAB.kursi, aktif(TAB.gmail)], url: "mail.google.com" },
-  "scalev-login": { tabs: [TAB.kursi, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/login" },
-  "scalev-home": { tabs: [TAB.kursi, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/dashboard" },
-  "kursi-2": { tabs: [aktif(TAB.kursi), TAB.gmail, TAB.scalev], url: KURSI_URL },
-  "scalev-lp": { tabs: [TAB.kursi, TAB.gmail, TAB.scalev, aktif(TAB.scalev)], url: "app.scalev.com/pages" },
-  "kursi-3": { tabs: [aktif(TAB.kursi), TAB.gmail, TAB.scalev, TAB.scalev], url: KURSI_URL },
+  whatsapp: { tabs: [TAB.kursi, aktif(TAB.wa)], url: "web.whatsapp.com" },
+  "kursi-wa": { tabs: [aktif(TAB.kursi), TAB.wa], url: KURSI_URL },
+  gmail: { tabs: [TAB.kursi, TAB.wa, aktif(TAB.gmail)], url: "mail.google.com" },
+  "scalev-login": { tabs: [TAB.kursi, TAB.wa, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/login" },
+  "scalev-home": { tabs: [TAB.kursi, TAB.wa, TAB.gmail, aktif(TAB.scalev)], url: "app.scalev.com/dashboard" },
+  "kursi-2": { tabs: [aktif(TAB.kursi), TAB.wa, TAB.gmail, TAB.scalev], url: KURSI_URL },
+  "scalev-lp": { tabs: [TAB.kursi, TAB.wa, TAB.gmail, TAB.scalev, aktif(TAB.scalev)], url: "app.scalev.com/pages" },
+  "kursi-3": { tabs: [aktif(TAB.kursi), TAB.wa, TAB.gmail, TAB.scalev, TAB.scalev], url: KURSI_URL },
 };
 const ANIM = Object.fromEntries(Object.entries(BILAH).map(([nama, o]) => ["bilah-" + nama, [jendela(0, 0, JENDELA.w, JENDELA.h, o), { url: o.url }]]));
 const svgDoc = (markup) => `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}</style>` +

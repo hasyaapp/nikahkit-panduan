@@ -59,10 +59,11 @@ const Bingkai = ({ children }) => (
 
 // ---- Klik ----
 const MINTA_KLIK = t("minta", "Google") + 0.1, AKUN_KLIK = t("akun", "didaftarkan");
+const WA_KLIK = t("wa", "WhatsApp", true), KIRIM_KLIK = t("wa", "kirim", true);
 const GMAIL_KLIK = t("gmail", "Gmail") + 0.1, EMAIL_KLIK = t("gmail", "Scalev"), TERIMA_KLIK = t("gmail", "Undangan", true) - 0.1;
 const LOGIN_KLIK = t("scalev", "sama"), BIZ_KLIK = t("scalev", "atas"), NIKAHIN_KLIK = t("scalev", "Nikahin"), GABUNG_KLIK = t("scalev", null, true) - 0.1;
 const LANDING_KLIK = t("landing", "Pages"), KELUAR_KLIK = t("keluar", "bisnis"), OKE_KLIK = t("keluar", "Oke") + 0.15, MINTA_LAGI = t("lagi", "lagi");
-const DIUNDANG = t("undangan", "Scalev");
+const DIUNDANG = t("undangan", "Papan") - 0.3;
 // Gulir papan: tabel pemegang kursi 40 px di bawah bilah Chrome (dan angka kursi tetap terlihat di atasnya).
 const G_PAPAN = kotak("papan", "stats")[1] - BILAH - 30, G_MILIKMU = kotak("milikmu", "pemegang")[1] - BILAH - 40;
 // Omnibox: dari ikon cari sampai sesudah alamat.
@@ -80,8 +81,11 @@ const LAYAR = [
   [t("papan") - 0.3, "papan", "kursi", "gulir", 0],
   [MINTA_KLIK + 0.3, "google", "google", "pudar"],
   [AKUN_KLIK + 0.3, "antre", "kursi", "pudar"],
-  // Hitung mundur undangan: satu gambar per detik (4:52, 4:51, ...), gambar terakhir bertahan.
-  ...Array.from({ length: N_DIUNDANG }, (_, i) => [DIUNDANG + i, "diundang-" + (i + 1), "kursi", i ? null : "pudar"]),
+  // Kabari tim Nikahin di WhatsApp: tab WhatsApp dengan pesan permintaan di kolom tulis, lalu terkirim.
+  [WA_KLIK + 0.3, "wa-tulis", "whatsapp", "tab"],
+  [KIRIM_KLIK + 0.2, "wa-terkirim", "whatsapp"],
+  // Kembali ke papan, Undangan terkirim; hitung mundur satu gambar per detik (4:52, 4:51, ...), gambar terakhir bertahan.
+  ...Array.from({ length: N_DIUNDANG }, (_, i) => [DIUNDANG + i, "diundang-" + (i + 1), "kursi-wa", i ? null : "tab"]),
   [GMAIL_KLIK + 0.25, "gmail-daftar", "gmail", "tab"],
   [EMAIL_KLIK + 0.3, "gmail-email", "gmail", "pudar"],
   [TERIMA_KLIK + 0.3, "scalev-login", "scalev-login", "tab"],
@@ -128,10 +132,14 @@ const SOROT = [
   [OMNI, "nikahin.id/kreator-nikahin", t("papan", "buka") - 0.1, t("minta") - 0.25, { radius: 22, pad: 5 }],
   [kotak("papan", "minta"), "Minta kursi dengan Google", t("minta") - 0.05, MINTA_KLIK + 0.2, { radius: 20 }],
   [kotak("google", "akun"), "Akun yang didaftarkan tim Nikahin", t("akun") - 0.1, AKUN_KLIK + 0.2, { radius: 10 }],
-  [kotak("antre", "terpakai"), "Kursi penuh", t("antre") + 0.2, t("antre", "Nomor") - 0.15, { radius: 18 }],
-  [kotak("antre", "teks"), "Nomor antrean", t("antre", "Nomor"), t("antre", "tertulis") - 0.1, { radius: 8 }],
-  [kotak("antre", "wa"), "Kabari tim Nikahin di WhatsApp", t("antre", "tertulis"), DIUNDANG - 0.35, { radius: 20 }],
-  [kotak("diundang-1", "terkirim"), "Undangan terkirim", t("undangan", "papan") - 0.1, t("sisa") - 0.1, { radius: 8 }],
+  [kotak("antre", "nomor"), "Nomor antrean", t("antre", "Nomor") - 0.05, t("antre", "Kalau") - 0.15, { radius: 8 }],
+  [kotak("antre", "terpakai"), "Kursi penuh", t("antre", "Kalau"), t("antre", "menulis") - 0.1, { radius: 18 }],
+  [kotak("antre", "teks"), "Menunggu kursi kosong", t("antre", "menulis"), t("wa") - 0.2, { radius: 8 }],
+  [kotak("antre", "wa"), "Kabari tim Nikahin di WhatsApp", t("wa", "klik") - 0.05, WA_KLIK + 0.2, { radius: 20 }],
+  [kotak("wa-tulis", "pesan"), "Nama, email, dan nomor antreanmu", t("wa", "pesan") - 0.05, t("wa", "Tinggal") - 0.1, { radius: 12 }],
+  [kotak("wa-tulis", "kirim"), "Kirim", t("wa", "Tinggal"), KIRIM_KLIK + 0.2, { radius: 21 }],
+  [kotak("wa-terkirim", "terkirim"), "Terkirim ke tim Nikahin", KIRIM_KLIK + 0.45, DIUNDANG - 0.1, { radius: 8 }],
+  [kotak("diundang-1", "terkirim"), "Undangan terkirim", t("undangan", "Papan") - 0.1, t("sisa") - 0.1, { radius: 8 }],
   [kotak("diundang-1", "sisa"), "Sisa waktu 5 menit", t("sisa") - 0.05, t("gmail") - 0.15, { radius: 8 }],
   [kotak("diundang-1", "gmail"), "Buka Gmail", t("gmail") - 0.05, GMAIL_KLIK + 0.2, { radius: 20 }],
   [kotak("gmail-daftar", "email"), "Email dari Scalev", t("gmail", "Buka", true) + 0.2, EMAIL_KLIK + 0.2, { radius: 4 }],
@@ -156,6 +164,8 @@ const KURSOR = [
   [0, 1040, 640],
   [MINTA_KLIK, ...tengah(kotak("papan", "minta")), true],
   [AKUN_KLIK, ...tengah(kotak("google", "akun")), true],
+  [WA_KLIK, ...tengah(kotak("antre", "wa")), true],
+  [KIRIM_KLIK, ...tengah(kotak("wa-tulis", "kirim")), true],
   [GMAIL_KLIK, ...tengah(kotak("diundang-1", "gmail")), true],
   [EMAIL_KLIK, ...tengah(kotak("gmail-daftar", "email")), true],
   [TERIMA_KLIK, ...tengah(kotak("gmail-email", "terima")), true],
@@ -276,8 +286,9 @@ export const JUDUL = [
   [t("apa"), 0, "Apa itu kursi Kreator?"],
   [t("papan"), 1, "Buka papan Kursi Kreator"],
   [t("minta"), 1, "Minta kursi"],
-  [t("antre"), 2, "Penuh? Antre dulu"],
-  [t("undangan"), 3, "Undangan terkirim"],
+  [t("antre"), 2, "Masuk antrean"],
+  [t("wa"), 2, "Kabari tim Nikahin"],
+  [DIUNDANG, 3, "Undangan terkirim"],
   [t("gmail"), 3, "Terima di Gmail"],
   [t("scalev"), 3, "Bergabung ke bisnis Nikahin"],
   [t("milikmu"), 4, "Kursi milikmu"],

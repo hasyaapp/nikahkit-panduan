@@ -104,6 +104,8 @@ const Ponsel = ({ children, o, url }) => (
 // ---- Klik (detik) ----
 const G_PAPAN = kotak("MK:papan", "stats")[1] - BILAH - 30;
 const MINTA_KLIK = t("minta", "Minta") + 0.1, AKUN_KLIK = t("minta", null, true) - 0.3;
+// Kabari tim Nikahin: klik saat "WhatsApp" diucapkan, kirim pada "kirim"; papan Undangan terkirim pada "mengundangmu".
+const KABARI_KLIK = t("antre", "WhatsApp"), KABARI_KIRIM = t("antre", "kirim", true), KABARI_PAPAN = t("antre", "mengundangmu") - 0.2;
 const GMAIL_KLIK = t("terima", null, true) - 0.3, EMAIL_KLIK = t("email", "Scalev"), TERIMA_KLIK = t("email", "Undangan", true) - 0.1;
 const LOGIN_KLIK = t("email", "Google") - 0.1, CENTANG_KLIK = t("ketentuan", "persetujuan");
 const BIZ_KLIK = t("gabung", "bisnis"), NIKAHIN_KLIK = t("gabung", "kuning", true) - 0.1;
@@ -132,7 +134,9 @@ const LAYAR = [
   [t("minta") - 0.2, "MK:papan", "kursi", "gulir", 0],
   [MINTA_KLIK + 0.3, "MK:google", "google", "pudar"],
   [t("antre") - 0.2, "MK:antre", "kursi", "pudar"],
-  [t("antre", "Begitu") - 0.1, "MK:diundang-1", "kursi", "pudar"],
+  [KABARI_KLIK + 0.25, "MK:wa-tulis", "whatsapp", "tab"],
+  [KABARI_KIRIM + 0.15, "MK:wa-terkirim", "whatsapp"],
+  [KABARI_PAPAN, "MK:diundang-1", "kursi-wa", "tab"],
   [GMAIL_KLIK + 0.25, "MK:gmail-daftar", "gmail", "tab"],
   [EMAIL_KLIK + 0.3, "MK:gmail-email", "gmail", "pudar"],
   [TERIMA_KLIK + 0.3, "TU:scalev-login", "scalev-login", "tab"],
@@ -272,7 +276,9 @@ const SOROT = [
   [omni("MK:bilah-kursi"), "Papan Kursi Kreator", t("minta") - 0.1, t("minta", "klik") - 0.2, { radius: 22, pad: 5 }],
   [kotak("MK:papan", "minta"), "Minta kursi dengan Google", t("minta", "klik") - 0.1, MINTA_KLIK + 0.2, { radius: 20 }],
   [kotak("MK:google", "akun"), "Email yang didaftarkan tim Nikahin", MINTA_KLIK + 0.5, AKUN_KLIK + 0.2, { radius: 10 }],
-  [kotak("MK:antre", "teks"), "Kursi penuh: nomor antrean", t("antre") + 0.2, t("antre", "Begitu") - 0.25, { radius: 8 }],
+  [kotak("MK:antre", "teks"), "Nomor antrean", t("antre") + 0.2, t("antre", "Klik") - 0.15, { radius: 8 }],
+  [kotak("MK:antre", "wa"), "Kabari tim Nikahin di WhatsApp", t("antre", "Klik") - 0.05, KABARI_KLIK + 0.2, { radius: 20 }],
+  [kotak("MK:wa-tulis", "kirim"), "Kirim pesannya", KABARI_KLIK + 0.4, KABARI_KIRIM + 0.2, { radius: 21 }],
   [kotak("MK:diundang-1", "terkirim"), "Undangan terkirim", t("antre", "papan") - 0.1, t("terima") - 0.15, { radius: 8 }],
   [kotak("MK:diundang-1", "gmail"), "Buka Gmail", t("terima") - 0.05, t("terima", "lima") - 0.15, { radius: 20 }],
   [kotak("MK:diundang-1", "sisa"), "Sisa waktu 5 menit", t("terima", "lima") - 0.1, GMAIL_KLIK - 0.5, { radius: 8 }],
@@ -370,6 +376,8 @@ const KURSOR = [
   [0, 1040, 640],
   ke(MINTA_KLIK, kotak("MK:papan", "minta"), true),
   ke(AKUN_KLIK, kotak("MK:google", "akun"), true),
+  ke(KABARI_KLIK, kotak("MK:antre", "wa"), true),
+  ke(KABARI_KIRIM, kotak("MK:wa-tulis", "kirim"), true),
   ke(GMAIL_KLIK, kotak("MK:diundang-1", "gmail"), true),
   ke(EMAIL_KLIK, kotak("MK:gmail-daftar", "email"), true),
   ke(TERIMA_KLIK, kotak("MK:gmail-email", "terima"), true),
@@ -541,7 +549,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab" || e === "gulir").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...[...PIL, ...PIL_HP].map(([, , a]) => [a, "muncul"]), [ALUR[0], "muncul"], [AKHIR[0], "muncul"],
-  [t("antre", "Begitu") - 0.1, "notifikasi"],
+  [KABARI_PAPAN, "notifikasi"],
   [t("tutup", "Selamat") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (

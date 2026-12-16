@@ -149,7 +149,7 @@ ${[["Lock", "Hanya Anda yang dapat mengakses", true], ["Globe", "Siapa pun yang 
 };
 
 // ---- WhatsApp Web: obrolan dengan Admin Nikahin ----
-const WA_CSS = `body{background:#fcf5eb;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#111b21}
+export const WA_CSS = `body{background:#fcf5eb;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#111b21}
 .nav{position:absolute;left:0;top:0;bottom:0;width:64px;background:#f7f5f3;border-right:1px solid #e9edef;display:flex;flex-direction:column;align-items:center;padding-top:14px;gap:16px}
 .daf{position:absolute;left:64px;top:0;bottom:0;width:400px;background:#fff;border-right:1px solid #e9edef}
 .daf h1{font-size:22px;font-weight:700;margin:18px 20px 12px;color:#1daa61}
