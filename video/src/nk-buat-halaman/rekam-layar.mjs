@@ -33,7 +33,7 @@ const PAKET = JSON.parse(fs.readFileSync(path.join(REPO, "nikahkit", "build", "t
 const TEMPLATES = JSON.stringify(PAKET.map((t) => ({ ...t.meta, thumb: "data:image/jpeg;base64," + t.thumb, allowed: true })));
 // Undangan demo Rani & Dimas sebagai halaman member: ID undangan contoh, ucapan dan RSVP tersambung ke worker seperti
 // halaman terbit (data-inv-endpoint; pratinjau editor membuangnya sendiri dan menulis "Ucapan & RSVP aktif setelah terbit").
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = "https://api.nikahin.id";
 const DEMO = "https://assets.nikahin.workers.dev/brand-assets/templates/garden-stroll/demo.html";
 // R2 kadang memutus sambungan: coba sampai lima kali.
 const ambil = async (url) => { for (let i = 1; ; i++) { try { return await (await fetch(url)).text(); } catch (e) { if (i >= 5) throw e; await new Promise((r) => setTimeout(r, 3000)); } } };

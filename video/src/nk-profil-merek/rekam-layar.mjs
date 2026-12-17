@@ -118,7 +118,7 @@ handlers["Fetch.requestPaused"] = async ({ requestId, request }) => {
     return await jawabJson(requestId, { ok: true });
   } catch (err) { console.warn("tiruan", request.url, err.message); }
 };
-await send("Fetch.enable", { patterns: [{ urlPattern: "https://wedding-guestbook.nikahin.workers.dev/*" }, { urlPattern: "https://api.scalev.com/*" }, { urlPattern: "https://cdn.scalev.com/*" }] });
+await send("Fetch.enable", { patterns: [{ urlPattern: "https://wedding-guestbook.nikahin.workers.dev/*" }, { urlPattern: "https://api.nikahin.id/*" }, { urlPattern: "https://api.scalev.com/*" }, { urlPattern: "https://cdn.scalev.com/*" }] });
 
 await send("Page.enable");
 await send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {

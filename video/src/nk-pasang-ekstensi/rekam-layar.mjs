@@ -21,7 +21,7 @@ const REPO = path.join(here, "..", "..", "..", "..");
 const PUB = path.join(here, "..", "..", "public");
 const DIST = path.join(REPO, "nikahkit", "dist");
 const PASANG = path.join(REPO, "nikahkit", "store", "pasang");
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = /https:\/\/(?:wedding-guestbook\.nikahin\.workers\.dev|api\.nikahin\.id)/; // host API lama dan baru
 const JENDELA = { w: 1280, h: 800 }, VIEW = JENDELA.h - CHROME_TOP, DSF = 3;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
 const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`; // = panduan/anim/lib.mjs FONT

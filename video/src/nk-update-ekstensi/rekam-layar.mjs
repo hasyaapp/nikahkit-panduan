@@ -21,6 +21,7 @@ const SLUG = "nk-update-ekstensi";
 const OUT = path.join(here, "..", "..", "public", SLUG, "layar");
 const DIST = path.join(REPO, "nikahkit", "dist");
 const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const API = "https://api.nikahin.id"; // host API dashboard dan ekstensi sejak 17 Des; tanpa ini panggilannya sampai ke produksi
 const DEMO = "https://assets.nikahin.workers.dev/brand-assets/templates/garden-stroll/demo.html";
 const SEKARANG = Date.parse("2026-12-02T10:00:00+07:00");
 const JENDELA = { w: 1280, h: 800 }, VIEW = JENDELA.h - CHROME_TOP, DSF = 3;
@@ -120,7 +121,7 @@ const b64 = (s) => Buffer.from(s).toString("base64");
 handlers["Fetch.requestPaused"] = async ({ requestId, request }) => {
   const u = new URL(request.url);
   try {
-    if (u.hostname === "wedding-guestbook.nikahin.workers.dev") {
+    if (u.hostname === "wedding-guestbook.nikahin.workers.dev" || u.origin === API) {
       const th = /^\/templates\/thumb\/([a-z0-9-]+)$/.exec(u.pathname), file = th && path.join(REPO, "nikahkit", "templates", th[1], "thumb.jpg");
       if (th) return await send("Fetch.fulfillRequest", { requestId, responseCode: fs.existsSync(file) ? 200 : 404, body: fs.existsSync(file) ? fs.readFileSync(file).toString("base64") : "",
         responseHeaders: [{ name: "Content-Type", value: "image/jpeg" }] });
@@ -132,7 +133,7 @@ handlers["Fetch.requestPaused"] = async ({ requestId, request }) => {
     return await send("Fetch.fulfillRequest", { requestId, responseCode: 200, body: b64(""), responseHeaders: [{ name: "Content-Type", value: "text/javascript" }] });
   } catch (err) { console.warn("tiruan", request.url, err.message); }
 };
-await send("Fetch.enable", { patterns: [{ urlPattern: WORKER + "/*" }, { urlPattern: "*://*.youtube.com/*" }, { urlPattern: "*://*.youtube-nocookie.com/*" }] });
+await send("Fetch.enable", { patterns: [{ urlPattern: WORKER + "/*" }, { urlPattern: API + "/*" }, { urlPattern: "*://*.youtube.com/*" }, { urlPattern: "*://*.youtube-nocookie.com/*" }] });
 await send("Page.enable");
 await send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
   const D = Date, shift = ${SEKARANG} - D.now();

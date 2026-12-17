@@ -134,7 +134,7 @@ handlers["Fetch.requestPaused"] = async ({ requestId, request }) => {
       responseHeaders: [{ name: "Content-Type", value: "application/json" }, { name: "Access-Control-Allow-Origin", value: "*" }] });
   } catch (err) { console.warn("tiruan", request.url, err.message); }
 };
-await send("Fetch.enable", { patterns: [{ urlPattern: "https://wedding-guestbook.nikahin.workers.dev/*" }, { urlPattern: "https://cdn.scalev.com/*" }, { urlPattern: "https://i.ytimg.com/*" },
+await send("Fetch.enable", { patterns: [{ urlPattern: "https://wedding-guestbook.nikahin.workers.dev/*" }, { urlPattern: "https://api.nikahin.id/*" }, { urlPattern: "https://cdn.scalev.com/*" }, { urlPattern: "https://i.ytimg.com/*" },
   { urlPattern: "https://www.youtube.com/*" }, { urlPattern: "https://www.youtube-nocookie.com/*" }] });
 
 await send("Page.enable");

@@ -16,7 +16,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(here, "..", "..", "..", "..");
 const OUT = path.join(here, "..", "..", "public", "kirim-undangan", "layar");
 const PANEL = path.join(REPO, "server", "pages", "panel", "scalev_panel.html");
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = /https:\/\/(?:wedding-guestbook\.nikahin\.workers\.dev|api\.nikahin\.id)/; // host API lama dan baru
 
 // Data contoh panduan: Rani & Dimas di nikahin.id, demo template Garden Stroll.
 const W = "365671", LINK = "https://nikahin.id/rani-dimas", PIN = "482913", COUPLE = "Rani & Dimas";
