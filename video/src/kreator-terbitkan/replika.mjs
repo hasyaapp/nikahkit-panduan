@@ -100,7 +100,7 @@ const host = {
   locateSocialPreview: () => null
 };
 async function jawab(op, d) {
-  if (op === "getEntitlements") return { signedIn: true, features: ["design"], license: "active", plan: "otp", daysLeft: null, kreator: { state: "active" },
+  if (op === "getEntitlements") return { signedIn: true, features: ["design"], license: "active", plan: null, daysLeft: null, kreatorOnly: true, kreator: { state: "active" },
     wedding: { slug: ${JSON.stringify(W)}, assigned: true, owned: true, dashboard: ${JSON.stringify(DASH)} } };
   // Katalog dan desain template dari nikahkit/build/templates.json (rekam-layar.mjs /tpl), seperti worker /reseller/template(s).
   if (op === "listTemplates") return { templates: await (await fetch("/tpl/daftar")).json() };
@@ -203,7 +203,7 @@ export const jawabBukuTamu = (tahap) => `(op, d) => {
 // dari kursi Kreator, belum menghubungkan bisnis Scalev (Belum terhubung, normal), Dashboard Nikahin.
 export const jawabPin = (tahap) => `(op, d) => {
   if (op === "status") return { ok: true, data: { email: ${JSON.stringify(EMAIL)} } };
-  if (op === "billing") return { ok: true, data: { license: { plan: "otp", tier: "pro", status: "active", periodEnd: null }, pending: [] } };
+  if (op === "billing") return { ok: true, data: { license: { plan: "kreator", tier: "pro", status: "active", periodEnd: null }, pending: [] } };
   if (op === "scalev") return { ok: true, data: { businesses: [] } };
   if (op === "pin" && d.mode === "status") return { ok: true, data: { hasPin: ${tahap === "aktif"}, ${tahap === "aktif" ? "version: 1, " : ""}dashboard: ${JSON.stringify(DASH)} } };
   if (op === "pin") return { ok: true, data: { pin: ${JSON.stringify(PIN)}, version: 1, dashboard: ${JSON.stringify(DASH)} } };

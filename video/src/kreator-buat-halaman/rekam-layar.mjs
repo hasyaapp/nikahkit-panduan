@@ -216,7 +216,8 @@ await buka(`/editor?o=${encodeURIComponent(JSON.stringify({ tab: "Settings", slu
 await foto("buat", "ed-simpan", ISI, () => ukur({ ...SET, kini: "#kini" }));
 
 // 5. Masuk ke NikahKit: editor halaman tersimpan, tab NikahKit, gerbang, Masuk dengan Google, panel, jendela akun.
-const AKTIF = { signedIn: true, features: ["design"], license: "active", plan: "otp", daysLeft: null, kreator: { state: "active" }, wedding: { slug: SLUG, assigned: true, owned: true } };
+// Jawaban worker untuk Kreator tanpa paket di bisnis Nikahin (hak Kreator, keputusan founder 17 Des "3A"): plan tidak dikirim ke panel.
+const AKTIF = { signedIn: true, features: ["design"], license: "active", plan: null, daysLeft: null, kreatorOnly: true, kreator: { state: "active" }, wedding: { slug: SLUG, assigned: true, owned: true } };
 const nk = (css) => `!!document.getElementById("nk-panel-host")?.shadowRoot?.querySelector(${JSON.stringify(css)})`;
 const pin = (expr) => `(() => { const d = document.querySelector("#nk-pin-frame iframe")?.contentDocument; return !!d && (${expr}); })()`;
 await buka(`/editor?o=${encodeURIComponent(JSON.stringify({ tab: "Code", nk: true }))}`, EDITOR_SIAP);
@@ -240,7 +241,7 @@ await js(`document.getElementById("nk-panel-host").shadowRoot.activeElement?.blu
 await foto("masuk", "nk-template", ISI, () => ukur(PANEL));
 await js(`document.getElementById("nk-panel-host").shadowRoot.querySelector(".nk-account").click()`);
 await sleep(1500);
-await until(pin(`d.getElementById("license")?.textContent.includes("Sekali Bayar") && d.getElementById("biz")?.textContent.includes("Belum terhubung")`), "jendela akun");
+await until(pin(`d.getElementById("license")?.textContent.includes("Kreator Nikahin") && d.getElementById("biz")?.textContent.includes("Belum terhubung")`), "jendela akun");
 await js(`new Promise((r) => setTimeout(r, 600))`);
 await foto("masuk", "nk-akun", ISI, () => ukur({ kartu: "#nk-pin-frame > div", tutup: "#nk-pin-frame button[aria-label=Tutup]", email: "pin:#email", paket: "pin:#plan",
   bisnis: "pin:section.card|Bisnis yang dihubungkan", hubungkan: "pin:#connect", ...PANEL }));

@@ -165,7 +165,8 @@ const host = {
   setDevice(d) { document.getElementById("pvwrap").dataset.device = d; devSubs.forEach((f) => f(d)); },
   onDeviceChange(f) { devSubs.push(f); return () => {}; },
   getPageInfo: () => ({ id: PAGE_ID, slug: SLUG, publicUrl: SLUG ? "https://nikahin.id/" + SLUG : "", isNew: !PAGE_ID }),
-  getBusiness: () => ({ name: "Nikahin", phone: "", member: true, id: "nikahin" }),
+  // id = NIKAHIN_BUSINESS (marketing.js): hak Kreator hanya berlaku di bisnis Nikahin, di bisnis lain panel ditutup.
+  getBusiness: () => ({ name: "Nikahin", phone: "", member: true, id: "C7EGW2K4UYDHVSIU" }),
   isDirty: () => false, scrollPreviewAfterRender() {}, revealSource() {},
   onDocumentChange(f) { subs.push(f); return () => {}; }, ensureCsp: () => "added",
   listMedia: () => [], hasMoreMedia: () => false, loadMedia: () => Promise.resolve(), onMediaChange: () => () => {}, uploadMedia: () => Promise.reject(new Error("tiruan")),
@@ -174,7 +175,7 @@ const host = {
 };
 show();
 // Jawaban ekstensi (bentuk = ext/nk-bg.js PAGE_OPS); null = ditahan sampai rekam-layar melepasnya.
-window.__nk = { ent: { signedIn: false, features: [], wedding: null }, user: null, billing: { license: { plan: "otp", tier: null, status: "active", periodEnd: null }, pending: [] } };
+window.__nk = { ent: { signedIn: false, features: [], wedding: null }, user: null, billing: { license: { plan: "kreator", tier: "pro", status: "active", periodEnd: null }, pending: [] } };
 let templates = null;
 const OPS = {
   getEntitlements: () => window.__nk.ent,
