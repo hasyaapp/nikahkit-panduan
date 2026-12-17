@@ -83,7 +83,7 @@ function api(jalur) {
   if (jalur === "/kreator/status") return { ok: true, ...PAPAN_DATA };
   if (jalur === "/kreator/me") return { ok: true, email: "rina.wo@gmail.com", allowed: true, kreator: { state: "active" }, ...PAPAN_DATA };
   if (jalur === "/reseller/nonce") return { ok: true, nonce: "contoh" };
-  if (jalur === "/reseller/session") return { ok: true, session: "sesi-contoh" };
+  if (jalur === "/reseller/session") return { ok: true, session: "sesi-contoh", email: "rina.wo@gmail.com", nama: "Rina WO" };
   if (jalur === "/kreator/undangan") return { ok: true, weddings: UNDANGAN };
   if (jalur === "/reseller/pin") return { ok: true, pin: PIN };
   if (jalur === "/rekap") { dimintaRekap++; return { ok: true, ...REKAP }; }
