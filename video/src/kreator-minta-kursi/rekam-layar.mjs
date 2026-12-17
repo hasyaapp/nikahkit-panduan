@@ -19,7 +19,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(here, "..", "..", "..", "..");
 const OUT = path.join(here, "..", "..", "public", "kreator-minta-kursi", "layar");
 const PAPAN = path.join(REPO, "server", "pages", "kreator-nikahin", "scalev_kreator-nikahin.html");
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = "https://api.nikahin.id";
 const SEKARANG = Date.parse("2026-11-25T19:42:00+07:00");
 // Jendela Chrome 1280 x 800: bilah tab + alat 85 (CHROME_TOP), isi halaman 1280 x 715. Tangkapan 3x.
 const JENDELA = { w: 1280, h: 800 }, VIEW = JENDELA.h - CHROME_TOP, DSF = 3;
