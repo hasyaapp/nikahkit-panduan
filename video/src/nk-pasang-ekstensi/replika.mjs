@@ -266,7 +266,7 @@ export const DASBOR = {
 };
 export const KOTAK_DASBOR = { landing: "#m-LandingPages", nama: "#lpn-0", baris: "#lp-0", mode: "#mode-0" };
 
-// ---- Halaman tagihan Scalev (nikahin.myscalev.com/pay/…), label dari adegan panduan gabung-bayar-paket ----
+// ---- Halaman tagihan Scalev (nikahin.id/pay/…), label dari adegan panduan gabung-bayar-paket ----
 const bayarCss = `body{background:#f5f6f8;color:#223548}.kt{position:absolute;left:390px;top:24px;width:500px;height:640px;background:#fff;border:1px solid #e6e8ec;border-radius:10px}
 .kt h1{margin:0;height:62px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:700;border-bottom:1px solid #eef0f3}
 .bg{padding:16px 24px 0}.ab{display:flex;justify-content:space-between;align-items:baseline}.kc{font-size:12px;color:#8d97a3}.kc b{font-weight:700}
@@ -375,7 +375,7 @@ window.__pinAsk = ({ op, data }) => {
   if (op === "login") return new Promise((r) => { lepas = (v) => { r(v); window.postMessage({ nk: "nk-ext-event", op: "auth" }, location.origin); }; });
   if (op === "status") return new Promise((r) => { const v = () => r({ ok: true, data: nk.user }); if (nk.tahanStatus) lepasStatus = v; else v(); });
   if (op === "scalev") return Promise.resolve({ ok: true, data: { businesses: nk.biz } });
-  if (op === "billing" && data && data.plan) { nk.billing.pending = [{ plan: data.plan }]; return Promise.resolve({ ok: true, data: { url: "https://nikahin.myscalev.com/pay/contoh" } }); }
+  if (op === "billing" && data && data.plan) { nk.billing.pending = [{ plan: data.plan }]; return Promise.resolve({ ok: true, data: { url: "https://nikahin.id/pay/contoh" } }); }
   if (op === "billing") return Promise.resolve({ ok: true, data: JSON.parse(JSON.stringify(nk.billing)) });
   return Promise.resolve({ ok: false, data: { error: "failed" } });
 };

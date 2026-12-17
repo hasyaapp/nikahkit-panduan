@@ -53,7 +53,7 @@ const BILAH = {
   "sv-lp": [{ tabs: [T.ext, on(T.scalev)], url: "app.scalev.com/pages" }, ["pasang"], ikonUnduh],
   "sv-editor": [{ tabs: [T.ext, on(T.scalev)], url: `app.scalev.com/pages/${ID}` }, ["pasang"], ikonUnduh],
   editor: [{ tabs: [on(T.scalev)], url: `app.scalev.com/pages/${ID}` }, TRIO],
-  bayar: [{ tabs: [T.scalev, on(T.bayar)], url: "nikahin.myscalev.com/pay/261130RWQPTK" }, ["pilih", "bayar"]],
+  bayar: [{ tabs: [T.scalev, on(T.bayar)], url: "nikahin.id/pay/261130RWQPTK" }, ["pilih", "bayar"]],
   "editor-2": [{ tabs: [on(T.scalev), T.bayar], url: `app.scalev.com/pages/${ID}` }, ["bayar"]],
 };
 const PIN_SHIM = `(() => {

@@ -284,7 +284,7 @@ const HOME = { active: "Home", h: VIEW };
 const homeVp = () => atY(CT, scalevApp(0, 0, HOME) + head("Halo, Rina") + genericBody());
 const SLUG_FIELD = (T) => [SLUG_BOX[0], T + SLUG_BOX[1], SLUG_BOX[2], SLUG_BOX[3]];
 const settingsP = () => settingsPanel({}) + slugText(SLUG);
-// Scalev PayLink invoice page (nikahin.myscalev.com/pay/…, labels as seen live), Tahunan Rp349.000, in the viewport.
+// Scalev PayLink invoice page (nikahin.id/pay/…, labels as seen live), Tahunan Rp349.000, in the viewport.
 const PAY = { x: W / 2 - 250, w: 500 }, PAY_BTN = [PAY.x + 24, CT + 500, PAY.w - 48, 48], PAY_CARD = [PAY.x, CT + 30, PAY.w, 560];
 const payPage = () => {
   const L = PAY.x + 24, R = PAY.x + PAY.w - 24, f = { size: 14, fill: C.strong }, sm = { size: 12, fill: C.faint }, rule = (y) => line(PAY.x, y + 0.5, PAY.x + PAY.w, y + 0.5, { stroke: "#eef0f3" });
@@ -302,9 +302,9 @@ const payPage = () => {
     rect(...PAY_BTN, { r: 6, fill: C.primary }) + text(cx, CT + 529, "Bayar ke Nikahin", { size: 15, weight: 700, fill: C.white, anchor: "middle" }) +
     text(cx, CT + 572, "Pembayaran diproses dengan aman dan terenkripsi", { ...sm, anchor: "middle" });
 };
-const TABS_PAY = [{ ...TAB_ED, active: false }, { title: "nikahin.myscalev.com", active: true, fav: favScalev }];
+const TABS_PAY = [{ ...TAB_ED, active: false }, { title: "nikahin.id", active: true, fav: favScalev }];
 // The pay tab: its own Chrome top + the invoice page.
-const payTab = () => crTop({ tabs: TABS_PAY, url: "nikahin.myscalev.com/pay/…" }) + payPage();
+const payTab = () => crTop({ tabs: TABS_PAY, url: "nikahin.id/pay/…" }) + payPage();
 // A popup window (OAuth): Chrome popup frame with its address, generic content.
 const popup = (x, y, w, h, url) => shadow(x, y, w, h, 10, 4) + rect(x, y, w, h, { r: 10, fill: C.white, stroke: "#d0d4d9" }) + rect(x, y, w, 40, { r: 10, fill: C.crFrame }) + rect(x, y + 30, w, 10, { fill: C.crFrame }) +
   rect(x + 10, y + 7, w - 20, 26, { r: 13, fill: C.white }) + icon("lock", x + 26, y + 20, 12, C.crIcon) + text(x + 40, y + 25, url, { size: 12, fill: C.crText });
@@ -1071,7 +1071,7 @@ export const scenes = {
     const gn = GATE_NONE(CT), t = table();
     const d0 = dlg({}), d1 = dlg({ paid: true, msg: ["Bayar di tab baru, lalu tekan Cek pembayaran."] });
     const d2 = dlg({ ...LIC_ON, msg: ["Langganan aktif. Tekan Periksa lagi di panel."] });
-    const tabs2 = crTop({ tabs: [TAB_ED, { title: "nikahin.myscalev.com", active: false, fav: favScalev }], url: URL });
+    const tabs2 = crTop({ tabs: [TAB_ED, { title: "nikahin.id", active: false, fav: favScalev }], url: URL });
     return {
       title: "Memilih paket dan membayar di Scalev",
       base: [win({ tabs: [TAB_ED], url: URL }), editor("NikahKit", ""), gn.svg],
