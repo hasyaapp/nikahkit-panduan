@@ -260,7 +260,7 @@ const SOROT = [
   [kotak("DP:daftar-terkirim", "tamu"), "Tamu", t("tamu", "buka") - 0.05, TAMU_TAP + 0.2, { radius: 16 }],
   [kotak("DP:tamu", "hadir"), "Hadir", t("saring") - 0.05, HADIR_TAP + 0.2, { radius: 16 }],
   [kotak("DP:tamu", "pills"), "Angka = jumlah tamu", t("saring", "Angka") - 0.05, t("cari") - 0.15, { radius: 16 }],
-  [kotak("DP:tamu", "cari"), "Cari nama, ucapan, atau nomor HP", t("cari") - 0.05, t("detail") - 0.4, { radius: 20 }],
+  [kotak("DP:tamu", "cari"), "Cari nama, ucapan, nomor HP", t("cari") - 0.05, t("detail") - 0.4, { radius: 20 }],
   [kotak("DP:tamu-cari", "dewi"), "Dewi Lestari", t("detail") - 0.05, DETAIL_TAP + 0.2, { radius: 12 }],
   [kotak("DP:tamu-detail", "info"), "Kehadiran dan jumlah orang", DETAIL_TAP + 0.35, t("detail", "ucapannya") - 0.05, { radius: 14 }],
   [kotak("DP:tamu-detail", "rsvp"), "Ucapan tamu", t("detail", "ucapannya"), BACK_TAP - 0.1, { radius: 12 }],
