@@ -13,7 +13,7 @@ import { KOTAK_REPLIKA, REPLIKA } from "./replika.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(here, "..", "..", "..", "..");
 const PAPAN = path.join(REPO, "server", "pages", "kreator-nikahin", "scalev_kreator-nikahin.html");
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = "https://api.nikahin.id";
 const SEKARANG = Date.parse("2026-11-25T19:42:00+07:00");
 export const DETIK_PAPAN = 32; // gambar hitung mundur di papan (video membuka Gmail sekitar detik 30)
 
