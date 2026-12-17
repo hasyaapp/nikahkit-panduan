@@ -139,7 +139,7 @@ ${[["LayoutGrid", "All Landing Pages", true], ["File", "Ungrouped"], ["Folder", 
 // ---- WhatsApp Web: Kabari tim Nikahin di WhatsApp (papan, keadaan antre) membuka obrolan dengan pesan permintaan kursi di
 // kolom tulis, sama dengan waRequest papan; lalu terkirim. Format *tebal* WhatsApp: bintangnya tampil di kolom tulis, gelembung tebal. ----
 const PESAN_KURSI = ["*Minta kursi Kreator Nikahin*", "", "Nama: Rina WO", "Email: rina.wo@gmail.com", "Antrean: nomor 1, menunggu kursi kosong", "",
-  "Undang (tim Nikahin): https://konsol.nikahin.id/?undang=rina.wo%40gmail.com", "Papan: https://nikahin.id/kreator-nikahin"];
+  "Undang (tim Nikahin): https://konsol.nikahin.id/?undang=rina.wo%40gmail.com", "", "Papan: https://nikahin.id/kreator-nikahin"];
 const baris = (tebal) => PESAN_KURSI.map((b) => `<div>${!b ? "&nbsp;" : b.startsWith("*") ? tebal(b.slice(1, -1))
   : b.replace(/https:\/\/\S+/, (u) => `<span style="color:#027eb5;text-decoration:underline">${u}</span>`)}</div>`).join("");
 const BINTANG = `<span style="color:#8696a0">*</span>`;
@@ -150,7 +150,7 @@ const whatsapp = (terkirim) => halaman(WA_CSS, `<div class="nav">${ik(L.MessageS
 <div class="ob on"><div class="av" style="background:#b8460d">N</div><div class="t"><div style="display:flex;justify-content:space-between"><b>Admin Nikahin</b><span class="j">${terkirim ? "19.43" : "Kemarin"}</span></div><small>${terkirim ? "✓✓ Minta kursi Kreator Nikahin" : "Sama-sama, Kak Rina. Semoga lancar!"}</small></div></div>
 ${OBROLAN_LAIN.map(([n, c, s, j]) => `<div class="ob"><div class="av" style="background:${c}">${n[0]}</div><div class="t"><div style="display:flex;justify-content:space-between"><b>${n}</b><span class="j">${j}</span></div><small>${s}</small></div></div>`).join("")}</div>
 <div class="chat"><div class="ch"><div class="av" style="width:40px;height:40px;background:#b8460d">N</div><div style="flex:1"><div style="font-size:16px;font-weight:500">Admin Nikahin</div><div style="font-size:13px;color:#667781">Akun bisnis</div></div>${ik(L.Video, 22, "#54656f")}${ik(L.Search, 20, "#54656f")}${ik(L.EllipsisVertical, 20, "#54656f")}</div>
-<div class="ms" style="bottom:${terkirim ? 62 : 232}px">${tanggal("KEMARIN")}<div class="b in">Sama-sama, Kak Rina. Semoga lancar!<span class="w">16.02</span></div>
+<div class="ms" style="bottom:${terkirim ? 62 : 252}px">${tanggal("KEMARIN")}<div class="b in">Sama-sama, Kak Rina. Semoga lancar!<span class="w">16.02</span></div>
 ${terkirim ? tanggal("HARI INI") + `<div class="b out" id="terkirim">${baris((x) => `<b>${x}</b>`)}<span class="w">19.43 ${ik(L.CheckCheck, 16, "#53bdeb")}</span></div>` : ""}</div>
 <div class="tulis">${ik(L.Plus, 24, "#54656f")}<div class="kol" id="pesan">${terkirim ? `<span style="color:#667781">Ketik pesan</span>` : baris((x) => `<b>${BINTANG}${x}${BINTANG}</b>`)}</div>
 <div id="kirim" style="width:42px;height:42px;border-radius:50%;background:${terkirim ? "transparent" : "#1daa61"};display:grid;place-items:center">${terkirim ? ik(L.Mic, 22, "#54656f") : ik(L.SendHorizontal, 20, "#fff")}</div></div></div>`);

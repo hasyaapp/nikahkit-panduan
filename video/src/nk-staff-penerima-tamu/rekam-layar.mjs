@@ -24,7 +24,7 @@ const REPO = path.join(here, "..", "..", "..", "..");
 const OUT = path.join(here, "..", "..", "public", "nk-staff-penerima-tamu", "layar");
 const DIST = path.join(REPO, "nikahkit", "dist");
 const DASHBOARD = path.join(DIST, "marketing", "dashboard.html");
-const WORKER = "https://wedding-guestbook.nikahin.workers.dev";
+const WORKER = "https://api.nikahin.id";
 const DIBUAT = Date.parse("2027-02-12T19:42:00+07:00"), HARI_H = Date.parse("2027-02-14T07:48:00+07:00");
 const JENDELA = { w: 1280, h: 800 }, VIEW = JENDELA.h - CHROME_TOP, DSF = 3;
 const HP = { width: 402, height: 728, deviceScaleFactor: DSF, mobile: true };
