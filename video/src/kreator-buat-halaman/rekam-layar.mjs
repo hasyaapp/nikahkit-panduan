@@ -216,8 +216,8 @@ await buka(`/editor?o=${encodeURIComponent(JSON.stringify({ tab: "Settings", slu
 await foto("buat", "ed-simpan", ISI, () => ukur({ ...SET, kini: "#kini" }));
 
 // 5. Masuk ke NikahKit: editor halaman tersimpan, tab NikahKit, gerbang, Masuk dengan Google, panel, jendela akun.
-// Jawaban worker untuk Kreator tanpa paket di bisnis Nikahin (hak Kreator, keputusan founder 17 Des "3A"): plan tidak dikirim ke panel.
-const AKTIF = { signedIn: true, features: ["design"], license: "active", plan: null, daysLeft: null, kreatorOnly: true, kreator: { state: "active" }, wedding: { slug: SLUG, assigned: true, owned: true } };
+// Jawaban worker untuk Kreator tanpa paket di bisnis Nikahin (hak Kreator, keputusan founder 17 Des "3A"): plan "kreator" (Pro di sana).
+const AKTIF = { signedIn: true, features: ["design"], license: "active", plan: "kreator", daysLeft: null, kreatorOnly: true, kreator: { state: "active" }, wedding: { slug: SLUG, assigned: true, owned: true } };
 const nk = (css) => `!!document.getElementById("nk-panel-host")?.shadowRoot?.querySelector(${JSON.stringify(css)})`;
 const pin = (expr) => `(() => { const d = document.querySelector("#nk-pin-frame iframe")?.contentDocument; return !!d && (${expr}); })()`;
 await buka(`/editor?o=${encodeURIComponent(JSON.stringify({ tab: "Code", nk: true }))}`, EDITOR_SIAP);

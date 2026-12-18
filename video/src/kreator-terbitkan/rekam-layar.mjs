@@ -420,7 +420,7 @@ for (const v of VIDEO) {
       pinjudul: "nk .nk-dialog h3|PIN dashboard", kelola: "nk .nk-dialog button|Kelola PIN dashboard", pinhint: "nk .nk-dialog p|PIN hanya tampil" });
     // Jendela PIN, belum punya PIN.
     await klikNk(".nk-dialog button|Kelola PIN dashboard");
-    await pinSiap(`!d.getElementById("create").hidden && /Belum terhubung/.test(d.getElementById("biz").textContent) && /Sekali Bayar/.test(d.getElementById("license").textContent)`);
+    await pinSiap(`!d.getElementById("create").hidden && /Belum terhubung/.test(d.getElementById("biz").textContent) && /Kreator Nikahin/.test(d.getElementById("license").textContent)`);
     await foto("pin-belum", { ...PINK, buat: "pin #create" });
     await js(`${pinDoc}.getElementById("create").click()`);
     await pinSiap(`!d.getElementById("pin").hidden`);

@@ -57,7 +57,7 @@ function kodeHtml(doc) {
 
 // Halaman editor. Data dipasang lewat window.boot(cfg) dari rekam-layar.mjs: doc (HTML undangan), buka (tab NikahKit),
 // dirty (Perubahan belum disimpan di Scalev). Jawaban ekstensi (nk-bridge -> nk-bg) dengan data contoh Kreator aktif di
-// bisnis Nikahin: lisensi Sekali Bayar dari kursi Kreator (server/kursi-kreator.mjs), Dashboard Nikahin (/dashboard).
+// bisnis Nikahin: hak Kreator (plan "kreator", server/shared.mjs licenseOf), Dashboard Nikahin (/dashboard).
 export const studio = (judul) => `${KEPALA}<style>${STUDIO_CSS}</style></head><body>
 <div class="top"><div class="x">${ik(L.X, 18, "#fff")}</div><div class="lg"><i></i></div>Landing Page Studio<span class="dot"></span><span>${judul}</span>
 <div class="va">View analytics</div><span class="u">Rina</span><div class="av">R</div></div>
@@ -100,7 +100,7 @@ const host = {
   locateSocialPreview: () => null
 };
 async function jawab(op, d) {
-  if (op === "getEntitlements") return { signedIn: true, features: ["design"], license: "active", plan: null, daysLeft: null, kreatorOnly: true, kreator: { state: "active" },
+  if (op === "getEntitlements") return { signedIn: true, features: ["design"], license: "active", plan: "kreator", daysLeft: null, kreatorOnly: true, kreator: { state: "active" },
     wedding: { slug: ${JSON.stringify(W)}, assigned: true, owned: true, dashboard: ${JSON.stringify(DASH)} } };
   // Katalog dan desain template dari nikahkit/build/templates.json (rekam-layar.mjs /tpl), seperti worker /reseller/template(s).
   if (op === "listTemplates") return { templates: await (await fetch("/tpl/daftar")).json() };
@@ -199,8 +199,9 @@ export const jawabBukuTamu = (tahap) => `(op, d) => {
   return { ok: true, data: {} };
 }`;
 
-// PIN: ?tahap=aktif = undangan ini sudah punya PIN (versi 1); tanpa tahap = belum punya PIN. Kreator: lisensi Sekali Bayar
-// dari kursi Kreator, belum menghubungkan bisnis Scalev (Belum terhubung, normal), Dashboard Nikahin.
+// PIN: ?tahap=aktif = undangan ini sudah punya PIN (versi 1); tanpa tahap = belum punya PIN. Kreator: hak Kreator (plan
+// "kreator", "Kreator Nikahin: NikahKit aktif di bisnis Nikahin"), belum menghubungkan bisnis Scalev (Belum terhubung,
+// normal), Dashboard Nikahin.
 export const jawabPin = (tahap) => `(op, d) => {
   if (op === "status") return { ok: true, data: { email: ${JSON.stringify(EMAIL)} } };
   if (op === "billing") return { ok: true, data: { license: { plan: "kreator", tier: "pro", status: "active", periodEnd: null }, pending: [] } };
