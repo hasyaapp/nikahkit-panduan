@@ -191,7 +191,13 @@ const RAIL = { beranda: '.tab[data-tab="beranda"]', kirim: '.tab[data-tab="kirim
 // Semua yang tergulir di iframe Tamu, ucapan, dan pengaturan kembali ke atas (gulir Beranda terbawa ke tab lain).
 const keAtas = () => rekap(`(d) => { for (const el of [d.scrollingElement, ...d.querySelectorAll("*")]) if (el && el.scrollTop) el.scrollTop = 0; return true; }`);
 
-const menuAkun = async () => { await js(`document.getElementById("meBtn").click(), true`); await until(`!document.getElementById("meMenu").hidden`, "menu akun"); };
+// Avatar diketuk dengan sentuhan asli, bukan .click() skrip: fokus yang dipindah menu ke pilihan pertama tanpa cincin, seperti di HP.
+const ketukAsli = async (css) => {
+  const [x, y] = await js(`(() => { const r = document.querySelector(${JSON.stringify(css)}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+};
+const menuAkun = async () => { await ketukAsli("#meBtn"); await until(`!document.getElementById("meMenu").hidden`, "menu akun"); };
 const lihat = (t) => rekapSiap(`(d) => d.getElementById("panelTitle").textContent === ${JSON.stringify(t)}`, t);
 async function masuk() {
   state.devices = 2; state.buka = false; state.pinTamu = "731904";

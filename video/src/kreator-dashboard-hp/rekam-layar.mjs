@@ -259,7 +259,13 @@ await tap(`.rail [data-tab="ucapan"]`);
 await sleep(800);
 await rekapSiap("ucapan");
 await foto("ucapan", RAIL);
-await tap("#meBtn");
+// Avatar diketuk dengan sentuhan asli, bukan .click() skrip: fokus yang dipindah menu ke pilihan pertama tanpa cincin, seperti di HP.
+const ketukAsli = async (css) => {
+  const [x, y] = await js(`(() => { const r = document.querySelector(${JSON.stringify(css)}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+};
+await ketukAsli("#meBtn");
 await until(`!document.getElementById("meMenu").hidden`, "menu akun");
 const MENU = { menu: "#meMenu", who: "#meMenu .who", pelacakan: `#meMenu [data-tab="pelacakan"]`, pengaturan: `#meMenu [data-tab="akun"]`, pin: "#pinBtn", keluar: "#logoutBtn", me: "#meBtn" };
 await foto("menu", MENU);

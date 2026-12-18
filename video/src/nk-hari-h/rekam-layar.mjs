@@ -350,7 +350,13 @@ await ckSiap(`(d) => d.getElementById("cameraBtn").textContent === "Buka kamera"
 await foto("tutup", { ...RAIL, kamera: "ck:#cameraBtn", daftar: "ck:#recentBox", hasil: "ck:#result" });
 
 // 9. Selesai acara: menu akun (lingkaran inisial) > Keluar.
-await tap("#meBtn");
+// Avatar diketuk dengan sentuhan asli, bukan .click() skrip: fokus yang dipindah menu ke pilihan pertama tanpa cincin, seperti di HP.
+const ketukAsli = async (css) => {
+  const [x, y] = await js(`(() => { const r = document.querySelector(${JSON.stringify(css)}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+  await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+};
+await ketukAsli("#meBtn");
 await until(`!document.getElementById("meMenu").hidden`, "menu akun");
 const MENU = { ...RAIL, menu: "#meMenu", who: "#meMenu .who", keluar: "#logoutBtn" };
 await foto("menu", MENU);
