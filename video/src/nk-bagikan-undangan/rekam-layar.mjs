@@ -360,10 +360,11 @@ try {
       await foto("editor", ED);
       await bukaBagikan();
       await foto("bagikan-belum", { ...ED, ...BAGIKAN, kuning: "nk .nk-dialog .nk-note--warn" });
-      // Simpan di editor Scalev: tombol berputar, lalu tersimpan; Bagikan dibuka ulang tanpa tulisan kuning.
-      await js(`window.proses(true, "simpan")`);
+      // Simpan & Terbitkan di editor Scalev (Simpan saja hanya draf): tombol berputar, lalu tayang; Bagikan dibuka ulang
+      // tanpa tulisan kuning.
+      await js(`window.proses(true, "terbitkan")`);
       await foto("bagikan-menyimpan", { ...ED, ...BAGIKAN });
-      await js(`window.proses(false, "simpan"); window.atur({ dirty: false })`);
+      await js(`window.proses(false, "terbitkan"); window.atur({ dirty: false })`);
       await tutupBagikan();
       await bukaBagikan();
       await foto("bagikan", { ...ED, ...BAGIKAN });

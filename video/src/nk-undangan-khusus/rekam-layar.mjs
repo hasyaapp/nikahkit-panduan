@@ -412,10 +412,10 @@ try {
   await foto("qr-nyala", { ...ED, ...QRK });
   await ambilTamu();
 
-  // 5. Simpan di editor Scalev.
-  await js(`window.proses(true, "simpan")`);
+  // 5. Simpan & Terbitkan di editor Scalev (Simpan saja hanya draf, tamu belum melihat undangan khusus).
+  await js(`window.proses(true, "terbitkan")`);
   await foto("simpan-proses", ED);
-  await js(`window.proses(false, "simpan"); window.atur({ dirty: false })`);
+  await js(`window.proses(false, "terbitkan"); window.atur({ dirty: false })`);
   await foto("simpan-selesai", ED);
 
   // 6. Untuk pengantin > Kirim undangan.

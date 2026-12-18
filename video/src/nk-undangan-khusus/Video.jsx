@@ -152,7 +152,7 @@ const SOROT = [
   [kotak("konten", "rsvp"), "RSVP & Ucapan", t("qr", "buka") - 0.15, RSVP_KLIK + 0.3, { radius: 6, pad: 4 }],
   [gabung(kotak("qr-mati", "qr"), kotak("qr-mati", "qrhint")), "Tampilkan QR masuk", t("qr", "lalu") + 0.1, t("qr2") - 0.2, { radius: 6, pad: 6 }],
   [kotak("kode-masuk", "kartu"), "Kode masuk", t("qr2", "Kode") - 0.1, t("simpan") - 0.3, { radius: 12, pad: 6 }],
-  [kotak("editor", "simpan"), "Simpan", t("simpan") - 0.05, SIMPAN_KLIK + 0.3, { radius: 6 }],
+  [kotak("editor", "terbitkan"), "Simpan & Terbitkan", t("simpan") - 0.05, SIMPAN_KLIK + 0.3, { radius: 6 }],
   [gabung(kotak("pengantin", "pengantin"), kotak("pengantin", "masuk")), "Untuk pengantin", t("kirim", "Untuk"), KIRIM_KLIK - 0.15, { radius: 8, pad: 6 }],
   [kotak("pengantin", "kirim"), "Kirim undangan", KIRIM_KLIK - 0.1, KIRIM_KLIK + 0.3, { radius: 6 }],
   [kotak("gerbang", "pin"), "PIN dashboard", t("kirim", "masuk") - 0.1, MASUK_KLIK - 0.15, { radius: 8, pad: 4 }],
@@ -186,7 +186,7 @@ const KURSOR = [
   [KONTEN_KLIK, ...tengah(kotak("editor", "konten")), true],
   [RSVP_KLIK, ...tengah(kotak("konten", "rsvp")), true],
   [QR_KLIK, ...tengah(kotak("qr-mati", "qrsakelar")), true],
-  [SIMPAN_KLIK, ...tengah(kotak("editor", "simpan")), true],
+  [SIMPAN_KLIK, ...tengah(kotak("editor", "terbitkan")), true],
   [BAGIKAN2_KLIK, ...tengah(kotak("editor", "bagikan")), true],
   [KIRIM_KLIK, ...tengah(kotak("pengantin", "kirim")), true],
   [MASUK_KLIK, ...tengah(kotak("gerbang", "masuk")), true],
@@ -297,7 +297,7 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Produk & harga ----
-export const LANGKAH = ["Nyalakan", "Keamanan", "QR masuk", "Simpan", "Tautan tamu", "Uji", "Dashboard"];
+export const LANGKAH = ["Nyalakan", "Keamanan", "QR masuk", "Terbitkan", "Tautan tamu", "Uji", "Dashboard"];
 export const JUDUL = [
   [0, 0, "Undangan khusus"],
   [t("kenapa"), 0, "Untuk siapa?"],
@@ -310,7 +310,7 @@ export const JUDUL = [
   [t("perangkat"), 2, "Perangkat per tamu"],
   [t("qr"), 3, "QR masuk untuk check-in"],
   [t("qr2"), 3, "Yang dilihat tamu"],
-  [t("simpan"), 4, "Simpan di Scalev"],
+  [t("simpan"), 4, "Simpan & Terbitkan"],
   [t("kirim"), 5, "Buka Kirim undangan"],
   [t("kirim2"), 5, "Tautan tiap tamu"],
   [t("token"), 5, "Tautan Bagikan tanpa token"],
