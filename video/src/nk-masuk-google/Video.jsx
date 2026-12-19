@@ -54,7 +54,7 @@ const URL_K = kotak("bilah-editor", "url"), OMNI = [URL_K[0] - 34, URL_K[1] + UR
 
 // ---- Klik ----
 const TAB_KLIK = t("tab", "Klik") + 0.1, MASUK_KLIK = t("gerbang", "Klik") + 0.1;
-const AKUN_KLIK = t("tutup-google") + 0.05, TUTUP_KLIK = t("lanjut") + 0.1;
+const AKUN_KLIK = t("tutup-google") + 0.05, TUTUP_KLIK = t("hasil") + 0.1;
 // Jendela Google terpisah (gambar 460 x 560) di kanan jendela Chrome: muncul saat "Google terbuka", tutup saat akun diklik.
 const POP = { x: 790, y: 150, w: 460, h: 560, dari: t("google", "Google") - 0.1, sampai: AKUN_KLIK + 0.2 };
 const pop = (kunci) => { const b = kotak("google", kunci); return [POP.x + b[0], POP.y + b[1] - BILAH, b[2], b[3]]; };
@@ -116,8 +116,7 @@ const SOROT = [
   [kotak("nk-masuk", "paket"), "Belum berlangganan", t("paket") - 0.05, t("bisnis") - 0.2, { radius: 8 }],
   [kotak("nk-masuk", "bisnis"), "Bisnis Scalev: Belum terhubung", t("bisnis") - 0.05, t("sudah") - 0.2, { radius: 8 }],
   [kotak("nk-masuk", "msg"), "Sudah masuk", t("sudah") - 0.05, t("aktif") - 0.2, { radius: 6 }],
-  [kotak("nk-masuk", "tutup"), "Tutup", t("lanjut") - 0.3, TUTUP_KLIK + 0.2, { radius: 8 }],
-  [kotak("nk-belum", "pilih"), "Berikutnya: Pilih paket", TUTUP_KLIK + 0.5, t("tutup") - 0.2, { radius: 6 }],
+  [kotak("nk-masuk", "tutup"), "Tutup", t("hasil") - 0.3, TUTUP_KLIK + 0.2, { radius: 8 }],
 ];
 const KURSOR = [
   [0, 820, 470],
@@ -129,7 +128,7 @@ const KURSOR = [
   [AKUN_KLIK, ...AKUN_TITIK, true],
   [t("email", "emailmu"), ...((b) => [b[0] + b[2] + 40, b[1] + 30])(kotak("nk-masuk", "email"))],
   [TUTUP_KLIK, ...tengah(kotak("nk-masuk", "tutup")), true],
-  [t("lanjut", "pilih") + 0.3, ...((b) => [b[0] + b[2] + 30, b[1] + b[3] + 20])(kotak("nk-belum", "pilih"))],
+  [t("lanjut"), 820, 470],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35;
@@ -162,7 +161,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Kamu") + 1.2);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -178,7 +177,7 @@ const Sisipan = () => (
     <Pil Ikon={Mail} teks="Paket, PIN, dan undangan tercatat di email Google-mu" dari={t("kenapa", "Paket") - 0.1} sampai={t("satu") - 0.2} y={PIL_Y} />
     <Pil Ikon={UserRoundCheck} teks="Pakai satu akun Google yang sama setiap kali" dari={t("satu") - 0.05} sampai={t("editor") - 0.2} y={PIL_Y} />
     <Pil Ikon={DoorOpen} teks="Paket sudah aktif? Editor NikahKit langsung terbuka" dari={t("aktif") - 0.05} sampai={t("sesi") - 0.2} y={PIL_Y} />
-    <Pil Ikon={CalendarClock} teks="Sesi masuk berlaku 7 hari, diperpanjang tiap dibuka" dari={t("sesi") - 0.05} sampai={t("lanjut") - 0.3} y={PIL_Y} />
+    <Pil Ikon={CalendarClock} teks="Sesi masuk berlaku 7 hari, diperpanjang tiap dibuka" dari={t("sesi") - 0.05} sampai={t("hasil") - 0.3} y={PIL_Y} />
     <Selesai />
   </>
 );
@@ -193,15 +192,14 @@ export const JUDUL = [
   [t("google"), 3, "Pilih akun Google"],
   [t("email"), 4, "Sudah masuk"],
   [t("aktif"), 4, "Paket aktif dan sesi masuk"],
-  [t("lanjut"), 4, "Berikutnya: Pilih paket"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("hasil"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, muncul: 0.35, aplikasi: 0.3, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [POP.dari, "aplikasi"], [t("kenapa", "Paket") - 0.1, "muncul"], [t("satu") - 0.05, "muncul"], [t("aktif") - 0.05, "muncul"], [t("sesi") - 0.05, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

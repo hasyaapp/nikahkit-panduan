@@ -26,7 +26,9 @@ export const NASKAH = [
   ["kartu", "Kartu NikahKit muncul dengan sakelar biru yang menyala. Artinya NikahKit sudah terpasang."],
   ["scalev", "Terakhir, cek di Scalev. Buka app.scalev.com. Kalau editornya sudah terbuka dari tadi, muat ulang dulu."],
   ["lp", "Klik menu Landing Pages, lalu klik halaman undangan yang memakai HTML Mode."],
+  ["belum", "Belum punya halaman HTML? Caranya ada di video Buat halaman undangan di Scalev."],
   ["tab", "Editor terbuka. Di deretan tab kiri atas, sekarang ada tab NikahKit di samping Settings. Klik tab itu."],
   ["gerbang", "Panel NikahKit menulis Masuk ke NikahKit, dengan tombol Masuk dengan Google. Artinya pemasangan berhasil."],
-  ["tutup", "Selesai. NikahKit sudah terpasang. Berikutnya, tonton video Masuk dengan Google."],
+  ["hasil", "NikahKit sudah terpasang."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

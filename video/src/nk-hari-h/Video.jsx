@@ -162,7 +162,7 @@ const SOROT_HP = [
   [kotak("beranda-datang", "muat"), "Muat ulang data", t("beranda", "setelah") - 0.1, t("tamu") - 0.25, { radius: 22 }],
   [kotak("beranda-datang", "tamu"), "Tamu", t("tamu") - 0.05, TAMU_TAP + 0.2, { radius: 18 }],
   [kotak("tamu-gulir", "saringan"), "Sudah datang", t("tamu", "pilih") - 0.05, SARING_TAP + 0.2, { radius: 18 }],
-  [kotak("tamu-datang", "jam"), "Jam datang", t("tamu", "lengkap") - 0.1, t("selesai") - 0.25, { radius: 8 }],
+  [kotak("tamu-datang", "jam"), "Jam datang", t("tamu", "lengkap") - 0.1, t("hasil") - 0.25, { radius: 8 }],
 ];
 const TAP = [[MASUK_TAP, kotak("gerbang-pin", "masuk")], [HARIH_TAP, kotak("beranda", "harih")], [KAMERA_TAP, kotak("scan", "kamera")], [IZIN_TAP, IZINKAN],
   [KIRIM_TAP, kotak("tempel", "kirim")], [TUTUP_TAP, kotak("kamera-tutup", "kamera")], [ME_TAP, kotak("tutup", "me")], [KELUAR_TAP, kotak("menu", "keluar")],
@@ -214,7 +214,7 @@ const Butir = ({ dari, teks, Ikon }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("selesai") - 0.05), b = fr(t("selesai", "tenang", true) + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -261,7 +261,8 @@ export const JUDUL = [
   [t("keluar"), 6, "Keluar setelah acara"],
   [t("beranda"), 7, "Hasil di dashboard pengantin"],
   [t("tamu"), 7, "Tab Tamu: Sudah datang"],
-  [t("selesai"), 8, "Selesai!"],
+  [t("hasil"), 7, "Siap untuk hari-H"],
+  [t("lanjut"), 8, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -269,7 +270,7 @@ const BUNYI = [
   ...TAP.map(([s]) => [s - 0.02, "ketuk"]),
   [ME_TAP + 0.08, "menu"], [IZIN_MULAI, "muncul"], [t("hijau", "terbaca") - 0.1, "notifikasi"], [t("kuning", "muncul") - 0.2, "notifikasi"], [KIRIM_TAP + 0.2, "notifikasi"],
   [SIAPKAN[0], "muncul"], ...PIL.map(([s]) => [s, "muncul"]),
-  [t("selesai") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

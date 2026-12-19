@@ -22,7 +22,7 @@ const halaman = (css, body, o = {}) => `<!doctype html><html lang="id"><head><me
 
 // ---- Data contoh ----
 export const PAGE = "Undangan Rani & Dimas", SLUG = "rani-dimas", SLUG_LAMA = "undangan-baru", ID = "365671";
-export const DOMAIN = "tokomu.myscalev.com", EMAIL = "rina.wo@gmail.com";
+export const DOMAIN = "tokomu.myscalev.com", EMAIL = "rina.wo@example.com";
 export const BISNIS = [{ name: "Rina WO", username: "rinawo" }];
 const amp = (s) => s.replace(/&/g, "&amp;");
 

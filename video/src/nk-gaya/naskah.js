@@ -33,5 +33,6 @@ export const NASKAH = [
   ["gerak", "Di Gerak, pilih cara bagian undangan muncul saat digulir. Hidup paling terasa."],
   ["titik", "Tab yang diubah diberi titik kecil. Klik Kembalikan untuk kembali ke gaya asli template."],
   ["simpan", "Penting: perubahan ini baru tersimpan setelah kamu klik Simpan di kanan atas editor Scalev."],
-  ["tutup", "Selesai. Undanganmu kini punya gaya pilihanmu sendiri."],
+  ["hasil", "Undanganmu kini punya gaya pilihanmu sendiri."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

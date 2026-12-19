@@ -9,6 +9,12 @@
 //   ganti <mp4> <videoLama> [--judul "..."] [--deskripsi f.txt]  unggah video baru dengan judul, deskripsi (kecuali --deskripsi),
 //                                               kategori, dan tag video lama, taruh di posisi video lama di setiap playlist kanal,
 //                                               keluarkan yang lama, lalu lama → Tidak publik
+//   pasang <baru> <lama|-> --playlist ID --posisi N [--judul "..."] [--deskripsi f.txt] [--publik]
+//                                               video yang diunggah lewat YouTube Studio (alat/studio.mjs): judul dan deskripsi
+//                                               (bawaan: milik video lama), kategori dan tag video lama, bahasa id, --publik:
+//                                               Pribadi → Publik (dalam panggilan yang sama); taruh di posisi N playlist itu,
+//                                               keluarkan video lama dari playlist itu, lalu lama → Tidak publik bila tidak ada
+//                                               lagi di playlist kanal mana pun (sekitar 210 unit)
 //   teks <lama> <baru> [--terapkan]             cari <lama> di deskripsi semua video dan playlist kanal; --terapkan menggantinya
 // Klien OAuth: ~/.config/nikahin/youtube-oauth-client.json (600). Token: Keychain, layanan "nikahin-youtube".
 // Batas: proyek API yang belum diaudit YouTube, video hasil `unggah` terkunci Pribadi sampai audit lolos; aplikasi OAuth
@@ -97,6 +103,41 @@ if (perintah === "masuk") {
     await api("PUT", "videos", { query: { part: "status" }, body: { id: b, status: { ...s, privacyStatus: "unlisted" } } });
     console.log("lama:", b, "→ unlisted");
   }
+} else if (perintah === "pasang") {
+  const [baru, idLama] = arg, pl = opsi("playlist"), posisi = opsi("posisi");
+  if (!baru || !idLama || !pl || posisi === undefined) throw new Error("pakai: pasang <baru> <lama|-> --playlist ID --posisi N [--judul ...] [--deskripsi f.txt]");
+  const lama = idLama === "-" ? null : (await api("GET", "videos", { query: { part: "snippet", id: idLama } })).items?.[0];
+  if (idLama !== "-" && !lama) throw new Error(`video lama ${idLama} tidak ada`);
+  const title = opsi("judul", lama?.snippet.title), description = opsi("deskripsi") ? fs.readFileSync(opsi("deskripsi"), "utf8") : lama?.snippet.description;
+  if (!title || description === undefined) throw new Error("tanpa video lama, --judul dan --deskripsi wajib");
+  const publik = arg.includes("--publik"), s = publik && (await api("GET", "videos", { query: { part: "status", id: baru } })).items[0].status;
+  await api("PUT", "videos", { query: { part: publik ? "snippet,status" : "snippet" }, body: { id: baru, snippet: { title, description,
+    categoryId: lama?.snippet.categoryId || "22", tags: lama?.snippet.tags, defaultLanguage: "id", defaultAudioLanguage: "id" },
+    ...(publik ? { status: { ...s, privacyStatus: "public" } } : {}) } });
+  const di = async (id) => (await api("GET", "playlistItems", { query: { part: "snippet", playlistId: pl, videoId: id, maxResults: "5" } })).items || [];
+  const snippet = { playlistId: pl, position: +posisi, resourceId: { kind: "youtube#video", videoId: baru } }, ada = await di(baru);
+  if (ada[0]) await api("PUT", "playlistItems", { query: { part: "snippet" }, body: { id: ada[0].id, snippet } });
+  else await api("POST", "playlistItems", { query: { part: "snippet" }, body: { snippet } });
+  console.log(`${baru}: "${title}", playlist ${pl} posisi ${posisi}`);
+  if (lama) {
+    for (const it of await di(idLama)) await api("DELETE", "playlistItems", { query: { id: it.id } });
+    const lain = [];
+    for (const p of (await api("GET", "playlists", { query: { part: "snippet", mine: "true", maxResults: "50" } })).items || [])
+      if (((await api("GET", "playlistItems", { query: { part: "id", playlistId: p.id, videoId: idLama, maxResults: "1" } })).items || []).length) lain.push(p.snippet.title);
+    if (lain.length) console.log(`lama ${idLama} dikeluarkan dari playlist ini, masih di: ${lain.join(", ")} (tetap publik)`);
+    else {
+      const s = (await api("GET", "videos", { query: { part: "status", id: idLama } })).items[0].status;
+      await api("PUT", "videos", { query: { part: "status" }, body: { id: idLama, status: { ...s, privacyStatus: "unlisted" } } });
+      console.log(`lama ${idLama} → Tidak publik`);
+    }
+  }
+} else if (perintah === "info") {
+  // info <id...>: status unggah, pemrosesan, privasi, durasi, dan resolusi (1 unit per 50 video).
+  const it = [];
+  for (let i = 0; i < arg.length; i += 50)
+    it.push(...((await api("GET", "videos", { query: { part: "status,processingDetails,contentDetails", id: arg.slice(i, i + 50).join(",") } })).items || []));
+  for (const v of it) console.log(v.id, v.status.uploadStatus, v.processingDetails?.processingStatus ?? "?", v.status.privacyStatus,
+    v.contentDetails.duration, v.contentDetails.definition, v.status.failureReason || v.status.rejectionReason || "");
 } else if (perintah === "status") {
   const [id, status] = arg;
   const v = (await api("GET", "videos", { query: { part: "status", id } })).items[0];
@@ -104,7 +145,13 @@ if (perintah === "masuk") {
   console.log(id, "→", status);
 } else if (perintah === "playlist" || perintah === "keluarkan") {
   const [pl, id, posisi] = arg;
-  const ada = (await api("GET", "playlistItems", { query: { part: "snippet", playlistId: pl, videoId: id, maxResults: "5" } })).items || [];
+  // Filter videoId menolak video yang sudah dihapus (404 videoNotFound): cari di seluruh isi playlist.
+  const ada = (await api("GET", "playlistItems", { query: { part: "snippet", playlistId: pl, videoId: id, maxResults: "5" } }).catch(async (e) => {
+    if (!/videoNotFound/.test(e.message)) throw e;
+    let out = [], page;
+    do { const j = await api("GET", "playlistItems", { query: { part: "snippet", playlistId: pl, maxResults: "50", ...(page ? { pageToken: page } : {}) } }); out = out.concat(j.items || []); page = j.nextPageToken; } while (page);
+    return { items: out.filter((it) => it.snippet.resourceId.videoId === id) };
+  })).items || [];
   if (perintah === "keluarkan") { for (const it of ada) await api("DELETE", "playlistItems", { query: { id: it.id } }); console.log("dikeluarkan:", ada.length); }
   else {
     const snippet = { playlistId: pl, position: +posisi, resourceId: { kind: "youtube#video", videoId: id } };

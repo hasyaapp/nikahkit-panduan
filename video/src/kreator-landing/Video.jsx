@@ -7,7 +7,7 @@
 // ke ui/ saat seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, BadgeCheck, CircleCheck, Send, TriangleAlert, UserCheck } from "lucide-react";
+import { BadgeCheck, CircleCheck, Send, TriangleAlert, UserCheck } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -208,7 +208,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Landing-mu") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -224,7 +224,6 @@ const PIL = [
   [BadgeCheck, "Profil merek sudah Terisi (video Profil merek)", t("profil") - 0.1, t("template") - 0.35],
   [UserCheck, "NikahKit mencatat halaman ini atas namamu", t("simpan", "Setiap") - 0.1, t("terbit") - 0.2],
   [Send, "Kirim ke calon klien, atau pasang di bio media sosial", t("kirim") - 0.1, t("lanjut") - 0.2],
-  [ArrowRight, "Berikutnya: video Klien memesan dan membayar", t("lanjut") - 0.1, t("tutup") - 0.25],
 ];
 const KARTU = [[t("komisi") - 0.1, t("siapkan") - 0.25], [t("siapkan") - 0.05, t("kursi") - 0.35]];
 const Sisipan = () => (
@@ -263,10 +262,10 @@ export const JUDUL = [
   [t("klik"), 4, "Pasang Landing Klasik"],
   [t("hasil"), 4, "Landing terpasang"],
   [t("simpan"), 5, "Simpan di Scalev"],
-  [t("terbit"), 5, "Terbitkan"],
+  [t("terbit"), 5, "Simpan & Terbitkan"],
   [t("alamat"), 6, "Alamat Landing-mu"],
   [t("kirim"), 6, "Kirim ke calon klien"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -276,7 +275,7 @@ const BUNYI = [
   ...PIL.map(([, , s]) => [s, "muncul"]),
   ...KARTU.map(([s]) => [s, "muncul"]),
   [t("pesan") - 0.05, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

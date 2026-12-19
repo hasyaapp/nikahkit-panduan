@@ -112,7 +112,7 @@ const SOROT = [
   [kotak("pratinjau", "catatan"), "Ucapan & RSVP aktif setelah terbit.", t("pratinjau", "ucapan") - 0.1, t("hp") - 0.2, { radius: 6, pad: 8 }],
   [kotak("bagikan", "salin"), "Salin tautan umum", t("hp", "Klik") + 0.3, SALIN_KLIK + 0.2, { radius: 6 }],
   [kotak("bagikan-tersalin", "tersalin"), "Tersalin.", SALIN_KLIK + 0.3, t("lama") - 0.2, { radius: 6 }],
-  [kotak("bagikan-tersalin", "terbit"), "Simpan & Terbitkan, bukan hanya Simpan", t("lama", "Pastikan") - 0.1, t("tutup") - 0.25, { radius: 6 }],
+  [kotak("bagikan-tersalin", "terbit"), "Simpan & Terbitkan, bukan hanya Simpan", t("lama", "Pastikan") - 0.1, t("ringkas") - 0.25, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -160,7 +160,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Terbitkan", true) + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -176,7 +176,7 @@ const Sisipan = () => (
     <Pil Ikon={EyeOff} teks="Belum disimpan Scalev, tamu belum melihat" dari={t("belum") - 0.1} sampai={t("bagikan") - 0.25} y={PIL_Y} />
     <Pil Ikon={Globe} teks="tokomu.myscalev.com/rani-dimas" dari={t("terbit", "alamat") - 0.1} sampai={t("terbit", "Pakai") - 0.2} y={PIL_Y} />
     <Pil Ikon={Smartphone} teks="Kirim ke WhatsApp-mu, lalu buka di HP" dari={t("hp", "kirim") - 0.1} sampai={t("lama") - 0.25} y={PIL_Y} />
-    <Pil Ikon={RotateCw} teks="Lalu muat ulang halaman di HP" dari={t("lama", "muat") - 0.1} sampai={t("tutup") - 0.25} y={PIL_Y} />
+    <Pil Ikon={RotateCw} teks="Lalu muat ulang halaman di HP" dari={t("lama", "muat") - 0.1} sampai={t("ringkas") - 0.25} y={PIL_Y} />
     <Selesai />
   </>
 );
@@ -195,14 +195,14 @@ export const JUDUL = [
   [t("pratinjau"), 4, "Pratinjau editor"],
   [t("hp"), 4, "Cek di alamat publik"],
   [t("lama"), 4, "Masih versi lama?"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [t("belum") - 0.1, "muncul"], [t("hp", "kirim") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

@@ -15,7 +15,6 @@
 // ponytail: penghubung Chrome (send/js/until/settle/foto/bilah) disalin dari nk-bagikan-undangan/rekam-layar.mjs; pindahkan ke
 // alat/ saat video berikutnya memakainya juga.
 import { spawn } from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -37,11 +36,12 @@ const JENDELA = { w: 1280, h: 800 }, VIEW = JENDELA.h - CHROME_TOP, DSF = 3;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
 const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`; // = panduan/anim/lib.mjs FONT
 
-// ---- Data contoh: tamu Rani & Dimas, tautan pribadi dengan kode seperti worker (6 huruf; di sini dari SHA-256 nama) ----
+// ---- Data contoh: tamu Rani & Dimas, tautan pribadi dengan kode 6 huruf seperti worker, berpola jelas palsu: TAMU22, TAMU23, ... ----
 const TAMU = ["Budi Santoso", "Siti Aminah", "Dewi Lestari", "Keluarga Besar Surya"];
 const BUDI = TAMU[0];
-const ABJAD = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const kode = (name) => [...crypto.createHash("sha256").update(name.toLowerCase()).digest()].slice(0, 6).map((b) => ABJAD[b % ABJAD.length]).join("");
+const KODE_TAMU = new Map(), ANGKA = "23456789";
+const kode = (name) => { const k = name.toLowerCase(), i = KODE_TAMU.size; if (!KODE_TAMU.has(k)) KODE_TAMU.set(k, "TAMU" + ANGKA[(i >> 3) & 7] + ANGKA[i & 7]); return KODE_TAMU.get(k); };
+TAMU.forEach(kode);
 const tautanTamu = (n) => `${LINK}?to=${encodeURIComponent(n).replace(/%20/g, "+")}&u=${kode(n)}`;
 
 // ---- Undangan demo Rani & Dimas sebagai halaman member (seperti nk-bagikan-undangan) ----

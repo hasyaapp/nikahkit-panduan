@@ -100,3 +100,27 @@ menyimpan bingkai animasi yang sudah didekode, jadi gambar lebih besar atau fps 
   `Error`, `Success`; `<Note>` atau `<Tip>` tampil sebagai kotak merah "unknown component" di halaman yang tayang).
 - Video baru khusus klip (tanpa narasi): `Video.jsx` dengan waktu dalam detik, tanpa `Audio` dan `waktu.json`, ekspor
   `JUDUL`, `LANGKAH`, `DURASI`, didaftarkan di `src/Root.jsx` dengan ukuran lanskap.
+
+## Narasi Kira, render, dan YouTube
+
+Tiap video ada di tepat satu playlist (Member, Kreator, atau Pasangan). Kalimat terakhir video di tengah playlist selalu
+"Selesai. Lanjut ke video berikutnya di playlist ini.", dan layar akhirnya menunjuk video berikutnya di playlist yang sama
+(keputusan founder 19 Des); video terakhir playlist ditutup kalimat "Selesai. ..." dan layar akhir berisi playlist itu.
+Video lain boleh disebut di tengah naskah ("caranya ada di video ..."), bukan sebagai langkah berikutnya.
+
+- `node alat/kira.mjs <video...>`: narasi suara Kira (Google AI Studio di Ego, akun hasyaapp, tanpa billing) untuk
+  `naskah.js`, lalu `narasi.mp3` -16 LUFS dan `waktu.json`. Diterima bila transkrip whisper cocok per huruf (angka diabaikan).
+  `--cek <video...>`: hanya membandingkan narasi yang ada. Kuota harian AI Studio habis: berhenti (kode 3).
+- `node alat/sambung.mjs <video...> --fragmen`: naskah yang hanya berubah sebagian (penutup, satu kalimat) tidak dibacakan
+  ulang: kalimat yang sama dengan naskah di git HEAD dipotong dari narasi lama, kalimat baru dari bank
+  `out/kira/fragmen/` (diambil dari narasi Kira video lain yang membacakan kalimat sama, sisanya satu narasi Kira untuk
+  semua kalimat baru), lalu disambung dengan jeda aslinya.
+- `node alat/render.mjs <video...>`: `out/<video>.mp4` 4K untuk YouTube, durasi, LUFS, dan bab deskripsi (`--bab` saja).
+  `--still 12,85.5`: gambar cek `out/cek/<video>-<detik>.png`. Hanya video itu yang dibundel; antre slot render bersama.
+- `node alat/studio.mjs unggah <mp4> <judul> <deskripsi.txt>`: unggah lewat YouTube Studio di Ego (kanal Nikahin), disimpan
+  Pribadi sampai pemeriksaan hak cipta selesai (`periksa <id...>` membaca kolom Pemberitahuan dan Visibilitas).
+- `node alat/youtube.mjs pasang <baru> <lama> --playlist <ID> --posisi <N> --deskripsi <f> --publik`: Publik, judul,
+  deskripsi, kategori dan tag video lama, posisi playlist; video lama keluar dari playlist itu dan Tidak publik bila tidak
+  ada lagi di playlist kanal mana pun.
+- `node alat/layar-akhir.mjs pasang <id> video <idTujuan>|playlist "<judul>" <mulai-detik>`: satu elemen layar akhir lewat
+  Studio, 6 sampai 20 detik terakhir. `cek <id...>`: elemen yang tayang di halaman tonton.

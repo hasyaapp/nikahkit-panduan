@@ -8,7 +8,7 @@
 // dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { FolderLock, Laptop, PackageOpen, RotateCw } from "lucide-react";
+import { FilePlus, FolderLock, Laptop, PackageOpen, RotateCw } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -63,7 +63,7 @@ const DUA_KLIK = t("mac", "dua"), KANAN_KLIK = t("windows", "kanan"), EXTRACT_AL
 const ISI_KLIK = t("isi", "NikahKit"), SERET_A = t("pindah", "seret"), SERET_B = t("pindah", "Dokumen") + 0.2;
 const OMNI_KLIK = t("alamat", "kolom"), KETIK_A = t("alamat", "ketik", true) + 0.1, ENTER = t("alamat", "Enter") + 0.1;
 const DEV_KLIK = t("dev", "Developer") + 0.1, LOAD_KLIK = t("load", "Load") + 0.1, DOK_KLIK = t("pilih", "Dokumen"), NK_KLIK = t("pilih", "sekali") + 0.15;
-const SELECT_KLIK = t("select", "Select") + 0.1, LP_KLIK = t("lp", "Landing") + 0.1, HAL_KLIK = t("lp", "undangan") + 0.1, TAB_KLIK = t("tab", "Klik") + 0.1;
+const SELECT_KLIK = t("select", "Select") + 0.1, LP_KLIK = t("lp", "Landing") + 0.1, HAL_KLIK = t("tab") - 0.45, TAB_KLIK = t("tab", "Klik") + 0.1;
 const KETIK_N = 19, KETIK_B = Math.min(ENTER - 0.2, KETIK_A + KETIK_N * 0.07);
 
 // ---- Urutan layar: [detik, gambar, bilah Chrome (null = jendela aplikasi lain), efek masuk] ----
@@ -153,7 +153,7 @@ const SOROT = [
   [kotak("sv-lp", "baris"), "Halaman undangan HTML Mode", t("lp", "lalu"), HAL_KLIK + 0.3, { radius: 4 }],
   [kotak("ed-kode", "nikahkit"), "Tab NikahKit", t("tab", "sekarang") - 0.1, TAB_KLIK + 0.2, { radius: 6, pad: 4 }],
   [kotak("nk-gerbang", "note"), "Masuk ke NikahKit", t("gerbang") - 0.05, t("gerbang", "dengan") - 0.1, { radius: 6 }],
-  [kotak("nk-gerbang", "google"), "Masuk dengan Google", t("gerbang", "dengan"), t("tutup") - 0.25, { radius: 6 }],
+  [kotak("nk-gerbang", "google"), "Masuk dengan Google", t("gerbang", "dengan"), t("lanjut") - 0.25, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik (true) atau klik dua kali ("dua")]; bergerak 0,6 detik ke titik berikutnya.
 const KURSOR = [
@@ -216,7 +216,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Berikutnya") - 0.2);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -233,6 +233,7 @@ const Sisipan = () => (
     <Pil Ikon={PackageOpen} teks="Unduh cukup dengan akun Google, paket belum perlu" dari={t("google", "Untuk") - 0.1} sampai={t("mulai") - 0.25} y={PIL_Y} />
     <Pil Ikon={FolderLock} teks="Jangan hapus atau pindahkan folder NikahKit lagi" dari={t("kenapa") - 0.1} sampai={t("alamat") - 0.3} y={PIL_Y} />
     <Pil Ikon={RotateCw} teks="Editor sudah terbuka? Muat ulang (F5 atau Cmd+R)" dari={t("scalev", "Kalau") - 0.1} sampai={t("lp") - 0.2} y={PIL_Y} />
+    <Pil Ikon={FilePlus} teks="Belum punya? Video Buat halaman undangan di Scalev" dari={t("belum") - 0.1} sampai={t("tab") - 0.6} y={PIL_Y} />
     <Selesai />
   </>
 );
@@ -257,7 +258,7 @@ export const JUDUL = [
   [t("kartu"), 4, "NikahKit terpasang"],
   [t("scalev"), 5, "Cek di editor Scalev"],
   [t("tab"), 5, "Tab NikahKit"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, ketik: 0.25, selesai: 0.6 };
 const BUNYI = [
@@ -265,8 +266,8 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...LAYAR.filter(([, , b]) => b && b.startsWith("ketik-") && b !== "ketik-0").filter((_, i) => i % 2 === 0).map(([s]) => [s, "ketik"]),
-  [AKUN_KLIK + 0.4, "notifikasi"], [t("perlu") - 0.1, "muncul"], [t("google", "Untuk") - 0.1, "muncul"], [t("kenapa") - 0.1, "muncul"], [t("scalev", "Kalau") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [AKUN_KLIK + 0.4, "notifikasi"], [t("perlu") - 0.1, "muncul"], [t("google", "Untuk") - 0.1, "muncul"], [t("kenapa") - 0.1, "muncul"], [t("scalev", "Kalau") - 0.1, "muncul"], [t("belum") - 0.1, "muncul"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

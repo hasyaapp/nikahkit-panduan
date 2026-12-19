@@ -156,7 +156,7 @@ const SOROT = [
   [kotak("pin-wa", "pesan"), "WhatsApp dibuka", WA_KLIK + 0.5, KE_WA - 0.1, { radius: 6, pad: 4 }],
   [kotak("wa-awal", "chat"), "Chat pengantin", t("kirim") - 0.05, CHAT_KLIK + 0.2, { radius: 10 }],
   [kotak("wa-draf", "kirim"), "Kirim", t("kirim", "lalu") - 0.1, KIRIM_KLIK + 0.2, { radius: 22 }],
-  [kotak("wa-terkirim", "pin"), "PIN membuka semua data tamu", t("rahasia", "PIN") - 0.1, t("tutup") - 0.2, { radius: 4, pad: 6 }],
+  [kotak("wa-terkirim", "pin"), "PIN membuka semua data tamu", t("rahasia", "PIN") - 0.1, t("hasil") - 0.2, { radius: 4, pad: 6 }],
 ];
 const SOROT_HP = [
   [kotak("gerbang", "pin"), "Ketik PIN", t("masuk", "mengetik") - 0.4, t("masuk", "lalu"), { radius: 12 }],
@@ -250,7 +250,7 @@ function Pesan() {
   );
 }
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "pengantin") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("hasil", "pengantin") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -263,7 +263,7 @@ function Selesai() {
 const PIL_Y = L.panggung.y1 - 110;
 const TIGA = [t("tiga", "tautan") - 0.1, t("cek") - 0.2], CEK = [t("cek") - 0.05, t("editor") - 0.2], ISI = [t("pesan") - 0.1, t("kirim") - 0.25];
 const PIL = [
-  [Lock, "Kirim hanya ke pengantin, jangan ke grup", t("rahasia", "Kirim") - 0.05, t("tutup") - 0.2],
+  [Lock, "Kirim hanya ke pengantin, jangan ke grup", t("rahasia", "Kirim") - 0.05, t("hasil") - 0.2],
 ];
 const Sisipan = () => (
   <>
@@ -309,7 +309,7 @@ export const JUDUL = [
   [t("masuk"), 5, "Pengantin masuk Dashboard"],
   [t("ajari"), 5, "Yang bisa dilakukan pengantin"],
   [t("rahasia"), 5, "PIN itu rahasia"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -318,7 +318,7 @@ const BUNYI = [
   ...[...KLIK, ...KETUK_HP].map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , a]) => [a, "muncul"]), [TIGA[0], "muncul"], [CEK[0], "muncul"], [ISI[0], "muncul"],
   [KELOLA_KLIK + 0.12, "menu"], [KIRIM_KLIK + 0.3, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

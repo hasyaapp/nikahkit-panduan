@@ -5,7 +5,7 @@
 export const NASKAH = [
   ["buka", "Halo, Kreator Nikahin. Di video ini kamu menerbitkan undangan klien, supaya tamu bisa membukanya."],
   ["dua", "Di kanan atas editor Scalev ada dua tombol: Simpan, dan Simpan dan Terbitkan."],
-  ["simpan", "Simpan hanya menyimpan isi halaman. Tamu belum bisa melihatnya."],
+  ["simpan", "Simpan hanya menyimpan draf. Tamu belum bisa melihatnya, dan undangan yang sudah terbit tetap tampil versi lama."],
   ["terbit", "Simpan dan Terbitkan menyimpan sekaligus menayangkan halaman di alamat publik. Ucapan, konfirmasi hadir, dan video baru berjalan setelah terbit."],
   ["kapan", "Terbitkan setelah undangan selesai diisi dari Pesanan masuk dan dirapikan: foto, musik, dan acaranya sudah benar."],
   ["tersimpan", "Di kaki lajur kiri NikahKit, tunggu status Tersimpan. Artinya NikahKit sudah menulis perubahanmu ke editor."],
@@ -18,7 +18,7 @@ export const NASKAH = [
   ["coba", "Putar videonya, lalu coba kirim ucapan dan konfirmasi hadir. Kalau berhasil, undangannya siap."],
   ["pratinjau", "Di pratinjau editor, ucapan dan video memang belum berjalan. Itu normal, jadi selalu cek di alamat publik."],
   ["lama", "Di HP masih tampil versi lama? Pastikan yang kamu klik Simpan dan Terbitkan, bukan hanya Simpan, lalu muat ulang halamannya."],
-  ["ubah", "Setiap kali mengubah isi undangan setelah terbit, klik Simpan dan Terbitkan lagi."],
-  ["lanjut", "Berikutnya, serahkan undangan ke pengantin bersama tautan Dashboard dan PIN-nya. Caranya ada di video Serahkan undangan ke pengantin."],
-  ["tutup", "Selesai. Undangan klienmu sudah terbit dan bisa dibuka tamu."],
+  ["ubah", "Setiap kali mengubah isi undangan setelah terbit, termasuk menyalakan Undangan khusus, klik Simpan dan Terbitkan lagi."],
+  ["hasil", "Undangan klienmu sudah terbit dan bisa dibuka tamu."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

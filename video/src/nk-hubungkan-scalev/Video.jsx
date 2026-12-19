@@ -129,7 +129,7 @@ const SOROT = [
   [kotak("nk-template", "rail"), "Menu editor NikahKit", t("periksa", "menu") - 0.1, t("periksa", "template") - 0.1, { radius: 8, pad: 4 }],
   [kotak("nk-template", "template"), "Mulai dari Template", t("periksa", "template"), t("kapan") - 0.25, { radius: 8, pad: 4 }],
   [kotak("nk-template", "chip"), "Tombol nama paket", t("caranya", "tombol") - 0.1, CHIP_KLIK + 0.2, { radius: 16, pad: 5 }],
-  [kotak("pin-ulang", "connect"), "Hubungkan ulang", t("caranya", "Hubungkan") - 0.1, t("tutup") - 0.25, { radius: 6 }],
+  [kotak("pin-ulang", "connect"), "Hubungkan ulang", t("caranya", "Hubungkan") - 0.1, t("ringkas") - 0.25, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -203,7 +203,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck, warna = WARNA.hijau, sub }) => 
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "NikahKit") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -257,7 +257,7 @@ export const JUDUL = [
   [t("esc"), 4, "Tutup jendela NikahKit"],
   [t("periksa"), 4, "Periksa lagi"],
   [t("kapan"), 5, "Kapan Hubungkan ulang?"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -265,7 +265,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [ESC - 0.02, "ketuk"], [POP.dari, "layar"],
   [KENAPA[0], "muncul"], [SEBELUM[0], "muncul"], [KAPAN[0], "muncul"], [t("aman") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

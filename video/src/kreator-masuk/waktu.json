@@ -1,102 +1,102 @@
 {
  "audio": "kreator-masuk/narasi.mp3",
- "durasi": 122.44,
+ "durasi": 118.85,
  "kalimat": [
   {
    "id": "buka",
    "text": "Halo, Kreator Nikahin. Di video ini kamu masuk ke NikahKit, alat untuk mengisi undangan, langsung dari editor Scalev.",
-   "mulai": 0.05,
-   "selesai": 7.93,
+   "mulai": 0.07,
+   "selesai": 7.95,
    "kata": [
     [
      "Halo,",
-     0.05,
+     0.07,
      0.34
     ],
     [
      "Kreator",
      0.34,
-     0.78
+     0.85
     ],
     [
      "Nikahin.",
-     0.78,
-     1.42
+     0.85,
+     1.44
     ],
     [
      "Di",
-     1.79,
-     1.94
+     1.81,
+     2.13
     ],
     [
      "video",
-     1.94,
-     2.3
+     2.13,
+     2.41
     ],
     [
      "ini",
-     2.3,
-     2.57
+     2.41,
+     2.65
     ],
     [
      "kamu",
-     2.57,
-     2.93
+     2.65,
+     2.98
     ],
     [
      "masuk",
-     2.93,
-     3.34
+     2.98,
+     3.39
     ],
     [
      "ke",
-     3.34,
+     3.39,
      3.57
     ],
     [
      "NikahKit,",
      3.57,
-     4.05
+     4.07
     ],
     [
      "alat",
-     4.59,
-     4.87
+     4.61,
+     4.89
     ],
     [
      "untuk",
-     4.87,
-     5.12
+     4.89,
+     5.1
     ],
     [
      "mengisi",
-     5.12,
+     5.1,
      5.52
     ],
     [
      "undangan,",
      5.52,
-     6.03
+     6.05
     ],
     [
      "langsung",
-     6.3,
-     6.84
+     6.32,
+     6.82
     ],
     [
      "dari",
-     6.84,
-     7.11
+     6.82,
+     7.08
     ],
     [
      "editor",
-     7.11,
-     7.51
+     7.08,
+     7.48
     ],
     [
      "Scalev.",
-     7.51,
-     7.93
+     7.48,
+     7.95
     ]
    ],
    "sama": 0.89
@@ -104,98 +104,98 @@
   {
    "id": "sebelum",
    "text": "Sebelumnya, pastikan NikahKit sudah terpasang di Chrome, dan kamu sudah membuat dan menyimpan halaman HTML di bisnis Nikahin.",
-   "mulai": 8.57,
-   "selesai": 16.03,
+   "mulai": 8.6,
+   "selesai": 16.05,
    "kata": [
     [
      "Sebelumnya,",
-     8.57,
-     9
+     8.6,
+     9.03
     ],
     [
      "pastikan",
-     9,
-     9.56
+     9.03,
+     9.6
     ],
     [
      "NikahKit",
-     9.56,
-     10
+     9.6,
+     10.04
     ],
     [
      "sudah",
-     10,
-     10.47
+     10.04,
+     10.46
     ],
     [
      "terpasang",
-     10.47,
-     10.99
+     10.46,
+     11.03
     ],
     [
      "di",
-     10.99,
-     11.15
+     11.03,
+     11.19
     ],
     [
      "Chrome,",
-     11.15,
-     11.68
+     11.19,
+     11.7
     ],
     [
      "dan",
-     11.89,
-     12.11
+     11.91,
+     12.13
     ],
     [
      "kamu",
-     12.11,
-     12.41
+     12.13,
+     12.42
     ],
     [
      "sudah",
-     12.41,
-     12.75
+     12.42,
+     12.79
     ],
     [
      "membuat",
-     12.75,
-     13.34
+     12.79,
+     13.33
     ],
     [
      "dan",
-     13.34,
-     13.47
+     13.33,
+     13.46
     ],
     [
      "menyimpan",
-     13.47,
-     14.07
+     13.46,
+     14.06
     ],
     [
      "halaman",
-     14.07,
-     14.55
+     14.06,
+     14.53
     ],
     [
      "HTML",
-     14.55,
-     14.9
+     14.53,
+     14.81
     ],
     [
      "di",
-     14.9,
-     15.03
+     14.81,
+     15.05
     ],
     [
      "bisnis",
-     15.03,
+     15.05,
      15.41
     ],
     [
      "Nikahin.",
      15.41,
-     16.03
+     16.05
     ]
    ],
    "sama": 0.94
@@ -203,73 +203,73 @@
   {
    "id": "editor",
    "text": "Buka editor halaman yang tadi kamu simpan. Alamatnya diawali app.scalev.com/pages, lalu ID halamannya.",
-   "mulai": 16.77,
-   "selesai": 25.76,
+   "mulai": 16.79,
+   "selesai": 25.79,
    "kata": [
     [
      "Buka",
-     16.77,
-     17
+     16.79,
+     17.02
     ],
     [
      "editor",
-     17,
-     17.35
+     17.02,
+     17.38
     ],
     [
      "halaman",
-     17.35,
-     17.95
+     17.38,
+     17.96
     ],
     [
      "yang",
-     17.95,
-     18.33
+     17.96,
+     18.34
     ],
     [
      "tadi",
-     18.33,
-     18.7
+     18.34,
+     18.71
     ],
     [
      "kamu",
-     18.7,
-     19.08
+     18.71,
+     19.09
     ],
     [
      "simpan.",
-     19.08,
-     19.77
+     19.09,
+     19.78
     ],
     [
      "Alamatnya",
-     19.77,
-     20.71
+     19.78,
+     20.72
     ],
     [
      "diawali",
-     20.71,
-     21.45
+     20.72,
+     21.47
     ],
     [
      "app.scalev.com/pages,",
-     21.45,
-     23.81
+     21.47,
+     23.84
     ],
     [
      "lalu",
-     23.81,
-     24.26
+     23.84,
+     24.29
     ],
     [
      "ID",
-     24.26,
-     24.51
+     24.29,
+     24.54
     ],
     [
      "halamannya.",
-     24.51,
-     25.76
+     24.54,
+     25.79
     ]
    ],
    "sama": 0.92
@@ -277,78 +277,78 @@
   {
    "id": "tab",
    "text": "Di deretan tab editor, klik tab NikahKit. Tab ini muncul karena ekstensinya sudah terpasang.",
-   "mulai": 26.51,
-   "selesai": 32.02,
+   "mulai": 26.53,
+   "selesai": 32.05,
    "kata": [
     [
      "Di",
-     26.51,
-     26.65
+     26.53,
+     26.66
     ],
     [
      "deretan",
-     26.65,
-     27.12
+     26.66,
+     27.13
     ],
     [
      "tab",
-     27.12,
+     27.13,
      27.35
     ],
     [
      "editor,",
      27.35,
-     27.81
+     27.83
     ],
     [
      "klik",
-     28.01,
-     28.38
+     28.03,
+     28.41
     ],
     [
      "tab",
-     28.38,
-     28.61
+     28.41,
+     28.58
     ],
     [
      "NikahKit.",
-     28.61,
-     29.02
+     28.58,
+     29.04
     ],
     [
      "Tab",
-     29.65,
-     29.82
+     29.67,
+     29.84
     ],
     [
      "ini",
-     29.82,
-     29.99
+     29.84,
+     30.01
     ],
     [
      "muncul",
-     29.99,
-     30.3
+     30.01,
+     30.32
     ],
     [
      "karena",
-     30.3,
-     30.61
+     30.32,
+     30.64
     ],
     [
      "ekstensinya",
-     30.61,
-     31.17
+     30.64,
+     31.18
     ],
     [
      "sudah",
-     31.17,
+     31.18,
      31.45
     ],
     [
      "terpasang.",
      31.45,
-     32.02
+     32.05
     ]
    ],
    "sama": 0.93
@@ -356,58 +356,58 @@
   {
    "id": "gerbang",
    "text": "Panel menulis Masuk ke NikahKit, dengan tombol Masuk dengan Google.",
-   "mulai": 32.63,
-   "selesai": 37.46,
+   "mulai": 32.65,
+   "selesai": 37.48,
    "kata": [
     [
      "Panel",
-     32.63,
-     32.84
+     32.65,
+     32.86
     ],
     [
      "menulis",
-     32.84,
-     33.42
+     32.86,
+     33.49
     ],
     [
      "Masuk",
-     33.42,
-     33.88
+     33.49,
+     34.01
     ],
     [
      "ke",
-     33.88,
-     34.09
+     34.01,
+     34.23
     ],
     [
      "NikahKit,",
-     34.09,
-     34.81
+     34.23,
+     34.83
     ],
     [
      "dengan",
-     35.26,
-     35.66
+     35.28,
+     35.67
     ],
     [
      "tombol",
-     35.66,
-     36.09
+     35.67,
+     36.1
     ],
     [
      "Masuk",
-     36.09,
-     36.46
+     36.1,
+     36.47
     ],
     [
      "dengan",
-     36.46,
-     36.88
+     36.47,
+     36.89
     ],
     [
      "Google.",
-     36.88,
-     37.46
+     36.89,
+     37.48
     ]
    ],
    "sama": 0.9
@@ -415,28 +415,28 @@
   {
    "id": "klik",
    "text": "Klik Masuk dengan Google.",
-   "mulai": 37.89,
-   "selesai": 39.27,
+   "mulai": 37.91,
+   "selesai": 39.29,
    "kata": [
     [
      "Klik",
-     37.89,
-     38.13
+     37.91,
+     38.15
     ],
     [
      "Masuk",
-     38.13,
-     38.44
+     38.15,
+     38.46
     ],
     [
      "dengan",
-     38.44,
-     38.81
+     38.46,
+     38.83
     ],
     [
      "Google.",
-     38.81,
-     39.27
+     38.83,
+     39.29
     ]
    ],
    "sama": 1
@@ -444,63 +444,63 @@
   {
    "id": "jendela",
    "text": "Jendela NikahKit muncul di atas editor, dan jendela Google terbuka terpisah.",
-   "mulai": 39.86,
-   "selesai": 44.58,
+   "mulai": 39.88,
+   "selesai": 44.6,
    "kata": [
     [
      "Jendela",
-     39.86,
-     40.11
+     39.88,
+     40.13
     ],
     [
      "NikahKit",
-     40.11,
-     40.48
+     40.13,
+     40.5
     ],
     [
      "muncul",
-     40.48,
+     40.5,
      40.97
     ],
     [
      "di",
      40.97,
-     41.12
+     41.14
     ],
     [
      "atas",
-     41.12,
-     41.44
+     41.14,
+     41.46
     ],
     [
      "editor,",
-     41.44,
-     42.03
+     41.46,
+     42.01
     ],
     [
      "dan",
-     42.03,
-     42.24
+     42.01,
+     42.26
     ],
     [
      "jendela",
-     42.24,
-     42.78
+     42.26,
+     42.8
     ],
     [
      "Google",
-     42.78,
-     43.24
+     42.8,
+     43.26
     ],
     [
      "terbuka",
-     43.24,
-     43.78
+     43.26,
+     43.8
     ],
     [
      "terpisah.",
-     43.78,
-     44.58
+     43.8,
+     44.6
     ]
    ],
    "sama": 0.91
@@ -508,305 +508,320 @@
   {
    "id": "akun",
    "text": "Pilih akun Google yang sama dengan undangan Scalev, yaitu email yang didaftarkan tim Nikahin.",
-   "mulai": 45.27,
-   "selesai": 50.56,
+   "mulai": 45.29,
+   "selesai": 50.58,
    "kata": [
     [
      "Pilih",
-     45.27,
-     45.44
+     45.29,
+     45.47
     ],
     [
      "akun",
-     45.44,
-     45.61
+     45.47,
+     45.65
     ],
     [
      "Google",
-     45.61,
-     45.97
+     45.65,
+     46
     ],
     [
      "yang",
-     45.97,
-     46.25
+     46,
+     46.27
     ],
     [
      "sama",
-     46.25,
-     46.53
+     46.27,
+     46.55
     ],
     [
      "dengan",
-     46.53,
-     46.95
+     46.55,
+     46.96
     ],
     [
      "undangan",
-     46.95,
-     47.49
+     46.96,
+     47.5
     ],
     [
      "Scalev,",
-     47.49,
-     47.97
+     47.5,
+     47.99
     ],
     [
      "yaitu",
-     47.97,
-     48.32
+     47.99,
+     48.36
     ],
     [
      "email",
-     48.32,
-     48.67
+     48.36,
+     48.69
     ],
     [
      "yang",
-     48.67,
-     48.96
+     48.69,
+     49
     ],
     [
      "didaftarkan",
-     48.96,
-     49.68
+     49,
+     49.71
     ],
     [
      "tim",
-     49.68,
-     50
+     49.71,
+     50.03
     ],
     [
      "Nikahin.",
-     50,
-     50.56
+     50.03,
+     50.58
     ]
    ],
    "sama": 0.93
   },
   {
    "id": "kenapa",
-   "text": "Paket Kreator-mu terhubung ke email itu, jadi akun lain tidak membukanya.",
-   "mulai": 51.26,
-   "selesai": 55.58,
+   "text": "Hak Kreator-mu terhubung ke email itu, jadi akun lain tidak membukanya.",
+   "mulai": 51.23,
+   "selesai": 55.18,
    "kata": [
     [
-     "Paket",
-     51.26,
-     51.47
+     "Hak",
+     51.23,
+     51.7
     ],
     [
      "Kreator-mu",
-     51.47,
-     52.09
+     51.7,
+     52.21
     ],
     [
      "terhubung",
-     52.09,
-     52.77
+     52.21,
+     52.72
     ],
     [
      "ke",
-     52.77,
-     52.96
+     52.72,
+     52.86
     ],
     [
      "email",
-     52.96,
-     53.23
+     52.86,
+     53.24
     ],
     [
      "itu,",
-     53.23,
-     53.52
+     53.24,
+     53.43
     ],
     [
      "jadi",
-     53.52,
-     53.81
+     53.43,
+     53.66
     ],
     [
      "akun",
-     53.81,
-     54.1
+     53.66,
+     53.91
     ],
     [
      "lain",
-     54.1,
-     54.39
+     53.91,
+     54.2
     ],
     [
      "tidak",
-     54.39,
-     54.74
+     54.2,
+     54.47
     ],
     [
      "membukanya.",
-     54.74,
-     55.58
+     54.47,
+     55.18
     ]
    ],
-   "sama": 1
+   "sama": 0.91
   },
   {
    "id": "gratis",
-   "text": "Paket Sekali Bayar sudah aktif untukmu, jadi jendelanya menutup sendiri. Kamu tidak perlu memilih atau membayar paket.",
-   "mulai": 56.35,
-   "selesai": 63.44,
+   "text": "Sebagai Kreator, NikahKit sudah aktif untukmu di bisnis Nikahin, jadi jendelanya menutup sendiri. Kamu tidak perlu memilih atau membayar paket.",
+   "mulai": 55.18,
+   "selesai": 64.99,
    "kata": [
     [
-     "Paket",
-     56.35,
-     56.67
+     "Sebagai",
+     55.18,
+     55.39
     ],
     [
-     "Sekali",
-     56.67,
-     57.09
+     "Kreator,",
+     55.39,
+     55.83
     ],
     [
-     "Bayar",
-     57.09,
-     57.43
+     "NikahKit",
+     56.45,
+     56.98
     ],
     [
      "sudah",
-     57.43,
-     57.88
+     56.98,
+     57.55
     ],
     [
      "aktif",
-     57.88,
-     58.13
+     57.55,
+     57.88
     ],
     [
-     "untukmu,",
-     58.13,
-     58.68
+     "untukmu",
+     57.88,
+     58.43
+    ],
+    [
+     "di",
+     58.43,
+     58.63
+    ],
+    [
+     "bisnis",
+     58.63,
+     59.13
+    ],
+    [
+     "Nikahin,",
+     59.13,
+     59.9
     ],
     [
      "jadi",
-     58.68,
-     58.97
+     59.9,
+     60.21
     ],
     [
      "jendelanya",
-     58.97,
-     59.63
+     60.21,
+     60.91
     ],
     [
      "menutup",
-     59.63,
-     60.1
+     60.91,
+     61.43
     ],
     [
      "sendiri.",
-     60.1,
-     60.72
+     61.43,
+     62.1
     ],
     [
      "Kamu",
-     61.23,
-     61.37
+     62.1,
+     62.31
     ],
     [
      "tidak",
-     61.37,
-     61.52
+     62.31,
+     62.54
     ],
     [
      "perlu",
-     61.52,
-     61.83
+     62.54,
+     62.95
     ],
     [
      "memilih",
-     61.83,
-     62.26
+     62.95,
+     63.5
     ],
     [
      "atau",
-     62.26,
-     62.5
+     63.5,
+     63.83
     ],
     [
      "membayar",
-     62.5,
-     63.05
+     63.83,
+     64.46
     ],
     [
      "paket.",
-     63.05,
-     63.44
+     64.46,
+     64.99
     ]
    ],
-   "sama": 1
+   "sama": 0.95
   },
   {
    "id": "chip",
    "text": "Editor NikahKit terbuka. Di kanan atas panel ada chip akun bertuliskan Kreator.",
-   "mulai": 64.11,
-   "selesai": 69.3,
+   "mulai": 65.66,
+   "selesai": 70.85,
    "kata": [
     [
      "Editor",
-     64.11,
-     64.34
+     65.66,
+     65.86
     ],
     [
      "NikahKit",
-     64.34,
-     64.78
+     65.86,
+     66.21
     ],
     [
      "terbuka.",
-     64.78,
-     65.49
+     66.21,
+     67.04
     ],
     [
      "Di",
-     65.91,
-     66.17
+     67.46,
+     67.55
     ],
     [
      "kanan",
-     66.17,
-     66.43
+     67.55,
+     67.78
     ],
     [
      "atas",
-     66.43,
-     66.72
+     67.78,
+     68.09
     ],
     [
      "panel",
-     66.72,
-     67.08
+     68.09,
+     68.46
     ],
     [
      "ada",
-     67.08,
-     67.31
+     68.46,
+     68.7
     ],
     [
      "chip",
-     67.31,
-     67.6
+     68.7,
+     69.01
     ],
     [
      "akun",
-     67.6,
-     67.91
+     69.01,
+     69.45
     ],
     [
      "bertuliskan",
-     67.91,
-     68.64
+     69.45,
+     70.13
     ],
     [
      "Kreator.",
-     68.64,
-     69.3
+     70.13,
+     70.85
     ]
    ],
    "sama": 0.92
@@ -814,113 +829,113 @@
   {
    "id": "rail",
    "text": "Di kiri ada menu Template, Gaya, Audio, Media, Lapisan, dan Konten. Sebelum template dipilih, hanya Template dan Media yang bisa diklik.",
-   "mulai": 69.73,
-   "selesai": 79.27,
+   "mulai": 71.28,
+   "selesai": 80.82,
    "kata": [
     [
      "Di",
-     69.73,
-     69.85
+     71.28,
+     71.4
     ],
     [
      "kiri",
-     69.85,
-     70.07
+     71.4,
+     71.63
     ],
     [
      "ada",
-     70.07,
-     70.35
+     71.63,
+     71.9
     ],
     [
      "menu",
-     70.35,
-     70.76
+     71.9,
+     72.31
     ],
     [
      "Template,",
-     70.76,
-     71.71
+     72.31,
+     73.2
     ],
     [
      "Gaya,",
-     71.71,
-     72.17
+     73.2,
+     73.72
     ],
     [
      "Audio,",
-     72.38,
-     72.8
+     73.93,
+     74.36
     ],
     [
      "Media,",
-     72.8,
-     73.23
+     74.36,
+     74.77
     ],
     [
      "Lapisan,",
-     73.23,
-     73.86
+     74.77,
+     75.41
     ],
     [
      "dan",
-     74.07,
-     74.37
+     75.62,
+     75.92
     ],
     [
      "Konten.",
-     74.37,
-     75.67
+     75.92,
+     77.22
     ],
     [
      "Sebelum",
-     75.95,
-     76.17
+     77.5,
+     77.73
     ],
     [
      "template",
-     76.17,
-     76.55
+     77.73,
+     78.1
     ],
     [
      "dipilih,",
-     76.55,
-     77.01
+     78.1,
+     78.56
     ],
     [
      "hanya",
-     77.01,
-     77.32
+     78.56,
+     78.87
     ],
     [
      "Template",
-     77.32,
-     77.83
+     78.87,
+     79.38
     ],
     [
      "dan",
-     77.83,
-     77.98
+     79.38,
+     79.54
     ],
     [
      "Media",
-     77.98,
-     78.28
+     79.54,
+     79.84
     ],
     [
      "yang",
-     78.28,
-     78.53
+     79.84,
+     80.08
     ],
     [
      "bisa",
-     78.53,
-     78.82
+     80.08,
+     80.37
     ],
     [
      "diklik.",
-     78.82,
-     79.27
+     80.37,
+     80.82
     ]
    ],
    "sama": 1
@@ -928,181 +943,221 @@
   {
    "id": "cek",
    "text": "Mau memastikan? Klik chip Kreator untuk membuka jendela akun.",
-   "mulai": 79.94,
-   "selesai": 83.9,
+   "mulai": 81.49,
+   "selesai": 85.45,
    "kata": [
     [
      "Mau",
-     79.94,
-     80.07
+     81.49,
+     81.68
     ],
     [
      "memastikan?",
-     80.07,
-     80.95
+     81.68,
+     82.5
     ],
     [
      "Klik",
-     81.22,
-     81.5
+     82.77,
+     82.94
     ],
     [
      "chip",
-     81.5,
-     81.77
+     82.94,
+     83.11
     ],
     [
      "Kreator",
-     81.77,
-     82.24
+     83.11,
+     83.59
     ],
     [
      "untuk",
-     82.24,
-     82.58
+     83.59,
+     83.97
     ],
     [
      "membuka",
-     82.58,
-     83.07
+     83.97,
+     84.52
     ],
     [
      "jendela",
-     83.07,
-     83.5
+     84.52,
+     85
     ],
     [
      "akun.",
-     83.5,
-     83.9
+     85,
+     85.45
     ]
    ],
    "sama": 1
   },
   {
    "id": "paket",
-   "text": "Kartu Paket menulis Paket Sekali Bayar, aktif selama layanan Nikahin berjalan.",
-   "mulai": 84.63,
-   "selesai": 89.46,
+   "text": "Kartu Paket menulis Kreator Nikahin: NikahKit aktif di bisnis Nikahin. Tombol Pilih paket hanya untuk bisnis Scalev milikmu sendiri.",
+   "mulai": 86.12,
+   "selesai": 94.31,
    "kata": [
     [
      "Kartu",
-     84.63,
-     84.97
+     86.12,
+     86.3
     ],
     [
      "Paket",
-     84.97,
-     85.32
+     86.3,
+     86.58
     ],
     [
      "menulis",
-     85.32,
-     85.81
+     86.58,
+     87.26
     ],
     [
-     "Paket",
-     85.81,
-     86.27
+     "Kreator",
+     87.26,
+     87.83
     ],
     [
-     "Sekali",
-     86.27,
-     86.59
+     "Nikahin:",
+     87.83,
+     88.32
     ],
     [
-     "Bayar,",
-     86.59,
-     87.01
+     "NikahKit",
+     88.56,
+     88.88
     ],
     [
      "aktif",
-     87.39,
-     87.69
+     88.88,
+     89.32
     ],
     [
-     "selama",
-     87.69,
-     88.04
+     "di",
+     89.32,
+     89.45
     ],
     [
-     "layanan",
-     88.04,
-     88.46
+     "bisnis",
+     89.45,
+     89.92
     ],
     [
-     "Nikahin",
-     88.46,
-     88.86
+     "Nikahin.",
+     89.92,
+     90.63
     ],
     [
-     "berjalan.",
-     88.86,
-     89.46
+     "Tombol",
+     90.91,
+     91.11
+    ],
+    [
+     "Pilih",
+     91.11,
+     91.38
+    ],
+    [
+     "paket",
+     91.38,
+     91.72
+    ],
+    [
+     "hanya",
+     91.72,
+     92.07
+    ],
+    [
+     "untuk",
+     92.07,
+     92.4
+    ],
+    [
+     "bisnis",
+     92.4,
+     92.87
+    ],
+    [
+     "Scalev",
+     92.87,
+     93.2
+    ],
+    [
+     "milikmu",
+     93.2,
+     93.66
+    ],
+    [
+     "sendiri.",
+     93.66,
+     94.31
     ]
    ],
-   "sama": 1
+   "sama": 0.89
   },
   {
    "id": "bisnis",
    "text": "Kartu Bisnis yang dihubungkan menulis Belum terhubung. Itu wajar untuk Kreator.",
-   "mulai": 89.77,
-   "selesai": 94.85,
+   "mulai": 94.99,
+   "selesai": 100.06,
    "kata": [
     [
      "Kartu",
-     89.77,
-     89.95
+     94.99,
+     95.17
     ],
     [
      "Bisnis",
-     89.95,
-     90.22
+     95.17,
+     95.4
     ],
     [
      "yang",
-     90.22,
-     90.54
+     95.4,
+     95.59
     ],
     [
      "dihubungkan",
-     90.54,
-     91.36
+     95.59,
+     96.4
     ],
     [
      "menulis",
-     91.36,
-     91.96
+     96.4,
+     97.2
     ],
     [
      "Belum",
-     91.96,
-     92.29
+     97.2,
+     97.45
     ],
     [
      "terhubung.",
-     92.29,
-     93.14
+     97.45,
+     98.35
     ],
     [
      "Itu",
-     93.58,
-     93.69
+     98.79,
+     98.9
     ],
     [
      "wajar",
-     93.69,
-     93.87
+     98.9,
+     99.09
     ],
     [
      "untuk",
-     93.87,
-     94.22
+     99.09,
+     99.43
     ],
     [
      "Kreator.",
-     94.22,
-     94.85
+     99.43,
+     100.06
     ]
    ],
    "sama": 1
@@ -1110,338 +1165,234 @@
   {
    "id": "jangan",
    "text": "Jangan klik Hubungkan bisnis Scalev. Halamanmu di bisnis Nikahin sudah tercatat atas namamu, dan NikahKit memeriksanya lewat bisnis Nikahin.",
-   "mulai": 95.11,
-   "selesai": 103.83,
+   "mulai": 100.33,
+   "selesai": 109.11,
    "kata": [
     [
      "Jangan",
-     95.11,
-     95.34
-    ],
-    [
-     "klik",
-     95.34,
-     95.58
-    ],
-    [
-     "Hubungkan",
-     95.58,
-     96.31
-    ],
-    [
-     "bisnis",
-     96.31,
-     96.81
-    ],
-    [
-     "Scalev.",
-     96.81,
-     97.49
-    ],
-    [
-     "Halamanmu",
-     97.98,
-     98.31
-    ],
-    [
-     "di",
-     98.31,
-     98.48
-    ],
-    [
-     "bisnis",
-     98.48,
-     98.89
-    ],
-    [
-     "Nikahin",
-     98.89,
-     99.37
-    ],
-    [
-     "sudah",
-     99.37,
-     99.83
-    ],
-    [
-     "tercatat",
-     99.83,
-     100.26
-    ],
-    [
-     "atas",
-     100.26,
+     100.33,
      100.56
     ],
     [
-     "namamu,",
+     "klik",
      100.56,
-     101.12
+     100.81
     ],
     [
-     "dan",
-     101.33,
-     101.43
-    ],
-    [
-     "NikahKit",
-     101.43,
-     101.73
-    ],
-    [
-     "memeriksanya",
-     101.73,
-     102.47
-    ],
-    [
-     "lewat",
-     102.47,
-     102.81
+     "Hubungkan",
+     100.81,
+     101.53
     ],
     [
      "bisnis",
-     102.81,
-     103.23
+     101.53,
+     102.03
+    ],
+    [
+     "Scalev.",
+     102.03,
+     102.7
+    ],
+    [
+     "Halamanmu",
+     103.18,
+     103.53
+    ],
+    [
+     "di",
+     103.53,
+     103.69
+    ],
+    [
+     "bisnis",
+     103.69,
+     104.1
+    ],
+    [
+     "Nikahin",
+     104.1,
+     104.58
+    ],
+    [
+     "sudah",
+     104.58,
+     105.04
+    ],
+    [
+     "tercatat",
+     105.04,
+     105.48
+    ],
+    [
+     "atas",
+     105.48,
+     105.76
+    ],
+    [
+     "namamu,",
+     105.76,
+     106.33
+    ],
+    [
+     "dan",
+     106.54,
+     106.65
+    ],
+    [
+     "NikahKit",
+     106.65,
+     107.04
+    ],
+    [
+     "memeriksanya",
+     107.04,
+     107.8
+    ],
+    [
+     "lewat",
+     107.8,
+     108.13
+    ],
+    [
+     "bisnis",
+     108.13,
+     108.55
     ],
     [
      "Nikahin.",
-     103.23,
-     103.83
+     108.55,
+     109.11
     ]
    ],
-   "sama": 0.89
+   "sama": 0.95
   },
   {
    "id": "tutup-jendela",
    "text": "Tutup jendela akun dengan tombol silang, tombol Esc, atau klik area gelap di luarnya.",
-   "mulai": 104.48,
-   "selesai": 109.51,
+   "mulai": 109.69,
+   "selesai": 114.72,
    "kata": [
     [
      "Tutup",
-     104.48,
-     104.72
+     109.69,
+     109.95
     ],
     [
      "jendela",
-     104.72,
-     105.09
+     109.95,
+     110.3
     ],
     [
      "akun",
-     105.09,
-     105.3
+     110.3,
+     110.51
     ],
     [
      "dengan",
-     105.3,
-     105.62
+     110.51,
+     110.83
     ],
     [
      "tombol",
-     105.62,
-     105.92
+     110.83,
+     111.17
     ],
     [
      "silang,",
-     105.92,
-     106.33
+     111.17,
+     111.54
     ],
     [
      "tombol",
-     106.59,
-     107.03
+     111.8,
+     112.08
     ],
     [
      "Esc,",
-     107.03,
-     107.47
+     112.08,
+     112.61
     ],
     [
      "atau",
-     107.47,
-     107.77
+     112.61,
+     112.81
     ],
     [
      "klik",
-     107.77,
-     108.06
+     112.81,
+     113.06
     ],
     [
      "area",
-     108.06,
-     108.36
+     113.06,
+     113.4
     ],
     [
      "gelap",
-     108.36,
-     108.78
+     113.4,
+     113.81
     ],
     [
      "di",
-     108.78,
-     108.89
+     113.81,
+     113.99
     ],
     [
      "luarnya.",
-     108.89,
-     109.51
+     113.99,
+     114.72
     ]
    ],
    "sama": 0.93
   },
   {
    "id": "lanjut",
-   "text": "Berikutnya, isi Profil merek di halaman Landing-mu, supaya Landing tampil atas nama merekmu.",
-   "mulai": 110.11,
-   "selesai": 115.56,
-   "kata": [
-    [
-     "Berikutnya,",
-     110.11,
-     110.54
-    ],
-    [
-     "isi",
-     110.54,
-     110.79
-    ],
-    [
-     "Profil",
-     110.79,
-     111.26
-    ],
-    [
-     "merek",
-     111.26,
-     111.63
-    ],
-    [
-     "di",
-     111.63,
-     111.8
-    ],
-    [
-     "halaman",
-     111.8,
-     112.34
-    ],
-    [
-     "Landing-mu,",
-     112.34,
-     113.14
-    ],
-    [
-     "supaya",
-     113.14,
-     113.38
-    ],
-    [
-     "Landing",
-     113.38,
-     113.85
-    ],
-    [
-     "tampil",
-     113.85,
-     114.29
-    ],
-    [
-     "atas",
-     114.29,
-     114.59
-    ],
-    [
-     "nama",
-     114.59,
-     115.05
-    ],
-    [
-     "merekmu.",
-     115.05,
-     115.56
-    ]
-   ],
-   "sama": 1
-  },
-  {
-   "id": "tutup",
-   "text": "Selesai. Kamu sudah masuk ke NikahKit sebagai Kreator, tanpa membayar dan tanpa menghubungkan bisnis.",
-   "mulai": 116.23,
-   "selesai": 122.06,
+   "text": "Selesai. Lanjut ke video berikutnya di playlist ini.",
+   "mulai": 115.39,
+   "selesai": 118.26,
    "kata": [
     [
      "Selesai.",
-     116.23,
-     116.68
+     115.39,
+     115.87
     ],
     [
-     "Kamu",
-     117.13,
-     117.3
-    ],
-    [
-     "sudah",
-     117.3,
-     117.49
-    ],
-    [
-     "masuk",
-     117.49,
-     117.84
+     "Lanjut",
+     116.27,
+     116.46
     ],
     [
      "ke",
-     117.84,
-     118.02
+     116.46,
+     116.54
     ],
     [
-     "NikahKit",
-     118.02,
-     118.43
+     "video",
+     116.54,
+     116.83
     ],
     [
-     "sebagai",
-     118.43,
-     118.89
+     "berikutnya",
+     116.83,
+     117.38
     ],
     [
-     "Kreator,",
-     118.89,
-     119.49
+     "di",
+     117.38,
+     117.51
     ],
     [
-     "tanpa",
-     119.49,
-     119.68
+     "playlist",
+     117.51,
+     118.05
     ],
     [
-     "membayar",
-     119.68,
-     120.13
-    ],
-    [
-     "dan",
-     120.13,
-     120.35
-    ],
-    [
-     "tanpa",
-     120.35,
-     120.68
-    ],
-    [
-     "menghubungkan",
-     120.68,
-     121.56
-    ],
-    [
-     "bisnis.",
-     121.56,
-     122.06
+     "ini.",
+     118.05,
+     118.26
     ]
    ],
-   "sama": 0.93
+   "sama": 1
   }
  ]
 }

@@ -39,7 +39,7 @@ h1{font-size:36px;font-weight:400;color:#1f1f1f;margin:0 0 16px}.sub{font-size:1
 .kaki{position:absolute;left:120px;right:120px;top:540px;display:flex;justify-content:space-between;font-size:12px;color:#444746}.kaki span{margin-left:28px}`,
 `<div class="kartu"><div class="atas">${G_LOGO(18)}Login dengan Google</div>
 <div><h1>Pilih akun</h1><div class="sub">untuk melanjutkan ke <a>NikahKit</a></div></div>
-<div><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e">rina.wo@gmail.com</div></div></div>
+<div><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e">rina.wo@example.com</div></div></div>
 <div class="akun">${ik(L.CircleUserRound, 30, "#444746", 1.5)}<div class="n">Gunakan akun lain</div></div></div></div>
 <div class="kaki"><div>Indonesia ▾</div><div><span>Bantuan</span><span>Privasi</span><span>Persyaratan</span></div></div>`);
 
@@ -368,7 +368,7 @@ window.addEventListener("message", (e) => {
   Promise.resolve(f ? f(m.data) : null).then((data) => window.postMessage({ nk: "nk-ext-reply", id: m.id, ok: !!f, status: f ? 200 : 0, data: data || {} }, location.origin));
 });
 let lepas, lepasStatus;
-window.__lepasLogin = () => { window.__nk.user = { email: "rina.wo@gmail.com" }; lepas({ ok: true, data: window.__nk.user }); };
+window.__lepasLogin = () => { window.__nk.user = { email: "rina.wo@example.com" }; lepas({ ok: true, data: window.__nk.user }); };
 window.__lepasStatus = () => lepasStatus && lepasStatus();
 window.__pinAsk = ({ op, data }) => {
   const nk = window.__nk;
@@ -395,6 +395,6 @@ svg{display:block;flex:none}.bar{height:40px;background:#dfe3eb;display:flex;ali
 .kaki{position:absolute;left:32px;right:32px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#444746}.kaki span{margin-left:22px}</style></head>
 <body><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">${ik(L.Lock, 12, "#474747")}accounts.google.com</div></div>
 <div class="isi"><div class="atas">${G_LOGO(20)}Login dengan Google</div><h1>Pilih akun</h1><div class="sub">untuk melanjutkan ke <a>NikahKit</a></div>
-<div class="daftar"><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e" id="email">rina.wo@gmail.com</div></div></div>
+<div class="daftar"><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e" id="email">rina.wo@example.com</div></div></div>
 <div class="akun" id="lain">${ik(L.CircleUserRound, 32, "#444746", 1.5)}<div class="n">Gunakan akun lain</div></div></div></div>
 <div class="kaki"><div>Indonesia ▾</div><div><span>Bantuan</span><span>Privasi</span><span>Persyaratan</span></div></div></body></html>`;

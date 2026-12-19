@@ -208,7 +208,7 @@ const SOROT = [
   [kotak("bt-staff-ada", "daftar"), "Dewi", t("cabut", "lalu") - 0.1, CABUT - 0.1, { radius: 8, pad: 2 }],
   [kotak("bt-staff-ada", "cabut"), "Cabut", CABUT - 0.05, CABUT_KLIK + 0.1, { radius: 8, pad: 5 }],
   [kotak("bt-dicabut", "belum"), "Kode Dewi tidak berlaku lagi", OKE_KLIK + 0.4, t("hilang") - 0.1, { radius: 6, pad: 7 }],
-  [kotak("bt-dicabut", "tambah"), "Buat kode baru", t("hilang", "Caranya") - 0.05, t("tutup") - 0.2, { radius: 8, pad: 5 }],
+  [kotak("bt-dicabut", "tambah"), "Buat kode baru", t("hilang", "Caranya") - 0.05, t("hasil") - 0.2, { radius: 8, pad: 5 }],
 ];
 const SOROT_HP = [
   [gabung(kotak("gerbang", "label"), kotak("gerbang", "pin")), "PIN atau kode staff", t("ketik") - 0.05, PIN_KETIK[0] - 0.1, { radius: 10 }],
@@ -316,7 +316,7 @@ const Butir = ({ dari, teks, Ikon, warna = WARNA.oranyeTua }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "memegang") + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -376,7 +376,8 @@ export const JUDUL = [
   [t("cabut"), 5, "Cabut setelah acara"],
   [t("oke"), 5, "Klik Oke"],
   [t("hilang"), 5, "Kode hilang?"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Tanpa PIN pengantin"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const WA_DARI = WA_KLIK + 0.3, WA_SAMPAI = TAUTAN_TAP + 0.3;
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
@@ -386,7 +387,7 @@ const BUNYI = [
   ...[...KLIK, ...TAP_HP, [TAUTAN_TAP]].map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , a]) => [a, "muncul"]), [KENAPA[0], "muncul"], [APA[0], "muncul"],
   [HASIL, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

@@ -116,7 +116,6 @@ export const SOROT = [
   [kotak("ed-slug-10", "simpan"), "Simpan", t("simpan") - 0.05, SIMPAN_KLIK + 0.2, { radius: 6 }],
   [ID_K, "ID undangan", t("id", "alamat") - 0.1, t("draft") - 0.25, { radius: 6, pad: 5 }],
   [kotak("ed-simpan", "terbit"), "Terbitkan nanti, sesudah isinya jadi", t("draft", "Itu") - 0.1, t("lanjut") - 0.25, { radius: 6 }],
-  [kotak("ed-simpan", "nikahkit"), "Berikutnya: tab NikahKit", t("lanjut", "buka") - 0.1, t("tutup") - 0.25, { radius: 6, pad: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -131,7 +130,6 @@ const KURSOR = [
   [SIMPAN_KLIK, ...tengah(kotak("ed-simpan", "simpan")), true],
   [t("id", "alamat"), ID_K[0] + ID_K[2] + 24, ID_K[1] + ID_K[3] / 2 + 8],
   [t("draft", "Itu"), ...tengah(kotak("ed-simpan", "terbit"))],
-  [t("lanjut", "buka"), ...tengah(kotak("ed-simpan", "nikahkit"))],
 ];
 export const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -187,7 +185,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck, warna = WARNA.hijau, sub }) => 
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Halaman") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -235,8 +233,7 @@ export const JUDUL = [
   [t("simpan"), 4, "Simpan"],
   [t("id"), 4, "ID undangan"],
   [t("draft"), 4, "Belum terbit, itu wajar"],
-  [t("lanjut"), 5, "Berikutnya: masuk NikahKit"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, ketik: 0.3, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -245,7 +242,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...Array.from({ length: HURUF_SLUG }, (_, i) => [ketikan(i + 1) - 0.02, "ketik"]),
   [CREATE_KLIK + 0.12, "menu"], [SEBELUM[0], "muncul"], [DUA[0], "muncul"], [t("alamat", "jadi") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

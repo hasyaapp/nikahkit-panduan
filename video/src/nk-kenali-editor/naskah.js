@@ -21,6 +21,7 @@ export const NASKAH = [
   ["pratinjau", "Lihat pratinjau di kanan. Setiap ketikan langsung tampil, sama seperti yang nanti dilihat tamu."],
   ["status", "Sekarang lihat tulisan paling bawah kolom kiri. Menulis berarti NikahKit sedang menulis perubahan. Tunggu sampai tertulis Tersimpan."],
   ["simpan", "Tersimpan artinya sudah ditulis ke kode halaman, tapi belum disimpan di Scalev. Jadi klik Simpan di kanan atas editor Scalev."],
-  ["kenapa", "Kalau tab ditutup sebelum menekan Simpan, perubahanmu bisa hilang. Tamu baru bisa melihat undangan setelah Simpan dan Terbitkan."],
-  ["tutup", "Selesai. Sekarang kamu tahu letak menu, alat, pratinjau, dan cara menyimpan di editor NikahKit."],
+  ["kenapa", "Kalau tab ditutup sebelum menekan Simpan, perubahanmu bisa hilang. Simpan saja masih berupa draf. Tamu baru melihat perubahan setelah Simpan & Terbitkan."],
+  ["ringkas", "Sekarang kamu tahu letak menu, alat, pratinjau, dan cara menyimpan di editor NikahKit."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

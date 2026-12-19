@@ -164,7 +164,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Halaman") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -178,7 +178,7 @@ const PIL_Y = L.panggung.y1 - 110;
 const PIL = [
   [LayoutTemplate, "Tanpa template, menu lain belum bisa dipakai", t("kenapa", "Tanpa") - 0.1, t("syarat") - 0.25],
   [Save, "Halaman sudah dibuat dan disimpan di Scalev", t("syarat") + 0.1, t("syarat", "Caranya") - 0.15],
-  [IkonVideo, "Caranya: video Buat halaman dan Kenali editor", t("syarat", "Caranya"), t("tab") - 0.2],
+  [IkonVideo, "Caranya: video Buat halaman undangan di Scalev", t("syarat", "Caranya"), t("tab") - 0.2],
   [Info, "Hanya bila halaman sudah berisi kode lain", t("dialog") + 0.1, t("dipakai") - 0.35],
   [Palette, "Ganti desain kapan saja, isiannya tetap", t("ganti") + 0.1, t("konten") - 0.25],
 ];
@@ -207,7 +207,7 @@ export const JUDUL = [
   [t("konten"), 4, "Ganti data contoh"],
   [t("status"), 5, "Tunggu Tersimpan"],
   [t("simpan"), 5, "Simpan di Scalev"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -215,7 +215,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [t("dialog") - 0.1, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

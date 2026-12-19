@@ -41,8 +41,9 @@ export const NASKAH = [
   ["lewati", "Kalau nomor tamu sudah diisi, chat-nya langsung terbuka dan langkah ini terlewati."],
   ["kartu", "Pesannya sudah terisi lengkap, dengan kartu tautan undangan di atasnya."],
   ["kirim", "Tinggal tekan kirim."],
-  ["selesai", "Selesai."],
+  ["selesai", "Beres."],
   ["kembali", "Kembali ke dashboard, tamu ini sudah tercatat Terkirim."],
   ["saringan", "Ketuk saringan Belum dikirim supaya yang tampil tinggal tamu yang belum dikirimi."],
   ["ulangi", "Ulangi untuk tamu berikutnya!"],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

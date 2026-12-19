@@ -75,7 +75,7 @@ const LAYAR = [
   [GELAP_KLIK + 0.15, "nk-tutup", "editor-2", "pudar"],
   [PERIKSA_KLIK + 0.3, "nk-editor", "editor-2", "pudar"],
   [t("tunda", "Di") - 0.2, "nk-tabel-lanjut", "editor-2", "pudar"],
-  [t("tutup") - 0.1, "nk-editor", "editor-2", "pudar"],
+  [t("hasil") - 0.1, "nk-editor", "editor-2", "pudar"],
 ];
 const LAMA = { pudar: 8, tab: 6 };
 const Jendela = ({ gambar, bilah }) => (
@@ -119,7 +119,7 @@ const SOROT = [
   [kotak("nk-tutup", "periksa"), "Periksa lagi", t("periksa") - 0.05, PERIKSA_KLIK + 0.25, { radius: 6, pad: 4 }],
   [kotak("nk-editor", "rail"), "Menu editor NikahKit", t("editor", "Menu") - 0.1, t("editor", "kanan") - 0.1, { radius: 4, pad: 2 }],
   [kotak("nk-editor", "chip"), "Tahunan", t("editor", "kanan"), t("hubungkan") - 0.2, { radius: 16, pad: 6 }],
-  [kotak("nk-tabel-lanjut", "btnTahunan"), "Lanjutkan bayar", t("tunda", "Lanjutkan") - 0.2, t("tutup") - 0.2, { radius: 6, pad: 4 }],
+  [kotak("nk-tabel-lanjut", "btnTahunan"), "Lanjutkan bayar", t("tunda", "Lanjutkan") - 0.2, t("hasil") - 0.2, { radius: 6, pad: 4 }],
 ];
 const KURSOR = [
   [0, 820, 470],
@@ -169,7 +169,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", null, true) + 0.4);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -203,7 +203,7 @@ export const JUDUL = [
   [t("tutup-jendela"), 4, "Tutup, lalu Periksa lagi"],
   [t("editor"), 4, "Editor NikahKit terbuka"],
   [t("tunda"), 4, "Belum sempat bayar?"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("hasil"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -211,7 +211,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [TAHUNAN_KLIK + 0.3, "layar"], [TAB1_KLIK + 0.2, "layar"], [CEK_KLIK + 0.35, "notifikasi"],
   [t("metode", "ikuti") - 0.1, "muncul"], [t("hubungkan") - 0.05, "muncul"], [t("tunda", "Pesanannya") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

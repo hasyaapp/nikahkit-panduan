@@ -18,8 +18,8 @@ const KEPALA = `<!doctype html><html lang="id"><head><meta charset="utf-8">
 const DASAR = `*{box-sizing:border-box}html,body{margin:0;width:1280px;height:715px;overflow:hidden;font-family:Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}svg{display:block;flex:none}`;
 
 // ---- Data contoh (sama dengan kirim-undangan/rekam-layar.mjs) ----
-export const W = "365671", LINK = "https://nikahin.id/rani-dimas", DASH = "https://nikahin.id/dashboard", PIN = "482913", COUPLE = "Rani & Dimas";
-export const EMAIL = "rina.wo@gmail.com";
+export const W = "365671", LINK = "https://nikahin.id/rani-dimas", DASH = "https://nikahin.id/dashboard", PIN = "123456", COUPLE = "Rani & Dimas";
+export const EMAIL = "rina.wo@example.com";
 
 // ---- Editor Scalev (Landing Page Studio, HTML Mode) dengan panel NikahKit asli ----
 const STUDIO_CSS = `${DASAR}body{background:#f3f5f9}

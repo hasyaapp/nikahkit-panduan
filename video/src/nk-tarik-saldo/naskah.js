@@ -23,5 +23,6 @@ export const NASKAH = [
   ["masuk", "Dana biasanya masuk dalam hitungan detik, paling lama satu kali dua puluh empat jam. Supaya cepat, tarik saldo antara jam tujuh pagi sampai sepuluh malam."],
   ["riwayat", "Riwayat penarikan tercatat di History Withdrawal, lengkap dengan invoicenya."],
   ["npwp", "Belum punya NPWP? Penarikan dibatasi lima juta rupiah per bulan, sampai NPWP-mu terverifikasi."],
-  ["tutup", "Selesai. Hasil penjualan undanganmu sudah masuk ke rekening."],
+  ["tutup", "Hasil penjualan undanganmu sudah masuk ke rekening."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

@@ -18,7 +18,8 @@ export const NASKAH = [
   ["tutup-jendela", "Tutup jendela NikahKit dengan tombol Esc, atau klik area gelap di luarnya."],
   ["periksa", "Lalu klik Periksa lagi di panel, supaya NikahKit memeriksa ulang aksesmu."],
   ["editor", "Menu editor NikahKit muncul di kiri: Template, Gaya, Audio, Media, Lapisan, dan Konten. Di kanan atas ada tombol bertuliskan Tahunan."],
-  ["hubungkan", "Kalau panel malah menulis Hubungkan bisnis Scalev dulu, lanjutkan ke video Hubungkan bisnis Scalev."],
+  ["hubungkan", "Kalau panel malah menulis Hubungkan bisnis Scalev dulu, caranya ada di video Hubungkan bisnis Scalev."],
   ["tunda", "Belum sempat bayar? Pesanannya tetap tersimpan tujuh hari. Di tabel, tombol paket itu berubah menjadi Lanjutkan bayar, jadi tidak ada pesanan dobel."],
-  ["tutup", "Selesai. Membership NikahKit-mu sudah aktif."],
+  ["hasil", "Membership NikahKit-mu sudah aktif."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

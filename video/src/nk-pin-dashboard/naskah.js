@@ -21,5 +21,6 @@ export const NASKAH = [
   ["lupa", "Pengantin lupa PIN? Buka jendela ini lagi dan klik Lihat PIN. Angkanya tetap sama."],
   ["bocor", "PIN bocor ke orang lain? Klik Buat PIN baru. PIN lama langsung tidak berlaku, jadi kirim PIN yang baru ke pengantin."],
   ["rahasia", "Ingat, PIN membuka semua data tamu. Kirim hanya ke pengantin. Untuk penerima tamu, pakai kode staff."],
-  ["tutup", "Selesai. Pengantin sekarang punya PIN untuk masuk ke Dashboard-nya."],
+  ["hasil", "Pengantin sekarang punya PIN untuk masuk ke Dashboard-nya."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

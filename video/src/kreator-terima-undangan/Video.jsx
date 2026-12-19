@@ -7,7 +7,7 @@
 // kreator-bergabung); pindahkan ke ui/ saat seri Kreator lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, CircleCheck, Timer } from "lucide-react";
+import { CircleCheck, Timer } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -55,7 +55,7 @@ const Bingkai = ({ children }) => (
 // ---- Klik ----
 const GMAIL_KLIK = t("gmail", "Gmail") + 0.1, EMAIL_KLIK = t("email", null, true) - 0.15, TERIMA_KLIK = t("terima", "Undangan", true) - 0.1;
 const GOOGLE_KLIK = t("google", "Google", true) - 0.1, AKUN_KLIK = t("sama", null, true) - 0.1, LANJUT_KLIK = t("izin", "Lanjutkan", true) - 0.1;
-const CENTANG_KLIK = t("centang", "changes") + 0.2, ACCEPT_KLIK = t("dashboard") - 0.15, BIZ_KLIK = t("lanjut", "atas");
+const CENTANG_KLIK = t("centang", "changes") + 0.2, ACCEPT_KLIK = t("dashboard") - 0.15;
 
 // ---- Urutan layar: [detik, gambar, bilah Chrome, efek masuk] ----
 // Papan: hitung mundur undangan, satu gambar per detik sampai Gmail dibuka.
@@ -70,7 +70,6 @@ const LAYAR = [
   [LANJUT_KLIK + 0.3, "scalev-terms", "scalev-home", "pudar"],
   [CENTANG_KLIK + 0.08, "scalev-terms-on", "scalev-home"],
   [ACCEPT_KLIK + 0.25, "scalev-home", "scalev-home", "pudar"],
-  [BIZ_KLIK + 0.12, "scalev-pilih", "scalev-home"],
 ];
 if (fr(N_PAPAN) < fr(GMAIL_KLIK + 0.25)) throw new Error("gambar papan kurang: tambah DETIK_PAPAN di rekam-layar.mjs");
 const LAMA = { pudar: 8, tab: 6 };
@@ -99,7 +98,7 @@ const SOROT = [
   [kotak("papan-1", "terkirim"), "Undangan terkirim", t("sebelum", "dikirim") - 0.1, t("segera") - 0.2, { radius: 8 }],
   [kotak("papan-1", "sisa"), "Sisa waktu 5 menit", t("segera", "undangan") - 0.1, t("segera", "Jadi") - 0.15, { radius: 8 }],
   [kotak("papan-1", "gmail"), "Buka Gmail", t("segera", "Jadi"), GMAIL_KLIK + 0.2, { radius: 20 }],
-  [kotak("gmail-daftar", "foto"), "rina.wo@gmail.com", t("gmail", "dengan") - 0.1, t("email") - 0.15, { radius: 20, pad: 6 }],
+  [kotak("gmail-daftar", "foto"), "rina.wo@example.com", t("gmail", "dengan") - 0.1, t("email") - 0.15, { radius: 20, pad: 6 }],
   [kotak("gmail-daftar", "email"), "You are invited to join Scalev", t("email") - 0.05, EMAIL_KLIK + 0.2, { radius: 4 }],
   [kotak("gmail-email", "isi"), "Diundang oleh Nikahin", t("isi") - 0.05, t("terima") - 0.15, { radius: 8 }],
   [kotak("gmail-email", "terima"), "Terima Undangan", t("terima") - 0.05, TERIMA_KLIK + 0.2, { radius: 8 }],
@@ -113,9 +112,7 @@ const SOROT = [
   [kotak("scalev-terms", "centang"), "Centang kotak ini", t("centang") - 0.05, CENTANG_KLIK + 0.2, { radius: 6 }],
   [kotak("scalev-terms-on", "accept"), "Lalu klik Accept", t("centang", "lalu") - 0.05, t("close") - 0.15, { radius: 6 }],
   [kotak("scalev-terms-on", "close"), "Jangan klik Close", t("close"), t("dashboard") - 0.35, { radius: 6 }],
-  [kotak("scalev-home", "biz"), "Belum di bisnis Nikahin", t("belum") - 0.05, t("lanjut") - 0.15, { radius: 8 }],
-  [kotak("scalev-home", "biz"), "Kotak bisnis", t("lanjut", "klik") - 0.1, BIZ_KLIK + 0.2, { radius: 8 }],
-  [kotak("scalev-pilih", "nikahin"), "Nikahin", t("lanjut", "pilih") - 0.1, t("tutup") - 0.2, { radius: 8 }],
+  [kotak("scalev-home", "biz"), "Belum di bisnis Nikahin", t("belum") - 0.05, t("lanjut") - 0.2, { radius: 8 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -129,8 +126,6 @@ const KURSOR = [
   [CENTANG_KLIK, ...tengah(kotak("scalev-terms", "kotak")), true],
   [ACCEPT_KLIK, ...tengah(kotak("scalev-terms-on", "accept")), true],
   [ACCEPT_KLIK + 1.2, 760, 420],
-  [BIZ_KLIK, ...tengah(kotak("scalev-home", "biz")), true],
-  [t("lanjut", "Nikahin"), ...tengah(kotak("scalev-pilih", "nikahin"))],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -185,7 +180,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undangan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -200,7 +195,6 @@ const KENAPA = [t("kenapa") - 0.1, t("sebelum") - 0.3];
 const PIL = [
   [Timer, "Tidak diterima 5 menit? Pindah ke orang berikutnya", t("segera") - 0.1, t("segera", "Jadi") - 0.2],
   [CircleCheck, "Sudah masuk Scalev", t("dashboard", "Artinya") - 0.1, t("belum") - 0.2],
-  [ArrowRight, "Video berikutnya: Bergabung ke bisnis Nikahin", t("lanjut") - 0.1, t("lanjut", "klik") - 0.2],
 ];
 const Sisipan = () => (
   <>
@@ -231,16 +225,15 @@ export const JUDUL = [
   [t("close"), 4, "Jangan klik Close"],
   [t("dashboard"), 5, "Sudah masuk Scalev"],
   [t("belum"), 5, "Belum bergabung"],
-  [t("lanjut"), 5, "Berikutnya: bergabung"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
-  ...PIL.map(([, , s]) => [s, "muncul"]), [KENAPA[0], "muncul"], [BIZ_KLIK + 0.1, "menu"],
-  [t("tutup") - 0.05, "selesai"],
+  ...PIL.map(([, , s]) => [s, "muncul"]), [KENAPA[0], "muncul"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

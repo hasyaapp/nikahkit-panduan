@@ -8,7 +8,7 @@
 // saat seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { CircleCheck, CircleMinus, CirclePlay, IdCard, Landmark, Package, ShieldCheck, ShoppingCart, TriangleAlert, Users } from "lucide-react";
+import { CircleCheck, CircleMinus, IdCard, Landmark, Package, ShieldCheck, ShoppingCart, TriangleAlert, Users } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -445,7 +445,7 @@ const Rumus = ({ dari, children }) => {
   return <div style={{ margin: "4px 0 10px", padding: "16px 22px", borderRadius: 18, background: WARNA.krem, font: `800 32px/1.3 ${HURUF}`, color: WARNA.coklat, textAlign: "center", opacity: o }}>{children}</div>;
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "pembayaran") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -460,7 +460,7 @@ const KARTU = {
   kerangka: [t("kerangka") - 0.1, t("verif") - 0.35], harga: [t("harga", "Dari") - 0.1, t("fee") - 0.2], fee: [t("fee") - 0.05, t("gateway") - 0.2],
   gateway: [t("gateway") - 0.05, t("contoh") - 0.2], contoh: [t("contoh") - 0.05, t("biaya") - 0.25], biaya: [t("biaya") - 0.1, t("rumus") - 0.2],
   rumus: [t("rumus") - 0.05, t("manual") - 0.2], manual: [t("manual") - 0.05, t("produk") - 0.3], addon: [t("ulang", "harganya") - 0.1, t("bump") - 0.3],
-  samakan: [t("samakan") - 0.1, t("alur") - 0.25], alur: [t("alur") - 0.1, t("tutup") - 0.3], lanjut: [t("tutup", "Lanjut") - 0.1, t("tutup", null, true) + 1],
+  samakan: [t("samakan") - 0.1, t("alur") - 0.25], alur: [t("alur") - 0.1, t("tutup") - 0.3],
 };
 // Tabel add-on di panduan (Gambaran): [nama tanpa awalan Tambahan:, harga]; Kado (termurah) dan Dibantu (termahal) ditandai saat disebut.
 const ADDON8 = [["Live streaming & video", "Rp35.000"], ["Ngunduh mantu", "Rp35.000"], ["Warna, font & bingkai Story IG", "Rp35.000"], ["QR check-in & layar sapa", "Rp50.000"],
@@ -551,10 +551,6 @@ const Sisipan = () => (
     </Kartu>
     {PIL.map(([Ikon, teks, dari, sampai], i) => <Pil key={i} Ikon={Ikon} teks={teks} dari={dari} sampai={sampai} y={PIL_Y} />)}
     <Selesai />
-    <Kartu dari={KARTU.lanjut[0]} sampai={KARTU.lanjut[1]}>
-      <KepalaKartu>Video berikutnya</KepalaKartu>
-      <Butir dari={t("tutup", "Bagikan")} teks="Bagikan form data klien" Ikon={CirclePlay} warna={WARNA.oranyeTua} />
-    </Kartu>
   </>
 );
 
@@ -590,7 +586,7 @@ export const JUDUL = [
   [t("checkout"), 9, "Cek halaman checkout"],
   [t("samakan"), 9, "Samakan dengan Profil merek"],
   [t("alur"), 10, "Alur dengan klien"],
-  [t("tutup"), 10, "Selesai!"],
+  [t("lanjut"), 10, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -598,7 +594,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [SAVE_KLIK + 0.3, "notifikasi"], ...Object.values(KARTU).map(([s]) => [s, "muncul"]), ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

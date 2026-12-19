@@ -314,8 +314,8 @@ async function halamanBaru(cfg = {}) {
 const WANITA = { nickname: "Rani", fullName: "Rani Puspita, S.Psi.", childOrder: "Putri kedua", father: "Hadi Santoso", mother: "Sri Wahyuni", city: "Bandung", social: "@rani.puspita" };
 const PRIA = { nickname: "Dimas", fullName: "Dimas Pratama, S.T.", childOrder: "Putra pertama", father: "Joko Susilo", mother: "Ani Lestari", city: "Bandung", social: "@dimas.pratama" };
 const ACARA = [
-  { title: "Akad Nikah", start: "2027-02-14T08:00", end: "2027-02-14T10:00", place: "Masjid Al-Ikhlas", address: "Jl. Melati No. 12, Bandung", maps: "https://maps.google.com/?q=Masjid+Al-Ikhlas+Bandung" },
-  { title: "Resepsi", start: "2027-02-14T11:00", end: "2027-02-14T14:00", place: "Gedung Serbaguna Sejahtera", address: "Jl. Melati No. 20, Bandung", maps: "https://maps.google.com/?q=Gedung+Serbaguna+Sejahtera+Bandung" },
+  { title: "Akad Nikah", start: "2027-02-14T08:00", end: "2027-02-14T10:00", place: "Masjid Al-Ikhlas", address: "Jl. Contoh No. 2, Bandung", maps: "https://maps.google.com/?q=Masjid+Al-Ikhlas+Bandung" },
+  { title: "Resepsi", start: "2027-02-14T11:00", end: "2027-02-14T14:00", place: "Gedung Serbaguna Sejahtera", address: "Jl. Contoh No. 3, Bandung", maps: "https://maps.google.com/?q=Gedung+Serbaguna+Sejahtera+Bandung" },
 ];
 const SEMUA = ["rani-dimas-1.jpg", "rani-dimas-2.jpg", "rani-dimas-3.jpg", "rani-dimas-4.jpg", "rani-dimas-5.jpg", "rani-dimas-6.jpg"];
 const isiSemua = async (dasar, data) => { for (const [k, v] of Object.entries(data)) await isi(`${dasar}.${k}`, v); };
@@ -439,7 +439,7 @@ async function videoMempelai() {
   await foto("jam-0", { mulai: kolom("events.2.start"), selesai: kolom("events.2.end"), galat: "nk .nk-err|Jam selesai", item: "nk .nk-item|=Pengajian" });
   await isi("events.2.end", "2027-02-13T21:00", { fokus: true });
   await isi("events.2.place", "Rumah Bpk. Hadi Santoso");
-  await isi("events.2.address", "Jl. Kenanga No. 5, Bandung");
+  await isi("events.2.address", "Jl. Contoh No. 1, Bandung");
   await fokus("events.2.end");
   await pvSiap();
   await dumpPv("jam-1", "#events");
@@ -584,7 +584,9 @@ async function videoRsvp() {
   await dumpPv("amplop", "#gifts");
   await foto("amplop-0", { bar: bar("Amplop Digital"), petunjuk: "nk .nk-lead|Tamu melihat rekening", rek: "nk .nk-item|=BCA", nomor: await kolomPenuh("gifts.accounts.0.number"), pv: "#pv" });
   await isi("gifts.accounts.0.holder", "Rani Puspita");
-  await isi("gifts.accounts.0.number", "7310252588", { fokus: true });
+  // Nomor contoh harus tampak palsu: video 19 Des dengan "7310252588 a.n. Rani Puspita", alamat, dan nomor WhatsApp yang
+  // tampak asli dihapus YouTube (Pedoman Komunitas, informasi identitas pribadi).
+  await isi("gifts.accounts.0.number", "1234567890", { fokus: true });
   await pvSiap();
   await gulirNk(".nk-item__bar|BCA", 8);
   await foto("amplop-1", { rek: "nk .nk-item|=BCA", nomor: await kolomPenuh("gifts.accounts.0.number"), pemilik: await kolomPenuh("gifts.accounts.0.holder"), bank: await kolomPenuh("gifts.accounts.0.bank"), pv: "#pv" });
@@ -594,8 +596,8 @@ async function videoRsvp() {
   await klikNk(`button[aria-label="Hapus Mandiri"]`);
   await pvSiap();
   await isi("gifts.addressName", "Rani Puspita");
-  await isi("gifts.address", "Jl. Kenanga No. 5, Bandung 40115");
-  await isi("gifts.whatsapp", "081298765432", { fokus: true });
+  await isi("gifts.address", "Jl. Contoh No. 1, Bandung");
+  await isi("gifts.whatsapp", "081200000000", { fokus: true });
   await pvSiap();
   await gulirNk('[data-field="gifts.whatsapp"]', 300);
   await foto("wa", { wa: await kolomPenuh("gifts.whatsapp"), kado: "nk h3|Kirim kado", tambah: "nk .nk-btn|Tambah rekening", turut: bar("Turut Mengundang"), pv: "#pv" });

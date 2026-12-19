@@ -23,6 +23,7 @@ export const NASKAH = [
   ["ulang", "Ulang terus berarti setelah selesai, lagu diulang lagi dari detik pilihanmu. Biarkan keduanya menyala."],
   ["pratinjau", "Di pratinjau editor, lagu YouTube memang belum berbunyi. Itu normal, karena pratinjau Scalev memblokir pemutar YouTube."],
   ["simpan", "Terakhir, klik Simpan di kanan atas editor Scalev, supaya lagunya ikut tersimpan."],
-  ["cek", "Setelah undangan diterbitkan, buka di HP seperti tamu untuk mendengar lagunya. Caranya ada di video Simpan dan Terbitkan."],
-  ["tutup", "Selesai. Undanganmu sekarang punya lagu latar dari YouTube."],
+  ["cek", "Setelah undangan diterbitkan, buka di HP seperti tamu untuk mendengar lagunya. Caranya ada di video Simpan & Terbitkan, lalu cek di HP."],
+  ["hasil", "Undanganmu sekarang punya lagu latar dari YouTube."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

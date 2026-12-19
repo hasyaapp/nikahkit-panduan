@@ -15,7 +15,7 @@ const REPO = path.join(here, "..", "..", "..", "..");
 const PAPAN = path.join(REPO, "server", "pages", "kreator-nikahin", "scalev_kreator-nikahin.html");
 const WORKER = "https://api.nikahin.id";
 const SEKARANG = Date.parse("2026-11-25T19:42:00+07:00");
-export const DETIK_PAPAN = 32; // gambar hitung mundur di papan (video membuka Gmail sekitar detik 30)
+export const DETIK_PAPAN = 38; // gambar hitung mundur di papan (video membuka Gmail sekitar detik 34)
 
 // ---- Papan tiruan: kursi Sari pindah ke Rina WO, undangan Scalev terkirim, 5 menit untuk diterima ----
 const masked = (e) => { const [u, d] = e.split("@"); return u.slice(0, 2) + "***@" + d; }; // = server/shared.mjs masked
@@ -23,10 +23,10 @@ const iso = (menit) => new Date(SEKARANG + menit * 6e4).toISOString();
 const pemegang = ([name, email, aktif]) => ({ name, email: masked(email), you: false, state: "active", since: iso(-180), lastActive: iso(aktif), replaceableAt: iso(aktif + 30) });
 const SAMPAI = SEKARANG + 5 * 6e4;
 const PAPAN_DATA = { capacity: 4, others: 1, free: 0, idleMinutes: 30, inviteMinutes: 5, queue: [], rejected: [], lastRun: new Date(SEKARANG - 20e3).toISOString(), paused: false, admin: false,
-  holders: [pemegang(["Dewi Lestari", "dewi.lestari@gmail.com", -12]), pemegang(["Nadia Putri", "nadia.putri@gmail.com", -3]),
-    { name: "Rina WO", email: masked("rina.wo@gmail.com"), you: true, since: iso(0), state: "invited", lastActive: null, replaceableAt: new Date(SAMPAI).toISOString() }] };
+  holders: [pemegang(["Dewi Lestari", "dewi.lestari@example.com", -12]), pemegang(["Nadia Putri", "nadia.putri@example.com", -3]),
+    { name: "Rina WO", email: masked("rina.wo@example.com"), you: true, since: iso(0), state: "invited", lastActive: null, replaceableAt: new Date(SAMPAI).toISOString() }] };
 const api = (jalur) => jalur === "/kreator/status" ? { ok: true, ...PAPAN_DATA }
-  : jalur === "/kreator/me" ? { ok: true, email: "rina.wo@gmail.com", allowed: true, kreator: { state: "invited" }, ...PAPAN_DATA } : { ok: false, error: "tiruan" };
+  : jalur === "/kreator/me" ? { ok: true, email: "rina.wo@example.com", allowed: true, kreator: { state: "invited" }, ...PAPAN_DATA } : { ok: false, error: "tiruan" };
 
 // ---- Bilah atas Chrome per urutan tab ----
 const TAB = { kursi: { title: "Kursi Kreator · Nikahin", fav: favScalev }, gmail: { title: "Gmail" }, scalev: { title: "Scalev", fav: favScalev }, google: { title: "Login - Akun Google" } };

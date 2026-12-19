@@ -13,7 +13,6 @@
 // ponytail: penghubung Chrome (send/js/until/settle/KOTAK) disalin dari kreator-dashboard-hp/rekam-layar.mjs; pindahkan ke
 // alat/ saat seri pasangan selesai dibuat ulang.
 import { execFileSync, spawn } from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -30,10 +29,11 @@ const HP = { width: 402, height: 728, deviceScaleFactor: 3, mobile: true };
 const UA_HP = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1";
 
 // ---- Data contoh ----
-const W = "365671", LINK = "https://tokomu.myscalev.com/rani-dimas", PIN = "482913";
-// Kode tautan seperti worker (6 huruf dari HMAC); di sini dari SHA-256 nama, cukup untuk tampilan (= kirim-undangan).
-const ABJAD = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const kode = (name) => [...crypto.createHash("sha256").update(name.toLowerCase()).digest()].slice(0, 6).map((b) => ABJAD[b % ABJAD.length]).join("");
+const W = "365671", LINK = "https://tokomu.myscalev.com/rani-dimas", PIN = "123456";
+// Kode tautan 6 huruf seperti worker, berpola jelas palsu (QR masuk berisi tautan contoh): TAMU22, TAMU23, ... urut nama
+// pertama diminta, maks. 64.
+const KODE_TAMU = new Map(), ANGKA = "23456789";
+const kode = (name) => { const k = name.toLowerCase(), i = KODE_TAMU.size; if (!KODE_TAMU.has(k)) KODE_TAMU.set(k, "TAMU" + ANGKA[(i >> 3) & 7] + ANGKA[i & 7]); return KODE_TAMU.get(k); };
 const linkTamu = (name) => { const u = new URL(LINK); u.searchParams.set("to", name); u.searchParams.set("u", kode(name)); return u.href; };
 const DEWI = "Dewi Lestari", ANDI = "Bapak Andi & Ibu Rina";
 // Daftar tamu impor (kategori dan jumlah orang di kartu hasil scan, guest_tokens 028).

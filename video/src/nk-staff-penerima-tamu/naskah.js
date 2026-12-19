@@ -25,5 +25,6 @@ export const NASKAH = [
   ["cabut", "Setelah acara selesai, cabut kodenya. Kembali ke Buku Tamu, buka Staff penerima tamu, lalu klik Cabut di samping nama Dewi."],
   ["oke", "Muncul pertanyaan, Cabut kode Dewi? Kodenya langsung tidak berlaku. Klik Oke."],
   ["hilang", "Kode hilang sebelum acara? Caranya sama: cabut, lalu buat kode baru."],
-  ["tutup", "Selesai. Penerima tamu bisa bekerja tanpa pernah memegang PIN pengantin."],
+  ["hasil", "Penerima tamu bisa bekerja tanpa pernah memegang PIN pengantin."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

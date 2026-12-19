@@ -26,6 +26,6 @@ export const NASKAH = [
   ["foto", "Foto sampul diganti lewat tombol Ganti foto. Caranya ada di video Unggah dan pasang foto."],
   ["terisi", "Sekarang periksa tandanya: Sampul, Mempelai, dan Acara dan Tanggal bertanda Terisi."],
   ["simpan", "Tunggu tulisan Tersimpan di bawah lajur kiri, lalu klik Simpan di kanan atas editor Scalev. Tanpa Simpan, isiannya belum tersimpan di Scalev."],
-  ["lanjut", "Langkah berikutnya: isi galeri foto, kisah cinta, dan video."],
-  ["tutup", "Selesai. Sampul, mempelai, dan acara undangan klienmu sudah memakai data asli."],
+  ["hasil", "Sampul, mempelai, dan acara undangan klienmu sudah memakai data asli."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

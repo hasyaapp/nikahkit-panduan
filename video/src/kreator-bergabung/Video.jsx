@@ -7,7 +7,7 @@
 // kreator-terima-undangan); pindahkan ke ui/ saat seri Kreator lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { CircleCheck, Info, LogIn, Puzzle } from "lucide-react";
+import { CircleCheck, Info, LogIn } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -122,7 +122,6 @@ const SOROT = [
   [MENU, "Menu untuk Kreator", t("menu", "Home") - 0.2, t("buat-bisnis") - 0.25, { radius: 8 }],
   [kotak("buat", "biz"), "Jangan buat bisnis baru", t("buat-bisnis", "tertulis") - 0.1, t("cancel") - 0.2, { radius: 8 }],
   [kotak("buat-baru", "cancel"), "Klik Cancel", t("cancel", "terbuka") - 0.1, CANCEL_KLIK + 0.2, { radius: 6 }],
-  [kotak("nikahin", "landing"), "Landing Pages", t("lanjut", "buat") - 0.1, t("tutup") - 0.2, { radius: 8 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -138,7 +137,6 @@ const KURSOR = [
   [t("hasil") + 0.8, 700, 420],
   [t("buat-bisnis") + 1, 700, 420],
   [CANCEL_KLIK, ...tengah(kotak("buat-baru", "cancel")), true],
-  [t("lanjut", "menu"), ...tengah(kotak("nikahin", "landing"))],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -193,7 +191,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Kamu") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -208,7 +206,6 @@ const KENAPA = [t("kenapa") - 0.1, t("kotak") - 0.3];
 const PIL = [
   [LogIn, "Sudah terima undangan dan masuk Scalev", t("sebelum") - 0.1, t("kenapa") - 0.3],
   [Info, "Jendela ini muncul sendiri? Lanjut dari sini", t("sendiri") - 0.1, t("nomor") - 0.25],
-  [Puzzle, "Pasang NikahKit di Chrome kalau belum", t("lanjut", "pasang") - 0.1, t("lanjut", "lalu") - 0.15],
 ];
 const Sisipan = () => (
   <>
@@ -241,15 +238,14 @@ export const JUDUL = [
   [t("hasil"), 6, "Sudah di bisnis Nikahin"],
   [t("menu"), 6, "Menu Kreator"],
   [t("buat-bisnis"), 6, "Jangan buat bisnis baru"],
-  [t("lanjut"), 6, "Berikutnya"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , s]) => [s, "muncul"]), [KENAPA[0], "muncul"], [BIZ_KLIK + 0.1, "menu"], [METODE_KLIK + 0.1, "menu"], [DIPAKAI, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

@@ -115,7 +115,8 @@ const SETTINGS_KLIK = t("slug", "URL"), SIMPAN_KLIK = t("slug", "Simpan") + 0.1;
 const TAB_KLIK = t("masuk", "NikahKit") + 0.1, MASUK_KLIK = t("masuk", "Google") + 0.1;
 const MK_KLIK = t("lapak", "Marketing") + 0.1, SP_KLIK = t("profil", "Simpan") + 0.2;
 const KLASIK_KLIK = t("landing", "Klasik") + 0.1, PASANG_KLIK = t("landing", "Pasang") + 0.1;
-const S1_KLIK = t("terbit-landing", "Simpan") + 0.1, T1_KLIK = t("terbit-landing", "terbitkan") + 0.1;
+// Klik Simpan & Terbitkan pada "Terbitkan".
+const T1_KLIK = t("terbit-landing", "Terbitkan") + 0.1;
 const TABP_KLIK = t("pasang", "NikahKit") + 0.1, KARTU_KLIK = t("pasang", "dulu") + 0.1, SIMPAN_FOTO = t("foto", "Simpan") + 0.1;
 const INBOX_KLIK = t("inbox", null, true) - 0.3, NAMA_KLIK = t("isi", "cocok") + 0.1, KC_KLIK = t("desain", "Kencana") + 0.15;
 const BT_KLIK = t("bukutamu", "Tamu") + 0.1;
@@ -309,8 +310,8 @@ const SOROT = [
   [kotak("LD:lp", "undangan"), "Satu halaman per klien", t("pertama", "Setiap") - 0.05, t("masuk") - 0.3, { radius: 8 }],
   [kotak("MS:ed-kode", "nikahkit"), "Tab NikahKit", t("masuk", "klik") - 0.1, TAB_KLIK + 0.2, { radius: 6 }],
   [kotak("MS:nk-gerbang", "google"), "Masuk dengan Google", t("masuk", "Masuk") - 0.1, MASUK_KLIK + 0.2, { radius: 10 }],
-  [kotak("MS:nk-akun", "paket"), "Paket Sekali Bayar sudah aktif", t("paket") - 0.05, t("paket", "dan") - 0.15, { radius: 12 }],
-  [kotak("MS:nk-akun", "bisnis"), "Belum terhubung: biarkan saja", t("paket", "dan") - 0.05, t("lapak") - 0.3, { radius: 12 }],
+  [kotak("MS:nk-akun", "paket"), "Kreator Nikahin: aktif di bisnis Nikahin", t("paket") - 0.05, t("paket", "dan") - 0.15, { radius: 12 }],
+  [kotak("MS:nk-akun", "bisnis"), "Belum terhubung: biarkan saja", t("paket", "menghubungkan") - 0.2, t("lapak") - 0.3, { radius: 12 }],
   [kotak("PM:studio-template", "template"), "Template", t("lapak", "klik") - 0.1, t("lapak", "kategori") - 0.15, { radius: 8 }],
   [kotak("PM:studio-template", "marketing"), "Marketing", t("lapak", "kategori") - 0.1, MK_KLIK + 0.2, { radius: 8 }],
   [kotak("PM:mk-kosong", "box"), "Profil merek", MK_KLIK + 0.4, t("profil", "nama") - 0.2, { radius: 12 }],
@@ -322,8 +323,7 @@ const SOROT = [
   [kotak("LD:mk-kartu", "klasik"), "Landing Klasik", t("landing", "kartu") - 0.1, KLASIK_KLIK + 0.2, { radius: 12 }],
   [kotak("LD:mk-dialog", "pasang"), "Pasang", KLASIK_KLIK + 0.5, PASANG_KLIK + 0.2, { radius: 8 }],
   [kotak("LD:mk-dipasang", "pv"), "Landing atas nama merekmu", t("landing", "Pratinjau") - 0.1, t("terbit-landing") - 0.3, { radius: 8, redup: false }],
-  [kotak("LD:mk-dipakai", "simpan"), "Simpan", t("terbit-landing") - 0.05, S1_KLIK + 0.2, { radius: 6 }],
-  [kotak("LD:mk-dipakai", "terbitkan"), "Terbitkan", S1_KLIK + 0.3, T1_KLIK + 0.2, { radius: 6 }],
+  [kotak("LD:mk-dipakai", "terbitkan"), "Simpan & Terbitkan", t("terbit-landing") - 0.05, T1_KLIK + 0.2, { radius: 6 }],
   [omni("LD:bilah-studio-terbit"), "Alamat Landing-mu", t("terbit-landing", "Alamat") + 0.1, t("klien") - 0.25, { radius: 22, pad: 5 }],
   [kotak("KB:landing-katalog", "kencana"), "Pilih desain", t("klien", "memilih"), t("klien", "paket") - 0.25, { radius: 10 }],
   [kotak("KB:bayar-form", "plans"), "Pilih paket", t("klien", "paket") + 0.1, t("klien", "kontak") - 0.25, { radius: 10 }],
@@ -404,7 +404,6 @@ const KURSOR = [
   ke(SP_KLIK, kotak("PM:mk-logo", "simpanProfil"), true),
   ke(KLASIK_KLIK, kotak("LD:mk-kartu", "klasik"), true),
   ke(PASANG_KLIK, kotak("LD:mk-dialog", "pasang"), true),
-  ke(S1_KLIK, kotak("LD:mk-dipakai", "simpan"), true),
   ke(T1_KLIK, kotak("LD:mk-dipakai", "terbitkan"), true),
   ke(t("klien", "memilih") + 0.3, kotak("KB:landing-katalog", "kencana")),
   ke(t("klien", "paket") + 0.4, kotak("KB:bayar-form", "inti")),

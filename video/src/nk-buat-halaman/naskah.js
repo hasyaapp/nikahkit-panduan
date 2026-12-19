@@ -21,6 +21,6 @@ export const NASKAH = [
   ["guna", "NikahKit memakai ID ini untuk ucapan, konfirmasi hadir, PIN, dan buku tamu. Karena itu, selalu simpan sekali sebelum mengisi undangan."],
   ["nikahkit", "Sekarang klik tab NikahKit lagi. Menu Template sudah bisa dipakai, dan menu lainnya terbuka setelah template dipilih."],
   ["draft", "Halaman ini belum terbit, jadi tamu belum bisa membukanya. Kamu menerbitkannya nanti, setelah undangan selesai diisi."],
-  ["lanjut", "Berikutnya, pilih template untuk undanganmu. Caranya ada di video Pilih template."],
-  ["tutup", "Selesai. Halaman undanganmu sudah tersimpan dan siap diisi."],
+  ["ringkas", "Halaman undanganmu sudah tersimpan dan siap diisi."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

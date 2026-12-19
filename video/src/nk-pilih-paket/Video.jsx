@@ -7,7 +7,7 @@
 // dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { LockKeyhole, Receipt } from "lucide-react";
+import { LockKeyhole } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -110,7 +110,7 @@ const SOROT = [
   [kotak("nk-tabel-bawah", "catatan"), "Belum termasuk biaya layanan Scalev", t("catatan") - 0.05, t("pilih") - 0.1, { radius: 6, pad: 6 }],
   [gabung(kotak("nk-tabel", "btnBulanan"), kotak("nk-tabel", "btnSekali")), "Tombol Pilih", t("pilih", "lalu") - 0.1, t("pilih", "kolom") - 0.05, { radius: 8, pad: 6 }],
   [kotak("nk-tabel", "btnTahunan"), "Pilih (contoh: Tahunan)", t("pilih", "kolom"), TAHUNAN_KLIK + 0.25, { radius: 6, pad: 4 }],
-  [kotak("bayar", "tagihan"), "Halaman bayar di tab baru", t("bayar") + 0.2, t("tutup") - 0.2, { radius: 10, pad: 4 }],
+  [kotak("bayar", "tagihan"), "Halaman bayar di tab baru", t("bayar") + 0.2, t("lanjut") - 0.2, { radius: 10, pad: 4 }],
 ];
 const KURSOR = [
   [0, 820, 470],
@@ -156,7 +156,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 1.2);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -170,7 +170,6 @@ const PIL_Y = L.panggung.y1 - 110;
 const Sisipan = () => (
   <>
     <Pil Ikon={LockKeyhole} teks="Tanpa paket aktif, editor NikahKit terkunci" dari={t("kenapa") - 0.05} sampai={t("sebelum") - 0.2} y={PIL_Y} />
-    <Pil Ikon={Receipt} teks="Cara membayar: video Bayar membership" dari={t("bayar", "Cara") - 0.1} sampai={t("tutup") - 0.25} y={PIL_Y} />
     <Selesai />
   </>
 );
@@ -189,15 +188,15 @@ export const JUDUL = [
   [t("habis"), 3, "Saat masa aktif habis"],
   [t("catatan"), 3, "Catatan di bawah tabel"],
   [t("pilih"), 4, "Klik Pilih"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("hasil"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [t("custom", "Gulir") + 0.2, "layar"], [t("pilih", "Gulir") + 0.2, "layar"], [TAHUNAN_KLIK + 0.3, "layar"],
-  [t("kenapa") - 0.05, "muncul"], [t("bayar", "Cara") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("kenapa") - 0.05, "muncul"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

@@ -4,11 +4,11 @@
 // rekam-layar.mjs, layar.json): Landing Rina WO yang dipasang panel NikahKit, pembayaran di Landing dengan Storefront API
 // tiruan (QRIS, virtual account, lunas), form Data undangan (/order hasil build), dan Pesanan masuk di panel NikahKit.
 // Waktu dijangkarkan ke kata narasi (waktu.json dari naskah.js); kata jangkar yang hilang langsung jadi galat.
-// ponytail: t/kotak/gabung/muncul/Pil/Kartu/Butir/Selesai/Kursor/Bunyi disalin dari kreator-minta-kursi/Video.jsx; pindahkan
+// ponytail: t/kotak/gabung/muncul/Pil/Selesai/Kursor/Bunyi disalin dari kreator-minta-kursi/Video.jsx; pindahkan
 // ke ui/ saat seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { Banknote, CircleCheck, RotateCcw, Smartphone } from "lucide-react";
+import { Banknote, RotateCcw, Smartphone } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -189,29 +189,8 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
     </div>
   );
 };
-// Kartu di atas jendela; jendela di belakangnya disamarkan supaya isi kartu yang dibaca.
-const Kartu = ({ dari, sampai, children }) => {
-  const f = useCurrentFrame(), { pusat } = useTata();
-  if (f < fr(dari) || f > fr(sampai) + 8) return null;
-  const o = muncul(f, dari, sampai);
-  return (
-    <>
-      <div style={{ position: "absolute", inset: 0, background: `rgba(251,247,242,${0.8 * o})` }} />
-      <div style={{ position: "absolute", left: pusat.x - 430, top: pusat.y - 200, width: 860, opacity: o, transform: `translateY(${(1 - o) * 24}px) scale(${0.97 + 0.03 * o})`,
-        borderRadius: 30, background: WARNA.kertas, border: `1.5px solid ${WARNA.garis}`, boxShadow: "0 24px 56px rgba(43,26,7,.16), 0 4px 12px rgba(43,26,7,.08)", padding: "36px 44px" }}>{children}</div>
-    </>
-  );
-};
-const Butir = ({ dari, teks }) => {
-  const f = useCurrentFrame(), o = antara(f, fr(dari), fr(dari) + 8, 0, 1, lepas);
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 18, margin: "16px 0", opacity: o, transform: `translateX(${(1 - o) * 16}px)` }}>
-      <CircleCheck size={40} color={WARNA.hijau} strokeWidth={2.2} style={{ flex: "none" }} /><span style={{ font: `800 34px/1.3 ${HURUF}`, color: WARNA.coklat }}>{teks}</span>
-    </div>
-  );
-};
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -227,16 +206,9 @@ const PIL = [
   [RotateCcw, "Belum lunas? Buka lagi Landing di HP yang sama", t("tertutup", "Minta") - 0.1, t("sama") - 0.35],
   [Banknote, "Ditransfer 2 hari kerja setelah klien membayar", t("komisi", "ditransfer") - 0.1, t("lanjut") - 0.2],
 ];
-const LANJUT = [t("lanjut") - 0.1, t("tutup") - 0.25];
 const Sisipan = () => (
   <>
     {PIL.map(([Ikon, teks, dari, sampai], i) => <Pil key={i} Ikon={Ikon} teks={teks} dari={dari} sampai={sampai} y={PIL_Y} />)}
-    <Kartu dari={LANJUT[0]} sampai={LANJUT[1]}>
-      <div style={{ font: `800 40px/1.25 ${HURUF}`, color: WARNA.coklat, marginBottom: 10 }}>Berikutnya, untuk klien ini:</div>
-      <Butir dari={t("lanjut", "buat")} teks="Buat halaman undangan" />
-      <Butir dari={t("lanjut", "pasang")} teks="Pasang template" />
-      <Butir dari={t("lanjut", "isi")} teks="Isi dari Pesanan masuk" />
-    </Kartu>
     <Selesai />
   </>
 );
@@ -257,8 +229,7 @@ export const JUDUL = [
   [t("lunas"), 4, "Lunas: form Data undangan"],
   [t("pesanan"), 5, "Masuk ke Pesanan masuk"],
   [t("komisi"), 5, "Komisimu"],
-  [t("lanjut"), 6, "Berikutnya"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -266,9 +237,8 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , s]) => [s, "muncul"]),
-  [LANJUT[0], "muncul"],
   [t("lunas") - 0.2, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

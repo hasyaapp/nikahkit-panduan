@@ -127,7 +127,7 @@ const SOROT = [
   [kotak("lap-awal", "sakelarDock"), "Matikan", t("matikan") - 0.05, DOCK_KLIK + 0.2, { radius: 12, pad: 8 }],
   [kotak("lap-dock", "pv"), "Menu bawah tidak tampil", DOCK_KLIK + 0.45, t("salah") - 0.2, { radius: 4 }],
   [kotak("lap-dock", "urungkan"), "Urungkan", t("salah", "Urungkan") - 0.1, t("simpan") - 0.2, { radius: 8 }],
-  [kotak("lap-dock", "simpan"), "Simpan", t("simpan", "klik") - 0.1, t("tutup") - 0.2, { radius: 6 }],
+  [kotak("lap-dock", "simpan"), "Simpan", t("simpan", "klik") - 0.1, t("ringkas") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -181,7 +181,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "bagian") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("ringkas") - 0.05), b = fr(t("lanjut", "playlist") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -224,14 +224,14 @@ export const JUDUL = [
   [t("menu"), 4, "Menu bawah"],
   [t("salah"), 4, "Salah klik? Urungkan"],
   [t("simpan"), 5, "Simpan"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("ringkas"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("ringkas") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

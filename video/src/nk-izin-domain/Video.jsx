@@ -126,7 +126,7 @@ const SOROT = [
   [kotak("nikahkit", "bantuan"), "Bantuan", t("periksa", "buka") - 0.1, BANTUAN2_KLIK + 0.2, { radius: 6 }],
   [kotak("tombol-2", "periksa"), "Periksa ulang", t("periksa", "lalu") + 0.2, PERIKSA_KLIK + 0.2, { radius: 6 }],
   [kotak("diperiksa", "pesan"), "Diperiksa ulang.", PERIKSA_KLIK + 0.35, t("hasilnya") - 0.35, { radius: 4 }],
-  [kotak("periksa", "manual"), "Sudah diizinkan", t("hasilnya") + 0.1, t("tutup") - 0.2, { radius: 8 }],
+  [kotak("periksa", "manual"), "Sudah diizinkan", t("hasilnya") + 0.1, t("ringkas") - 0.2, { radius: 8 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -199,7 +199,7 @@ function Salinan() {
   );
 }
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Ulangi") + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -215,7 +215,7 @@ const PIL = [
   [Sparkles, "NikahKit menambah sebagian besar izin sendiri", t("otomatis") + 0.1, t("kapan") - 0.25],
   [ImagePlus, "Pakai foto atau musik dari situs lain?", t("kapan") + 0.1, t("kapan", "panel") - 0.15],
   [Globe, "Izin berlaku untuk tamu setelah halaman terbit", t("terbitkan") + 0.1, t("terbitkan", "Klik") - 0.15],
-  [RefreshCw, "Cek lagi tiap memakai foto atau musik dari luar Media Scalev", t("tutup", "Ulangi") + 0.2, t("tutup", null, true) + 1],
+  [RefreshCw, "Cek lagi tiap memakai foto atau musik dari luar Media Scalev", t("ringkas", "Ulangi") + 0.2, t("ringkas", null, true) + 1],
 ];
 const Sisipan = () => (
   <>
@@ -242,7 +242,7 @@ export const JUDUL = [
   [t("terbitkan"), 4, "Simpan & Terbitkan"],
   [t("periksa"), 5, "Periksa ulang"],
   [t("hasilnya"), 5, "Sudah diizinkan"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -251,7 +251,7 @@ const BUNYI = [
   [KOLOM_KLIK + 0.2, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
   [t("hasil") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

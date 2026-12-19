@@ -116,8 +116,7 @@ const SOROT = [
   [kotak("file-1", "buka"), "Buka", t("file", "lalu") - 0.1, BUKA_KLIK + 0.2, { radius: 8 }],
   [kotak("unggah", "foto"), "Tampil paling depan", t("tampil", "tampil") - 0.1, t("tampil", "Nanti") - 0.1, { radius: 4 }],
   [kotak("unggah", "simpan"), "Simpan", t("simpan", "klik") - 0.1, SIMPAN_KLIK + 0.25, { radius: 6 }],
-  [kotak("unggah", "terbitkan"), "Terbitkan nanti, setelah isinya lengkap", t("belum", "Menerbitkannya") - 0.1, t("lanjut") - 0.2, { radius: 6 }],
-  [kotak("unggah", "inbox"), "Pesanan masuk", t("lanjut", "isi") - 0.1, t("tutup") - 0.2, { radius: 10 }],
+  [kotak("unggah", "terbitkan"), "Terbitkan nanti, setelah isinya lengkap", t("belum", "Menerbitkannya") - 0.1, t("hasil") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -134,7 +133,6 @@ const KURSOR = [
   [t("tampil") + 0.6, ...tengah(kotak("unggah", "foto"))],
   [SIMPAN_KLIK, ...tengah(kotak("unggah", "simpan")), true],
   [t("belum", "Menerbitkannya"), ...tengah(kotak("unggah", "terbitkan"))],
-  [t("lanjut", "Pesanan"), ...tengah(kotak("unggah", "inbox"))],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -168,7 +166,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Halaman") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -182,7 +180,7 @@ const PIL_Y = L.panggung.y1 - 110;
 const PIL = [
   [CreditCard, "Klien sudah membayar di Landing-mu", t("kapan", "setiap") - 0.1, t("syarat") - 0.25],
   [Armchair, "Pegang kursi Kreator dulu", t("syarat", "pastikan") - 0.1, t("syarat", "dan") - 0.1],
-  [IkonVideo, "Caranya: video Buat halaman", t("halaman") + 0.1, t("halaman", "Ingat") - 0.15],
+  [IkonVideo, "Caranya: video Buat halaman undangan", t("halaman") + 0.1, t("halaman", "Ingat") - 0.15],
   [Layers, "Satu klien, satu halaman", t("halaman", "Ingat"), t("tab") - 0.25],
   [Info, "Data pesanan hanya bisa diisi ke halaman bertemplate", t("kenapa", "Data") - 0.1, t("pilih") - 0.25],
   [Palette, "Desain bisa diganti nanti, isinya tetap", t("bebas", "Pakai") - 0.1, t("menu") - 0.25],
@@ -212,8 +210,8 @@ export const JUDUL = [
   [t("unggah"), 3, "Unggah foto klien"],
   [t("simpan"), 4, "Simpan"],
   [t("belum"), 4, "Terbitkan nanti saja"],
-  [t("lanjut"), 5, "Berikutnya"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("hasil"), 5, "Siap diisi"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -222,7 +220,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [UNGGAH_KLIK + 0.25, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

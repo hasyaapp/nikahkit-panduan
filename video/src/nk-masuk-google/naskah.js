@@ -5,6 +5,7 @@
 export const NASKAH = [
   ["buka", "Halo! Di video ini kamu masuk ke NikahKit dengan akun Google, langsung dari editor Scalev."],
   ["sebelum", "Sebelumnya, pastikan NikahKit sudah terpasang di Chrome, dan kamu punya halaman undangan yang memakai HTML Mode di Scalev."],
+  ["halaman", "Belum punya halaman HTML? Caranya ada di video Buat halaman undangan di Scalev."],
   ["kenapa", "Kenapa harus masuk? Paket, PIN dashboard, dan undangan yang kamu buat tercatat di email Google yang kamu pakai."],
   ["satu", "Jadi pilih satu akun Google, dan pakai akun yang sama setiap kali."],
   ["editor", "Buka editor halaman undanganmu di Scalev. Alamatnya diawali app.scalev.com/pages."],
@@ -20,6 +21,6 @@ export const NASKAH = [
   ["sudah", "Di bawahnya tertulis Sudah masuk. Kembali ke editor Scalev. Artinya kamu berhasil masuk."],
   ["aktif", "Kalau paketmu sudah aktif, jendela ini menutup sendiri dan editor NikahKit langsung terbuka."],
   ["sesi", "Sesi masuk berlaku tujuh hari, dan diperpanjang setiap kali kamu membuka NikahKit. Jadi selama rutin dipakai, kamu tidak perlu masuk lagi."],
-  ["lanjut", "Berikutnya, pilih paket membership. Caranya ada di video Pilih paket."],
-  ["tutup", "Selesai. Kamu sudah masuk ke NikahKit dengan akun Google."],
+  ["hasil", "Kamu sudah masuk ke NikahKit dengan akun Google."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

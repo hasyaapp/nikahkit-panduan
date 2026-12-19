@@ -16,8 +16,9 @@ export const NASKAH = [
   ["security", "Sekarang klik tab Security di deretan tab Scalev."],
   ["kolom", "Gulir ke Image Sources, lalu klik kolomnya."],
   ["tempel", "Tempel alamat domainnya saja, tanpa tulisan img_src, lalu centang domain yang muncul."],
-  ["terbitkan", "Izin baru berlaku untuk tamu setelah halaman diterbitkan. Klik Simpan dan Terbitkan di kanan atas editor, lalu tunggu sampai selesai."],
+  ["terbitkan", "Izin baru berlaku untuk tamu setelah halaman diterbitkan. Klik Simpan & Terbitkan di kanan atas editor, lalu tunggu sampai selesai."],
   ["periksa", "Terakhir, kembali ke tab NikahKit, buka Bantuan lagi, lalu klik Periksa ulang."],
   ["hasilnya", "Statusnya berubah menjadi Sudah diizinkan. Foto itu sekarang tampil untuk tamu di alamat undangan."],
-  ["tutup", "Selesai. Ulangi pengecekan ini setiap kali memakai foto atau musik dari luar Media Scalev."],
+  ["ringkas", "Ulangi pengecekan ini setiap kali memakai foto atau musik dari luar Media Scalev."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

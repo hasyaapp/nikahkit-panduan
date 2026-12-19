@@ -169,7 +169,7 @@ const PESAN = [
   ["salam", "Halo Admin Nikahin, saya mau mengajukan template dari Canva."],
   ["nama", "Nama template: <b>Melati Senja dari Rina WO</b>"],
   ["font", "Font: <b>Playfair Display</b> (judul), <b>Nunito</b> (isi)"],
-  ["email", "Email NikahKit: <b>rina.wo@gmail.com</b>"],
+  ["email", "Email NikahKit: <b>rina.wo@example.com</b>"],
   ["link", `Tautan: <span style="color:#027eb5;text-decoration:underline">${LINK}</span>`],
 ];
 const pesanHtml = (pre) => PESAN.map(([k, t]) => `<div id="${pre}${k}" style="width:fit-content">${t}</div>`).join("");

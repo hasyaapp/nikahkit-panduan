@@ -22,6 +22,6 @@ export const NASKAH = [
   ["foto", "Pesanan mengisi teksnya, tapi foto dan video masih contoh dari template. Ganti dengan milik klien lewat Media dan Konten."],
   ["lapisan", "Bagian yang tidak dibayar atau tidak diisi klien disembunyikan otomatis. Kalau perlu, nyalakan lagi di Lapisan."],
   ["simpan", "Setelah rapi, klik Simpan di kanan atas editor Scalev supaya isinya tersimpan."],
-  ["lanjut", "Berikutnya, cek undanganmu di Buku Tamu, lalu terbitkan supaya bisa dibuka tamu."],
-  ["tutup", "Selesai. Undangan klienmu sudah terisi dari pesanan, tanpa mengetik ulang."],
+  ["hasil", "Undangan klienmu sudah terisi dari pesanan, tanpa mengetik ulang."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

@@ -169,7 +169,7 @@ const SOROT = [
   [kotak("tamu-menu", "buka"), "Buka kunci perangkat", MENU_KLIK + 0.3, BUKA_KUNCI_KLIK + 0.2, { radius: 8, pad: 4, sisi: "bawah" }],
   [kotak("tamu-dibuka", "perangkat"), "Kunci perangkat dibuka: 0/2", BUKA_KUNCI_KLIK + 0.5, t("semua") - 0.2, { radius: 8, pad: 4 }],
   [kotak("akun-menu", "pengaturan"), "Pengaturan undangan", t("semua", "pilih") - 0.1, PENGATURAN_KLIK + 0.2, { radius: 6, pad: 4 }],
-  [kotak("pengaturan", "semua"), "Buka untuk semua", t("semua", "nyalakan") - 0.1, t("tutup") - 0.2, { radius: 10, pad: 4 }],
+  [kotak("pengaturan", "semua"), "Buka untuk semua", t("semua", "nyalakan") - 0.1, t("hasil") - 0.2, { radius: 10, pad: 4 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -257,7 +257,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck, warna = WARNA.hijau }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "diundang", true) + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("hasil", "diundang", true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -318,7 +318,7 @@ export const JUDUL = [
   [t("tamu"), 6, "Uji dengan tautan tamu"],
   [t("kunci"), 7, "Buka kunci perangkat"],
   [t("semua"), 7, "Buka untuk semua"],
-  [t("tutup"), 7, "Selesai!"],
+  [t("hasil"), 7, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -327,7 +327,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [BUKA_KUNCI_KLIK + 0.3, "notifikasi"], [SEMUA_KLIK + 0.3, "notifikasi"],
   ...Object.values(KARTU).map(([s]) => [s, "muncul"]), ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

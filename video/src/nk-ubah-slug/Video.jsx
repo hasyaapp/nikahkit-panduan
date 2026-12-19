@@ -176,7 +176,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck, warna = WARNA.hijau, sub }) => 
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undanganmu") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -222,7 +222,7 @@ const Sisipan = () => (
     <Pil Ikon={CaseLower} teks="Huruf kecil, kata dipisah tanda minus" dari={t("ganti", "Pakai") - 0.1} sampai={t("terbit") - 0.25} y={PIL_Y} />
     <Pil Ikon={Globe} teks="tokomu.myscalev.com/rani-dimas" dari={t("salin", "Alamat") - 0.1} sampai={t("kirim") - 0.2} y={PIL_Y} />
     <Pil Ikon={Smartphone} teks="Coba buka dulu di HP" dari={t("kirim", "Coba") - 0.1} sampai={t("domain") - 0.25} y={PIL_Y} />
-    <Pil Ikon={BookOpen} teks="Domain sendiri: panduan Alamat dan domain" dari={t("domain", "Caranya") - 0.1} sampai={t("tutup") - 0.25} y={PIL_Y} />
+    <Pil Ikon={BookOpen} teks="Domain sendiri: video Pakai domain sendiri" dari={t("domain", "Caranya") - 0.1} sampai={t("ringkas") - 0.25} y={PIL_Y} />
     <Selesai />
   </>
 );
@@ -240,7 +240,7 @@ export const JUDUL = [
   [t("nikahkit"), 4, "Bagikan di NikahKit"],
   [t("salin"), 4, "Salin tautan umum"],
   [t("domain"), 5, "Mau domain sendiri?"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, ketik: 0.3, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -248,7 +248,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...Array.from({ length: HURUF_SLUG }, (_, i) => [ketikan(i + 1) - 0.02, "ketik"]),
   [BAGIAN[0], "muncul"], [ID[0], "muncul"], [AWAS[0], "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

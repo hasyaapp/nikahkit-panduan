@@ -84,7 +84,7 @@ const host = {
   setDevice(d) { document.getElementById("pvwrap").dataset.device = d; devSubs.forEach((f) => f(d)); },
   onDeviceChange(f) { devSubs.push(f); return () => {}; },
   getPageInfo: () => ({ publicUrl: "https://tokomu.myscalev.com/rina-wo", slug: "rina-wo", id: "4821", isNew: false }),
-  getBusiness: () => ({ id: "B7RINAWO2K4UYDHV", member: false, name: "Rina WO", phone: "081234567890" }),
+  getBusiness: () => ({ id: "B7RINAWO2K4UYDHV", member: false, name: "Rina WO", phone: "081200000001" }),
   isDirty: () => past.length > 0,
   scrollPreviewAfterRender() {}, revealSource() {}, fillPageMeta() {},
   onDocumentChange(f) { subs.push(f); return () => {}; },

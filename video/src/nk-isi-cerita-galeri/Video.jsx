@@ -193,7 +193,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undangan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("lanjut", "playlist") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -208,8 +208,7 @@ const PIL = [
   [Images, "Foto klien sudah diunggah ke Media", t("syarat", "foto") - 0.1, t("konten") - 0.25],
   [ArrowUp, "Foto paling atas tampil pertama", t("urutan") - 0.1, t("kisah") - 0.25],
   [Trash2, "Hapus baris yang tidak dipakai", t("dress", "atau") - 0.1, t("terisi") - 0.25],
-  [Save, "Tanpa Simpan, isiannya belum tersimpan di Scalev", t("simpan", "klik") - 0.1, t("lanjut") - 0.25],
-  [Gift, "Berikutnya: RSVP, Amplop Digital, penutup", t("lanjut", "atur") - 0.1, t("tutup") - 0.25],
+  [Save, "Tanpa Simpan, isiannya belum tersimpan di Scalev", t("simpan", "klik") - 0.1, t("hasil") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -231,8 +230,7 @@ export const JUDUL = [
   [t("video"), 4, "Video"],
   [t("dress"), 4, "Dress Code dan Susunan Acara"],
   [t("terisi"), 5, "Periksa dan simpan"],
-  [t("lanjut"), 6, "Berikutnya"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -240,7 +238,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [TAMBAH_KLIK + 0.25, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

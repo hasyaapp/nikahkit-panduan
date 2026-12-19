@@ -18,8 +18,8 @@ const KEPALA = `<!doctype html><html lang="id"><head><meta charset="utf-8">
 const DASAR = `*{box-sizing:border-box}html,body{margin:0;width:1280px;height:715px;overflow:hidden;font-family:Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}svg{display:block;flex:none}`;
 
 // ---- Data contoh: member Rina WO, bisnis Scalev sendiri (tokomu.myscalev.com), Dashboard pasangan di /kelola ----
-export const W = "365671", LINK = "https://tokomu.myscalev.com/rani-dimas", DASH = "https://tokomu.myscalev.com/kelola", PIN = "482913", COUPLE = "Rani & Dimas";
-export const EMAIL = "rina.wo@gmail.com", DASH_ID = "365702";
+export const W = "365671", LINK = "https://tokomu.myscalev.com/rani-dimas", DASH = "https://tokomu.myscalev.com/kelola", PIN = "123456", COUPLE = "Rani & Dimas";
+export const EMAIL = "rina.wo@example.com", DASH_ID = "365702";
 
 // ---- Editor Scalev (Landing Page Studio, HTML Mode) dengan panel NikahKit asli ----
 const STUDIO_CSS = `${DASAR}body{background:#f3f5f9}

@@ -44,8 +44,8 @@ for (const id of fs.readdirSync(path.join(NK, "templates"))) {
 const DATA = { v: 1, paket: "Undangan Inti", preset: "islam",
   groom: { fullName: "Dimas Pratama, S.T.", nickname: "Dimas", childOrder: "pertama", father: "Joko Susilo", mother: "Ani Lestari" },
   bride: { fullName: "Rani Puspita, S.Psi.", nickname: "Rani", childOrder: "kedua", father: "Hadi Santoso", mother: "Sri Wahyuni" },
-  events: [{ title: "Akad Nikah", start: "2027-02-14T08:00", end: "2027-02-14T10:00", place: "Masjid Al-Ikhlas", address: "Jl. Melati No. 12, Bandung" },
-    { title: "Resepsi", start: "2027-02-14T11:00", end: "2027-02-14T14:00", place: "Gedung Serbaguna Sejahtera", address: "Jl. Melati No. 20, Bandung" }],
+  events: [{ title: "Akad Nikah", start: "2027-02-14T08:00", end: "2027-02-14T10:00", place: "Masjid Al-Ikhlas", address: "Jl. Contoh No. 1, Bandung" },
+    { title: "Resepsi", start: "2027-02-14T11:00", end: "2027-02-14T14:00", place: "Gedung Serbaguna Sejahtera", address: "Jl. Contoh No. 1, Bandung" }],
   accounts: [{ bank: "BCA", number: "1234567890", holder: "Rani Puspita" }] };
 const ORDER_TEXT = `Halo, ini data undangan kami.\n\n*Pesanan*\nPaket: Undangan Inti\nDesain: Kencana\n\n#data-undangan ${JSON.stringify(DATA)}`;
 const ORDERS = [{ id: "o-rani", couple: "Rani & Dimas", paket: "Desain Kencana · Undangan Inti", createdAt: new Date(SEKARANG - 9 * 36e5).toISOString(), usedAt: null }];

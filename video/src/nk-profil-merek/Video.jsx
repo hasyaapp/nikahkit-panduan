@@ -7,7 +7,7 @@
 // seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, BadgeCheck, CaseSensitive, Mail, Repeat } from "lucide-react";
+import { BadgeCheck, CaseSensitive, Mail, Repeat } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -160,7 +160,7 @@ const SOROT = [
   [gabung(kotak("mk-tersimpan", "simpanProfil"), kotak("mk-tersimpan", "tersimpan")), "Tersimpan.", t("ubah", "Tersimpan") - 0.1, t("perbarui") - 0.35, { radius: 6 }],
   [kotak("mk-berubah", "berubah"), "Profil merek berubah.", t("perbarui", "menulis") - 0.2, t("perbarui", "Klik") - 0.1, { radius: 6 }],
   [kotak("mk-berubah", "perbarui"), "Perbarui halaman ini", t("perbarui", "Klik"), PERBARUI_KLIK + 0.2, { radius: 6 }],
-  [kotak("mk-diperbarui", "terbitkan"), "Simpan & Terbitkan", t("perbarui", "Simpan") - 0.1, t("lanjut") - 0.2, { radius: 6 }],
+  [kotak("mk-diperbarui", "terbitkan"), "Simpan & Terbitkan", t("perbarui", "Simpan") - 0.1, t("tutup") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -221,7 +221,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "dipakai", true) + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -238,7 +238,6 @@ const PIL = [
   [BadgeCheck, "Sudah masuk NikahKit dengan akun berlisensi", t("sebelum", "pastikan") - 0.1, t("sebelum", "Lalu") - 0.2],
   [CaseSensitive, "Tanpa logo: huruf awal nama bisnis", t("tanpa") - 0.1, t("paket") - 0.2],
   [Repeat, "Boleh ditulis 150.000, 150rb, atau 1,5jt", t("pharga", "Tulis") - 0.1, t("pisi") - 0.2],
-  [ArrowRight, "Berikutnya: video Landing page", t("lanjut") - 0.1, t("tutup") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -266,8 +265,7 @@ export const JUDUL = [
   [t("simpan"), 5, "Simpan profil"],
   [t("ubah"), 6, "Ubah profil"],
   [t("perbarui"), 6, "Perbarui Landing page"],
-  [t("lanjut"), 7, "Berikutnya: Landing page"],
-  [t("tutup"), 7, "Selesai!"],
+  [t("lanjut"), 7, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -275,7 +273,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

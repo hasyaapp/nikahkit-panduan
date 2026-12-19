@@ -266,7 +266,7 @@ function Pesan() {
   );
 }
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Pengantin") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -285,7 +285,7 @@ const PIL = [
   [MessageSquareText, "Lihat konfirmasi hadir dan ucapan", t("dashboard", "melihat"), t("pin") - 0.25, [SAMPING, L.pusat.y - 40]],
   [CalendarCheck, "Catat tamu yang datang di hari acara", t("dashboard", "mencatat"), t("pin") - 0.25, [SAMPING, L.pusat.y + 70]],
   [LayoutGrid, "Bisnis Nikahin sudah punya Dashboard", t("tanpa", "Bisnis") - 0.1, t("editor") - 0.2],
-  [Lock, "Kirim hanya ke pengantin, jangan ke grup", t("rahasia", "Kirim") - 0.05, t("tutup") - 0.2],
+  [Lock, "Kirim hanya ke pengantin, jangan ke grup", t("rahasia", "Kirim") - 0.05, t("hasil") - 0.2],
   [Sparkles, "Pesan sudah terisi, tinggal pilih chat", t("wa", "WhatsApp", false) + 2.1, t("isi") - 0.3],
 ];
 const Sisipan = () => (
@@ -326,7 +326,8 @@ export const JUDUL = [
   [t("kirim"), 4, "Kirim ke pengantin"],
   [t("masuk"), 5, "Pengantin masuk Dashboard"],
   [t("rahasia"), 5, "PIN itu rahasia"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Siap dipakai pengantin"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -335,7 +336,7 @@ const BUNYI = [
   ...[...KLIK, ...KETUK_HP].map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , a]) => [a, "muncul"]), [BUKA[0], "muncul"], [ISI[0], "muncul"],
   [KELOLA_KLIK + 0.12, "menu"], [KIRIM_KLIK + 0.3, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

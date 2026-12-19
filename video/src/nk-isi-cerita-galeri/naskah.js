@@ -23,6 +23,6 @@ export const NASKAH = [
   ["dress", "Dress Code dan Susunan Acara juga berisi contoh. Ganti dengan cara yang sama, atau hapus barisnya bila tidak dipakai."],
   ["terisi", "Periksa tandanya: bagian yang sudah diisi bertanda Terisi."],
   ["simpan", "Tunggu tulisan Tersimpan di bawah lajur kiri, lalu klik Simpan di kanan atas editor Scalev."],
-  ["lanjut", "Langkah berikutnya: atur RSVP, Amplop Digital, dan bagian penutup."],
-  ["tutup", "Selesai. Undangan klienmu kini berisi foto, kisah, dan video mereka sendiri."],
+  ["hasil", "Undangan klienmu kini berisi foto, kisah, dan video mereka sendiri."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

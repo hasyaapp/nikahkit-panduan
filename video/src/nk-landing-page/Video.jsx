@@ -9,7 +9,7 @@
 // pindahkan ke ui/ saat seri NikahKit selesai dibuat ulang.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, BadgeCheck, CircleCheck, Eye, Smartphone, TriangleAlert } from "lucide-react";
+import { BadgeCheck, CircleCheck, Eye, Smartphone, TriangleAlert } from "lucide-react";
 import { antara, FPS, halus, HURUF, IOS, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -103,7 +103,7 @@ const LAYAR = [
   [t("katalog") - 0.3, "hp-katalog", URL_LP, "pudar"],
   [t("paket") - 0.3, "hp-paket", URL_LP, "pudar"],
   [t("form") - 0.3, "hp-form", URL_LP, "pudar"],
-  [t("lanjut") - 0.2, "fk/fk-baru", "fk/fk-studio-2", "pudar"],
+  [t("kiriman") - 0.2, "fk/fk-baru", "fk/fk-studio-2", "pudar"],
 ];
 const LAMA = { pudar: 8, tab: 6 };
 const Jendela = ({ gambar, bilah }) => {
@@ -180,7 +180,7 @@ const SOROT = [
   [kotak("mk-dipasang", "dipakai"), "Dipakai", t("hasil", "kartunya") - 0.1, t("pesan") - 0.2, { radius: 8 }],
   [kotak("mk-dipasang", "toast"), "Tekan Simpan di Scalev", t("pesan") - 0.05, t("terbit") - 0.4, { radius: 8 }],
   [kotak("mk-dipakai", "terbitkan"), "Simpan & Terbitkan", t("terbit", "Klik") - 0.1, TERBIT_KLIK + 0.25, { radius: 6 }],
-  [kotak("fk/fk-baru", "rani"), "Pesanan baru: Rani & Dimas", t("lanjut", "Pesanan") - 0.1, t("tutup") - 0.2, { radius: 8 }],
+  [kotak("fk/fk-baru", "rani"), "Pesanan baru: Rani & Dimas", t("kiriman", "Pesanan") - 0.1, t("tutup") - 0.2, { radius: 8 }],
 ];
 const SOROT_HP = [
   [kotak("hp-atas", "nama"), "Nama bisnismu", t("atas", "nama") - 0.1, t("atas", "tombol") - 0.1, { radius: 10 }],
@@ -192,7 +192,7 @@ const SOROT_HP = [
   [gabung(kotak("hp-paket", "paket1"), kotak("hp-paket", "judul")), "Paket dari Profil merekmu", t("paket", "tampil") - 0.1, t("paket", "masing") - 0.1, { radius: 14 }],
   [kotak("hp-paket", "pilih1"), "Pilih paket ini", t("paket", "masing"), t("form") - 0.35, { radius: 20 }],
   [kotak("hp-form", "pilihan"), "Pilihan klien tercatat", t("form") - 0.05, t("form", "Klien") - 0.1, { radius: 10 }],
-  [kotak("hp-form", "langkah"), "Langkah demi langkah, lalu kirim data", t("form", "Klien"), t("lanjut") - 0.3, { radius: 8 }],
+  [kotak("hp-form", "langkah"), "Langkah demi langkah, lalu kirim data", t("form", "Klien"), t("kiriman") - 0.3, { radius: 8 }],
 ];
 // Penunjuk (jendela): [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -211,7 +211,7 @@ const KURSOR = [
   [PASANG_KLIK, ...tengah(kotak("mk-dialog", "pasang")), true],
   [t("hasil", "kartunya"), ...tengah(kotak("mk-dipasang", "dipakai"))],
   [TERBIT_KLIK, ...tengah(kotak("mk-dipakai", "terbitkan")), true],
-  [t("lanjut") + 0.4, ...tengah(kotak("fk/fk-baru", "rani"))],
+  [t("kiriman") + 0.4, ...tengah(kotak("fk/fk-baru", "rani"))],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const KETUK_HP = [[PILIH_TAP, ...tengah(kotak("hp-katalog", "pilih1"))], [PAKET_TAP, ...tengah(kotak("hp-paket", "pilih1"))]];
@@ -267,7 +267,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "siap") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -282,7 +282,6 @@ const PIL = [
   [BadgeCheck, "Nama bisnis, WhatsApp, minimal satu paket", t("profil", "nama") - 0.1, t("halaman") - 0.35],
   [TriangleAlert, "Landing page mengganti seluruh isi halaman", t("bukan", "karena") - 0.1, t("template") - 0.35],
   [Eye, "Belum terbit: klien belum bisa melihat", t("terbit") - 0.05, t("terbit", "Klik") - 0.15],
-  [ArrowRight, "Berikutnya: video Proses Pesanan masuk", t("lanjut", "Cara") - 0.1, t("tutup") - 0.25],
 ];
 const PIL_HP = [[Smartphone, "Yang dilihat klien di HP", t("coba") - 0.05, t("atas") - 0.2, 470]];
 const KARTU = [[t("siapkan") - 0.05, t("profil") - 0.35]];
@@ -319,8 +318,8 @@ export const JUDUL = [
   [t("katalog"), 6, "Pilih desain undangan"],
   [t("paket"), 6, "Paket dan harga"],
   [t("form"), 6, "Isi data pesanan"],
-  [t("lanjut"), 7, "Masuk ke Pesanan masuk"],
-  [t("tutup"), 7, "Selesai!"],
+  [t("kiriman"), 7, "Masuk ke Pesanan masuk"],
+  [t("lanjut"), 7, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -330,7 +329,7 @@ const BUNYI = [
   ...[...PIL, ...PIL_HP].map(([, , s]) => [s, "muncul"]),
   ...KARTU.map(([s]) => [s, "muncul"]),
   [t("pesan") - 0.05, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

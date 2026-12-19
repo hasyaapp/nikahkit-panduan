@@ -20,6 +20,5 @@ export const NASKAH = [
   ["close", "Jangan klik Close. Tombol itu langsung mengeluarkan akunmu dari Scalev, dan kamu harus masuk lagi."],
   ["dashboard", "Jendela tertutup dan dashboard Scalev tampil. Artinya kamu sudah masuk Scalev."],
   ["belum", "Tapi kamu belum bergabung ke bisnis Nikahin, jadi belum bisa membuat undangan di sana."],
-  ["lanjut", "Langkah berikutnya ada di video Bergabung ke bisnis Nikahin: klik kotak bisnis di kiri atas, lalu pilih Nikahin."],
-  ["tutup", "Selesai. Undangan Scalev sudah kamu terima, dan akunmu siap bergabung ke bisnis Nikahin."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

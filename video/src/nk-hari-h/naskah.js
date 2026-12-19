@@ -25,5 +25,6 @@ export const NASKAH = [
   ["keluar", "Setelah acara selesai, ketuk lingkaran inisial di kanan bawah, lalu Keluar. Ini penting, apalagi kalau HP-nya milik orang lain."],
   ["beranda", "Lalu, di mana pengantin melihat hasilnya? Di Beranda, angka Sudah datang ikut bertambah setelah data dimuat ulang."],
   ["tamu", "Di tab Tamu, pilih saringan Sudah datang untuk melihat siapa saja yang sudah hadir, lengkap dengan jam datangnya."],
-  ["selesai", "Selesai. Sekarang kamu siap mencatat tamu di hari-H dengan tenang."],
+  ["hasil", "Sekarang kamu siap mencatat tamu di hari-H dengan tenang."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

@@ -10,7 +10,6 @@
 // ponytail: penghubung Chrome (send/js/until/settle/KOTAK) disalin dari kreator-dashboard-hp/rekam-layar.mjs; pindahkan
 // ke alat/ saat seri selesai dibuat ulang.
 import { spawn } from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -26,14 +25,14 @@ const HP = { width: 402, height: 728, deviceScaleFactor: 3, mobile: true };
 const UA_HP = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1";
 
 // ---- Data contoh ----
-const W = "365671", LINK = "https://tokomu.myscalev.com/rani-dimas", PIN = "482190", COUPLE = "Rani & Dimas";
+const W = "365671", LINK = "https://tokomu.myscalev.com/rani-dimas", PIN = "123456", COUPLE = "Rani & Dimas";
 const OG = "https://tokomu.myscalev.com/og/rani-dimas.jpg";
 const TAMU_KIRIM = [
   "Keluarga Besar Surya",
-  "Bapak Andi & Ibu Rina - 081234567890",
-  "Dewi Lestari - 082198765432 - Sahabat - 2",
-  "Om Hendra & Tante Lia - 081355512345 - Keluarga - 2",
-  "Sari Wulandari - 085711223344 - Sahabat",
+  "Bapak Andi & Ibu Rina - 081200000001",
+  "Dewi Lestari - 081200000002 - Sahabat - 2",
+  "Om Hendra & Tante Lia - 081200000003 - Keluarga - 2",
+  "Sari Wulandari - 081200000004 - Sahabat",
 ].join("\n");
 const PILIH = "Dewi Lestari";
 const iso = (s) => new Date(s).toISOString();
@@ -41,17 +40,17 @@ const jam = (menit) => new Date(SEKARANG + menit * 6e4).toISOString();
 const label = (s) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(s));
 // 12 konfirmasi, 8 ucapan (satu sudah dibalas), 27 dari 40 tamu membuka.
 const RSVP = [
-  ["Om Hendra & Tante Lia", "hadir", 2, "Selamat ya Rani dan Dimas, semoga sakinah mawaddah warahmah.", "Keluarga", -35, "6281355512345"],
-  ["Dewi Lestari", "hadir", 2, "Bahagia selalu kalian berdua! Sampai ketemu di hari H 🤍", "Sahabat", -80, "6282198765432"],
+  ["Om Hendra & Tante Lia", "hadir", 2, "Selamat ya Rani dan Dimas, semoga sakinah mawaddah warahmah.", "Keluarga", -35, "6281200000003"],
+  ["Dewi Lestari", "hadir", 2, "Bahagia selalu kalian berdua! Sampai ketemu di hari H 🤍", "Sahabat", -80, "6281200000002"],
   ["Budi Santoso", "hadir", 1, "Barakallahu lakuma, lancar sampai hari H.", "Kantor", -150, ""],
-  ["Sari Wulandari", "tidak", 1, "Maaf belum bisa hadir, doa terbaik untuk kalian.", "Sahabat", -260, "6285711223344"],
+  ["Sari Wulandari", "tidak", 1, "Maaf belum bisa hadir, doa terbaik untuk kalian.", "Sahabat", -260, "6281200000004"],
   ["Keluarga Besar Surya", "hadir", 4, "Selamat menempuh hidup baru, Nak.", "Keluarga", -400, ""],
   ["Andi Pratama", "hadir", 1, "Congrats bro Dimas!", "Kantor", -700, ""],
-  ["Bu Ratna", "ragu", 1, "", "Tetangga", -900, "6281388776655"],
+  ["Bu Ratna", "ragu", 1, "", "Tetangga", -900, "6281200000005"],
   ["Tim Marketing PT Sinar Jaya", "hadir", 3, "Selamat untuk Dimas dan Rani, semoga langgeng.", "Kantor", -1300, ""],
-  ["Nadia Putri", "hadir", 1, "", "Sahabat", -1600, "6281299887766"],
-  ["Pak RT Wijaya", "tidak", 1, "", "Tetangga", -2000, "6281377665544"],
-  ["Fajar Nugroho", "hadir", 1, "", "Sahabat", -2600, "6285655443322"],
+  ["Nadia Putri", "hadir", 1, "", "Sahabat", -1600, "6281200000006"],
+  ["Pak RT Wijaya", "tidak", 1, "", "Tetangga", -2000, "6281200000007"],
+  ["Fajar Nugroho", "hadir", 1, "", "Sahabat", -2600, "6281200000008"],
   ["Lina Marlina", "hadir", 1, "Cantik banget undangannya! Selamat ya 🎉", "Sahabat", -3100, ""],
 ].map(([name, attendance, guests_count, message, side, m, phone], i) => {
   const balas = name === "Budi Santoso" ? "Aamiin, terima kasih doanya, Mas Budi!" : null;
@@ -61,8 +60,9 @@ const RSVP = [
 // Ucapan = cermin baris RSVP berucapan (id sama, seperti wedding_comments di server).
 const KOMENTAR = RSVP.filter((r) => r.message).map((r) => ({ id: r.id, wedding_id: W, name: r.name, message: r.message, reply_message: r.reply_message, replied_at: r.replied_at, is_visible: 1,
   created_at: r.created_at, created_at_label: r.created_at_label, replied_at_label: r.replied_at_label }));
-const ABJAD = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const kode = (name) => [...crypto.createHash("sha256").update(name.toLowerCase()).digest()].slice(0, 6).map((b) => ABJAD[b % ABJAD.length]).join("");
+// Kode tautan tamu: contoh berpola jelas palsu TAMU22, TAMU23, ... (6 huruf dari abjad worker, urut nama pertama diminta; maks. 64).
+const KODE_TAMU = new Map(), ANGKA = "23456789";
+const kode = (name) => { const k = name.toLowerCase(), i = KODE_TAMU.size; if (!KODE_TAMU.has(k)) KODE_TAMU.set(k, "TAMU" + ANGKA[(i >> 3) & 7] + ANGKA[i & 7]); return KODE_TAMU.get(k); };
 const TAMU = Array.from({ length: 40 }, (_, i) => {
   const buka = i < 27, m = -30 - i * 97, guest_name = (RSVP[i] && RSVP[i].name) || `Tamu ${i + 1}`;
   return { wedding_id: W, token: kode(guest_name), guest_name, view_count: buka ? 1 + (i % 3) : 0, first_viewed: buka ? jam(m - 60) : null, last_viewed: buka ? jam(m) : null,
@@ -96,7 +96,9 @@ const server = http.createServer((req, res) => {
   }
   if (url.pathname === "/kelola") {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    res.end(fs.readFileSync(DASHBOARD, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`));
+    // Contoh nomor di placeholder Tambah tamu diganti nomor contoh 0812000000xx (seperti TAMU_KIRIM).
+    res.end(fs.readFileSync(DASHBOARD, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`)
+      .replaceAll("081234567890", "081200000001").replaceAll("082198765432", "081200000002"));
     return;
   }
   res.writeHead(404); res.end();

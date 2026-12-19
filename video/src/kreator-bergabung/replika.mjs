@@ -5,7 +5,7 @@
 import * as L from "lucide-react";
 import { chooseBusiness, HOME_KOSONG, HOME_NIKAHIN, ik, svHalaman } from "../kreator-terima-undangan/replika.mjs";
 
-const NOMOR = "812-3456-7890";
+const NOMOR = "812-0000-0001";
 const tawaran = ({ nomor = "", dipakai, otp } = {}) => `<div class="veil"></div><div class="dlg" id="tawaran" style="left:396px;top:57px;width:488px;height:600px;padding:20px 16px 16px">
 <div style="position:absolute;right:16px;top:14px">${ik(L.X, 18, "#e0434b", 2.5)}</div>
 <svg width="456" height="200" viewBox="0 0 456 200"><ellipse cx="236" cy="110" rx="170" ry="86" fill="#f4f5f7"/><rect x="150" y="30" width="230" height="140" rx="4" fill="#e5e7eb"/>

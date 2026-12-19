@@ -98,7 +98,7 @@ const host = {
 };
 // Jawaban ekstensi (nk-bridge -> nk-bg) dengan data contoh.
 async function jawab(op, d) {
-  if (op === "getEntitlements") return { signedIn: true, features: ["design"], license: "active", plan: null, daysLeft: null, kreator: { state: "active" },
+  if (op === "getEntitlements") return { signedIn: true, features: ["design"], license: "active", plan: "kreator", daysLeft: null, kreatorOnly: true, kreator: { state: "active" },
     wedding: { slug: "rina-wo", assigned: true, owned: true } };
   if (op === "listTemplates") return { templates: cfg.templates };
   if (op === "getBrand") return cfg.brand || null;

@@ -201,7 +201,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undangan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -216,7 +216,6 @@ const ASAL = [t("asal") + 0.1, t("masuk") - 0.2];
 const PIL = [
   [Inbox, "Masuk ke Pesanan masuk di NikahKit", t("masuk") + 0.1, t("syarat") - 0.25],
   [Palette, "Pesanan: Desain Kencana. Halaman: Kenang Krisan", t("desain", "Baris") - 0.1, t("desain", "sedangkan") - 0.15],
-  [BookOpen, "Cek di Buku Tamu, lalu terbitkan", t("lanjut") + 0.1, t("tutup") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -250,8 +249,8 @@ export const JUDUL = [
   [t("foto"), 4, "Ganti foto contoh"],
   [t("lapisan"), 4, "Bagian yang disembunyikan"],
   [t("simpan"), 4, "Simpan"],
-  [t("lanjut"), 5, "Berikutnya"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("hasil"), 5, "Terisi dari pesanan"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, ketik: 0.3, langkah: 0.35, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -260,7 +259,7 @@ const BUNYI = [
   [t("cari", "Kencana") - 0.05, "ketik"], [KETIK - 0.3, "ketik"],
   [t("terisi", "muncul"), "notifikasi"], [KARTU_K + 0.4, "notifikasi"],
   [ASAL[0], "muncul"], ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

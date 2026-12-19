@@ -2,13 +2,14 @@
 // Diukur dari layar Scalev asli 2 Des 2026 (qa-final/scalev-akun/*.png: register dan login 1280 x 800; dasbor 1892 x 952,
 // DPR 1) dan dipadatkan ke lebar 1280 seperti nk-produk-harga: sidebar 256 dan bilah atas 60 sama persis, kolom isi
 // dipadatkan; spanduk "Selesaikan persiapan tokomu" di atas tidak digambar.
-// Data contoh: akun Rina Wulandari (rina@example.com), bisnis Rina WO, subdomain tokomu, nomor +62 812-3456-7890.
+// Data contoh: akun Rina Wulandari (rina@example.com), bisnis Rina WO, subdomain tokomu, nomor +62 812-0000-0001.
 // Belum diamati (digambar umum): dasbor akun baru sebelum bisnis dibuat (nama bisnis bawaan, jumlah di Choose business),
 // isian Buat Bisnis Baru yang sudah terisi dan tombol aktifnya, kartu Lengkapi persiapan tokomu saat 0 dan 1 langkah selesai
 // (tanpa tombol di langkah 1 dan 2), tombol Save aktif di Edit Account, jendela konfirmasi Verifikasi / Cek Verifikasi
 // (mengikuti adegan scalev-verifikasi-wa dan scalev-wa-otp di panduan/anim/scenes/02-scalev.mjs), isi pesan OTP di
 // WhatsApp (kode palsu), tanda terverifikasi di Nomor Telepon, baris Multi-Factor Authentication Method (Email OTP), bagian
-// bawah dialog MFA (urutan dan gaya), alamat di bilah Chrome. QR dan kode rahasia MFA palsu.
+// bawah dialog MFA (urutan dan gaya), alamat di bilah Chrome. QR (buram) dan kode rahasia MFA palsu.
+// Nomor, alamat, OTP, dan rahasia MFA harus tampak palsu: YouTube menghapus video yang menampilkan data pribadi tampak asli.
 // ponytail: halaman/SV/MENU/dasbor/setCss disalin dari nk-produk-harga/replika.mjs (nama bisnis jadi parameter), CSS
 // WhatsApp Web dari kreator-komisi/replika.mjs; pindahkan ke ui/ saat video Scalev berikutnya dibuat.
 import { createElement } from "react";
@@ -27,9 +28,9 @@ const halaman = (css, body, gulir = []) => `<!doctype html><html lang="id"><head
 
 // ---- Data contoh ----
 export const NAMA = "Rina Wulandari", EMAIL = "rina@example.com", BISNIS = "Rina WO", SUBDOMAIN = "tokomu", EMAIL_BISNIS = "rinawo@example.com";
-const TELP = "81234567890", TELP_TAMPIL = "+62 812-3456-7890", ALAMAT = "Jl. Melati No. 12", KEC = "Coblong, Kota Bandung, Jawa Barat";
-export const WA_SCALEV = "+62 821-2578-4683";
-const OTP = "Kode verifikasi Scalev saya: SV-482913", MFA_KODE = "KRSX G5BA MFZW 4ZLX", MFA_ISI = "305817";
+const TELP = "81200000001", TELP_TAMPIL = "+62 812-0000-0001", ALAMAT = "Jl. Contoh No. 1, Bandung", KEC = "Coblong, Kota Bandung, Jawa Barat";
+export const WA_SCALEV = "+62 812-0000-0002";
+const OTP = "Kode verifikasi Scalev saya: SV-123456", MFA_KODE = "ABCD EFGH IJKL MNOP", MFA_ISI = "123456";
 
 // ---- Dasbor Scalev (2 Des 2026): sidebar 256, bilah atas 60 ----
 const SV = { line: "#e6e6e6", text: "#5b6675", ink: "#1a1a1a", on: "#008ecb", onBg: "#f0faff", grey: "#656565", dark: "#3d3d3d", page: "#f3f5f9", blue: "#4497ca", link: "#2b7fbf",
@@ -268,14 +269,14 @@ const konfDlg = (cek) => `<div class="veil"></div><div class="dlg" id="kf-dlg" s
 <div class="row" id="kf-nomor" style="gap:10px;margin-top:16px;height:52px;border-radius:6px;background:#f7f9fb;padding:0 14px;font-size:18px;font-weight:600;color:${SV.title}">${ik(L.Smartphone, 18, SV.sub)}${TELP_TAMPIL}</div>
 <div class="s" style="font-size:12px;line-height:18px;margin-top:12px">WhatsApp akan terbuka dengan pesan berisi kode OTP. Kirim pesan itu tanpa mengubah isinya.</div>
 <div class="row" style="justify-content:flex-end;gap:12px;margin-top:18px"><span class="btn batal" style="height:40px">Batal</span><span class="btn" id="${cek ? "kf-cek" : "kf-verif"}" style="height:40px;width:${cek ? 130 : 100}px">${cek ? "Cek Verifikasi" : "Verifikasi"}</span></div></div>`;
-// QR palsu: pola acak berbiji dengan tiga penanda sudut (tidak bisa dipindai).
+// QR palsu: pola acak berbiji dengan tiga penanda sudut (tidak bisa dipindai), diburamkan.
 function qrPalsu(n = 25, s = 7) {
   let biji = 20261202, r = "";
   const acak = () => ((biji = (biji * 1103515245 + 12345) % 2147483648) / 2147483648);
   const sudut = (x, y) => [[0, 0], [n - 7, 0], [0, n - 7]].some(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!sudut(x, y) && acak() < 0.47) r += `<rect x="${x * s}" y="${y * s}" width="${s}" height="${s}"/>`;
   const fp = ([a, b]) => `<rect x="${a * s}" y="${b * s}" width="${7 * s}" height="${7 * s}"/><rect x="${(a + 1) * s}" y="${(b + 1) * s}" width="${5 * s}" height="${5 * s}" fill="#fff"/><rect x="${(a + 2) * s}" y="${(b + 2) * s}" width="${3 * s}" height="${3 * s}"/>`;
-  return `<svg width="${n * s}" height="${n * s}" viewBox="0 0 ${n * s} ${n * s}" fill="#111">${r}${[[0, 0], [n - 7, 0], [0, n - 7]].map(fp).join("")}</svg>`;
+  return `<svg width="${n * s}" height="${n * s}" viewBox="0 0 ${n * s} ${n * s}" fill="#111" style="filter:blur(5px)">${r}${[[0, 0], [n - 7, 0], [0, n - 7]].map(fp).join("")}</svg>`;
 }
 const mfaDlg = (o) => `<div class="veil"></div><div class="dlg" id="mfa-dlg" style="left:400px;top:42px;width:480px;padding:22px 22px 18px"><span class="x">${ik(L.X, 18, SV.ink, 2.6)}</span>
 <h3>Setup Multi-Factor Authentication</h3><div class="s" style="font-size:13px;margin-top:16px">Scan the QR code with your authenticator app</div>

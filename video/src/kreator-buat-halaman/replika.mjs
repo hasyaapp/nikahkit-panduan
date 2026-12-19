@@ -192,7 +192,7 @@ window.addEventListener("message", (e) => {
 });
 // pin.html (bentuk = ext/nk-bg.js PIN_PAGE_OPS). login ditahan sampai __lepasLogin(); sesudah masuk, nk-bridge memberi tahu panel ("auth").
 let lepas;
-window.__lepasLogin = () => { window.__nk.user = { email: "rina.wo@gmail.com" }; lepas({ ok: true, data: window.__nk.user }); };
+window.__lepasLogin = () => { window.__nk.user = { email: "rina.wo@example.com" }; lepas({ ok: true, data: window.__nk.user }); };
 window.__pinAsk = ({ op }) => op === "login" ? new Promise((r) => { lepas = (v) => { r(v); window.postMessage({ nk: "nk-ext-event", op: "auth" }, location.origin); }; })
   : Promise.resolve(op === "status" ? { ok: true, data: window.__nk.user } : op === "scalev" ? { ok: true, data: { businesses: [] } } : op === "billing" ? { ok: true, data: window.__nk.billing } : { ok: false, data: { error: "failed" } });
 window.__app = window.__NK__.mount(host, window.__NK__.E);
@@ -215,7 +215,7 @@ svg{display:block;flex:none}.bar{height:40px;background:#dfe3eb;display:flex;ali
 .kaki{position:absolute;left:32px;right:32px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#444746}.kaki span{margin-left:22px}</style></head>
 <body><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">${ik(L.Lock, 12, "#474747")}accounts.google.com</div></div>
 <div class="isi"><div class="atas">${G_LOGO(20)}Login dengan Google</div><h1>Pilih akun</h1><div class="sub">untuk melanjutkan ke <a>NikahKit</a></div>
-<div class="daftar"><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e" id="email">rina.wo@gmail.com</div></div></div>
+<div class="daftar"><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e" id="email">rina.wo@example.com</div></div></div>
 <div class="akun">${ik(L.CircleUserRound, 32, "#444746", 1.5)}<div class="n">Gunakan akun lain</div></div></div></div>
 <div class="kaki"><div>Indonesia ▾</div><div><span>Bantuan</span><span>Privasi</span><span>Persyaratan</span></div></div></body></html>`;
 

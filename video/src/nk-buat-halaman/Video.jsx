@@ -133,8 +133,7 @@ const SOROT = [
   [kotak("ed-simpan", "nikahkit"), "Tab NikahKit", t("nikahkit", "klik") - 0.1, NK2_KLIK + 0.2, { radius: 6, pad: 4 }],
   [kotak("ed-nk-template", "template"), "Template sudah bisa dipakai", t("nikahkit", "Menu") - 0.1, t("nikahkit", "lainnya") - 0.1, { radius: 8, pad: 4 }],
   [kotak("ed-nk-template", "rail"), "Terbuka setelah template dipilih", t("nikahkit", "lainnya"), t("draft") - 0.25, { radius: 8, pad: 4 }],
-  [kotak("ed-nk-template", "terbit"), "Terbitkan nanti, setelah undangan jadi", t("draft", "Kamu") - 0.1, t("lanjut") - 0.25, { radius: 6 }],
-  [kotak("ed-nk-template", "panel"), "Berikutnya: pilih template", t("lanjut", "pilih") - 0.1, t("tutup") - 0.25, { radius: 6, pad: 2 }],
+  [kotak("ed-nk-template", "terbit"), "Terbitkan nanti, setelah undangan jadi", t("draft", "Kamu") - 0.1, t("ringkas") - 0.25, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -153,7 +152,6 @@ const KURSOR = [
   [NK2_KLIK, ...tengah(kotak("ed-simpan", "nikahkit")), true],
   [t("nikahkit", "Menu"), ...tengah(kotak("ed-nk-template", "template"))],
   [t("draft", "Kamu"), ...tengah(kotak("ed-nk-template", "terbit"))],
-  [t("lanjut", "pilih"), 236, 470],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -209,7 +207,7 @@ const Butir = ({ dari, teks, Ikon = CircleCheck, warna = WARNA.hijau, sub }) => 
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Halaman") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -260,8 +258,7 @@ export const JUDUL = [
   [t("id"), 4, "ID undangan"],
   [t("nikahkit"), 4, "Kembali ke NikahKit"],
   [t("draft"), 4, "Belum terbit, itu wajar"],
-  [t("lanjut"), 5, "Berikutnya: pilih template"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, ketik: 0.3, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -270,7 +267,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...Array.from({ length: HURUF_SLUG }, (_, i) => [ketikan(i + 1) - 0.02, "ketik"]),
   [CREATE_KLIK + 0.12, "menu"], [SEBELUM[0], "muncul"], [GUNA[0], "muncul"], [t("alamat", "Tamu") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

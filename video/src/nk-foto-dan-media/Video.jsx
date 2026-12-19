@@ -179,7 +179,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undangan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("lanjut", "playlist") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -196,7 +196,7 @@ const PIL = [
   [Hourglass, "Jangan tutup tab selama mengunggah", t("proses", "Jangan") - 0.1, t("selesai") - 0.25],
   [Accessibility, "Dibacakan untuk tamu yang memakai pembaca layar", t("deskripsi", "Kalimat") - 0.1, t("fokus") - 0.25],
   [Images, "Galeri: Tambah foto, boleh beberapa sekaligus", t("galeri") - 0.1, t("simpan") - 0.25],
-  [Save, "Tanpa Simpan, fotonya belum tersimpan di Scalev", t("simpan", "klik") - 0.1, t("tutup") - 0.25],
+  [Save, "Tanpa Simpan, fotonya belum tersimpan di Scalev", t("simpan", "klik") - 0.1, t("hasil") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -218,7 +218,7 @@ export const JUDUL = [
   [t("deskripsi"), 4, "Deskripsi foto"],
   [t("fokus"), 4, "Titik fokus"],
   [t("simpan"), 5, "Simpan"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -227,7 +227,7 @@ const BUNYI = [
   [UNGGAH_KLIK + 0.25, "menu"],
   [GANTI_KLIK + 0.25, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

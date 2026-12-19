@@ -21,6 +21,5 @@ export const NASKAH = [
   ["form", "Di sini klien mengisi data undangannya, langkah demi langkah."],
   ["pesanan", "Data itu masuk ke Pesanan masuk di NikahKit-mu, jadi kamu tidak perlu mengetik ulang."],
   ["komisi", "Kamu mendapat komisi enam puluh persen dari harga paket setelah diskon, ditransfer dua hari kerja setelah klien membayar."],
-  ["lanjut", "Berikutnya, buat halaman undangan untuk klien ini, pasang template, lalu isi dari Pesanan masuk."],
-  ["tutup", "Selesai. Sekarang kamu tahu jalannya pesanan klien, dari memilih paket sampai datanya masuk ke NikahKit-mu."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

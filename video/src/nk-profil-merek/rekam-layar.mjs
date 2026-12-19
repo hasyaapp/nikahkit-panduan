@@ -34,7 +34,7 @@ const MEDIA = [{ url: LOGO, filename: "logo-rina-wo.png", contentType: "image/pn
 // Bentuk simpanan profil (marketing.js packageFromRow): harga rupiah, isi paket per baris.
 const PAKET1 = { name: "Undangan Digital", price: 150000, includes: ["Desain dari katalog", "RSVP dan ucapan tamu", "Kirim lewat WhatsApp"] };
 const PAKET2 = { name: "Paket Lengkap", price: 1500000, includes: [] };
-const BRAND = { name: "Rina WO", wa: "6281234567890", logo: LOGO, packages: [PAKET1, PAKET2] };
+const BRAND = { name: "Rina WO", wa: "6281200000001", logo: LOGO, packages: [PAKET1, PAKET2] };
 const KATALOG = ["kencana", "cherry-snap", "garden-stroll", "pinky-promise", "renda-delima", "blossom", "serene-blooms", "joyo"];
 const TPL = JSON.parse(fs.readFileSync(path.join(NK, "build", "templates.json"), "utf8")).map((t) => t.meta);
 const THUMB = (id) => `https://wedding-guestbook.nikahin.workers.dev/templates/thumb/${id}?v=1`;

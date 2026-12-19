@@ -163,7 +163,7 @@ const SOROT = [
   [kotak("lembut", "hidup"), "Hidup", t("gerak", "Hidup") - 0.4, HIDUP_KLIK + 0.3, { radius: 6 }],
   [kotak("hidup", "subtabs"), "Titik kecil = sudah diubah", t("titik") - 0.05, t("titik", "Klik") - 0.1, { radius: 6 }],
   [kotak("hidup", "reset"), "Kembalikan", t("titik", "Klik"), t("simpan") - 0.2, { radius: 6 }],
-  [kotak("hidup", "simpan"), "Simpan di Scalev", t("simpan", "klik") - 0.1, t("tutup") - 0.2, { radius: 6 }],
+  [kotak("hidup", "simpan"), "Simpan di Scalev", t("simpan", "klik") - 0.1, t("hasil") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -226,7 +226,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undanganmu") + 1.2);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("lanjut", "playlist") + 1.2);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -242,7 +242,7 @@ const PIL = [
   [Sun, "Tamu membaca di HP, kadang di bawah matahari", t("hp") - 0.05, t("kembali") - 0.2],
   [Copy, "Ctrl+C (Mac: Cmd+C)", URL_KLIK + 0.3, t("tempel") - 0.2],
   [ClipboardPaste, "Ctrl+V (Mac: Cmd+V)", TEMPEL_KLIK + 0.1, t("periksa") - 0.2],
-  [Save, "Tanpa Simpan, perubahan belum tersimpan di Scalev", t("simpan", "perubahan") - 0.1, t("tutup") - 0.25],
+  [Save, "Tanpa Simpan, perubahan belum tersimpan di Scalev", t("simpan", "perubahan") - 0.1, t("hasil") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -271,7 +271,7 @@ export const JUDUL = [
   [t("gerak"), 5, "Gerak saat digulir"],
   [t("titik"), 5, "Kembalikan gaya asli"],
   [t("simpan"), 5, "Simpan di Scalev"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -280,7 +280,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [AKSEN_KLIK + 0.15, "menu"], [PILIH_KLIK + 0.15, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

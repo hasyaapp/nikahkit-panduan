@@ -7,7 +7,7 @@
 // saat seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { CircleCheck, Globe, ShieldCheck, Timer, Video } from "lucide-react";
+import { CircleCheck, Globe, ShieldCheck, Timer } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -86,7 +86,7 @@ const LAYAR = [
   [CFSAVE_KLIK + 0.25, "cf-dns-baru", "cf-dns", "pudar"],
   [t("verifikasi") - 0.3, "sv-dns", "sv-set", "tab"],
   [VERIF_KLIK + 0.3, "sv-aktif", "sv-set", "pudar"],
-  [t("tutup") - 0.3, "undangan", "baru", "tab"],
+  [t("ringkas") - 0.3, "undangan", "baru", "tab"],
 ];
 const LAMA = { pudar: 8, tab: 6 };
 const Jendela = ({ gambar, bilah }) => (
@@ -212,7 +212,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -226,9 +226,9 @@ const PIL_Y = L.panggung.y1 - 110;
 const SYARAT = [t("syarat") - 0.1, t("beli") - 0.35];
 const PIL = [
   [ShieldCheck, "Scalev mewajibkan Cloudflare", t("cloudflare", "Scalev") - 0.1, t("daftar") - 0.25],
-  [Video, "Video Scalev: Cara Memindahkan Pengaturan DNS ke Cloudflare", t("video") - 0.1, t("scalev") - 0.4],
+  [Timer, "Tunggu sampai domain aktif di Cloudflare", t("video") - 0.1, t("scalev") - 0.4],
   [Timer, "Bisa sampai 2x24 jam", t("sabar") - 0.1, t("pakai") - 0.25],
-  [Globe, "Ganti domain halaman: video Scalev Cara buka LP lewat custom domain", t("pakai") - 0.1, t("tutup") - 0.25],
+  [Globe, "Ganti domain halaman: tab Settings, Domain URL", t("pakai") - 0.1, t("ringkas") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -260,7 +260,7 @@ export const JUDUL = [
   [t("record"), 4, "Add record di Cloudflare"],
   [t("verifikasi"), 5, "Verifikasi di Scalev"],
   [t("pakai"), 5, "Pakai domain baru"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -268,7 +268,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [VERIF_KLIK + 0.3, "notifikasi"], [SYARAT[0], "muncul"], ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

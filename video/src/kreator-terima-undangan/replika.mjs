@@ -32,13 +32,13 @@ h1{font-size:36px;font-weight:400;color:#1f1f1f;margin:0 0 16px}.sub{font-size:1
 const gKaki = `<div class="kaki"><div>Indonesia ▾</div><div><span>Bantuan</span><span>Privasi</span><span>Persyaratan</span></div></div>`;
 const google = halaman(gCss, `<div class="kartu"><div class="atas">${G_LOGO(18)}Login dengan Google</div>
 <div><h1>Pilih akun</h1><div class="sub">untuk melanjutkan ke <a>Scalev</a></div></div>
-<div><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e" id="email">rina.wo@gmail.com</div></div></div>
+<div><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e" id="email">rina.wo@example.com</div></div></div>
 <div class="akun">${ik(L.CircleUserRound, 30, "#444746", 1.5)}<div class="n">Gunakan akun lain</div></div></div></div>${gKaki}`);
 const izin = halaman(gCss + `.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 4px;border:1px solid #c4c7c5;border-radius:16px;font-size:14px;font-weight:500;color:#1f1f1f}
 .chip .av{width:24px;height:24px;font-size:12px}.teks{font-size:16px;line-height:24px;color:#1f1f1f}.teks a{color:#0b57d0;font-weight:500}
 .tombol{display:flex;justify-content:flex-end;gap:8px;margin-top:40px}.tombol span{height:40px;padding:0 24px;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500}`,
 `<div class="kartu"><div class="atas">${G_LOGO(18)}Login dengan Google</div>
-<div><img src="${SCALEV_IKON}" width="40" height="40" style="display:block;margin-bottom:18px"><h1>Login ke Scalev</h1><div class="chip"><div class="av">R</div>rina.wo@gmail.com ${ik(L.ChevronDown, 16, "#444746")}</div></div>
+<div><img src="${SCALEV_IKON}" width="40" height="40" style="display:block;margin-bottom:18px"><h1>Login ke Scalev</h1><div class="chip"><div class="av">R</div>rina.wo@example.com ${ik(L.ChevronDown, 16, "#444746")}</div></div>
 <div><div class="teks" id="bagi">Google akan membagikan nama, alamat email, dan foto profil Anda dengan Scalev.</div>
 <div class="teks" style="margin-top:18px">Sebelum menggunakan aplikasi ini, Anda dapat meninjau <a>kebijakan privasi</a> dan <a>persyaratan layanan</a> Scalev.</div>
 <div class="tombol"><span style="color:#0b57d0">Batal</span><span id="lanjut" style="background:#0b57d0;color:#fff">Lanjutkan</span></div></div></div>${gKaki}`);

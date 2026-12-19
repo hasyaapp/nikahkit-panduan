@@ -19,5 +19,6 @@ export const NASKAH = [
   ["l11", "Terakhir, setelah acara, pengantin bisa menyalakan Buka untuk semua, supaya undangan terbuka tanpa tautan tamu."],
   ["peran", "Jadi ada empat peran: klien, kamu, pengantin, dan penerima tamu. Bagianmu ada di tengah alur."],
   ["checklist", "Sebelum menyerahkan undangan, centang dulu Checklist serah di panduan."],
-  ["tutup", "Selesai. Kamu sudah tahu seluruh alurnya, dan tiap langkah punya video panduannya sendiri."],
+  ["tutup", "Kamu sudah tahu seluruh alurnya, dan tiap langkah punya video panduannya sendiri."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

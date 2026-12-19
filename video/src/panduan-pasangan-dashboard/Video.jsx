@@ -9,7 +9,7 @@
 // pindahkan ke ui/ saat seri selesai dibuat ulang.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { Eye, KeyRound, Lock, MessageCircleHeart, QrCode, ScanLine, Send, ShieldCheck, UserRound, Users } from "lucide-react";
+import { Eye, KeyRound, ListVideo, Lock, MessageCircleHeart, QrCode, ScanLine, Send, ShieldCheck, UserRound, Users } from "lucide-react";
 import { antara, FPS, halus, HP, HURUF, IOS, lepas, TATA, TataLetak, useTata, WARNA, WEB_Y } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -139,7 +139,7 @@ const LAMA = { pudar: 8, cepat: 4 };
 const WA_DARI = [[t("pesan") - 0.3, LINK_TAP + 0.2], [KIRIM_WA_TAP + 0.15, TERKIRIM]];
 
 // WhatsApp dari Rina WO: pesan serah terima (nikahkit/ext/pin.js), link Kelola undangan dan PIN ditandai.
-const PIN = "482190", UNDANGAN = "https://tokomu.myscalev.com/rani-dimas";
+const PIN = "123456", UNDANGAN = "https://tokomu.myscalev.com/rani-dimas";
 function WaRina() {
   return (
     <WaLayar>
@@ -343,9 +343,9 @@ const Butir = ({ dari, teks, Ikon }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(waktu.durasi + 1.2);
-  if (f < a) return null;
-  const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b - 8, b, 0, 1));
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("playlist") - 0.2);
+  if (f < a || f > b + 8) return null;
+  const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
     <div style={{ position: "absolute", left: pusat.x - 130, top: pusat.y - 130, width: 260, height: 260, borderRadius: "50%", background: WARNA.hijau, display: "grid", placeItems: "center",
       opacity: o, transform: `scale(${0.6 + 0.4 * o})`, boxShadow: "0 26px 60px rgba(31,122,63,.35)" }}>
@@ -359,6 +359,7 @@ const PIL = [
   [KeyRound, "PIN membuka semua data tamu: simpan berdua saja", t("masuk", "PIN") - 0.1, t("ingat") - 0.2],
   [Lock, "PIN hanya diingat selama tab ini terbuka", t("ingat") - 0.05, t("beranda") - 0.2],
   [QrCode, "QR masuk hanya untuk tamu yang menjawab Hadir", t("qr") - 0.05, t("qr", "Arahkan") - 0.2],
+  [ListVideo, "Playlist Panduan Pasangan Nikahin", t("playlist", "Video") - 0.1, waktu.durasi + 1.2],
 ];
 const Sisipan = () => (
   <>
@@ -413,6 +414,7 @@ export const JUDUL = [
   [t("staff"), 6, "Kode staff"],
   [t("datang"), 6, "Lihat yang sudah datang"],
   [t("tutup"), 7, "Selesai!"],
+  [t("playlist"), 7, "Video per langkah"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, muncul: 0.35, selesai: 0.6 };
 const BUNYI = [

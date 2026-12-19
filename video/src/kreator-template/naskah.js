@@ -6,7 +6,7 @@ export const NASKAH = [
   ["buka", "Halo, Kreator Nikahin. Di video ini kamu menyiapkan halaman undangan untuk klien baru: memasang template, mengunggah foto, lalu menyimpan."],
   ["kapan", "Langkah ini dikerjakan setiap kali ada klien yang sudah membayar di Landing-mu."],
   ["syarat", "Sebelum mulai, pastikan kamu sedang memegang kursi, dan halaman undangan klien sudah dibuat di Landing Pages, misalnya Undangan Rani dan Dimas."],
-  ["halaman", "Caranya ada di video Buat halaman. Ingat, satu klien, satu halaman."],
+  ["halaman", "Caranya ada di video Buat halaman undangan. Ingat, satu klien, satu halaman."],
   ["tab", "Buka editor halaman itu, lalu klik tab NikahKit."],
   ["panel", "Panel Template langsung terbuka. Halamannya masih kosong, jadi daftar template tampil tanpa catatan apa pun."],
   ["kenapa", "Kenapa template dulu? Data pesanan klien hanya bisa diisikan ke halaman yang sudah berisi template."],
@@ -21,6 +21,6 @@ export const NASKAH = [
   ["simpan", "Terakhir, klik Simpan di kanan atas editor Scalev."],
   ["penting", "Ini penting. NikahKit menulis ke editor, tapi isinya baru tersimpan di Scalev setelah kamu menekan Simpan."],
   ["belum", "Undangan ini belum bisa dilihat tamu. Menerbitkannya nanti saja, setelah isinya lengkap."],
-  ["lanjut", "Langkah berikutnya: isi undangan dari Pesanan masuk. Caranya ada di video Isi undangan dari Pesanan masuk."],
-  ["tutup", "Selesai. Halaman klienmu sudah berisi template dan foto, dan siap diisi."],
+  ["hasil", "Halaman klienmu sudah berisi template dan foto, dan siap diisi."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

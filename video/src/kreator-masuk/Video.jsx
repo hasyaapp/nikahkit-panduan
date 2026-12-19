@@ -7,7 +7,7 @@
 // seri Kreator selesai dibuat ulang.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, BadgeCheck, CircleCheck, Keyboard, Puzzle } from "lucide-react";
+import { BadgeCheck, CircleCheck, Keyboard, Puzzle } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -200,7 +200,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Kamu") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -222,7 +222,6 @@ const Sisipan = () => (
     <Pil Ikon={Puzzle} teks="Muncul karena NikahKit terpasang" dari={t("tab", "Tab") - 0.1} sampai={t("gerbang") - 0.25} y={PIL_Y} />
     <Pil Ikon={BadgeCheck} teks="Tanpa memilih dan tanpa membayar paket" dari={t("gratis", "Kamu") - 0.1} sampai={t("chip") - 0.25} y={PIL_Y} />
     <Pil Ikon={Keyboard} teks="Bisa juga: tombol Esc atau klik area gelap" dari={t("tutup-jendela", "Esc") - 0.5} sampai={t("lanjut") - 0.25} y={PIL_Y} />
-    <Pil Ikon={ArrowRight} teks="Berikutnya: Profil merek di halaman Landing" dari={t("lanjut") - 0.1} sampai={t("tutup") - 0.25} y={PIL_Y} />
     <Selesai />
   </>
 );
@@ -242,15 +241,14 @@ export const JUDUL = [
   [t("cek"), 4, "Cek jendela akun"],
   [t("jangan"), 4, "Jangan hubungkan bisnis"],
   [t("tutup-jendela"), 4, "Tutup jendela akun"],
-  [t("lanjut"), 5, "Berikutnya: Profil merek"],
-  [t("tutup"), 5, "Selesai!"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [POP.dari, "layar"], [SEBELUM[0], "muncul"], [MASUK_KLIK + 0.2, "menu"], [CHIP_KLIK + 0.25, "menu"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

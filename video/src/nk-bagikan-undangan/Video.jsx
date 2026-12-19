@@ -121,7 +121,7 @@ const SOROT = [
   [kotak("kembali", "umum"), "Salin tautan umum", t("umum", "Klik") - 0.1, UMUM_KLIK + 0.6, { radius: 6 }],
   [gabung(kotak("pengantin", "pengantin"), kotak("pengantin", "masuk")), "Untuk pengantin", GULIR + 0.4, t("belum") - 0.15, { radius: 8, pad: 6 }],
   [kotak("pengantin-belum", "pasang"), "Belum ada Dashboard pasangan", t("belum") + 0.1, t("khusus") - 0.15, { radius: 6, pad: 4 }],
-  [gabung(kotak("pengantin", "khusus"), kotak("pengantin", "sakelar")), "Undangan khusus", t("khusus", "Undangan") - 0.1, t("tutup") - 0.2, { radius: 8, pad: 6 }],
+  [gabung(kotak("pengantin", "khusus"), kotak("pengantin", "sakelar")), "Undangan khusus", t("khusus", "Undangan") - 0.1, t("hasil") - 0.2, { radius: 8, pad: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -172,7 +172,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("hasil", "Sekarang") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -189,7 +189,7 @@ const PIL = [
   [MessageCircle, "Tinggal tempel di chat WhatsApp tamu", t("salin", "tinggal") - 0.3, t("umum") - 0.25],
   [Users, "Tanpa nama tamu, misalnya untuk grup", t("umum", "tanpa") - 0.1, t("umum", "Klik") - 0.15],
   [IkonVideo, "Caranya: video Pasang Dashboard pasangan", t("belum", "Caranya") - 0.1, t("khusus") - 0.25],
-  [Lock, "Tautan tamu dibuat pengantin di Dashboard, menu Kirim", t("khusus", "tamunya") - 0.1, t("tutup") - 0.25],
+  [Lock, "Tautan tamu dibuat pengantin di Dashboard, menu Kirim", t("khusus", "tamunya") - 0.1, t("hasil") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -217,7 +217,7 @@ export const JUDUL = [
   [t("pengantin"), 6, "Untuk pengantin"],
   [t("belum"), 6, "Tombolnya belum ada?"],
   [t("khusus"), 6, "Undangan khusus"],
-  [t("tutup"), 7, "Selesai!"],
+  [t("hasil"), 7, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -225,7 +225,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

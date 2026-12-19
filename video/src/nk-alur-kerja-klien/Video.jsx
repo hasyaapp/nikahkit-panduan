@@ -238,7 +238,7 @@ const Butir = ({ dari, teks, Ikon }) => {
 };
 const KepalaKartu = ({ teks }) => <div style={{ font: `800 40px/1.25 ${HURUF}`, color: WARNA.coklat, marginBottom: 10 }}>{teks}</div>;
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "alurnya") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -305,7 +305,7 @@ export const JUDUL = [
   [t("l11"), 11, "11. Buka untuk semua"],
   [t("peran"), 12, "Empat peran"],
   [t("checklist"), 12, "Checklist serah"],
-  [t("tutup"), 12, "Selesai!"],
+  [t("lanjut"), 12, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -314,7 +314,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...[...PIL, ...PIL_HP].map(([, , s]) => [s, "muncul"]),
   ...KARTU.map(([s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

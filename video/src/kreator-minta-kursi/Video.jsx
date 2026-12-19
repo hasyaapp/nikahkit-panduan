@@ -157,7 +157,7 @@ const SOROT = [
   [kotak("milikmu", "keluar"), "Keluar dari bisnis", t("keluar", "klik") - 0.1, KELUAR_KLIK + 0.2, { radius: 10 }],
   [OKE, "Oke", t("keluar", "lalu"), OKE_KLIK + 0.2, { radius: 20 }],
   [kotak("lepas", "belum"), "Belum memegang kursi", t("lagi") - 0.05, t("lagi", "Klik") - 0.1, { radius: 8 }],
-  [kotak("lepas", "minta"), "Minta kursi lagi", t("lagi", "Klik"), t("tutup") - 0.2, { radius: 20 }],
+  [kotak("lepas", "minta"), "Minta kursi lagi", t("lagi", "Klik"), t("lanjut") - 0.2, { radius: 20 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -252,7 +252,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -297,7 +297,7 @@ export const JUDUL = [
   [t("kapan"), 5, "Kapan melepas kursi?"],
   [t("keluar"), 5, "Keluar dari bisnis"],
   [t("lagi"), 5, "Kursi dilepas"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -305,7 +305,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab" || e === "gulir").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [DIUNDANG, "notifikasi"], [KELUAR_KLIK + 0.12, "menu"], [t("sisa", "Kalau") - 0.1, "muncul"], [KAPAN[0], "muncul"], [t("aman") - 0.1, "muncul"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

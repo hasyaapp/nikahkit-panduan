@@ -96,7 +96,7 @@ const LAMA = { pudar: 8 };
 const WA_DARI = [[t("pesan") - 0.3, LINK_TAP + 0.2], [KIRIM_WA_TAP + 0.15, TERKIRIM]];
 
 // WhatsApp dari Rina WO: pesan serah terima (nikahkit/ext/pin.js handover), link Kelola undangan dan PIN ditandai.
-const PIN = "482190", UNDANGAN = "https://tokomu.myscalev.com/rani-dimas";
+const PIN = "123456", UNDANGAN = "https://tokomu.myscalev.com/rani-dimas";
 function WaRina() {
   return (
     <WaLayar>
@@ -210,7 +210,7 @@ const SOROT = [
   [kotak("ucapan-tersimpan", "toast"), layar.layar["ucapan-tersimpan"].toast, t("ketik", "Muncul") - 0.05, t("tampil") - 0.15, { radius: 8 }],
   [kotak("ucapan-tersimpan", "balasan"), "Tampil di undangan, di bawah ucapan", t("tampil") - 0.05, HARI_BACK - 0.1, { radius: 12 }],
   [kotak("ucapan-dibalas", "hendra"), "Sudah dibalas", HARI_BACK + 0.4, t("hari", "Hari") - 0.1, { radius: 12 }],
-  [TAB("ucapan-dibalas", "harih"), "Hari-H: catat tamu yang datang", t("hari", "Hari") - 0.05, t("tutup") - 0.2, { radius: 16 }],
+  [TAB("ucapan-dibalas", "harih"), "Hari-H: catat tamu yang datang", t("hari", "Hari") - 0.05, t("hasil") - 0.2, { radius: 16 }],
 ];
 const TAP = [[PIN_TAP, kotak("gerbang", "pin")], [MASUK_TAP, kotak("gerbang", "masuk")], [KIRIM_TAP, TAB("beranda", "kirim")], [FAB_TAP, kotak("kirim-kosong", "fab")],
   [SIMPAN_TAP, kotak("tambah-isi", "simpan")], [DEWI_TAP, kotak("daftar", "dewi")], [KIRIM_WA_TAP, kotak("chat-bawah", "kirim")], [TAMU_TAP, TAB("daftar-terkirim", "tamu")],
@@ -264,7 +264,7 @@ const Butir = ({ dari, teks, Ikon }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "tempat") + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -326,14 +326,15 @@ export const JUDUL = [
   [t("ucapan"), 5, "Balas ucapan"],
   [t("ketik"), 5, "Simpan balasan"],
   [t("hari"), 5, "Hari-H"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Semua di satu tempat"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...TAP.map(([s]) => [s - 0.02, "ketuk"]), [LINK_TAP - 0.02, "ketuk"], [WA_SEND - 0.02, "ketuk"],
   [GUNA[0], "muncul"], [KENAPA[0], "muncul"], ...PIL.map(([s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

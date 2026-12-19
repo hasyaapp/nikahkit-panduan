@@ -16,7 +16,7 @@ export const NASKAH = [
   ["subdomain", "Subdomain menjadi alamat bawaan semua undanganmu. Misalnya tokomu, maka alamatnya tokomu.myscalev.com, diikuti nama undangan."],
   ["kontak", "Isi juga Email Bisnis, Nomor Telepon, dan Alamat Bisnis, lalu pilih Kecamatan atau Kelurahan. Klik Buat Bisnis."],
   ["home", "Dasbor bisnis barumu terbuka. Di Home ada kartu Lengkapi persiapan tokomu, berisi tiga langkah: verifikasi email bisnis, buat produk pertama, dan verifikasi bisnis."],
-  ["email", "Selesaikan verifikasi email bisnis lewat email dari Scalev. Dua langkah lainnya dibahas di video Siapkan produk, paket, dan harga."],
+  ["email", "Selesaikan verifikasi email bisnis lewat email dari Scalev. Dua langkah lainnya dibahas di video Siapkan produk, paket, dan harga di Scalev."],
   ["paket", "Sekarang pilih paket Scalev. Klik Billing, lalu Upgrade. Semua paket tampil berdampingan."],
   ["free", "Free gratis, cocok untuk mencoba. Batasnya dua belas halaman aktif, tanpa domain sendiri."],
   ["lite", "Lite lima puluh tujuh ribu per bulan sebelum pajak. Halaman aktifnya sampai lima ribu, dan bisa memakai satu domain sendiri."],
@@ -28,5 +28,6 @@ export const NASKAH = [
   ["wa4", "Kembali ke Scalev, lalu klik Cek Verifikasi. Nomormu sekarang terverifikasi."],
   ["mfa", "Terakhir, amankan akunmu. Di bagian Security, MFA selalu aktif, dan bawaannya kode lewat email. MFA dipakai saat masuk, saat menarik saldo, dan saat mengganti pemilik bisnis."],
   ["mfa2", "Supaya lebih aman, klik Setup Authenticator. Hubungkan aplikasi Authenticator di HP, misalnya Google Authenticator, lalu masukkan kode dari aplikasi itu."],
-  ["tutup", "Selesai. Akun dan bisnis Scalev-mu siap. Lanjut ke video berikutnya: Unduh, ekstrak, dan pasang lewat Load unpacked."],
+  ["hasil", "Akun dan bisnis Scalev-mu siap."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

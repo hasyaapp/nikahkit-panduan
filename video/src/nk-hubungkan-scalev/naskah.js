@@ -21,5 +21,6 @@ export const NASKAH = [
   ["periksa", "Terakhir, klik Periksa lagi di panel. Sekarang menu editor NikahKit muncul, dan kamu bisa mulai memilih template."],
   ["kapan", "Kapan perlu Hubungkan ulang? Saat kamu membuat bisnis baru di Scalev, saat panel menulis Halaman belum ada di bisnis Scalev yang terhubung, atau saat ingin memakai akun Scalev lain."],
   ["caranya", "Caranya sama. Buka jendela NikahKit lewat tombol nama paket di kanan atas panel, lalu klik Hubungkan ulang."],
-  ["tutup", "Selesai. Bisnis Scalev-mu sudah terhubung, dan NikahKit tahu halaman mana yang milikmu."],
+  ["ringkas", "Bisnis Scalev-mu sudah terhubung, dan NikahKit tahu halaman mana yang milikmu."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

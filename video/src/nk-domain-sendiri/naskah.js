@@ -13,7 +13,7 @@ export const NASKAH = [
   ["cloudflare", "Kedua, pindahkan pengaturan domain ke Cloudflare. Scalev mewajibkan Cloudflare untuk domain sendiri."],
   ["daftar", "Daftar akun di dash.cloudflare.com, lalu tambahkan domainmu."],
   ["ns", "Cloudflare memberi dua alamat nameserver. Salin keduanya ke pengaturan nameserver di penyedia domain, lalu simpan."],
-  ["video", "Langkah lengkapnya ada di video Scalev, Cara Memindahkan Pengaturan DNS ke Cloudflare."],
+  ["video", "Tunggu sampai Cloudflare menandai domainmu aktif, baru lanjut ke langkah berikutnya."],
   ["scalev", "Ketiga, buka dasbor Scalev. Klik Settings, lalu Domain."],
   ["tambah", "Klik Tambah Domain. Ketik domain atau subdomain, misalnya undangan.namabrand.com, lalu klik Save."],
   ["dns", "Scalev menampilkan kode DNS berisi Type, Name, dan Target. Kode inilah yang menghubungkan domainmu ke Scalev."],
@@ -22,6 +22,7 @@ export const NASKAH = [
   ["satu", "Kalau Scalev memberi lebih dari satu record, masukkan satu per satu dengan cara yang sama."],
   ["verifikasi", "Kembali ke Scalev, lalu klik Verifikasi. Kalau berhasil, status domainnya menjadi Aktif."],
   ["sabar", "Verifikasi bisa butuh sampai dua kali dua puluh empat jam. Belum aktif? Klik Verifikasi lagi nanti."],
-  ["pakai", "Setelah aktif, ganti domain halaman undangan ke domain barumu. Caranya ada di video Scalev, Cara buka LP lewat custom domain."],
-  ["tutup", "Selesai. Sekarang undanganmu bisa dibuka lewat domain merekmu sendiri."],
+  ["pakai", "Setelah aktif, ganti domain halaman undangan ke domain barumu, di tab Settings editor halaman, bagian Domain URL."],
+  ["ringkas", "Sekarang undanganmu bisa dibuka lewat domain merekmu sendiri."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

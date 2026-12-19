@@ -201,7 +201,7 @@ function Hitungan() {
   );
 }
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -213,7 +213,7 @@ function Selesai() {
 }
 // Pil di bawah jendela; di atas jendela bila yang disorot ada di bawah (labelnya naik ke tempat pil).
 const PIL_Y = L.panggung.y1 - 110, PIL_ATAS = L.panggung.y0 + 110;
-const DASAR = [t("dasar") - 0.1, t("hitung") - 0.3], HITUNG = [t("hitung") - 0.1, t("tempat") - 0.35], TRANSFER = [t("transfer") - 0.1, t("tutup") - 0.3];
+const DASAR = [t("dasar") - 0.1, t("hitung") - 0.3], HITUNG = [t("hitung") - 0.1, t("tempat") - 0.35], TRANSFER = [t("transfer") - 0.1, t("hasil") - 0.3];
 const PIL = [[t("syarat") - 0.1, t("editor") - 0.35], [t("kontak", "Label") - 0.1, t("cek") - 0.25], [t("tempel", "dan") - 0.1, t("landing") - 0.35]];
 const Sisipan = () => (
   <>
@@ -254,7 +254,8 @@ export const JUDUL = [
   [t("tempel", "Tempel"), 4, "Kirim ke klien"],
   [t("landing"), 4, "Buka Landing-mu"],
   [t("transfer"), 5, "Kapan komisi ditransfer?"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Semua di satu tempat"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -262,7 +263,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [SALIN_KLIK + 0.15, "notifikasi"], [DASAR[0], "muncul"], [HITUNG[0], "muncul"], [TRANSFER[0], "muncul"], ...PIL.map(([s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

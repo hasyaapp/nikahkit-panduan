@@ -189,7 +189,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undangan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("hasil") - 0.05), b = fr(t("lanjut", "playlist") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -205,7 +205,7 @@ const PIL = [
   [Info, "Jawaban tamu tampil di Dashboard", t("tanya", "Jawabannya") - 0.1, t("amplop") - 0.25],
   [ShieldCheck, "Salah satu angka, hadiah salah rekening", t("teliti", "Salah") - 0.1, t("hapus") - 0.25],
   [Store, "Iklan gratis: setiap tamu melihatnya", t("merek", "Setiap") - 0.1, t("simpan") - 0.25],
-  [Share2, "Coba isi RSVP sebagai tamu lewat Bagikan", t("lanjut", "coba") - 0.1, t("tutup") - 0.25],
+  [Share2, "Coba isi RSVP sebagai tamu lewat Bagikan", t("coba", "coba") - 0.1, t("hasil") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -229,8 +229,8 @@ export const JUDUL = [
   [t("penutup"), 4, "Salam Penutup"],
   [t("kaki"), 4, "Kaki Halaman"],
   [t("simpan"), 5, "Simpan"],
-  [t("lanjut"), 6, "Berikutnya"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("coba"), 6, "Coba sebagai tamu"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -238,7 +238,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [AMPLOP_KLIK + 0.25, "menu"],
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("hasil") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

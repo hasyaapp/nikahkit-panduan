@@ -7,7 +7,7 @@
 // seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, Repeat, Store } from "lucide-react";
+import { Repeat, Store } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -139,7 +139,7 @@ const SOROT = [
   [kotak("mk-ubah-wa", "simpanProfil"), "Simpan profil", t("ubah", "klik") - 0.1, SIMPAN2_KLIK + 0.2, { radius: 6 }],
   [kotak("mk-berubah", "berubah"), "Profil merek berubah", t("perbarui", "menulis") - 0.2, t("perbarui", "Klik") - 0.1, { radius: 6 }],
   [kotak("mk-berubah", "perbarui"), "Perbarui halaman ini", t("perbarui", "Klik"), PERBARUI_KLIK + 0.2, { radius: 6 }],
-  [gabung(kotak("mk-diperbarui", "simpan"), kotak("mk-diperbarui", "terbitkan")), "Simpan, lalu terbitkan lagi", t("perbarui", "simpan") - 0.1, t("lanjut") - 0.2, { radius: 6 }],
+  [kotak("mk-diperbarui", "terbitkan"), "Simpan & Terbitkan", t("perbarui", "simpan") - 0.1, t("lanjut") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -162,7 +162,7 @@ const KURSOR = [
   [SIMPAN2_KLIK, ...tengah(kotak("mk-ubah-wa", "simpanProfil")), true],
   [t("perbarui", "menulis"), ...tengah(kotak("mk-berubah", "berubah"))],
   [PERBARUI_KLIK, ...tengah(kotak("mk-berubah", "perbarui")), true],
-  [t("perbarui", "simpan"), ...tengah(kotak("mk-diperbarui", "simpan"))],
+  [t("perbarui", "simpan"), ...tengah(kotak("mk-diperbarui", "terbitkan"))],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -196,7 +196,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "merekmu") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -210,7 +210,6 @@ const PIL_Y = L.panggung.y1 - 110;
 const PIL = [
   [Repeat, "Isi sekali, dipakai setiap pasang Landing", t("sekali") - 0.1, t("sebelum") - 0.3],
   [Store, "Harga sama dengan Nikahin, klien bayar ke toko Nikahin", t("harga") - 0.1, t("simpan") - 0.25],
-  [ArrowRight, "Berikutnya: video Pasang Landing", t("lanjut") - 0.1, t("tutup") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -235,8 +234,7 @@ export const JUDUL = [
   [t("simpan"), 4, "Simpan profil"],
   [t("ubah"), 5, "Ubah profil"],
   [t("perbarui"), 5, "Perbarui Landing"],
-  [t("lanjut"), 6, "Berikutnya: Pasang Landing"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -244,7 +242,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

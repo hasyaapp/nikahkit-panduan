@@ -31,7 +31,7 @@ h1{font-size:36px;font-weight:400;color:#1f1f1f;margin:0 0 16px}.sub{font-size:1
 .kaki{position:absolute;left:120px;right:120px;top:540px;display:flex;justify-content:space-between;font-size:12px;color:#444746}.kaki span{margin-left:28px}`,
 `<div class="kartu"><div class="atas">${G_LOGO(18)}Login dengan Google</div>
 <div><h1>Pilih akun</h1><div class="sub">untuk melanjutkan ke <a>nikahin.id</a></div></div>
-<div><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e">rina.wo@gmail.com</div></div></div>
+<div><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e">rina.wo@example.com</div></div></div>
 <div class="akun">${ik(L.CircleUserRound, 30, "#444746", 1.5)}<div class="n">Gunakan akun lain</div></div></div></div>
 <div class="kaki"><div>Indonesia ▾</div><div><span>Bantuan</span><span>Privasi</span><span>Persyaratan</span></div></div>`);
 
@@ -124,7 +124,7 @@ const tawaran = `<div class="veil"></div><div style="position:absolute;left:396p
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px">${[["Tim Nikahin", "Pemilik Bisnis", "T"], ["Nikahin", "", "N"]].map(([a, b, c]) =>
   `<div style="background:#f5f7fa;border-radius:6px;height:60px;display:flex;align-items:center;padding:0 16px"><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#2d3748">${a}</div>${b ? `<div style="font-size:12px;color:#718096;margin-top:3px">${b}</div>` : ""}</div><span style="width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #e2e8f0;display:grid;place-items:center;font-size:13px">${c}</span></div>`).join("")}</div>
 <div style="font-size:12px;font-weight:500;color:#4a5568;margin-top:24px">Nomor Telepon Bisnis <span style="color:#e53e3e">*</span></div>
-<div style="margin-top:8px;height:44px;border:2px solid #cbd5e0;border-radius:4px;display:flex;align-items:center;font-size:14px;color:#2d3748"><span style="padding:0 10px;display:flex;align-items:center;gap:6px;border-right:1px solid #cbd5e0;height:100%">🇮🇩 +62 ${ik(L.ChevronDown, 12, "#a0aec0")}</span><span style="padding:0 12px">812-3456-7890</span></div>
+<div style="margin-top:8px;height:44px;border:2px solid #cbd5e0;border-radius:4px;display:flex;align-items:center;font-size:14px;color:#2d3748"><span style="padding:0 10px;display:flex;align-items:center;gap:6px;border-right:1px solid #cbd5e0;height:100%">🇮🇩 +62 ${ik(L.ChevronDown, 12, "#a0aec0")}</span><span style="padding:0 12px">812-0000-0001</span></div>
 <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:44px;font-size:14px"><span style="color:#a0aec0;margin-right:12px">Lewati</span>
 <span style="background:#fdf2f2;color:#e53e3e;font-weight:500;height:40px;padding:0 16px;border-radius:4px;display:grid;place-items:center">Tolak Penawaran</span>
 <span id="gabung" style="background:#4299d6;color:#fff;font-weight:500;height:40px;padding:0 16px;border-radius:4px;display:grid;place-items:center">Bergabung ke Bisnis</span></div>
@@ -138,8 +138,8 @@ ${[["LayoutGrid", "All Landing Pages", true], ["File", "Ungrouped"], ["Folder", 
 
 // ---- WhatsApp Web: Kabari tim Nikahin di WhatsApp (papan, keadaan antre) membuka obrolan dengan pesan permintaan kursi di
 // kolom tulis, sama dengan waRequest papan; lalu terkirim. Format *tebal* WhatsApp: bintangnya tampil di kolom tulis, gelembung tebal. ----
-const PESAN_KURSI = ["*Minta kursi Kreator Nikahin*", "", "Nama: Rina WO", "Email: rina.wo@gmail.com", "Antrean: nomor 1, menunggu kursi kosong", "",
-  "Undang (tim Nikahin): https://konsol.nikahin.id/?undang=rina.wo%40gmail.com", "", "Papan: https://nikahin.id/kreator-nikahin"];
+const PESAN_KURSI = ["*Minta kursi Kreator Nikahin*", "", "Nama: Rina WO", "Email: rina.wo@example.com", "Antrean: nomor 1, menunggu kursi kosong", "",
+  "Undang (tim Nikahin): https://konsol.nikahin.id/?undang=rina.wo%40example.com", "", "Papan: https://nikahin.id/kreator-nikahin"];
 const baris = (tebal) => PESAN_KURSI.map((b) => `<div>${!b ? "&nbsp;" : b.startsWith("*") ? tebal(b.slice(1, -1))
   : b.replace(/https:\/\/\S+/, (u) => `<span style="color:#027eb5;text-decoration:underline">${u}</span>`)}</div>`).join("");
 const BINTANG = `<span style="color:#8696a0">*</span>`;

@@ -41,7 +41,7 @@ const VIDEO = (PILIH.length ? PILIH : SEMUA).map((v) => "nk-" + v);
 const LOGO = "https://cdn.scalev.com/uploads/contoh/logo-rina-wo.png";
 const MEDIA = [{ url: LOGO, filename: "logo-rina-wo.png", contentType: "image/png" }];
 // Profil merek member: paket sendiri (sama dengan adegan panduan, 07-jualan.mjs PKG).
-const BRAND = { name: "Rina WO", wa: "6281234567890", logo: LOGO, packages: [
+const BRAND = { name: "Rina WO", wa: "6281200000001", logo: LOGO, packages: [
   { name: "Basic", price: 150000, includes: ["Isi dan foto dari kalian", "Revisi 2 kali"] },
   { name: "Premium", price: 350000, includes: ["Semua isi paket Basic", "Revisi 5 kali"] }] };
 const PAKET_TPL = JSON.parse(fs.readFileSync(path.join(NK, "build", "templates.json"), "utf8"));
@@ -66,8 +66,8 @@ const CATATAN = { catatan: "Foto sampul pakai foto prewedding di taman ya, Kak."
 const ISIAN = { tambah: ["live", "gaya"], nama_pria: "Dimas Pratama, S.T.", panggilan_pria: "Dimas", anakke_pria: "Putra pertama", ayah_pria: "Bapak Joko Susilo", ibu_pria: "Ibu Ani Lestari",
   kota_pria: "Bandung", nama_wanita: "Rani Puspita, S.Psi.", panggilan_wanita: "Rani", anakke_wanita: "Putri kedua", ayah_wanita: "Bapak Hadi Santoso",
   ibu_wanita: "Ibu Sri Wahyuni", kota_wanita: "Bandung", salam: "Islam", nama_akad: "Akad Nikah", tanggal_akad: "2027-02-14", mulai_akad: "08:00", selesai_akad: "10:00",
-  tempat_akad: "Masjid Al-Ikhlas", alamat_akad: "Jl. Melati No. 12, Bandung", nama_resepsi: "Resepsi", tanggal_resepsi: "2027-02-14", mulai_resepsi: "11:00",
-  selesai_resepsi: "14:00", tempat_resepsi: "Gedung Serbaguna Sejahtera", alamat_resepsi: "Jl. Melati No. 20, Bandung", hashtag: "#RaniDimasBahagia", maks_tamu: "2",
+  tempat_akad: "Masjid Al-Ikhlas", alamat_akad: "Jl. Contoh No. 1, Bandung", nama_resepsi: "Resepsi", tanggal_resepsi: "2027-02-14", mulai_resepsi: "11:00",
+  selesai_resepsi: "14:00", tempat_resepsi: "Gedung Serbaguna Sejahtera", alamat_resepsi: "Jl. Contoh No. 2, Bandung", hashtag: "#RaniDimasBahagia", maks_tamu: "2",
   foto: "https://drive.google.com/drive/folders/rani-dimas", bank1: "BCA", norek1: "1234567890", atasnama1: "Rani Puspita", ...CATATAN };
 const ORDERS_LAMA = [{ id: "o-sari", couple: "Sari & Bima", paket: "Desain Kencana · Premium", createdAt: new Date(SEKARANG - 6 * 864e5).toISOString(), usedAt: new Date(SEKARANG - 5 * 864e5).toISOString() }];
 const ORDER_RANI = { id: "o-rani", couple: "Rani & Dimas", paket: "Desain Kenang Krisan · Basic", foto: ISIAN.foto, video: CATATAN.link_video, catatan: CATATAN.catatan,
@@ -305,6 +305,7 @@ const LANDING_PG = { slug: "rina-wo", id: "4821" }, UNDANGAN_PG = { slug: "rani-
 async function pasangLanding() {
   await bukaStudio("studio-landing", { buka: true, ...LANDING_PG });
   await panelSiap();
+  await adaNk(".nk-seg button[aria-label='Marketing'], details.nk-box");
   if (!(await nk(`!!r.querySelector("details.nk-box")`))) await klikNk(".nk-seg button[aria-label='Marketing']");
   await adaNk(".nk-card|Landing Klasik");
   await klikNk(".nk-card|Landing Klasik");
@@ -435,9 +436,9 @@ async function videoForm() {
   await until(`!!document.querySelector("#nama_pemesan")`, "langkah Pemesan");
   await klik("#next");
   await sleep(600);
-  const F2 = { ...FORM, nama: "#nama_pemesan", wa: "#wa_pemesan", galat: "#status" };
+  const F2 = { ...FORM, nama: "#nama_pemesan", wa: "#wa_pemesan", galat: "#nama_pemesan-galat" };
   await foto("form-2-wajib", F2);
-  for (const [id, v] of [["nama_pemesan", "Rani Puspita"], ["wa_pemesan", "0812 3456 7801"]])
+  for (const [id, v] of [["nama_pemesan", "Rani Puspita"], ["wa_pemesan", "0812 0000 0002"]])
     await js(`(() => { const el = document.getElementById(${JSON.stringify(id)}); el.focus(); el.value = ${JSON.stringify(v)}; el.dispatchEvent(new Event("input", { bubbles: true })); el.blur(); return true; })()`);
   const { galat, ...F2B } = F2;
   await foto("form-2-isi", F2B);

@@ -27,6 +27,6 @@ export const NASKAH = [
   ["kartu", "Di bawahnya ada kartu Dashboard pasangan, Landing Klasik, Landing Etalase, dan Landing Langit. Sekarang Landing page sudah bisa dipasang."],
   ["ubah", "Mau mengganti harga atau nomor nanti? Buka lagi kotak Profil merek, ubah isinya, lalu klik Simpan profil sampai muncul tulisan Tersimpan."],
   ["perbarui", "Landing page yang sudah terpasang sebelumnya akan menulis Profil merek berubah. Klik Perbarui halaman ini, lalu Simpan dan Terbitkan lagi."],
-  ["lanjut", "Berikutnya, pasang Landing page di halamanmu, seperti di video Landing page."],
-  ["tutup", "Selesai. Profil merekmu sudah terisi dan siap dipakai."],
+  ["tutup", "Profil merekmu sudah terisi dan siap dipakai."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

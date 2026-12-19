@@ -20,6 +20,7 @@ export const NASKAH = [
   ["habis", "Baris terakhir menjelaskan saat masa aktif habis. Bulanan dan Tahunan dapat tenggang tujuh hari, dan undangan tetap tampil."],
   ["catatan", "Catatan di bawah tabel: harganya belum termasuk biaya layanan Scalev, dan sisa masa aktif tetap dihitung saat kamu memperpanjang."],
   ["pilih", "Sudah menentukan? Gulir ke atas lagi, lalu klik Pilih di kolom paket yang kamu mau."],
-  ["bayar", "Halaman bayar terbuka di tab baru. Cara membayarnya ada di video Bayar membership."],
-  ["tutup", "Selesai. Sekarang kamu tahu beda Bulanan, Tahunan, dan Sekali Bayar."],
+  ["bayar", "Halaman bayar terbuka di tab baru."],
+  ["hasil", "Sekarang kamu tahu beda Bulanan, Tahunan, dan Sekali Bayar."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

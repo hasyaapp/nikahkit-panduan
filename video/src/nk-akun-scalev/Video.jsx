@@ -9,7 +9,7 @@
 // saat seri lain dibuat ulang dengan Remotion.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, CircleCheck, CircleMinus, FileText, Laptop, Link, Mail, MessageCircle, Smartphone, TriangleAlert, TrendingUp } from "lucide-react";
+import { CircleCheck, CircleMinus, FileText, Laptop, Link, Mail, MessageCircle, Smartphone, TriangleAlert, TrendingUp } from "lucide-react";
 import { antara, FPS, halus, HURUF, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -108,7 +108,7 @@ const LAYAR = [
   [SETUP_KLIK + 0.25, "mfa", "profil-wa", "pudar"],
   [KODE_KLIK + 0.15, "mfa-fokus", "profil-wa"],
   [t("mfa2", "kode") + 0.2, "mfa-isi", "profil-wa"],
-  [t("tutup") - 0.2, "home-email", "home-wa", "pudar"],
+  [t("hasil") - 0.2, "home-email", "home-wa", "pudar"],
 ];
 const WA_DARI = VERIF_KLIK + 0.35, WA_SAMPAI = t("wa4") - 0.1;
 const LAMA = { pudar: 8, tab: 6 };
@@ -154,7 +154,7 @@ const SOROT = [
   [kotak("home", "lp-3"), "3. Verifikasi bisnis", t("home", "verifikasi", false, 2) - 0.1, t("email") - 0.2, { radius: 6 }],
   [kotak("home", "lp-1"), "Buka email dari Scalev", t("email") - 0.05, t("email", "Scalev") + 0.2, { radius: 6 }],
   [kotak("home-email", "lp-1"), "Email bisnis terverifikasi", t("email", "Scalev") + 0.5, t("email", "Dua") - 0.15, { radius: 6 }],
-  [gabung(kotak("home-email", "lp-2"), kotak("home-email", "lp-3")), "Di video Produk dan harga", t("email", "Dua") - 0.1, t("paket") - 0.2, { radius: 8 }],
+  [gabung(kotak("home-email", "lp-2"), kotak("home-email", "lp-3")), "Di video Siapkan produk, paket, dan harga", t("email", "Dua") - 0.1, t("paket") - 0.2, { radius: 8 }],
   [kotak("home-email", "m-billing"), "Billing", BILLING_KLIK - 0.6, BILLING_KLIK + 0.2, { radius: 6 }],
   [kotak("billing", "bl-upgrade"), "Upgrade", UPGRADE_KLIK - 0.45, UPGRADE_KLIK + 0.3, { radius: 6 }],
   [kotak("upgrade", "up-kol"), "Semua paket berdampingan", t("paket", "Semua") - 0.1, t("free") - 0.15, { radius: 8 }],
@@ -227,7 +227,7 @@ const KURSOR = [
   [SETUP_KLIK, ...di("profil-sec", "pf-setup"), true],
   [KODE_KLIK, ...di("mfa", "mfa-kode"), true],
   [VERIFY_KLIK, ...di("mfa-isi", "mfa-verif"), true],
-  [t("tutup") + 0.8, 1000, 520],
+  [t("hasil") + 0.8, 1000, 520],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -287,7 +287,7 @@ const Catatan = ({ dari, children }) => {
   return <div style={{ font: `700 26px/1.35 ${HURUF}`, color: WARNA.abu, marginTop: 14, opacity: o }}>{children}</div>;
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "siap") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.4);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -304,7 +304,6 @@ const PIL = [
   [FileText, "Free: maksimal 12 halaman aktif", t("free", "Batasnya") - 0.1, t("lite") - 0.2],
   [TriangleAlert, "Kirim apa adanya, jangan ubah isinya", t("wa3", "Kirim") + 0.4, t("wa4") - 0.2],
   [Smartphone, "Misalnya Google Authenticator di HP", t("mfa2", "misalnya") - 0.1, KODE_KLIK - 0.2],
-  [ArrowRight, "Berikutnya: Unduh, ekstrak, dan pasang lewat Load unpacked", t("tutup", "Lanjut") - 0.1, t("tutup", null, true) + 1],
 ];
 const Sisipan = () => (
   <>
@@ -351,7 +350,7 @@ export const JUDUL = [
   [t("wa4"), 4, "Cek Verifikasi"],
   [t("mfa"), 5, "Amankan akun dengan MFA"],
   [t("mfa2"), 5, "Setup Authenticator"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, kirim: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -360,7 +359,7 @@ const BUNYI = [
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [BUAT_KLIK + 0.35, "notifikasi"], [KIRIM_KLIK + 0.1, "kirim"], [CEK_KLIK + 0.35, "notifikasi"],
   ...Object.values(KARTU).map(([s]) => [s, "muncul"]), ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

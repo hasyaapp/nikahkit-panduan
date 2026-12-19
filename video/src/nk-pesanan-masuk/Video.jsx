@@ -9,7 +9,7 @@
 // NikahKit selesai dibuat ulang.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { antara, FPS, halus, HURUF, IOS, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -180,7 +180,7 @@ const SOROT = [
   [kotak("pm-tempel-isi", "kotak"), "Ctrl+V atau Cmd+V", KOTAK_KLIK + 0.3, t("isiundangan") - 0.1, { radius: 6 }],
   [kotak("pm-tempel-isi", "isi"), "Isi undangan", t("isiundangan"), ISI_KLIK + 0.2, { radius: 6 }],
   [kotak("pm-tempel-hasil", "konten"), "Konten", t("isiundangan", "panel") - 0.1, t("isiundangan", "lengkap") - 0.1, { radius: 6, pad: 4 }],
-  [kotak("pm-tempel-hasil", "urungkan"), "Urungkan", t("isiundangan", "lengkap"), t("lanjut") - 0.2, { radius: 6 }],
+  [kotak("pm-tempel-hasil", "urungkan"), "Urungkan", t("isiundangan", "lengkap"), t("tutup") - 0.2, { radius: 6 }],
 ];
 const SOROT_HP = [
   [kotak("fk/form-terkirim", "judul"), "Data terkirim", t("asal") + 0.1, t("asal", "masuk") - 0.3, { radius: 8 }],
@@ -234,7 +234,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "tanpa") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -247,7 +247,6 @@ function Selesai() {
 const PIL_Y = L.panggung.y1 - 110;
 const PIL = [
   [TriangleAlert, "Mengisi mengganti teks undangan yang terbuka", t("kenapa") - 0.05, t("kenapa", "jadi") - 0.15],
-  [ArrowRight, "Berikutnya: PIN dashboard dan pesan untuk pengantin", t("lanjut") - 0.05, t("tutup") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -275,8 +274,7 @@ export const JUDUL = [
   [t("wa"), 6, "Pesanan dari WhatsApp"],
   [t("tempel"), 6, "Tempel data pesanan"],
   [t("isiundangan"), 6, "Isi undangan"],
-  [t("lanjut"), 7, "Berikutnya"],
-  [t("tutup"), 7, "Selesai!"],
+  [t("lanjut"), 7, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -286,7 +284,7 @@ const BUNYI = [
   ...PIL.map(([, , s]) => [s, "muncul"]),
   [t("terisi", "muncul") - 0.05, "notifikasi"],
   [ISI_KLIK + 0.3, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

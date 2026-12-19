@@ -22,6 +22,6 @@ export const NASKAH = [
   ["salinwa", "Salin seluruh pesannya, termasuk baris data undangan di bagian paling bawah."],
   ["tempel", "Buka lagi Pesanan masuk, klik Tempel data pesanan, lalu tempel pesannya di kotak teks."],
   ["isiundangan", "Klik Isi undangan. Hasilnya sama seperti mengklik nama: panel pindah ke Konten, lengkap dengan tombol Urungkan."],
-  ["lanjut", "Berikutnya, buat PIN dashboard dan kirim pesan untuk pengantin."],
-  ["tutup", "Selesai. Pesanan klien sudah menjadi undangan, tanpa mengetik ulang."],
+  ["tutup", "Pesanan klien sudah menjadi undangan, tanpa mengetik ulang."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

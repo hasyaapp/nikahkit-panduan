@@ -7,6 +7,7 @@ import { DURASI, KirimUndangan } from "./kirim-undangan/Video";
 import { DURASI as DURASI_MINTA_KURSI, KreatorMintaKursi } from "./kreator-minta-kursi/Video";
 import { DURASI as DURASI_TERIMA_UNDANGAN, KreatorTerimaUndangan } from "./kreator-terima-undangan/Video";
 import { DURASI as DURASI_BERGABUNG, KreatorBergabung } from "./kreator-bergabung/Video";
+import { DURASI as DURASI_KREATOR_PASANG, KreatorPasang } from "./kreator-pasang/Video";
 import { DURASI as DURASI_TEMPLATE_CANVA, KreatorTemplateCanva } from "./kreator-template-canva/Video";
 import { DURASI as DURASI_PROFIL_MEREK, KreatorProfilMerek } from "./kreator-profil-merek/Video";
 import { DURASI as DURASI_BUAT_HALAMAN, KreatorBuatHalaman } from "./kreator-buat-halaman/Video";
@@ -73,6 +74,9 @@ import { DURASI as DURASI_NK_EDIT_MANUAL_DIJEDA, NkEditManualDijeda } from "./nk
 import { DURASI as DURASI_NK_KLIK_DI_PRATINJAU, NkKlikDiPratinjau } from "./nk-klik-di-pratinjau/Video";
 import { DURASI as DURASI_NK_URUNGKAN_KOSONGKAN, NkUrungkanKosongkan } from "./nk-urungkan-kosongkan/Video";
 import { DURASI as DURASI_NK_THUMBNAIL_SOSMED, NkThumbnailSosmed } from "./nk-thumbnail-sosmed/Video";
+import { DURASI as DURASI_PASANGAN_DASHBOARD, PasanganDashboard } from "./pasangan-dashboard/Video";
+import { DURASI as DURASI_PASANGAN_HARI_H, PasanganHariH } from "./pasangan-hari-h/Video";
+import { DURASI as DURASI_PASANGAN_KODE_STAFF, PasanganKodeStaff } from "./pasangan-kode-staff/Video";
 
 export const Root = () => (
   <>
@@ -83,6 +87,7 @@ export const Root = () => (
     <Composition id="KreatorMintaKursi" component={KreatorMintaKursi} durationInFrames={DURASI_MINTA_KURSI} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorTerimaUndangan" component={KreatorTerimaUndangan} durationInFrames={DURASI_TERIMA_UNDANGAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorBergabung" component={KreatorBergabung} durationInFrames={DURASI_BERGABUNG} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="KreatorPasang" component={KreatorPasang} durationInFrames={DURASI_KREATOR_PASANG} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorTemplateCanva" component={KreatorTemplateCanva} durationInFrames={DURASI_TEMPLATE_CANVA} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorProfilMerek" component={KreatorProfilMerek} durationInFrames={DURASI_PROFIL_MEREK} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="KreatorBuatHalaman" component={KreatorBuatHalaman} durationInFrames={DURASI_BUAT_HALAMAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
@@ -149,5 +154,8 @@ export const Root = () => (
     <Composition id="NkKlikDiPratinjau" component={NkKlikDiPratinjau} durationInFrames={DURASI_NK_KLIK_DI_PRATINJAU} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkUrungkanKosongkan" component={NkUrungkanKosongkan} durationInFrames={DURASI_NK_URUNGKAN_KOSONGKAN} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
     <Composition id="NkThumbnailSosmed" component={NkThumbnailSosmed} durationInFrames={DURASI_NK_THUMBNAIL_SOSMED} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PasanganDashboard" component={PasanganDashboard} durationInFrames={DURASI_PASANGAN_DASHBOARD} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PasanganHariH" component={PasanganHariH} durationInFrames={DURASI_PASANGAN_HARI_H} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
+    <Composition id="PasanganKodeStaff" component={PasanganKodeStaff} durationInFrames={DURASI_PASANGAN_KODE_STAFF} fps={FPS} width={TATA.lanskap.W} height={TATA.lanskap.H} />
   </>
 );

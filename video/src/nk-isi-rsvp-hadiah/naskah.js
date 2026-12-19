@@ -22,6 +22,7 @@ export const NASKAH = [
   ["kaki", "Terakhir, klik Kaki Halaman. Ini bagian paling bawah undangan, tempat merek usahamu."],
   ["merek", "Pastikan Nama brand dan WhatsApp pemesanan adalah milik usahamu. Setiap tamu melihatnya, jadi tamu yang tertarik bisa langsung memesan undangan darimu."],
   ["simpan", "Tunggu tulisan Tersimpan di bawah lajur kiri, lalu klik Simpan di kanan atas editor Scalev."],
-  ["lanjut", "Setelah itu, coba isi form RSVP sebagai tamu lewat menu Bagikan."],
-  ["tutup", "Selesai. Undangan klienmu siap menerima konfirmasi, ucapan, dan hadiah dari tamu."],
+  ["coba", "Setelah itu, coba isi form RSVP sebagai tamu lewat menu Bagikan."],
+  ["hasil", "Undangan klienmu siap menerima konfirmasi, ucapan, dan hadiah dari tamu."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

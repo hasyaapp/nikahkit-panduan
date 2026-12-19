@@ -20,5 +20,6 @@ export const NASKAH = [
   ["masuk", "Di HP, pengantin membuka tautan kedua, mengetik PIN, lalu menekan Masuk. Beranda Dashboard langsung terbuka."],
   ["ajari", "Dari sini pengantin mengirim undangan ke tiap tamu di tab Kirim, melihat konfirmasi hadir di tab Tamu, dan membaca ucapan di tab Ucapan."],
   ["rahasia", "Ingat, PIN membuka semua data tamu. Kirim hanya ke pengantin, jangan ke grup."],
-  ["tutup", "Selesai. Undangan sudah diserahkan, dan pengantin bisa mengelolanya sendiri."],
+  ["hasil", "Undangan sudah diserahkan, dan pengantin bisa mengelolanya sendiri."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

@@ -90,7 +90,6 @@ const LAYAR = [
   [t("pratinjau") - 0.2, "pratinjau", "studio", "pudar"],
   [t("lama") - 0.1, "hp-sampul", null, "pudar"],
   [t("lama", "Pastikan") - 0.2, "terbit", "studio", "pudar"],
-  [t("lanjut") - 0.1, "bagikan-pengantin", "studio", "pudar"],
 ];
 const LAMA = { pudar: 8, tab: 6 };
 const Jendela = ({ gambar, bilah }) => (
@@ -140,8 +139,8 @@ const SOROT = [
   [kotak("editor", "alat"), "Dua tombol", t("dua", "kanan") - 0.1, t("dua", "Simpan,") - 0.1, { radius: 8 }],
   [kotak("editor", "simpan"), "Simpan", t("dua", "Simpan,"), t("dua", "Simpan", true) + 0.9, { radius: 6 }],
   [kotak("editor", "terbitkan"), "Simpan & Terbitkan", t("dua", "Terbitkan") - 0.6, t("simpan") - 0.1, { radius: 6 }],
-  [kotak("editor", "simpan"), "Hanya menyimpan isi halaman", t("simpan"), t("simpan", "Tamu") - 0.05, { radius: 6 }],
-  [kotak("editor", "simpan"), "Tamu belum bisa melihat", t("simpan", "Tamu"), t("terbit") - 0.2, { radius: 6 }],
+  [kotak("editor", "simpan"), "Hanya menyimpan draf", t("simpan"), t("simpan", "Tamu") - 0.05, { radius: 6 }],
+  [kotak("editor", "simpan"), "Tamu belum bisa melihat, versi lama tetap tayang", t("simpan", "Tamu"), t("terbit") - 0.2, { radius: 6 }],
   [kotak("editor", "terbitkan"), "Simpan + tayang di alamat publik", t("terbit"), t("terbit", "Ucapan") - 0.2, { radius: 6 }],
   [kotak("editor", "foot"), "Tersimpan", t("tersimpan", "kaki") - 0.1, t("tersimpan", "Artinya") - 0.1, { radius: 4, pad: 4 }],
   [kotak("editor", "foot"), "Sudah ditulis ke editor", t("tersimpan", "Artinya"), t("bagikan") - 0.2, { radius: 4, pad: 4 }],
@@ -157,9 +156,7 @@ const SOROT = [
   [kotak("pratinjau", "rsvp"), "Pratinjau: ucapan belum berjalan", t("pratinjau", "ucapan") - 0.1, t("pratinjau", "Itu") - 0.1, { radius: 10 }],
   [kotak("terbit", "terbitkan"), "Simpan & Terbitkan", t("lama", "klik") - 0.1, t("lama", "bukan") - 0.1, { radius: 6 }],
   [kotak("terbit", "simpan"), "Bukan hanya Simpan", t("lama", "bukan"), t("lama", "lalu") - 0.05, { radius: 6 }],
-  [kotak("terbit", "terbitkan"), "Ubah isi? Klik lagi", t("ubah", "klik") - 0.15, t("lanjut") - 0.3, { radius: 6 }],
-  [[kotak("bagikan-pengantin", "pengantin")[0], kotak("bagikan-pengantin", "pengantin")[1], kotak("bagikan-pengantin", "kelola")[0] + kotak("bagikan-pengantin", "kelola")[2] - kotak("bagikan-pengantin", "pengantin")[0],
-    kotak("bagikan-pengantin", "kelola")[1] + kotak("bagikan-pengantin", "kelola")[3] - kotak("bagikan-pengantin", "pengantin")[1]], "Untuk pengantin: Dashboard dan PIN", t("lanjut", "pengantin") - 0.1, t("tutup") - 0.25, { radius: 8 }],
+  [kotak("terbit", "terbitkan"), "Ubah isi? Klik lagi", t("ubah", "klik") - 0.15, t("hasil") - 0.3, { radius: 6 }],
 ];
 const SOROT_HP = [
   [kotak("hp-video", "putar"), "Putar video", t("coba") - 0.05, PUTAR_TAP + 0.2, { radius: 10 }],
@@ -237,7 +234,7 @@ const Butir = ({ dari, teks }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Undangan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -291,8 +288,8 @@ export const JUDUL = [
   [t("pratinjau"), 4, "Pratinjau editor"],
   [t("lama"), 4, "Masih versi lama?"],
   [t("ubah"), 4, "Mengubah setelah terbit"],
-  [t("lanjut"), 5, "Berikutnya: serahkan ke pengantin"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Sudah terbit"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -301,7 +298,7 @@ const BUNYI = [
   ...[...KLIK, ...KETUK_HP].map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , a]) => [a, "muncul"]), [KAPAN[0], "muncul"],
   [SELESAI_PROSES, "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

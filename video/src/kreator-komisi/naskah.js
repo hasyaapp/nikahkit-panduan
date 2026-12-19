@@ -22,5 +22,6 @@ export const NASKAH = [
   ["tempel", "Muncul pesan bahwa link form tersalin. Tempel di chat WhatsApp klien, dan paket yang sudah dibayar langsung terpilih di form."],
   ["landing", "Di bagian bawah ada tombol Buka dengan slug Landing-mu. Klik untuk membuka halaman Landing itu."],
   ["transfer", "Komisi ditransfer per pesanan, dua hari kerja setelah klien membayar, ke rekening komisi yang kamu daftarkan."],
-  ["tutup", "Selesai. Sekarang kamu bisa memantau penjualan, komisi, dan data klien dari satu tempat."],
+  ["hasil", "Sekarang kamu bisa memantau penjualan, komisi, dan data klien dari satu tempat."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

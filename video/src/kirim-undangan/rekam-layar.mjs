@@ -26,10 +26,10 @@ const SEKARANG = Date.parse("2026-11-25T19:42:00+07:00");
 const TAMU = [
   "Budi",
   "Keluarga Besar Surya",
-  "Bapak Andi & Ibu Rina - 081234567890",
-  "Dewi Lestari - 082198765432 - Sahabat - 2",
-  "Om Hendra & Tante Lia - 081355512345 - Keluarga - 2",
-  "Sari Wulandari - 085711223344 - Sahabat",
+  "Bapak Andi & Ibu Rina - 081200000001",
+  "Dewi Lestari - 081200000002 - Sahabat - 2",
+  "Om Hendra & Tante Lia - 081200000003 - Keluarga - 2",
+  "Sari Wulandari - 081200000004 - Sahabat",
   "Tim Marketing PT Sinar Jaya - Kantor - 5",
 ].join("\n");
 const PILIH = "Keluarga Besar Surya";
@@ -411,6 +411,8 @@ await sleep(800);
 await share(`(d) => d.getElementById("fabAdd").click()`);
 await until(`(() => { const d = [...document.querySelectorAll("iframe")].find((f) => f.title === "Kirim undangan").contentDocument; return !d.getElementById("addDrawer").hidden; })()`, "panel Tambah tamu");
 await share(`(d) => d.getElementById("guests").blur()`);
+// Placeholder diganti karena nomor contoh yang tampak asli membuat video dihapus YouTube (data pribadi).
+await share(`(d) => { const ta = d.getElementById("guests"); ta.placeholder = ta.placeholder.replace("081234567890", "081200000001").replace("082198765432", "081200000002"); }`);
 // Kotak tiap bagian baris contoh di placeholder (bukan elemen): cermin kolom dengan gaya huruf, padding, dan lebar yang
 // sama di posisi yang sama, tiap bagian satu <span>, lalu diukur. Ikut terbungkus bila baris lebih lebar dari kolom.
 await settle();
@@ -446,9 +448,9 @@ const DAFTAR = { ...TAB, fab: "share:#fabAdd", cari: "share:#search", semua: 'sh
 await shot("daftar-toast", DAFTAR);
 await sleep(2800);
 await shot("daftar", DAFTAR);
-// Di HP baris tamu terpotong ("Sahabat…"); di MacBook terlihat utuh (nomor · kategori · jumlah orang) untuk sisipan.
+// Di HP baris tamu terpotong ("Sahabat…"); di MacBook terlihat utuh (nomor · jumlah orang · kategori) untuk sisipan.
 await laptop();
-await shot("daftar-laptop", { dewi: "share:#guestBody .row|Dewi Lestari", "dewi-sub": "share:#guestBody .row .l2|Sahabat · 2 orang" }, { viewport: [MAC.width, MAC.height] });
+await shot("daftar-laptop", { dewi: "share:#guestBody .row|Dewi Lestari", "dewi-sub": "share:#guestBody .row .l2|2 orang · Sahabat" }, { viewport: [MAC.width, MAC.height] });
 await hp();
 await sleep(800);
 // Kategori bisa dicari: kolom Cari tamu berisi "Sahabat".

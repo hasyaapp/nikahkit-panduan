@@ -4,7 +4,7 @@
 // Kalimat diubah? Buat ulang narasinya (suara Kira, Google AI Studio), lalu `node alat/waktu.mjs kreator-bergabung`.
 export const NASKAH = [
   ["buka", "Halo, Kreator Nikahin. Di video ini kamu bergabung ke bisnis Nikahin di Scalev, supaya bisa membuat undangan di sana."],
-  ["sebelum", "Sebelumnya kamu sudah menerima undangan Scalev dan masuk dengan akun Google, seperti di video Terima undangan."],
+  ["sebelum", "Sebelumnya kamu sudah menerima undangan Scalev dan masuk dengan akun Google, seperti di video Terima undangan Scalev."],
   ["kenapa", "Menerima undangan saja belum cukup. Kamu baru menjadi anggota tim Nikahin setelah menekan Bergabung ke Bisnis."],
   ["kotak", "Di dashboard Scalev, klik kotak bisnis di kiri atas. Kotak itu menulis nama bisnis yang sedang aktif, atau Pilih Bisnis."],
   ["choose", "Jendela Choose Business muncul dengan daftar bisnismu."],
@@ -22,6 +22,5 @@ export const NASKAH = [
   ["menu", "Menu di kiri dimulai dengan Home, Landing Pages, Buku Tamu, dan Checkout Flows. Itulah menu untuk Kreator."],
   ["buat-bisnis", "Kalau di kiri atas tertulis Buat Bisnis, jangan membuat bisnis baru, karena undanganmu dibuat di bisnis Nikahin."],
   ["cancel", "Kalau jendela Buat Bisnis Baru telanjur terbuka, klik Cancel."],
-  ["lanjut", "Berikutnya, pasang NikahKit di Chrome kalau belum, lalu buat halaman undangan lewat menu Landing Pages."],
-  ["tutup", "Selesai. Kamu sudah menjadi anggota tim di bisnis Nikahin dan siap membuat halaman."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

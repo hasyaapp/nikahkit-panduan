@@ -21,6 +21,6 @@ export const NASKAH = [
   ["simpan", "Isian yang belum terkirim tersimpan di HP klien, jadi klien boleh berhenti dan melanjutkan nanti."],
   ["akhir", "Di langkah terakhir, Catatan, klien menekan kirim data."],
   ["terkirim", "Muncul Data terkirim. Di saat yang sama, pesanan baru berlabel Baru masuk ke Pesanan masuk-mu."],
-  ["lanjut", "Cara mengisi undangan dari pesanan itu ada di video berikutnya."],
-  ["tutup", "Selesai. Link form sudah terkirim, dan data klien masuk dengan sendirinya."],
+  ["tutup", "Link form sudah terkirim, dan data klien masuk dengan sendirinya."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

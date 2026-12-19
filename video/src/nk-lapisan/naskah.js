@@ -22,5 +22,6 @@ export const NASKAH = [
   ["matikan", "Matikan sakelarnya bila menu itu tidak perlu tampil."],
   ["salah", "Salah klik? Klik Urungkan di lajur kiri untuk membatalkan langkah terakhir."],
   ["simpan", "Terakhir, klik Simpan di kanan atas editor Scalev, supaya susunan barunya tersimpan."],
-  ["tutup", "Selesai. Sekarang kamu bisa menyusun dan menyembunyikan bagian undangan sesuai keinginan."],
+  ["ringkas", "Sekarang kamu bisa menyusun dan menyembunyikan bagian undangan sesuai keinginan."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

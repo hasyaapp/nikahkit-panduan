@@ -329,9 +329,10 @@ try {
   await adaNk(".nk-panel .nk-note--warn .nk-hint|Khusus member aktif");
   await lepasFokus();
   await foto("nk-member", { ...ED, ...BANNER, hint: "nk .nk-panel .nk-note--warn .nk-hint" });
-  // Panel memeriksa akses lagi saat jendela fokus (App.jsx useAccess): langganan sudah habis → gerbang "Langganan habis." dengan Pilih paket.
+  // Panel memeriksa akses lagi saat kabar akun datang (App.jsx useAccess; fokus hanya sekali per menit): langganan sudah habis →
+  // gerbang "Langganan habis." dengan Pilih paket.
   await js(`window.atur({ ent: { signedIn: true, features: ["design"], license: "expired", plan: null, daysLeft: null, kreator: null,
-    wedding: { slug: "${W}", assigned: true, owned: true, dashboard: "" } } }) && window.dispatchEvent(new Event("focus")) || true`);
+    wedding: { slug: "${W}", assigned: true, owned: true, dashboard: "" } } }) && window.postMessage({ nk: "nk-ext-event", op: "auth" }, "*") || true`);
   await adaNk(".nk-note|Langganan habis");
   await lepasFokus();
   await foto("nk-habis", { tab: "#nk-tab-button", panel: "nk .nk-panel", note: "nk .nk-note|Langganan habis", pilih: "nk .nk-gate .nk-btn|Pilih paket", chip: "nk .nk-account" });

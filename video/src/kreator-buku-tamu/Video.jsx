@@ -67,7 +67,6 @@ const LAYAR = [
   [KARTU_KLIK + 0.3, "bt-detail", "lp-2", "pudar"],
   [t("pantau") - 0.1, "bt-pantau", "lp-2", "pudar"],
   [t("privasi") - 0.2, "bt-daftar", "lp-2", "pudar"],
-  [t("lanjut") - 0.2, "editor", "studio", "tab"],
 ];
 const LAMA = { pudar: 8, tab: 6 };
 const Jendela = ({ gambar, bilah }) => (
@@ -118,7 +117,6 @@ const SOROT = [
   [kotak("bt-pantau", "ucapan"), "Ucapan yang masuk", t("pantau", "memantau") - 0.1, t("pantau", "jumlah") - 0.1, { radius: 8 }],
   [kotak("bt-pantau", "ringkasan"), "Jumlah tamu yang hadir", t("pantau", "jumlah"), t("privasi") - 0.35, { radius: 8 }],
   [kotak("bt-daftar", "daftar"), "Hanya undangan buatanmu", t("privasi", "hanya") - 0.1, t("hp") - 0.35, { radius: 10 }],
-  [kotak("editor", "terbitkan"), "Simpan & Terbitkan", t("lanjut", "Simpan") - 0.15, t("tutup") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -131,7 +129,6 @@ const KURSOR = [
   [CARI_KLIK, ...tengah(kotak("bt-daftar", "cari")), true],
   [KARTU_KLIK, ...tengah(kotak("bt-cari", "kartu")), true],
   [t("pantau") + 0.6, 1040, 560],
-  [t("lanjut", "Simpan"), ...tengah(kotak("editor", "terbitkan"))],
 ];
 const KLIK = KURSOR.filter((k) => k[3]);
 const PANAH = 1.35; // px kanvas per satuan gambar penunjuk (16 x 24)
@@ -165,7 +162,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -179,7 +176,7 @@ const PIL_Y = L.panggung.y1 - 110;
 const PIL = [
   [Sparkles, "Contoh: beberapa hari setelah undangan disebar", t("pantau") - 0.05, t("pantau", "memantau") - 0.2],
   [Lock, "Kreator lain tidak bisa melihat undanganmu", t("privasi", "Kreator") - 0.1, t("hp") - 0.3],
-  [Smartphone, "Dari HP: tonton video Kelola undangan dari HP", t("hp", "Undanganmu") - 0.1, t("lanjut") - 0.3],
+  [Smartphone, "Dari HP: tonton video Kelola undangan dari HP", t("hp", "Undanganmu") - 0.1, t("hasil") - 0.3],
 ];
 const Sisipan = () => (
   <>
@@ -189,7 +186,7 @@ const Sisipan = () => (
 );
 
 // ---- Garis waktu langkah dan efek suara (Boombox Studio, src/ui/sfx.json), volume sama dengan Minta kursi ----
-export const LANGKAH = ["Menu", "Daftar", "Kartu", "Detail", "Lanjut"];
+export const LANGKAH = ["Menu", "Daftar", "Kartu", "Detail"];
 export const JUDUL = [
   [0, 0, "Buku Tamu"],
   [t("guna"), 0, "Apa itu Buku Tamu?"],
@@ -205,8 +202,8 @@ export const JUDUL = [
   [t("pantau"), 4, "Pantau menjelang acara"],
   [t("privasi"), 4, "Hanya undangan buatanmu"],
   [t("hp"), 4, "Cek dari HP"],
-  [t("lanjut"), 5, "Berikutnya: Simpan & Terbitkan"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Cek kapan saja"],
+  [t("lanjut"), 5, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -214,7 +211,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , a]) => [a, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

@@ -114,7 +114,7 @@ const host = {
   setDevice(d) { document.getElementById("pvwrap").dataset.device = d; devSubs.forEach((f) => f(d)); },
   onDeviceChange(f) { devSubs.push(f); return () => {}; },
   getPageInfo: () => ({ publicUrl: "https://tokomu.myscalev.com/" + cfg.slug, slug: cfg.slug, id: cfg.id, isNew: false }),
-  getBusiness: () => ({ id: "R7NWAK3PQ2TBVX4M", member: false, name: "Rina WO", phone: "6281234567890" }),
+  getBusiness: () => ({ id: "R7NWAK3PQ2TBVX4M", member: false, name: "Rina WO", phone: "6281200000001" }),
   isDirty: () => past.length > 0,
   scrollPreviewAfterRender() {}, revealSource() {}, fillPageMeta() {},
   onDocumentChange(f) { subs.push(f); return () => {}; },

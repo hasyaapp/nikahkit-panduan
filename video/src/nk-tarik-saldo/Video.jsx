@@ -224,7 +224,7 @@ const Chip = ({ dari, teks }) => {
   return <span style={{ padding: "8px 18px", borderRadius: 999, background: "#e4f5fc", color: BIRU, font: `900 28px/1 ${HURUF}`, opacity: o, transform: `scale(${0.9 + 0.1 * o})`, display: "inline-block" }}>{teks}</span>;
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "rekening") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -303,7 +303,7 @@ export const JUDUL = [
   [t("masuk"), 4, "Dana masuk rekening"],
   [t("riwayat"), 5, "History Withdrawal"],
   [t("npwp"), 5, "Belum punya NPWP?"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -311,7 +311,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   [TARIK_KLIK + 0.6, "notifikasi"], ...Object.values(KARTU).map(([s]) => [s, "muncul"]), ...PIL.map(([, , s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

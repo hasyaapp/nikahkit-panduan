@@ -21,5 +21,6 @@ export const NASKAH = [
   ["fokus", "Foto bisa terpotong di undangan. Kalau wajahnya ada di bagian atas, klik Atas di Titik fokus, supaya wajah tetap terlihat."],
   ["galeri", "Untuk galeri, tombolnya bernama Tambah foto, dan kamu boleh memilih beberapa foto sekaligus."],
   ["simpan", "Terakhir, tunggu tulisan Tersimpan, lalu klik Simpan di kanan atas editor Scalev."],
-  ["tutup", "Selesai. Foto klien sudah terunggah dan terpasang di undangan."],
+  ["hasil", "Foto klien sudah terunggah dan terpasang di undangan."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

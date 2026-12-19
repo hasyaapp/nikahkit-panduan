@@ -29,9 +29,9 @@ const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui
 // ---- Papan tiruan: Rina WO (data contoh panduan) minta kursi saat empat kursi penuh ----
 const masked = (e) => { const [u, d] = e.split("@"); return u.slice(0, 2) + "***@" + d; }; // = server/shared.mjs masked
 const iso = (menit) => new Date(SEKARANG + menit * 6e4).toISOString();
-const SAYA = { name: "Rina WO", email: "rina.wo@gmail.com" };
+const SAYA = { name: "Rina WO", email: "rina.wo@example.com" };
 // Pemegang kursi lain: [nama, email, terakhir aktif (menit dari sekarang)]; kursi bisa digantikan 30 menit sesudahnya.
-const LAIN = [["Dewi Lestari", "dewi.lestari@gmail.com", -12], ["Sari Wulandari", "sari.wulandari@gmail.com", -25], ["Nadia Putri", "nadia.putri@gmail.com", -3]];
+const LAIN = [["Dewi Lestari", "dewi.lestari@example.com", -12], ["Sari Wulandari", "sari.wulandari@example.com", -25], ["Nadia Putri", "nadia.putri@example.com", -3]];
 const pemegang = ([name, email, aktif]) => ({ name, email: masked(email), you: false, state: "active", since: iso(-180), lastActive: iso(aktif), replaceableAt: iso(aktif + 30) });
 const saya = (o) => ({ name: SAYA.name, email: masked(SAYA.email), you: true, since: iso(0), ...o });
 const papanDari = (holders, queue, others = 1) => ({ capacity: 4, others, free: Math.max(0, 4 - holders.length - others), idleMinutes: 30, inviteMinutes: 5, holders, queue,

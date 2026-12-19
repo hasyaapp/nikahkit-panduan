@@ -43,5 +43,6 @@ export const NASKAH = [
   ["kode", "Dengan kode itu, penerima tamu masuk lewat link yang sama dan langsung ke Hari-H. Tab lain tidak terbuka, jadi data tamu tetap aman."],
   ["datang", "Hasilnya terlihat di Beranda: angka Sudah datang bertambah setelah data dimuat ulang."],
   ["rekap", "Di tab Tamu, pilih saringan Sudah datang untuk melihat siapa saja yang hadir, lengkap dengan jamnya."],
-  ["tutup", "Selesai. Semua urusan tamu kini ada di satu tempat, di HP kalian."],
+  ["tutup", "Semua urusan tamu kini ada di satu tempat, di HP kalian."],
+  ["playlist", "Itu ringkasannya. Video per langkahnya ada di playlist Panduan Pasangan Nikahin."],
 ].map(([id, text]) => ({ id, text }));

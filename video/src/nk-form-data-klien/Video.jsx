@@ -9,7 +9,7 @@
 // NikahKit selesai dibuat ulang.
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Audio } from "@remotion/media";
-import { ArrowRight, Smartphone, TriangleAlert } from "lucide-react";
+import { Smartphone, TriangleAlert } from "lucide-react";
 import { antara, FPS, halus, HURUF, IOS, lepas, TATA, TataLetak, useTata, WARNA } from "../ui/dasar";
 import { Judul } from "../ui/Judul";
 import { Kamera } from "../ui/kamera";
@@ -229,7 +229,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y, x }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "dengan") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -242,7 +242,6 @@ function Selesai() {
 const PIL_Y = L.panggung.y1 - 110, PIL_X_HP = HX + HW * HS + 40;
 const PIL = [
   [TriangleAlert, "Bagikan hanya ke klien", t("aman") - 0.05, t("klien") - 0.25],
-  [ArrowRight, "Berikutnya: video Proses Pesanan masuk", t("lanjut") - 0.05, t("tutup") - 0.25],
 ];
 const PIL_HP = [[Smartphone, "Isian tersimpan di HP klien", t("simpan") - 0.05, t("akhir") - 0.3, 470]];
 const Sisipan = () => (
@@ -273,8 +272,7 @@ export const JUDUL = [
   [t("simpan"), 4, "Isian tersimpan di HP"],
   [t("akhir"), 5, "Kirim data"],
   [t("terkirim"), 5, "Data terkirim"],
-  [t("lanjut"), 6, "Masuk ke Pesanan masuk"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, selesai: 0.6 };
 const BUNYI = [
@@ -284,7 +282,7 @@ const BUNYI = [
   ...[...PIL, ...PIL_HP].map(([, , s]) => [s, "muncul"]),
   [KIRIM_KLIK + 0.3, "notifikasi"],
   [t("terkirim", "Di"), "notifikasi"],
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

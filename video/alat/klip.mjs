@@ -42,18 +42,23 @@ const FPS = 30, FPS_KLIP = 15, SAMPEL = 4, AMBANG = 0.1, TEPI = 40, BAUR = 0.5;
 // 1,45 GB; 1200x800 25 fps 2,5 GB).
 const BENTUK = { jendela: { w: 990, h: 660 }, persegi: { w: 800, h: 800 }, tegak: { w: 600, h: 1066, tampil: 400 } };
 
-// Langkah video dari JUDUL ([detik, tahap, judul]): langkah n mulai di judul pertama bertahap n, berakhir di judul pertama
-// bertahap lebih tinggi sesudahnya (atau akhir video). Tahap 0 (pembuka) dan n + 1 (penutup) bukan langkah.
-async function langkah(video) {
-  const file = path.join(OUT, `.data-${video}.mjs`);
+// JUDUL, LANGKAH, dan DURASI yang diekspor src/<video>/Video.jsx (dibundel esbuild tanpa huruf Remotion).
+export async function data(video) {
+  fs.mkdirSync(OUT, { recursive: true });
+  const file = path.join(OUT, `.data-${video}-${process.pid}.mjs`);
   const huruf = { name: "huruf", setup(b) {
     b.onResolve({ filter: /^@remotion\/(fonts|google-fonts)/ }, (a) => ({ path: a.path, namespace: "huruf" }));
     b.onLoad({ filter: /.*/, namespace: "huruf" }, () => ({ contents: "export const loadFont = () => ({ fontFamily: 'x', waitUntilDone: async () => {} });" }));
   } };
   await build({ entryPoints: [path.join(DIR, "src", video, "Video.jsx")], bundle: true, platform: "node", format: "esm", outfile: file,
     jsx: "automatic", loader: { ".js": "jsx" }, packages: "external", plugins: [huruf], logLevel: "error" });
-  const { JUDUL, LANGKAH, DURASI } = await import(pathToFileURL(file).href + "?" + Date.now());
-  fs.rmSync(file);
+  try { return await import(pathToFileURL(file).href + "?" + Date.now()); } finally { fs.rmSync(file); }
+}
+
+// Langkah video dari JUDUL ([detik, tahap, judul]): langkah n mulai di judul pertama bertahap n, berakhir di judul pertama
+// bertahap lebih tinggi sesudahnya (atau akhir video). Tahap 0 (pembuka) dan n + 1 (penutup) bukan langkah.
+export async function langkah(video) {
+  const { JUDUL, LANGKAH, DURASI } = await data(video);
   return LANGKAH.map((nama, i) => {
     const n = i + 1, awal = JUDUL.findIndex(([, t]) => t === n);
     if (awal < 0) return null;
@@ -62,7 +67,20 @@ async function langkah(video) {
   }).filter(Boolean);
 }
 
-function komposisi(video) {
+// Titik masuk Remotion yang hanya mendaftarkan komposisi lanskap satu video (baris import dan <Composition> disalin dari
+// src/Root.jsx). src/index.jsx membundel semua Video.jsx: satu video yang sedang diubah (jangkar ke kalimat yang belum ada di
+// waktu.json) menggagalkan render semua video lain. Kembalian: { file, id, hapus }.
+export function entri(video) {
+  const root = fs.readFileSync(path.join(DIR, "src", "Root.jsx"), "utf8"), id = komposisi(video);
+  const imp = new RegExp(`^import \\{[^}]*\\} from "\\./${video}/Video";$`, "m").exec(root)?.[0];
+  const komp = new RegExp(`<Composition id="${id}"[\\s\\S]*?/>`).exec(root)?.[0];
+  if (!imp || !komp) throw new Error(`${video}: import atau <Composition id="${id}"> tidak ditemukan di src/Root.jsx`);
+  const file = path.join(DIR, "src", `.entri-${video}-${process.pid}.jsx`);
+  fs.writeFileSync(file, `import { Composition, registerRoot } from "remotion";\nimport { FPS, TATA } from "./ui/dasar";\n${imp}\n\nregisterRoot(() => (\n  ${komp}\n));\n`);
+  return { file, id, hapus: () => fs.rmSync(file, { force: true }) };
+}
+
+export function komposisi(video) {
   const root = fs.readFileSync(path.join(DIR, "src", "Root.jsx"), "utf8");
   const nama = new RegExp(`import \\{([^}]*)\\} from "\\./${video}/Video"`).exec(root)?.[1].split(",").map((s) => s.trim()).filter((s) => !s.includes(" as ")) || [];
   for (const c of nama) {
@@ -139,11 +157,12 @@ async function unggah(kunci, buf) {
 }
 
 // Paling banyak 2 render sekaligus di mesin ini (beberapa agen bisa menjalankan alat ini bersamaan): slot = berkas kunci
-// berisi pid; kunci milik proses yang sudah mati dibuang.
-async function slot() {
+// berisi pid; kunci milik proses yang sudah mati dibuang. jenis "still" = antrean terpisah untuk gambar cek (alat/render.mjs).
+export async function slot(jenis = "render") {
+  fs.mkdirSync(OUT, { recursive: true });
   for (;;) {
     for (const i of [1, 2]) {
-      const f = path.join(OUT, `.render-${i}.lock`);
+      const f = path.join(OUT, `.${jenis}-${i}.lock`);
       try { fs.writeFileSync(f, String(process.pid), { flag: "wx" }); return () => fs.rmSync(f, { force: true }); } catch {}
       try { process.kill(+fs.readFileSync(f, "utf8"), 0); } catch { fs.rmSync(f, { force: true }); }
     }
@@ -185,12 +204,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(DAFTAR, { recursive: true });
   for (const video of videos) {
-    const id = komposisi(video), langkahnya = await langkah(video), mp4 = path.join(OUT, `${video}.mp4`);
+    const langkahnya = await langkah(video), mp4 = path.join(OUT, `${video}.mp4`);
     if (!tanpaRender || !fs.existsSync(mp4)) {
-      const lepas = await slot();
+      const lepas = await slot(), e = entri(video);
       try {
-        execFileSync("npx", ["remotion", "render", "src/index.jsx", id, mp4, "--props", JSON.stringify({ klip: true }), "--muted", "--crf=12", "--concurrency=4", "--log=warn"], { cwd: DIR, stdio: "inherit" });
-      } finally { lepas(); }
+        execFileSync("npx", ["remotion", "render", e.file, e.id, mp4, "--props", JSON.stringify({ klip: true }), "--muted", "--crf=12", "--concurrency=4", "--log=warn"], { cwd: DIR, stdio: "inherit" });
+      } finally { e.hapus(); lepas(); }
     }
     const bk = bingkai(mp4), hasil = [];
     console.log(`${video}: bingkai ${bk.bentuk} ${bk.kotak.join(",")} (x,y,w,h kanvas)`);

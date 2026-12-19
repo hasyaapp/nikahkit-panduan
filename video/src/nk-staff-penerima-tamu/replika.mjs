@@ -20,8 +20,8 @@ const DASAR = `*{box-sizing:border-box}html,body{margin:0;width:1280px;height:71
 const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`; // = panduan/anim/lib.mjs FONT
 
 // ---- Data contoh: undangan di bisnis Scalev member sendiri, Dashboard pasangan terpasang di /kelola ----
-export const W = "4877", LINK = "https://tokomu.myscalev.com/rani-dimas", DASH = "https://tokomu.myscalev.com/kelola", EMAIL = "rina.wo@gmail.com";
-export const KODE = "K7PM3QXA", STAFF = "Dewi";
+export const W = "4877", LINK = "https://tokomu.myscalev.com/rani-dimas", DASH = "https://tokomu.myscalev.com/kelola", EMAIL = "rina.wo@example.com";
+export const KODE = "STAFF234", STAFF = "Dewi";
 
 // ---- Dasbor Scalev (sidebar pemilik 256, tinggi 715): Landing Pages, atau Buku Tamu (iframe di atas <main>) ----
 const SV_CSS = `${DASAR}body{background:#f3f5f9;color:#0f161e}

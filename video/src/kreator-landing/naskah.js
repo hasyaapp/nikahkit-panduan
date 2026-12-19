@@ -20,9 +20,8 @@ export const NASKAH = [
   ["hasil", "Pratinjau berubah menjadi Landing dengan nama bisnismu, dan kartunya berlabel Dipakai."],
   ["pesan", "Muncul pesan Landing Klasik dipasang. Tekan Simpan di Scalev."],
   ["simpan", "Jadi klik Simpan di kanan atas editor Scalev. Setiap kali kamu menyimpan, NikahKit mencatat halaman ini atas namamu."],
-  ["terbit", "Lalu klik Terbitkan, supaya Landing bisa dibuka klien."],
+  ["terbit", "Lalu klik Simpan & Terbitkan, supaya Landing bisa dibuka klien. Simpan saja belum menerbitkannya."],
   ["alamat", "Alamat Landing-mu adalah nikahin.id diikuti slug-nya, misalnya nikahin.id/rina-wo."],
   ["kirim", "Kirim alamat ini ke calon klien, atau pasang di profil media sosialmu."],
-  ["lanjut", "Cara klien memesan dan membayar di Landing ada di video berikutnya."],
-  ["tutup", "Selesai. Landing-mu sudah terbit dan siap menerima pesanan."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

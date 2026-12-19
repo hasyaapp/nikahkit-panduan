@@ -24,6 +24,7 @@ export const NASKAH = [
   ["katalog", "Di Pilih desain undangan, klien membuka Lihat demo, lalu menekan Pilih pada desain yang disukai."],
   ["paket", "Di Paket dan harga tampil paket dari Profil merekmu, masing-masing dengan tombol Pilih paket ini."],
   ["form", "Pilihan klien tercatat di form Isi data pesanan. Klien mengisi datanya langkah demi langkah, lalu menekan kirim data."],
-  ["lanjut", "Kiriman itu masuk ke Pesanan masuk. Cara mengolahnya ada di video berikutnya."],
-  ["tutup", "Selesai. Landing page-mu sudah terbit dan siap menerima pesanan."],
+  ["kiriman", "Kiriman itu masuk ke Pesanan masuk di NikahKit."],
+  ["tutup", "Landing page-mu sudah terbit dan siap menerima pesanan."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

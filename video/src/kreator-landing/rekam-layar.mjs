@@ -33,7 +33,7 @@ const PILIH = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const VIDEO = (PILIH.length ? PILIH : ["profil-merek", "landing", "klien-bayar"]).map((v) => "kreator-" + v);
 
 // ---- Data contoh ----
-const BRAND = { name: "Rina WO", wa: "6281234567890", logo: "", packages: [] };
+const BRAND = { name: "Rina WO", wa: "6281200000001", logo: "", packages: [] };
 const LOGO = "https://cdn.scalev.com/uploads/contoh/logo-rina-wo.png";
 const MEDIA = [{ url: LOGO, filename: "logo-rina-wo.png", contentType: "image/png" },
   { url: "https://cdn.scalev.com/uploads/contoh/foto-sampul.jpg", filename: "foto-sampul.jpg", contentType: "image/jpeg" }];
@@ -47,13 +47,14 @@ const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="24
 const FOTO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b9a0"/><stop offset="1" stop-color="#7d5a46"/></linearGradient></defs><rect width="600" height="750" fill="url(#g)"/><circle cx="300" cy="300" r="90" fill="rgba(255,255,255,.35)"/><rect x="150" y="420" width="300" height="230" rx="120" fill="rgba(255,255,255,.3)"/></svg>`;
 
 // ---- Storefront API toko Nikahin (tiruan): satu pesanan contoh, lunas saat `lunas` dinyalakan ----
-const QR_ISI = "00020101021226670016COM.NOBUBANK.WWW01189360050300000898240214" + "0000000000000303UMI51440014ID.CO.QRIS.WWW0215ID20232993384540303UMI5204581253033605406144300" + "5802ID5911NIKAHIN.ID6007JAKARTA61051234062070703A016304ABCD";
+// QR berisi teks contoh, bukan kode bayar (video tayang publik).
+const QR_ISI = "CONTOH QRIS NIKAHIN - BUKAN KODE BAYAR";
 const toko = { metode: "qris", lunas: false };
 const LAYANAN = { qris: 1300, va_bca: 4000 };
 const HARGA = PAKET.base.inti.price; // Undangan Inti tanpa tambahan
 const pesanan = () => ({ secret_slug: "contoh-rinawo-1", status: "pending", payment_status: toko.lunas ? "paid" : "unpaid", gross_revenue: HARGA + LAYANAN[toko.metode],
   service_fee: LAYANAN[toko.metode], payment_expiration_at: new Date(SEKARANG + 864e5).toISOString(),
-  pg_payment_info: toko.metode === "qris" ? { qr_string: QR_ISI } : { virtual_account_number: "8808 0812 3456 7890".replace(/\s/g, "") } });
+  pg_payment_info: toko.metode === "qris" ? { qr_string: QR_ISI } : { virtual_account_number: "8808 1234 5678 9012".replace(/\s/g, "") } });
 function storefront(jalur, metode) {
   if (jalur.endsWith("/payment-methods")) return { data: [{ code: "qris", label: "QRIS", enabled: true }, { code: "va_bca", label: "BCA Virtual Account", enabled: true },
     { code: "va_bni", label: "BNI Virtual Account", enabled: true }, { code: "va_mandiri", label: "Mandiri Virtual Account", enabled: true }] };
@@ -315,7 +316,7 @@ async function profilMerek() {
   await foto("studio-template", { ...ED, ...PANEL });
   await klikNk(".nk-seg button[aria-label='Marketing']");
   await foto("mk-kosong", { ...ED, ...PANEL });
-  const NAMA = ["Ri", "Rina", "Rina W", "Rina WO"], WA = ["08", "0812 3", "0812 345", "0812 3456 7", "0812 3456 7890"];
+  const NAMA = ["Ri", "Rina", "Rina W", "Rina WO"], WA = ["08", "0812 0", "0812 000", "0812 0000 0", "0812 0000 0001"];
   for (const [i, s] of NAMA.entries()) { await ketikNk("[data-field='brand.name']", s); await foto("mk-nama-" + (i + 1), PANEL); }
   for (const [i, s] of WA.entries()) { await ketikNk("[data-field='brand.wa']", s); await foto("mk-wa-" + (i + 1), PANEL); }
   await klikNk("[data-field='brand.logo']");
@@ -334,10 +335,10 @@ async function profilMerek() {
   // Ubah profil: buka lagi, ganti nomor, Simpan profil aktif.
   await klikNk("details.nk-box > summary");
   await foto("mk-ubah", PANEL);
-  await ketikNk("[data-field='brand.wa']", "0812 9876 5432");
+  await ketikNk("[data-field='brand.wa']", "0812 0000 0002");
   await foto("mk-ubah-wa", PANEL);
   // Halaman lain yang sudah memasang Landing dengan profil lama: Profil merek berubah, Perbarui halaman ini.
-  await bukaStudio("studio", { buka: true, doc, brand: { ...BRAND_LENGKAP, wa: "6281298765432" } });
+  await bukaStudio("studio", { buka: true, doc, brand: { ...BRAND_LENGKAP, wa: "6281200000002" } });
   await panelSiap();
   await until(`!!document.getElementById("nk-panel-host").shadowRoot.querySelector(".nk-reset")`, "Profil merek berubah");
   await foto("mk-berubah", { ...ED, ...PANEL });
@@ -389,9 +390,9 @@ async function isiKontak(nama) {
   const y = await puncak("#payName", 220);
   if (nama) { await isi("payName", "Rani Puspita"); await foto(nama + "-nama", BAYAR, { gulir: y }); }
   else await isi("payName", "Rani Puspita");
-  await isi("payPhone", "0812 3456 7801");
+  await isi("payPhone", "0812 0000 0003");
   if (nama) await foto(nama + "-wa", BAYAR, { gulir: y });
-  await isi("payEmail", "rani.puspita@gmail.com");
+  await isi("payEmail", "rani.puspita@example.com");
   if (nama) await foto(nama + "-email", BAYAR, { gulir: y });
 }
 async function klienBayar() {

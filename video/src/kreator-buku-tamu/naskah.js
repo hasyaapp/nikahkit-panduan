@@ -19,6 +19,6 @@ export const NASKAH = [
   ["pantau", "Setelah undangan disebar, kembali ke sini untuk memantau ucapan dan jumlah tamu menjelang hari acara."],
   ["privasi", "Buku Tamu-mu hanya berisi undangan buatanmu. Kreator lain tidak bisa melihatnya."],
   ["hp", "Sedang tidak di depan laptop? Undanganmu juga bisa dicek dari HP. Caranya ada di video Kelola undangan dari HP."],
-  ["lanjut", "Undangannya sudah tercatat? Langkah berikutnya adalah Simpan dan Terbitkan, supaya tamu bisa membukanya."],
-  ["tutup", "Selesai. Sekarang kamu tahu cara mengecek undanganmu dan tanggapan tamunya di Buku Tamu."],
+  ["hasil", "Sekarang kamu tahu cara mengecek undanganmu dan tanggapan tamunya di Buku Tamu."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

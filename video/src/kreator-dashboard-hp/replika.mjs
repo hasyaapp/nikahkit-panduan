@@ -21,7 +21,7 @@ h1{font-size:28px;font-weight:400;margin:0 0 10px}.sub{font-size:16px;line-heigh
 .kaki{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#444746}.kaki span{margin-left:22px}</style></head><body>
 <div class="isi"><div class="atas">${G_LOGO(20)}Login dengan Google</div>
 <h1>Pilih akun</h1><div class="sub">untuk melanjutkan ke <a>nikahin.id</a></div>
-<div class="daftar"><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e">rina.wo@gmail.com</div></div></div>
+<div class="daftar"><div class="akun" id="akun"><div class="av">R</div><div><div class="n">Rina WO</div><div class="e">rina.wo@example.com</div></div></div>
 <div class="akun">${ik(L.CircleUserRound, 32, "#444746", 1.5)}<div class="n">Gunakan akun lain</div></div></div>
 <div class="ket">Sebelum menggunakan aplikasi ini, Anda dapat meninjau <a>kebijakan privasi</a> dan <a>persyaratan layanan</a> nikahin.id.</div></div>
 <div class="kaki"><div>Indonesia ▾</div><div><span>Bantuan</span><span>Privasi</span><span>Persyaratan</span></div></div></body></html>`;

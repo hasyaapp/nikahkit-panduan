@@ -35,5 +35,6 @@ export const NASKAH = [
   ["ketik", "Ketik balasan, lalu ketuk kirim. Muncul Balasan berhasil disimpan."],
   ["tampil", "Balasan itu tampil di undangan, di bawah ucapannya."],
   ["hari", "Tab Hari-H untuk mencatat tamu yang datang di hari acara."],
-  ["tutup", "Selesai. Semua urusan tamu kini ada di satu tempat."],
+  ["hasil", "Semua urusan tamu kini ada di satu tempat."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

@@ -33,7 +33,7 @@ const UA_MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.
 const HURUF_ANIM = `Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif`; // = panduan/anim/lib.mjs FONT
 
 // ---- Data contoh ----
-const PIN = "482190";
+const PIN = "123456";
 const iso = (s) => new Date(s).toISOString();
 const jam = (menit) => new Date(SEKARANG + menit * 6e4).toISOString();
 const label = (s) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(s));
@@ -76,14 +76,14 @@ const REKAP = {
 const masked = (e) => { const [u, d] = e.split("@"); return u.slice(0, 2) + "***@" + d; };
 const pemegang = ([name, email, aktif], you) => ({ name, email: masked(email), you, state: "active", since: jam(-180), lastActive: jam(aktif), replaceableAt: jam(aktif + 30) });
 const PAPAN_DATA = { capacity: 4, others: 1, free: 0, idleMinutes: 30, inviteMinutes: 5, rejected: [], lastRun: jam(-0.3), paused: false, admin: false, queue: [],
-  holders: [pemegang(["Dewi Lestari", "dewi.lestari@gmail.com", -12], false), pemegang(["Nadia Putri", "nadia.putri@gmail.com", -3], false), pemegang(["Rina WO", "rina.wo@gmail.com", 0], true)] };
+  holders: [pemegang(["Dewi Lestari", "dewi.lestari@example.com", -12], false), pemegang(["Nadia Putri", "nadia.putri@example.com", -3], false), pemegang(["Rina WO", "rina.wo@example.com", 0], true)] };
 
 let dimintaRekap = 0;
 function api(jalur) {
   if (jalur === "/kreator/status") return { ok: true, ...PAPAN_DATA };
-  if (jalur === "/kreator/me") return { ok: true, email: "rina.wo@gmail.com", allowed: true, kreator: { state: "active" }, ...PAPAN_DATA };
+  if (jalur === "/kreator/me") return { ok: true, email: "rina.wo@example.com", allowed: true, kreator: { state: "active" }, ...PAPAN_DATA };
   if (jalur === "/reseller/nonce") return { ok: true, nonce: "contoh" };
-  if (jalur === "/reseller/session") return { ok: true, session: "sesi-contoh", email: "rina.wo@gmail.com", nama: "Rina WO" };
+  if (jalur === "/reseller/session") return { ok: true, session: "sesi-contoh", email: "rina.wo@example.com", nama: "Rina WO" };
   if (jalur === "/kreator/undangan") return { ok: true, weddings: UNDANGAN };
   if (jalur === "/reseller/pin") return { ok: true, pin: PIN };
   if (jalur === "/rekap") { dimintaRekap++; return { ok: true, ...REKAP }; }

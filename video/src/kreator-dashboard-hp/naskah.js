@@ -23,5 +23,6 @@ export const NASKAH = [
   ["kirim", "Tempel PIN itu di chat WhatsApp pengantin. Dengan PIN, pengantin bisa mengirim undangan ke tamu dan mencatat tamu di hari acara."],
   ["lengkap", "Mau mengirim pesan lengkap dengan tautan undangan dan Dashboard? Pakai cara di video Serahkan undangan ke pengantin."],
   ["laptop", "Di laptop, halaman yang sama menampilkan daftar di samping undangan yang dibuka, dan Pelacakan ada di lajur kiri."],
-  ["tutup", "Selesai. Undanganmu bisa dicek dari HP kapan saja."],
+  ["hasil", "Undanganmu bisa dicek dari HP kapan saja."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

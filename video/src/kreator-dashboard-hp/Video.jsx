@@ -121,7 +121,7 @@ function Ketik() {
 }
 
 // WhatsApp dengan pengantin: PIN ditempel di kolom tulis, lalu dikirim.
-const PESAN_PIN = "PIN dashboard undangan kalian: 482190";
+const PESAN_PIN = "PIN dashboard undangan kalian: 123456";
 function WaPin() {
   const f = useCurrentFrame(), k = fr(KIRIM_TAP), o = antara(f, k + 3, k + 11, 0, 1, lepas);
   const tempel = fr(t("kirim", "Tempel") + 0.4);
@@ -207,7 +207,7 @@ const TAP = [[KELOLA_TAP, kotak("papan", "kelola")], [GOOGLE_TAP, kotak("gerbang
 const SOROT_LAPTOP = [
   [kotak("laptop", "daftar"), "Daftar undanganmu", t("laptop", "daftar") - 0.1, t("laptop", "undangan") - 0.2, { radius: 4, pad: 0 }],
   [kotak("laptop", "frames"), "Undangan yang dibuka", t("laptop", "undangan") - 0.1, t("laptop", "Pelacakan") - 0.2, { radius: 4, pad: 0 }],
-  [kotak("laptop", "pelacakan"), "Pelacakan", t("laptop", "Pelacakan") - 0.1, t("tutup") - 0.25, { radius: 20 }],
+  [kotak("laptop", "pelacakan"), "Pelacakan", t("laptop", "Pelacakan") - 0.1, t("hasil") - 0.25, { radius: 20 }],
 ];
 
 const Hp = () => (
@@ -278,7 +278,7 @@ const Butir = ({ dari, teks, Ikon }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "kapan") + 0.6);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", "Lanjut") + 0.9);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -321,14 +321,15 @@ export const JUDUL = [
   [t("pin"), 4, "Lihat PIN pasangan"],
   [t("kirim"), 5, "Kirim PIN ke pengantin"],
   [t("laptop"), 5, "Di laptop"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("hasil"), 5, "Cek dari HP kapan saja"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, notifikasi: 0.4, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),
   ...TAP.map(([s]) => [s - 0.02, "ketuk"]), [KIRIM_TAP - 0.02, "ketuk"],
   [ME_TAP + 0.08, "menu"], [LAPTOP, "layar"], [KENAPA[0], "muncul"], ...PIL.map(([s]) => [s, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

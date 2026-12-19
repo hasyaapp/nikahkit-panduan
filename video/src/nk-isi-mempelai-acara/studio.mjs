@@ -111,7 +111,7 @@ const host = {
   setDevice(d) { document.getElementById("pvwrap").dataset.device = d; devSubs.forEach((f) => f(d)); },
   onDeviceChange(f) { devSubs.push(f); return () => {}; },
   getPageInfo: () => ({ publicUrl: "https://tokomu.myscalev.com/rani-dimas", slug: "rani-dimas", id: "4877", isNew: false }),
-  getBusiness: () => ({ id: "TOKOMU0RINAWO27", member: false, name: "Rina WO", phone: "081211112222" }),
+  getBusiness: () => ({ id: "TOKOMU0RINAWO27", member: false, name: "Rina WO", phone: "081200000001" }),
   isDirty: () => past.length > 0,
   // Seperti Scalev: sesudah pratinjau dimuat ulang, posisi gulirnya dikembalikan.
   scrollPreviewAfterRender(y) { pv.addEventListener("load", () => setTimeout(() => pv.contentWindow.scrollTo(0, y), 120), { once: true }); },
@@ -136,7 +136,7 @@ async function jawab(op, d) {
     wedding: { slug: "rani-dimas", assigned: true, owned: true } };
   if (op === "listTemplates") return { templates: cfg.templates };
   if (op === "getTemplate") return await (await fetch("/desain/" + d.id)).json();
-  if (op === "getBrand") return { name: "Rina WO", wa: "081211112222" };
+  if (op === "getBrand") return { name: "Rina WO", wa: "081200000001" };
   if (op === "listOrders") return { link: "https://tokomu.myscalev.com/order", orders: [] };
   if (op === "getUpdate") return { current: "1.0.0", latest: "1.0.0", available: false, store: true };
   return {};

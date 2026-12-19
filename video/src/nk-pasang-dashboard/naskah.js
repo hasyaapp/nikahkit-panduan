@@ -21,6 +21,6 @@ export const NASKAH = [
   ["cek", "Untuk mengecek, buka salah satu undangan klien, misalnya Undangan Rani dan Dimas, lalu klik Bagikan."],
   ["tombol", "Di bagian Untuk pengantin kini ada Kirim undangan dan Buka Dashboard, dengan tulisan Masuk dengan PIN dashboard."],
   ["dash", "Klik Buka Dashboard. Halaman Kelola undangan terbuka di tab baru. Pengantin masuk ke sini dengan PIN dashboard."],
-  ["lanjut", "Langkah berikutnya, buat PIN untuk pengantin. Caranya ada di video Buat PIN dashboard."],
-  ["tutup", "Selesai. Dashboard pasangan sudah terpasang dan siap dipakai semua undanganmu."],
+  ["hasil", "Dashboard pasangan sudah terpasang dan siap dipakai semua undanganmu."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

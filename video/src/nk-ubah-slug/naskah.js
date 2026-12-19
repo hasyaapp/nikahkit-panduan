@@ -15,6 +15,7 @@ export const NASKAH = [
   ["nikahkit", "Sekarang ambil tautannya. Klik tab NikahKit, lalu klik Bagikan di lajur kiri."],
   ["salin", "Klik Salin tautan umum. Alamat baru undanganmu tersalin, yaitu alamat tokomu diikuti slug yang baru."],
   ["kirim", "Tautan inilah yang kamu bagikan ke pengantin dan tamu. Coba buka dulu di HP untuk memastikan."],
-  ["domain", "Ingin alamat dengan nama merekmu sendiri? Kamu bisa memasang domain sendiri. Caranya ada di panduan Alamat dan domain."],
-  ["tutup", "Selesai. Undanganmu sudah punya alamat yang rapi, dan tautan barunya siap dibagikan."],
+  ["domain", "Ingin alamat dengan nama merekmu sendiri? Kamu bisa memasang domain sendiri. Caranya ada di video Pakai domain sendiri."],
+  ["ringkas", "Undanganmu sudah punya alamat yang rapi, dan tautan barunya siap dibagikan."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

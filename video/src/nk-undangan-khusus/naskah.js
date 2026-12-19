@@ -18,7 +18,7 @@ export const NASKAH = [
   ["perangkat", "Untuk dua mode terakhir, atur Perangkat per tamu, dari satu sampai sepuluh. Misalnya dua, berarti tautan bisa dibuka di dua perangkat pertama."],
   ["qr", "Ingin check-in dengan QR di lokasi acara? Klik Konten, buka RSVP dan Ucapan, lalu nyalakan Tampilkan QR masuk untuk tamu undangan khusus."],
   ["qr2", "Tamu yang menjawab Hadir lewat tautan pribadinya akan mendapat Kode masuk berupa QR."],
-  ["simpan", "Klik Simpan di editor Scalev."],
+  ["simpan", "Klik Simpan dan Terbitkan di kanan atas editor Scalev. Simpan saja hanya menyimpan draf, dan tamu masih melihat versi lama."],
   ["kirim", "Sekarang buat tautan untuk tiap tamu. Di bagian Untuk pengantin, klik Kirim undangan, lalu masuk dengan PIN dashboard."],
   ["kirim2", "Di menu Kirim, tambahkan nama tamu. Setiap tamu mendapat tautan pribadinya sendiri, siap dikirim lewat WhatsApp."],
   ["token", "Ingat, tautan dari kolom Nama tamu di panel Bagikan tidak punya token, jadi tidak membuka undangan khusus."],
@@ -26,5 +26,6 @@ export const NASKAH = [
   ["tamu", "Tamu yang membuka tautan pribadinya melihat undangan lengkap, dengan namanya di sampul."],
   ["kunci", "Kalau tamu melihat Sudah dibuka di perangkat lain, pengantin bisa membuka kuncinya dari dashboard, lewat Buka kunci perangkat di data tamu itu."],
   ["semua", "Setelah acara selesai, pengantin bisa membuka menu akun di dashboard, pilih Pengaturan undangan, lalu nyalakan Buka untuk semua, supaya siapa saja bisa melihat undangannya."],
-  ["tutup", "Selesai. Undanganmu sekarang hanya terbuka untuk tamu yang diundang."],
+  ["hasil", "Undanganmu sekarang hanya terbuka untuk tamu yang diundang."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

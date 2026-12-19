@@ -20,6 +20,5 @@ export const NASKAH = [
   ["simpan", "Terakhir, klik Simpan di kanan atas."],
   ["id", "Setelah tersimpan, alamat di bilah browser berakhir dengan sebuah angka. Angka itu ID undanganmu."],
   ["draft", "Halaman ini belum terbit, jadi belum bisa dibuka tamu. Itu wajar, karena isinya baru dibuat di langkah berikutnya."],
-  ["lanjut", "Berikutnya, buka tab NikahKit di editor ini dan masuk dengan Google, seperti di video Masuk ke NikahKit."],
-  ["tutup", "Selesai. Halaman HTML-mu sudah tersimpan di bisnis Nikahin dan siap diisi."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

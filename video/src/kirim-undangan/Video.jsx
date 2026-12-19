@@ -54,7 +54,7 @@ const PESAN = layar.layar["chat-terkirim-bawah"].pesan;
 const OG = staticFile("kirim-undangan/layar/pratinjau.jpg");
 const IKON_WA = staticFile("kirim-undangan/layar/whatsapp.webp");
 // Pesan serah terima dari ekstensi (nikahkit/ext/pin.js): tiga bagian, dipisah baris kosong.
-const SERAH = [`Undangan siap: ${LINK_TAMU.split("?")[0]}`, `Kelola undangan (kirim ke tamu, RSVP, ucapan, check-in): ${DASHBOARD}`, "PIN: `482913`"];
+const SERAH = [`Undangan siap: ${LINK_TAMU.split("?")[0]}`, `Kelola undangan (kirim ke tamu, RSVP, ucapan, check-in): ${DASHBOARD}`, "PIN: `123456`"];
 
 // ---- Urutan layar: [detik, layar, efek masuk] ----
 const PIN_MULAI = t("masuk", "mengetik"), PIN_AKHIR = t("masuk", "lalu");
@@ -250,8 +250,8 @@ function WaSerah() {
 // Lembar "Kirim ke" seperti WhatsApp iOS: Status saya dan Meta AI, Sering dihubungi, Chat terbaru; kontak tanpa foto memakai
 // foto bawaan (pastel + siluet), nomor yang belum disimpan tampil sebagai nomor dengan nama profil "~Nama".
 const SERING = [["Rina WO"], ["Mama"], ["Keluarga Besar Rani", "Tante Lia, Om Hendra, Kamu", true], ["Dewi Lestari"], ["Om Hendra"]];
-const TERBARU = [["Sari Wulandari"], ["+62 812-5566-7788", "~Bude Ratna"], ["Teman Kantor Rani", "Fajar, Nadia, Kamu", true], ["+62 857-4411-2090", "~Mbak Tari"]];
-const HASIL_CARI = [["Om Surya"], ["Surya Pratama"], ["+62 813-2244-5566", "~Surya Adi"]];
+const TERBARU = [["Sari Wulandari"], ["+62 812-0000-0005", "~Bude Ratna"], ["Teman Kantor Rani", "Fajar, Nadia, Kamu", true], ["+62 812-0000-0006", "~Mbak Tari"]];
+const HASIL_CARI = [["Om Surya"], ["Surya Pratama"], ["+62 812-0000-0007", "~Surya Adi"]];
 const CARI_MULAI = t("cari", "Cari") + 0.2, HURUF_CARI = 4;
 const daftarBaris = (rows) => rows.map(([nama, sub, grup], i) => (
   <Baris key={nama} nama={nama} sub={sub} avatar={<Avatar s={39} nama={nama} grup={grup} />} akhir={i === rows.length - 1} />));
@@ -572,8 +572,9 @@ export const JUDUL = [
   [t("penting"), 3, "Penting"],
   [t("pilih-tamu"), 4, "Kirim ke tamu"],
   [t("wa"), 5, "Di WhatsApp"],
-  [t("selesai"), 6, "Selesai!"],
+  [t("selesai"), 6, "Terkirim!"],
   [t("saringan"), 6, "Tamu berikutnya"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const BUNYI = [
   ...JUDUL.slice(1).map(([s]) => [s, "langkah"]),

@@ -19,7 +19,6 @@ export const NASKAH = [
   ["simpan", "Klik Simpan profil. Kotak menutup dengan label Terisi."],
   ["kartu", "Di bawahnya tampil kartu Landing Klasik, Landing Etalase, dan Landing Langit."],
   ["ubah", "Mau mengganti nama atau nomor nanti? Buka lagi kotak Profil merek, ubah isinya, lalu klik Simpan profil."],
-  ["perbarui", "Landing yang sudah terpasang lalu menulis Profil merek berubah. Klik Perbarui halaman ini, lalu simpan dan terbitkan lagi."],
-  ["lanjut", "Berikutnya, pasang Landing di halaman ini, seperti di video Pasang Landing."],
-  ["tutup", "Selesai. Profil merekmu sudah terisi dan siap dipakai Landing."],
+  ["perbarui", "Landing yang sudah terpasang lalu menulis Profil merek berubah. Klik Perbarui halaman ini, lalu klik Simpan & Terbitkan lagi."],
+  ["lanjut", "Selesai. Lanjut ke video berikutnya di playlist ini."],
 ].map(([id, text]) => ({ id, text }));

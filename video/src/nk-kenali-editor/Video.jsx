@@ -133,7 +133,7 @@ const SOROT = [
   [kotak("menulis-2", "foot"), "Menulis...", t("status", "Menulis") - 0.1, t("status", "tertulis") - 0.1, { radius: 4 }],
   [kotak("tersimpan-2", "foot"), "Tersimpan", t("status", "tertulis"), t("simpan", "Jadi") - 0.1, { radius: 4 }],
   [kotak("tersimpan-2", "simpan"), "Simpan", t("simpan", "Jadi"), SIMPAN_KLIK + 0.25, { radius: 6 }],
-  [kotak("tersimpan-2", "terbitkan"), "Simpan & Terbitkan", t("kenapa", "Tamu") - 0.1, t("tutup") - 0.2, { radius: 6 }],
+  [kotak("tersimpan-2", "terbitkan"), "Simpan & Terbitkan", t("kenapa", "Tamu") - 0.1, t("ringkas") - 0.2, { radius: 6 }],
 ];
 // Penunjuk: [detik tiba, x, y, klik]; bergerak 0,6 detik ke titik berikutnya, klik di titik bertanda.
 const KURSOR = [
@@ -182,7 +182,7 @@ const Pil = ({ Ikon, teks, dari, sampai, y }) => {
   );
 };
 function Selesai() {
-  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("tutup") - 0.05), b = fr(t("tutup", "Sekarang") + 0.9);
+  const f = useCurrentFrame(), { pusat } = useTata(), a = fr(t("lanjut") - 0.05), b = fr(t("lanjut", null, true) + 0.6);
   if (f < a || f > b + 8) return null;
   const o = antara(f, a, a + 10, 0, 1, lepas) * (1 - antara(f, b, b + 8, 0, 1));
   return (
@@ -199,7 +199,7 @@ const PIL = [
   [IkonVideo, "Caranya: video Pilih template", t("pilih", "Caranya") - 0.1, t("terbuka") - 0.25],
   [Save, "Tersimpan = di kode halaman, belum di Scalev", t("simpan") + 0.1, t("simpan", "Jadi") - 0.2],
   [TriangleAlert, "Tutup tab sebelum Simpan? Perubahan bisa hilang", t("kenapa") + 0.1, t("kenapa", "Tamu") - 0.2],
-  [Eye, "Tamu melihat undangan setelah Simpan & Terbitkan", t("kenapa", "Tamu"), t("tutup") - 0.25],
+  [Eye, "Tamu melihat undangan setelah Simpan & Terbitkan", t("kenapa", "Tamu"), t("ringkas") - 0.25],
 ];
 const Sisipan = () => (
   <>
@@ -226,7 +226,7 @@ export const JUDUL = [
   [t("pratinjau"), 4, "Lihat pratinjau"],
   [t("status"), 5, "Tunggu Tersimpan"],
   [t("simpan"), 5, "Simpan di Scalev"],
-  [t("tutup"), 6, "Selesai!"],
+  [t("lanjut"), 6, "Selesai!"],
 ];
 const VOLUME = { ketuk: 0.4, langkah: 0.35, layar: 0.3, muncul: 0.35, menu: 0.35, selesai: 0.6 };
 const BUNYI = [
@@ -234,7 +234,7 @@ const BUNYI = [
   ...LAYAR.filter(([, , , e]) => e === "tab").map(([s]) => [s, "layar"]),
   ...KLIK.map(([s]) => [s - 0.02, "ketuk"]),
   ...PIL.map(([, , dari]) => [dari, "muncul"]),
-  [t("tutup") - 0.05, "selesai"],
+  [t("lanjut") - 0.05, "selesai"],
 ];
 const Bunyi = () => BUNYI.map(([s, jenis], i) => (
   <Sequence key={i} from={Math.max(0, fr(s))} durationInFrames={fr(2)} layout="none">

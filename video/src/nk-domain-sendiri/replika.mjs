@@ -67,7 +67,7 @@ const cfSign = halaman(`body{background:#fff;color:#1d1d1d;font-family:Inter,san
 .b{margin-top:26px;height:46px;border-radius:6px;background:${CFB};color:#fff;font-weight:600;display:grid;place-items:center}.s{margin-top:20px;font-size:14px;color:#555}.s b{color:${CFB};font-weight:500}`,
 `<div class="l"><h2>Get started with Cloudflare</h2><p>Make your websites faster and more secure.</p></div>
 <div class="f"><div class="logo">${awan(48)}CLOUDFLARE</div><h1>Create an account</h1>
-<label>Email</label><div class="in" id="email">rina.wo@gmail.com</div><label>Password</label><div class="in">••••••••••••</div>
+<label>Email</label><div class="in" id="email">rina.wo@example.com</div><label>Password</label><div class="in">••••••••••••</div>
 <div class="b" id="daftar">Sign up</div><div class="s">Already have an account? <b>Log in</b></div></div>`);
 const cfCss = `body{background:#f2f2f2;color:#1d1d1d;font-family:Inter,sans-serif}
 .top{position:absolute;left:0;right:0;top:0;height:52px;background:#fff;border-bottom:1px solid #e1e1e1;display:flex;align-items:center;padding:0 18px;gap:10px;font-weight:700;font-size:15px}
