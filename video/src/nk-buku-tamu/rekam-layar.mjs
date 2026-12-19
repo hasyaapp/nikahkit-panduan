@@ -60,7 +60,7 @@ const DETAIL = {
 // Ops seperti server/buku-tamu.mjs; detail hidup di jendela Buku Tamu (window.__d), confirm() dijawab OK.
 const jawabBukuTamu = `(window.confirm = () => true, window.__d = ${JSON.stringify(DETAIL)}, (op, d) => {
   const D = window.__d, cari = (t, id) => D[t === "comment" ? "comments" : "rsvp"].find((x) => x.id === id);
-  if (op === "status") return { ok: true, data: { email: "rina.wo@gmail.com" } };
+  if (op === "status") return { ok: true, data: { email: "rina.wo@example.com" } };
   if (op === "list") return { ok: true, data: { undangan: ${JSON.stringify(UNDANGAN)} } };
   if (op === "detail") return { ok: true, data: JSON.parse(JSON.stringify(D)) };
   if (op === "reply") { cari(d.target, d.id).reply = d.reply_message; return { ok: true, data: { weddingId: d.weddingId } }; }
@@ -77,7 +77,7 @@ const jawabBukuTamu = `(window.confirm = () => true, window.__d = ${JSON.stringi
   }
   return { ok: true, data: {} };
 })`;
-const CSV_CONTOH = "nama;whatsapp;kategori;pax\nBudi Santoso;081234567890;Keluarga;2\nSiti Aminah;6285711112222;Kantor;1\nPak RT Joko;;Tetangga;\nRina;0812;Teman;1\n";
+const CSV_CONTOH = "nama;whatsapp;kategori;pax\nBudi Santoso;081200000001;Keluarga;2\nSiti Aminah;6281200000002;Kantor;1\nPak RT Joko;;Tetangga;\nRina;0812;Teman;1\n";
 
 // ---- Server lokal ----
 const server = http.createServer((req, res) => {
