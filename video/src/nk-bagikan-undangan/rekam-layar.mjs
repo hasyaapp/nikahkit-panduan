@@ -82,8 +82,7 @@ const server = http.createServer((req, res) => {
   const p = url.pathname, tahap = url.searchParams.get("tahap") || "";
   if (p === "/studio") return kirim("text/html; charset=utf-8", studio(url.searchParams.get("judul") || "Undangan Rani &amp; Dimas"));
   if (p === "/lp") return kirim("text/html; charset=utf-8", scalevLp({ dash: url.searchParams.has("dash"), dashPub: url.searchParams.get("dash") === "pub" }));
-  // Placeholder Nomor WhatsApp Profil merek = nomor contoh 0812 0000 0001.
-  if (p === "/nk-main.js") return kirim("text/javascript", fs.readFileSync(path.join(DIST, "nk-main.js"), "utf8").replaceAll("0812 3456 7890", "0812 0000 0001"));
+  if (p === "/nk-main.js") return kirim("text/javascript", fs.readFileSync(path.join(DIST, "nk-main.js")));
   if (p === "/marketing/dashboard.html") return kirim("text/html; charset=utf-8", fs.readFileSync(path.join(DIST, "marketing", "dashboard.html")));
   if (p === "/tpl/daftar") return kirim("application/json", TPL_DAFTAR);
   const tpl = /^\/tpl\/([a-z0-9-]+)$/.exec(p), entri = tpl && PAKET_TPL.find((t) => t.meta.id === tpl[1]);

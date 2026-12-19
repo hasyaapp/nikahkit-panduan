@@ -96,9 +96,7 @@ const server = http.createServer((req, res) => {
   }
   if (url.pathname === "/kelola") {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    // Contoh nomor di placeholder Tambah tamu diganti nomor contoh 0812000000xx (seperti TAMU_KIRIM).
-    res.end(fs.readFileSync(DASHBOARD, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`)
-      .replaceAll("081234567890", "081200000001").replaceAll("082198765432", "081200000002"));
+    res.end(fs.readFileSync(DASHBOARD, "utf8").split(WORKER).join(`http://127.0.0.1:${server.address().port}/api`));
     return;
   }
   res.writeHead(404); res.end();

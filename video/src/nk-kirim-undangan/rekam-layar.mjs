@@ -3,7 +3,7 @@
 // asli: Dashboard pasangan yang dipasang member di halaman Scalev-nya (nikahkit/dist/marketing/dashboard.html hasil build),
 // dibuka dengan profil Safari iPhone di /kelola seperti link serah terima, mode PIN, lalu tab Kirim dijalankan sesuai
 // panduan/docs/pasangan/kirim-undangan.mdx. API worker diganti tiruan lokal (bentuk sama dengan nk-dashboard-pengantin),
-// data contoh Rani & Dimas, nomor tamu jelas contoh (0812 3456 7890 dan pola sejenis), tanpa menyentuh produksi. Gambar
+// data contoh Rani & Dimas, nomor tamu jelas contoh (0812 0000 00xx), tanpa menyentuh produksi. Gambar
 // pratinjau tautan = pratinjau.jpg (sama dengan nk-dashboard-pengantin). Jam beku 25 Nov 2026 19.42 WIB.
 // CHROME=<path> untuk browser lain (bawaan: Chrome dari cache Playwright).
 // ponytail: penghubung Chrome (send/js/until/settle/KOTAK) disalin dari nk-dashboard-pengantin/rekam-layar.mjs; pindahkan
@@ -30,12 +30,12 @@ const OG = "https://tokomu.myscalev.com/og/rani-dimas.jpg";
 // Daftar pertama berisi satu baris hanya nomor (kotak kuning "baris tanpa nama dilewati"); daftar kedua sudah dibetulkan.
 const BARIS = [
   "Keluarga Besar Surya",
-  "Bapak Andi & Ibu Rina - 081234567890",
-  "Dewi Lestari - 081211112222 - Sahabat - 2",
-  "Om Hendra & Tante Lia - 081233334444 - Keluarga - 2",
-  "Sari Wulandari - 081255556666 - Sahabat",
+  "Bapak Andi & Ibu Rina - 081200000001",
+  "Dewi Lestari - 081200000002 - Sahabat - 2",
+  "Om Hendra & Tante Lia - 081200000003 - Keluarga - 2",
+  "Sari Wulandari - 081200000004 - Sahabat",
 ];
-const TANPA_NAMA = "081277778888", BUDI = "Budi - 081277778888 - Kantor";
+const TANPA_NAMA = "081200000005", BUDI = "Budi - 081200000005 - Kantor";
 const TAMU_SALAH = [...BARIS, TANPA_NAMA].join("\n"), TAMU_BENAR = [...BARIS, BUDI].join("\n");
 const PILIH = "Dewi Lestari", BERIKUT = "Keluarga Besar Surya";
 const ABJAD = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";

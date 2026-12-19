@@ -411,8 +411,6 @@ await sleep(800);
 await share(`(d) => d.getElementById("fabAdd").click()`);
 await until(`(() => { const d = [...document.querySelectorAll("iframe")].find((f) => f.title === "Kirim undangan").contentDocument; return !d.getElementById("addDrawer").hidden; })()`, "panel Tambah tamu");
 await share(`(d) => d.getElementById("guests").blur()`);
-// Placeholder diganti karena nomor contoh yang tampak asli membuat video dihapus YouTube (data pribadi).
-await share(`(d) => { const ta = d.getElementById("guests"); ta.placeholder = ta.placeholder.replace("081234567890", "081200000001").replace("082198765432", "081200000002"); }`);
 // Kotak tiap bagian baris contoh di placeholder (bukan elemen): cermin kolom dengan gaya huruf, padding, dan lebar yang
 // sama di posisi yang sama, tiap bagian satu <span>, lalu diukur. Ikut terbungkus bila baris lebih lebar dari kolom.
 await settle();

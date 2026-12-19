@@ -164,7 +164,7 @@ const SOROT = [
   [kotak("tambah-salah", "petunjuk"), "nama - nomor WA - kategori - jumlah orang", t("format") - 0.05, t("format", "Hanya") - 0.1, { radius: 8 }],
   [kotak("tambah-salah", "kolom"), "Hanya nama yang wajib", t("format", "Hanya") - 0.05, t("nomor") - 0.2, { radius: 8 }],
   [kotak("tambah-salah", "kuning"), "Baris tanpa nama dilewati", t("kuning", "Kotak") - 0.05, BUDI - 0.1, { radius: 8 }],
-  [kotak("tambah-isi", "kolom"), "Budi - 081277778888 - Kantor", BUDI + 0.2, t("kembar") - 0.2, { radius: 8 }],
+  [kotak("tambah-isi", "kolom"), "Budi - 081200000005 - Kantor", BUDI + 0.2, t("kembar") - 0.2, { radius: 8 }],
   [kotak("tambah-isi", "simpan"), "Simpan daftar", t("simpan") - 0.05, SIMPAN_TAP + 0.2, { radius: 20 }],
   [kotak("daftar-toast", "toast"), layar.layar["daftar-toast"].toast, SIMPAN_TAP + 0.4, t("daftar") - 0.25, { radius: 8 }],
   [kotak("daftar", "surya"), "Belum dikirim", t("daftar") - 0.05, t("daftar", "bisa") - 0.1, { radius: 12 }],
